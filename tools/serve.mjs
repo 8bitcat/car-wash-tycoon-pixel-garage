@@ -1,11 +1,11 @@
-// Statisk server för TCG Card Shop: node tools/serve.mjs [port]  (standard 8983 – aldrig 8792)
+// Statisk server för Car Wash Tycoon: node tools/serve.mjs [port]  (standard 8991 – aldrig 8792)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = +(process.argv[2] || process.env.PORT || 8983);
+const PORT = +(process.argv[2] || process.env.PORT || 8937);
 if (PORT === 8792) { console.error('Port 8792 används inte (Pixelcitys verify).'); process.exit(1); }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.jpg': 'image/jpeg' };
 
@@ -25,5 +25,5 @@ export function startServer(port = PORT) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  startServer().then(() => console.log(`TCG Card Shop: http://127.0.0.1:${PORT}/`));
+  startServer().then(() => console.log(`Car Wash Tycoon: http://127.0.0.1:${PORT}/`));
 }

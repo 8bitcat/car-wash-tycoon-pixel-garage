@@ -1,83 +1,109 @@
-// TCG Card Shop – siffrorna: serierna hos grossisten, ryktet, utbyggnaderna, stamkunderna, dagens gåva och köpen.
-// Allt som går att balansera ligger här (tools/sim.mjs räknar på det).
+// Car Wash Tycoon – siffrorna: platserna, bilarna, beställningarna, utrustningen, gatorna, personalen, dagens mål,
+// dagens gåva och köpen. Allt som går att balansera ligger här (tools/sim.mjs räknar på det).
 
-// grossisten: en låda = 12 paket. Inköpspris per paket och rekommenderat pris på hyllan.
-export const LADA = 12;
-export const SERIE = [
-  { inkop: 20, pris: 45, rykte: 1 },
-  { inkop: 30, pris: 65, rykte: 3 },
-  { inkop: 42, pris: 90, rykte: 5 },
-  { inkop: 56, pris: 120, rykte: 7 },
-  { inkop: 72, pris: 150, rykte: 9 },
+// ---------- platserna (Glimmersby) ----------
+// pris = grundpris för en tvätt, stj = stjärnor som krävs på förra platsen, kost = mynt för att flytta in,
+// bilar = bilmodellerna som kommer dit, takt = sekunder mellan två kunder i grunden
+export const PLATSER = [
+  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 8.5, himmel: 0 },
+  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 40, kost: 2500, bilar: [3, 4, 5], takt: 7.5, himmel: 1 },
+  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 120, kost: 12000, bilar: [6, 7, 4], takt: 7, himmel: 2 },
+  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 280, kost: 45000, bilar: [8, 9, 1], takt: 6.5, himmel: 3 },
+  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 560, kost: 150000, bilar: [10, 11, 3], takt: 6, himmel: 4 },
 ];
-// prisnivåerna på hyllan: faktor på det rekommenderade priset och chansen att en kund köper
-export const PRISNIVA = [
-  { namn: ['Low', 'Lågt'], f: 0.8, kop: 0.95 },
-  { namn: ['Fair', 'Lagom'], f: 1.0, kop: 0.75 },
-  { namn: ['High', 'Högt'], f: 1.3, kop: 0.45 },
+
+// ---------- bilmodellerna (Bilboken) ----------
+// typ styr formen (bilar.js), f = hur stor bilen är (mer att tvätta = mer betalt och längre tid), lera = hur smutsig
+export const BILAR = [
+  { namn: ['Muddy Pickup', 'Lerig pickup'], typ: 'pickup', farg: 'rod', f: 1.0, lera: 0.62 },
+  { namn: ['Family Wagon', 'Familjekombi'], typ: 'kombi', farg: 'gron', f: 1.0, lera: 0.5 },
+  { namn: ['Tiny Hatch', 'Liten halvkombi'], typ: 'mini', farg: 'bla', f: 0.85, lera: 0.5 },
+  { namn: ['Town Taxi', 'Stadstaxi'], typ: 'taxi', farg: 'gul', f: 1.0, lera: 0.4 },
+  { namn: ['Minibus', 'Minibuss'], typ: 'buss', farg: 'ora', f: 1.2, lera: 0.45 },
+  { namn: ['Bakery Van', 'Bagarbil'], typ: 'skap', farg: 'vit', f: 1.15, lera: 0.42 },
+  { namn: ['Harbour Truck', 'Hamnlastbil'], typ: 'last', farg: 'bla', f: 1.5, lera: 0.6 },
+  { namn: ['Fish Van', 'Fiskbil'], typ: 'skap', farg: 'turkos', f: 1.15, lera: 0.55 },
+  { namn: ['Rally Car', 'Rallybil'], typ: 'rally', farg: 'bla', f: 1.05, lera: 0.75 },
+  { namn: ['Dune Buggy', 'Sandbuggy'], typ: 'buggy', farg: 'ora', f: 0.95, lera: 0.8 },
+  { namn: ['Limousine', 'Limousin'], typ: 'limo', farg: 'svart', f: 1.45, lera: 0.32 },
+  { namn: ['Sports Car', 'Sportbil'], typ: 'sport', farg: 'lila', f: 1.05, lera: 0.32 },
+  // dagens specialbilar (betalar tre gånger så mycket)
+  { namn: ['Ice Cream Van', 'Glassbil'], typ: 'glass', farg: 'ljusbla', f: 1.2, lera: 0.5, special: true },
+  { namn: ['Vintage Car', 'Veteranbil'], typ: 'veteran', farg: 'gradde', f: 1.0, lera: 0.55, special: true },
+  { namn: ['Fire Engine', 'Brandbil'], typ: 'brand', farg: 'rod', f: 1.6, lera: 0.55, special: true },
 ];
-export const prisFor = (e, niva) => Math.round(SERIE[e].pris * PRISNIVA[niva].f);
+export const SPECIAL = [12, 13, 14];
+// Bilbokens sidor: en full sida ger en belöning en gång
+export const SIDOR = [
+  { namn: ['Country and town', 'Landet och stan'], bilar: [0, 1, 2, 3, 4, 5], pris: { typ: 'borste' } },
+  { namn: ['Harbour, rally and luxury', 'Hamn, rally och lyx'], bilar: [6, 7, 8, 9, 10, 11], pris: { typ: 'mynt', mynt: 40000 } },
+  { namn: ['Special cars', 'Specialbilar'], bilar: [12, 13, 14], pris: { typ: 'mynt', mynt: 25000 } },
+];
 
-// ryktet: erfarenhet för att gå från nivå n till n + 1
-export const ryktesSteg = (n) => 25 * n + 10 * n * n;
-export function rykteNiva(xp) {
-  let n = 1, kvar = xp;
-  while (kvar >= ryktesSteg(n) && n < 60) { kvar -= ryktesSteg(n); n++; }
-  return { niva: n, i: kvar, steg: ryktesSteg(n), del: kvar / ryktesSteg(n) };
-}
-export const XP = { paket: 1, samlare: 5, nyttKort: 3, sida: 60, vinst: 25, forlust: 5, utmanare: 40, kvall: 60 };
-
-// utbyggnaderna: kostnad i mynt, rykte som krävs och vad de ger
-export const BYGG = {
-  skylt: { namn: ['Shop sign', 'Skylt i fönstret'], text: ['+15% customers.', '+15 % kunder.'], kost: 400, rykte: 1, kunder: 0.15 },
-  hylla2: { namn: ['Second shelf', 'Hylla 2'], text: ['Sell two series at once.', 'Sälj två serier samtidigt.'], kost: 1500, rykte: 3, kunder: 0.05 },
-  bitrade: { namn: ['Shop assistant', 'Butiksbiträde'], text: ['Orders a box when the shelves run out, even while you are away.', 'Beställer en låda när hyllorna tar slut, även när du är borta.'], kost: 1200, rykte: 3 },
-  vitrin3: { namn: ['Display slot 3', 'Vitrinplats 3'], text: ['One more card for collectors.', 'Ett kort till för samlarna.'], kost: 900, rykte: 4 },
-  dekor: { namn: ['Posters and plants', 'Affischer och växter'], text: ['+20% customers.', '+20 % kunder.'], kost: 2500, rykte: 4, kunder: 0.2 },
-  bord2: { namn: ['Second game table', 'Spelbord 2'], text: ['+10% customers and more duelists.', '+10 % kunder och fler duellanter.'], kost: 3500, rykte: 5, kunder: 0.1 },
-  lampor: { namn: ['Warm lamps', 'Varma lampor'], text: ['+15% customers.', '+15 % kunder.'], kost: 5000, rykte: 6, kunder: 0.15 },
-  hylla3: { namn: ['Third shelf', 'Hylla 3'], text: ['Sell three series at once.', 'Sälj tre serier samtidigt.'], kost: 6000, rykte: 7, kunder: 0.05 },
-  vitrin4: { namn: ['Display slot 4', 'Vitrinplats 4'], text: ['One more card for collectors.', 'Ett kort till för samlarna.'], kost: 7000, rykte: 8 },
-  hall: { namn: ['Tournament hall', 'Turneringshall'], text: ['+25% customers and double Duel Night prizes.', '+25 % kunder och dubbla priser på duellkvällen.'], kost: 25000, rykte: 10, kunder: 0.25 },
+// ---------- beställningarna ----------
+export const BESTALL = {
+  tvatt: { namn: ['Wash', 'Tvätt'], f: 1, steg: ['skum', 'borste', 'skolj', 'flakt'] },
+  vax: { namn: ['Wash + Wax', 'Tvätt + Vax'], f: 1.6, steg: ['skum', 'borste', 'skolj', 'flakt', 'vax'] },
 };
-export const BYGGORDNING = ['skylt', 'hylla2', 'bitrade', 'vitrin3', 'dekor', 'bord2', 'lampor', 'hylla3', 'vitrin4', 'hall'];
+export const VERKTYG = {
+  skum: { namn: ['Foam', 'Skum'] }, borste: { namn: ['Brush', 'Borste'] }, skolj: { namn: ['Rinse', 'Skölj'] },
+  flakt: { namn: ['Dry', 'Fläkt'] }, vax: { namn: ['Wax', 'Vax'] },
+};
+// sekunder för fem stjärnor (för en bil med f = 1), och dricks per stjärna över två
+export const PAR = { tvatt: 15, vax: 20 };
+export const DRICKS_PER_STJARNA = 0.12;
+export const SPECIAL_F = 3;
 
-// vad som låses upp på varje ryktesnivå (visas som «nästa mål»)
-export const UPPLAS = [
-  { niva: 2, typ: 'utmanare', namn: ['Daily challenger', 'Dagens utmanare'] },
-  { niva: 3, typ: 'serie', e: 1 },
-  { niva: 5, typ: 'serie', e: 2 },
-  { niva: 7, typ: 'serie', e: 3 },
-  { niva: 9, typ: 'serie', e: 4 },
-  { niva: 10, typ: 'hall', namn: ['Tournament hall', 'Turneringshall'] },
+// ---------- utrustningen (nivåer) ----------
+export const UTR = {
+  skum: { namn: ['Foam cannon', 'Skumkanon'], text: ['A wider foam spray. Staff lanes wash faster.', 'Bredare skumstråle. Gatorna med personal tvättar snabbare.'], kost: [120, 600, 2000, 6500, 18000], ikon: 'skum' },
+  borste: { namn: ['Rotating brushes', 'Roterande borstar'], text: ['Scrub off more mud with each swipe.', 'Skrubba bort mer lera i varje drag.'], kost: [250, 900, 3000, 9000, 26000], ikon: 'borste' },
+  skolj: { namn: ['Pressure washer', 'Högtryck'], text: ['Rinse off the foam faster.', 'Skölj bort skummet snabbare.'], kost: [200, 750, 2500, 7500, 22000], ikon: 'skolj' },
+  flakt: { namn: ['Air dryer', 'Fläkt'], text: ['Blow the car dry in no time.', 'Blås bilen torr på nolltid.'], kost: [180, 700, 2200, 7000, 20000], ikon: 'flakt' },
+  vax: { namn: ['Wax robot', 'Vaxrobot'], text: ['Wider polish, and staff lanes wax every car (+30%).', 'Bredare polering, och gatorna med personal vaxar varje bil (+30 %).'], kost: [500, 2000, 7000, 20000, 50000], ikon: 'vax' },
+  skylt: { namn: ['Big sign', 'Reklamskylt'], text: ['+15% more customers per level.', '+15 % fler kunder per nivå.'], kost: [300, 1500, 6000, 20000], ikon: 'skylt' },
+  kaffe: { namn: ['Coffee corner', 'Kaffehörna'], text: ['Customers wait 25% longer per level.', 'Kunderna väntar 25 % längre per nivå.'], kost: [400, 2500, 10000], ikon: 'kaffe' },
+  tunnel: { namn: ['Wash tunnel', 'Tvättunnel'], text: ['Send your car through the tunnel with one tap, and staff lanes wash 35% faster.', 'Skicka din bil genom tunneln med ett tryck, och gatorna med personal tvättar 35 % snabbare.'], kost: [30000], ikon: 'tunnel' },
+};
+export const UTRORDNING = ['skum', 'borste', 'skolj', 'flakt', 'vax', 'skylt', 'kaffe', 'tunnel'];
+
+// ---------- tvättgatorna och personalen ----------
+// gata 1 är din egen. Gatorna 2–4 köps med mynt. Köpet Extra tvättgata ger en gata till med Kalle.
+export const GATOR = [
+  { kost: 0 }, { kost: 1200, dag: 1 }, { kost: 9000, dag: 3 }, { kost: 40000, dag: 6 },
 ];
+export const PERSONAL = {
+  majken: { namn: 'Majken', text: ['Fast and cheerful, always in her red cap.', 'Snabb och glad, alltid i röd keps.'], kost: 500 },
+  bengt: { namn: 'Bengt', text: ['Uncle Bengt in his blue overalls. Slow but thorough.', 'Farbror Bengt i blå overall. Långsam men noggrann.'], kost: 3500 },
+  sigge: { namn: 'Sigge', text: ['A rally fan who washes like a pit crew.', 'Rallyfantast som tvättar som ett depåteam.'], kost: 15000 },
+  kalle: { namn: 'Kalle', text: ['Comes with the Extra Wash Lane.', 'Följer med Extra tvättgata.'], kost: 0, kop: 'extragata' },
+};
+export const PERSONALORDNING = ['majken', 'bengt', 'sigge', 'kalle'];
+export const TRANING = [800, 3000, 10000, 30000];      // nästa nivå för en anställd (nivå 1 → 5)
+export const AUTO_SEK = 22;          // sekunder per bil på en gata med personal (f = 1, ingen utrustning)
+export const AUTO_BETALT = 0.75;     // en bil från en gata med personal betalar så här mycket av grundpriset
+export const KO_MAX = 6;             // så många bilar får plats i kön
+export const TALAMOD = 50;           // sekunder en kund väntar i kön
+export const BORTA_MAX_H = 8;        // gatorna tjänar högst så här länge medan spelaren är borta
+export const KEDJA_PER_MIN = 1.5;    // en tidigare plats tjänar grundpris × detta per minut (kedjan)
 
-// kunderna: sekunder mellan två kunder i grunden, och hur många paket en kund köper
-export const KUND_TAKT = 6.5;
-export const SAMLARE_TAKT = 38;      // sekunder mellan samlare när vitrinen har kort
-export const BORTA_MAX_H = 8;        // butiken säljer högst så här länge medan spelaren är borta
+// ---------- dagens mål ----------
+export const dagMal = (n) => Math.min(60, 4 + n * 3);
+export const dagBelonning = (n, plats) => Math.round((60 + n * 40) * (1 + plats * 0.6));
+export const DAG_STJARNOR = 5;
 
-// stamkunderna som utmanar vid borden (egna namn, inga kända figurer)
-export const STAMKUNDER = [
-  { namn: 'Leo', e: 0 }, { namn: 'Maja', e: 1 }, { namn: 'Otto', e: 2 }, { namn: 'Nora', e: 3 }, { namn: 'Vik', e: 4 },
-  { namn: 'Esme', e: 0 }, { namn: 'Bruno', e: 1 }, { namn: 'Tilda', e: 2 }, { namn: 'Ravi', e: 3 }, { namn: 'Ines', e: 4 },
-];
-export const DUELL_VINSTER_PER_DAG = 5;   // så många vinster om dagen ger full belöning
-
-// dagens gåva: sju dagar, sedan börjar det om. paket = paket ur den nyaste serien.
+// ---------- dagens gåva (sju dagar, sedan börjar det om) ----------
 export const GAVOR = [
-  { paket: 1, mynt: 0 }, { paket: 1, mynt: 150 }, { paket: 2, mynt: 0 }, { paket: 1, mynt: 400 },
-  { paket: 2, mynt: 200 }, { paket: 2, mynt: 600 }, { paket: 3, mynt: 1500, stor: true },
+  { mynt: 150 }, { mynt: 250 }, { mynt: 400 }, { mynt: 600 }, { mynt: 800, stj: 5, stor: true }, { mynt: 1200 }, { mynt: 2500, stj: 10, stor: true },
 ];
 
-// köpen i App Store. usd = reservpris när App Store inte svarar. forbruk = förbrukningsköp (mynt).
+// ---------- köpen i App Store (usd = reservpris när App Store inte svarar) ----------
 export const KOP = {
-  startlada: { namn: ['Starter Box', 'Startlådan'], text: ['10,000 coins, an extra display slot and a shiny album cover.', '10 000 mynt, en extra vitrinplats och ett glansomslag till albumet.'], usd: '$1.99', mynt: 10000 },
-  myntficka: { namn: ['Coin Pocket', 'Myntficka'], text: ['2,500 coins for the wholesaler.', '2 500 mynt till grossisten.'], usd: '$0.99', forbruk: true, mynt: 2500 },
-  myntpase: { namn: ['Coin Bag', 'Myntpåse'], text: ['8,000 coins for the wholesaler.', '8 000 mynt till grossisten.'], usd: '$2.99', forbruk: true, mynt: 8000, popular: true },
-  glanshylla: { namn: ['Golden Shelf', 'Glanshyllan'], text: ['A golden shelf that brings 50% more customers, and a gold stand in the display case.', 'En guldhylla som ger 50 % fler kunder, och ett guldställ i vitrinen.'], usd: '$4.99' },
-  samlarparm: { namn: ['Collector Binder', 'Samlarpärmen'], text: ['The album shows how rare each missing card is, holo card backs and 40,000 coins.', 'Albumet visar hur sällsynt varje saknat kort är, holografiska kortryggar och 40 000 mynt.'], usd: '$7.99', mynt: 40000 },
-  butiksagare: { namn: ['Shop Owner', 'Butiksägaren'], text: ['The Golden Shelf, double income forever, the tournament hall now and 60,000 coins.', 'Glanshyllan, dubbla intäkter för alltid, turneringshallen direkt och 60 000 mynt.'], usd: '$11.99', mynt: 60000, basta: true },
-  myntkista: { namn: ['Coin Chest', 'Myntkistan'], text: ['100,000 coins. Build the whole shop at once.', '100 000 mynt. Bygg ut hela butiken på en gång.'], usd: '$19.99', forbruk: true, mynt: 100000 },
+  startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, Majken hired right away and a red foam cannon.', '5 000 mynt, Majken anställd direkt och en röd skumkanon.'], usd: '$1.99', mynt: 5000 },
+  myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['3,000 coins for new equipment.', '3 000 mynt till ny utrustning.'], usd: '$0.99', forbruk: true, mynt: 3000 },
+  lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, a checkered floor and rally music in your wash bay.', 'Neonskyltar, rutigt golv och rallymusik i tvättboxen.'], usd: '$2.99' },
+  extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['One more lane at every place, with Kalle who washes on his own.', 'En gata till på varje plats, med Kalle som tvättar själv.'], usd: '$3.99', popular: true },
+  gyllene: { namn: ['Golden Foam', 'Gyllene skum'], text: ['Double coins from every car, forever.', 'Dubbla mynt från alla bilar, för alltid.'], usd: '$4.99' },
+  allt: { namn: ['Car Wash King', 'Biltvättskung'], text: ['Golden Foam, the Extra Wash Lane, the Deluxe Bay and 100,000 coins.', 'Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt.'], usd: '$24.99', mynt: 100000, basta: true },
 };
-export const KOPORDNING = ['startlada', 'myntficka', 'myntpase', 'glanshylla', 'samlarparm', 'butiksagare', 'myntkista'];
+export const KOPORDNING = ['allt', 'startpaket', 'gyllene', 'extragata', 'lyxbox', 'myntficka'];

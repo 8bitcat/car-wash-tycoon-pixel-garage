@@ -1,16 +1,16 @@
-// TCG Card Shop – ljud och musik. Ljudeffekterna är AI-gjorda (Stable Audio) och laddas som m4a; saknas en fil spelas
-// en liten syntesversion i stället. Musiken (ACE-Step: butik, oppna, duell, kvall) går som en slinga per plats och
-// tonas över vid byte.
+// Car Wash Tycoon – ljud och musik. Ljudeffekterna är AI-gjorda (Stable Audio) och laddas som m4a; saknas en fil spelas
+// en liten syntesversion i stället. Musiken (ACE-Step: garage = glad funk med ukulele, lyx = rallymusik i Lyxboxen)
+// går som en slinga och tonas över vid byte.
 // Musik och ljud har var sin volym (inställningarna).
 import { S, spara } from './lager.js';
 
-const SFX = ['tap', 'open', 'close', 'door', 'kassa', 'coins', 'box', 'shelf', 'rip', 'flip', 'shine', 'holo', 'shuffle', 'page',
-  'place', 'hit', 'fire', 'water', 'leaf', 'storm', 'shadow', 'win', 'lose', 'cheer', 'unlock', 'gift', 'levelup', 'build'];
+const SFX = ['tap', 'open', 'close', 'kassa', 'coins', 'skum', 'borste', 'skolj', 'flakt', 'vax', 'pling', 'shine', 'drive', 'brake',
+  'horn', 'tunnel', 'unlock', 'gift', 'levelup', 'build', 'cheer', 'page'];
 // spelets händelser → ljudfil
-const ALIAS = { buy: 'kassa', kop: 'kassa', warn: 'close', bygg: 'build', gava: 'gift', vinst: 'win', forlust: 'lose', salt: 'coins' };
-// hur ofta samma ljud får spelas (sekunder)
-const SPARR = { coins: 0.15, kassa: 0.2, door: 0.6, flip: 0.05, place: 0.05 };
-const VOL = { tap: 0.55, door: 0.5, coins: 0.6, kassa: 0.65, shelf: 0.6, page: 0.6 };
+const ALIAS = { buy: 'kassa', kop: 'kassa', warn: 'close', bygg: 'build', gava: 'gift', salt: 'coins' };
+// hur ofta samma ljud får spelas (sekunder): tvättljuden går i takt med fingret
+const SPARR = { coins: 0.15, kassa: 0.2, skum: 0.16, borste: 0.14, skolj: 0.12, flakt: 0.18, vax: 0.2, horn: 0.8 };
+const VOL = { tap: 0.55, coins: 0.6, kassa: 0.65, skum: 0.45, borste: 0.5, skolj: 0.4, flakt: 0.4, vax: 0.45, drive: 0.5, brake: 0.45, page: 0.6 };
 
 let ac = null, master = null;
 const buf = {}, senast = {};
@@ -56,19 +56,18 @@ export function spela(namn, o = {}) {
 // syntesversionen: korta, mjuka toner (fyrkant/triangel), samma karaktär som AI-ljuden
 const SYN = {
   tap: [['triangle', 660, 880, 0.05]], open: [['triangle', 440, 660, 0.09]], close: [['triangle', 600, 380, 0.08]],
-  door: [['sine', 1320, 1320, 0.12], ['sine', 1760, 1760, 0.2, 0.1]], kassa: [['square', 1046, 1046, 0.05], ['square', 1568, 1568, 0.16, 0.06]],
-  coins: [['triangle', 1200, 1800, 0.05], ['triangle', 1500, 2100, 0.06, 0.06]], box: [['square', 160, 90, 0.12]],
-  shelf: [['triangle', 300, 220, 0.07]], rip: [['sawtooth', 900, 200, 0.22]], flip: [['triangle', 700, 1100, 0.05]],
-  shine: [['triangle', 1046, 2093, 0.3], ['sine', 1568, 3136, 0.3, 0.12]], holo: [['square', 523, 523, 0.1], ['square', 784, 784, 0.1, 0.1], ['triangle', 1046, 2093, 0.5, 0.2]],
-  shuffle: [['sawtooth', 500, 300, 0.05], ['sawtooth', 520, 320, 0.05, 0.07], ['sawtooth', 540, 340, 0.05, 0.14]],
-  page: [['triangle', 400, 700, 0.1]], place: [['triangle', 260, 180, 0.06]], hit: [['square', 220, 110, 0.06]],
-  fire: [['sawtooth', 300, 120, 0.2]], water: [['sine', 600, 300, 0.18]], leaf: [['triangle', 500, 800, 0.12]],
-  storm: [['square', 1200, 300, 0.15]], shadow: [['sine', 200, 120, 0.3]],
-  win: [['square', 523, 523, 0.1], ['square', 659, 659, 0.1, 0.1], ['square', 784, 784, 0.1, 0.2], ['square', 1046, 1046, 0.3, 0.3]],
-  lose: [['triangle', 392, 196, 0.5]], cheer: [['triangle', 660, 990, 0.2], ['triangle', 880, 1320, 0.25, 0.15]],
+  kassa: [['square', 1046, 1046, 0.05], ['square', 1568, 1568, 0.16, 0.06]],
+  coins: [['triangle', 1200, 1800, 0.05], ['triangle', 1500, 2100, 0.06, 0.06]],
+  skum: [['sine', 900, 1400, 0.05], ['sine', 1200, 1700, 0.04, 0.06]], borste: [['sawtooth', 260, 180, 0.1]],
+  skolj: [['sawtooth', 1800, 1500, 0.1]], flakt: [['sawtooth', 400, 360, 0.14]], vax: [['triangle', 900, 1300, 0.08]],
+  pling: [['triangle', 1318, 1318, 0.12], ['triangle', 1760, 1760, 0.2, 0.08]],
+  shine: [['triangle', 1046, 2093, 0.3], ['sine', 1568, 3136, 0.3, 0.12]],
+  drive: [['sawtooth', 90, 160, 0.5]], brake: [['sawtooth', 300, 120, 0.15]], horn: [['square', 392, 392, 0.12], ['square', 330, 330, 0.18, 0.14]],
+  tunnel: [['sawtooth', 120, 200, 0.6], ['sine', 600, 900, 0.4, 0.2]],
   unlock: [['square', 523, 523, 0.07], ['square', 659, 659, 0.07, 0.08], ['square', 784, 784, 0.12, 0.16]],
   gift: [['triangle', 520, 1040, 0.25]], levelup: [['square', 523, 523, 0.08], ['square', 659, 659, 0.08, 0.08], ['square', 1046, 1046, 0.18, 0.16]],
-  build: [['square', 140, 90, 0.08], ['square', 160, 100, 0.08, 0.12]],
+  build: [['square', 140, 90, 0.08], ['square', 160, 100, 0.08, 0.12]], cheer: [['triangle', 660, 990, 0.2], ['triangle', 880, 1320, 0.25, 0.15]],
+  page: [['triangle', 400, 700, 0.1]],
 };
 function synt(n, vol) {
   for (const [typ, f0, f1, d, start = 0] of SYN[n] || []) {

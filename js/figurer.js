@@ -1,7 +1,7 @@
-// TCG Card Shop – kunderna, samlarna, stamkunderna och butiksägaren som små pixelfigurer (ca 24 bildpunkter höga,
-// stort huvud, ögon med vit glimt, rosa kind). Ritade i platta ytor med ljus uppifrån vänster och sel-out-kontur
+// Car Wash Tycoon – kunderna (bilförarna) och personalen som små pixelfigurer (ca 24 bildpunkter höga, stort huvud,
+// ögon med vit glimt, rosa kind). Ritade i platta ytor med ljus uppifrån vänster och sel-out-kontur
 // (window.ARK.Pix(...).kontur()). Riktning: 0 framifrån, 1 bakifrån, 2 från sidan (höger; vänster = spegling).
-// Bild: 0 står, 1 och 2 går. Kunder bär ryggsäck och kortpärm, samlare en väst och en lupp.
+// Bild: 0 står, 1 och 2 går. Personalen håller en tvättsvamp, Bengt har blå overall och mustasch, Majken röd keps.
 const CW = 16, CH = 26;
 const HUD = [[0xffe0c0, 0xf4c098, 0xd8986e], [0xffe8d8, 0xf6d2c0, 0xdaa898], [0xf0b880, 0xd8945c, 0xb0703c], [0xc88a5c, 0xa86a40, 0x804c2c], [0x8c5a3c, 0x6c4028, 0x4c2c1c]];
 const HAR = [[0xffb85c, 0xe8822e, 0xb4541e], [0xffe9a0, 0xf2c860, 0xc89438], [0xb88458, 0x8a5a34, 0x5e3a20], [0x6a6478, 0x46405a, 0x2c2840], [0xff9a8c, 0xe85a5c, 0xb0303e], [0xf2f0ec, 0xcfccd4, 0xa09cac], [0x7a5040, 0x523428, 0x34201c]];
@@ -17,7 +17,12 @@ export function utseende(fro, typ = 'kund') {
   const r = (n) => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return s % n; };
   return { hud: r(HUD.length), har: r(HAR.length), harTyp: r(4), troja: r(TROJA.length), byxor: r(BYXOR.length), vaska: r(VASKA.length), keps: r(5) === 0, typ };
 }
-export const AGARE = { hud: 1, har: 2, harTyp: 1, troja: 7, byxor: 3, vaska: 0, keps: false, typ: 'agare' };
+export const FOLK = {
+  majken: { hud: 1, har: 0, harTyp: 3, troja: 2, byxor: 0, vaska: 0, keps: true, typ: 'personal' },
+  bengt: { hud: 0, har: 5, harTyp: 0, troja: 3, byxor: 0, vaska: 0, keps: false, typ: 'personal', overall: true, mustasch: true },
+  sigge: { hud: 3, har: 6, harTyp: 1, troja: 5, byxor: 3, vaska: 0, keps: true, typ: 'personal' },
+  kalle: { hud: 2, har: 2, harTyp: 0, troja: 1, byxor: 1, vaska: 0, keps: false, typ: 'personal' },
+};
 
 const cache = new Map();
 export function figur(L, dir = 0, bildNr = 0) {
@@ -25,7 +30,7 @@ export function figur(L, dir = 0, bildNr = 0) {
   let c = cache.get(nyckel);
   if (c) return c;
   const P = window.ARK.Pix(CW, CH);
-  const hud = HUD[L.hud], har = HAR[L.har], tr = TROJA[L.troja], by = BYXOR[L.byxor], va = VASKA[L.vaska];
+  const hud = HUD[L.hud], har = HAR[L.har], tr = TROJA[L.troja], by = BYXOR[L.byxor];
   const gang = bildNr === 0 ? 0 : bildNr === 1 ? 1 : -1, bob = bildNr === 0 ? 0 : 1;
   const y0 = 1 - bob + 1;   // huvudets överkant
   const sida = dir === 2, bak = dir === 1;
@@ -41,29 +46,22 @@ export function figur(L, dir = 0, bildNr = 0) {
     P.rect(9, benY + hl, 3, 4, by[2]); P.rect(9, benY + 4 + hl, 3, 2, SKOR[1]);
     P.rect(7, benY, 2, 2, by[2]);
   }
-  // ---- ryggsäck (syns bakifrån och från sidan) ----
-  if (L.typ === 'kund' && (bak || sida)) {
-    if (bak) { P.rect(4, y0 + 11, 8, 7, va[1]); P.rect(4, y0 + 11, 8, 1, va[0]); P.rect(4, y0 + 17, 8, 1, va[2]); P.rect(6, y0 + 14, 4, 2, va[2]); P.px(7, y0 + 14, va[0]); }
-    else { P.rect(2, y0 + 11, 3, 7, va[1]); P.px(2, y0 + 11, va[0]); P.rect(2, y0 + 17, 3, 1, va[2]); }
-  }
   // ---- kropp ----
   const kx = sida ? 5 : 3, kw = sida ? 6 : 10;
   P.rect(kx, y0 + 11, kw, 7, tr[1]);
   P.rect(kx, y0 + 11, kw, 1, tr[0]); P.rect(kx, y0 + 11, 1, 6, tr[0]);
   P.rect(kx + kw - 1, y0 + 12, 1, 6, tr[2]); P.rect(kx, y0 + 17, kw, 1, tr[2]);
-  if (L.typ === 'samlare' && !bak) { P.rect(kx + 1, y0 + 12, 2, 5, 0x5c3a52); if (!sida) P.rect(kx + kw - 3, y0 + 12, 2, 5, 0x5c3a52); }
-  if (L.typ === 'agare' && !bak) { P.rect(kx + 2, y0 + 13, kw - 4, 5, 0xf6e6cf); P.rect(kx + 2, y0 + 13, kw - 4, 1, VIT); if (!sida) P.px(kx + kw - 4, y0 + 15, 0xf2b33d); }
-  if (L.typ === 'kund' && !bak && !sida) { P.px(kx + 1, y0 + 12, va[2]); P.px(kx + kw - 2, y0 + 12, va[2]); }
+  if (L.overall && !bak) { P.rect(kx + 2, y0 + 11, 1, 3, by[2]); P.rect(kx + kw - 3, y0 + 11, 1, 3, by[2]); P.rect(kx + 2, y0 + 14, kw - 4, 4, by[1]); P.px(kx + 3, y0 + 15, 0xf6d050); }
+  if (L.typ === 'kund' && !bak && !sida) { P.rect(kx + 4, y0 + 11, 2, 2, VIT); }
   // ---- armar och händer ----
   const arm = (x, sv, fram) => { const dy = fram ? gang : -gang; P.rect(x, y0 + 12 + (sida ? dy * 0 : 0), 2, 4, sv ? tr[2] : tr[1]); P.rect(x, y0 + 16, 2, 2, sv ? hud[1] : hud[0]); };
   if (sida) {
-    // kortpärmen under armen (kunder) eller luppen (samlare)
+    // tvättsvampen i handen (personalen)
     arm(7 + gang, false, true);
-    if (L.typ === 'kund') { P.rect(9, y0 + 13, 3, 5, 0x3d6cb8); P.px(9, y0 + 13, 0x8fbcf2); P.rect(11, y0 + 13, 1, 5, 0x284a88); }
-    if (L.typ === 'samlare') { P.rect(10, y0 + 13, 3, 3, 0xd8c8ac); P.px(11, y0 + 14, 0xb8e4f4); P.px(11, y0 + 16, 0x7c4a2a); P.px(12, y0 + 17, 0x7c4a2a); }
+    if (L.typ === 'personal') { P.rect(9, y0 + 15, 4, 3, 0xf6d050); P.px(9, y0 + 15, 0xfff0a0); P.rect(9, y0 + 17, 4, 1, 0xd8a030); }
   } else {
     arm(1, false, true); arm(13, true, false);
-    if (L.typ === 'kund' && !bak) { P.rect(12, y0 + 14, 3, 5, 0x3d6cb8); P.px(12, y0 + 14, 0x8fbcf2); P.rect(14, y0 + 15, 1, 4, 0x284a88); }
+    if (L.typ === 'personal' && !bak) { P.rect(12, y0 + 15, 4, 3, 0xf6d050); P.px(12, y0 + 15, 0xfff0a0); P.rect(12, y0 + 17, 4, 1, 0xd8a030); }
   }
   // ---- huvud ----
   const hx = sida ? 3 : 2, hw = sida ? 11 : 12;
@@ -99,7 +97,7 @@ export function figur(L, dir = 0, bildNr = 0) {
       P.rect(hx + 3, oy, 2, 2, OGA); P.rect(hx + hw - 5, oy, 2, 2, OGA); P.px(hx + 3, oy, VIT); P.px(hx + hw - 5, oy, VIT);
       P.rect(hx + 2, oy + 3, 2, 1, 0xf2a090); P.rect(hx + hw - 4, oy + 3, 2, 1, 0xf2a090);
       P.rect(hx + 5, oy + 3, 2, 1, 0xa8323c);
-      if (L.typ === 'samlare') { P.ram(hx + 2, oy - 1, 4, 4, 0x5c3a52); P.ram(hx + hw - 6, oy - 1, 4, 4, 0x5c3a52); P.px(hx + 6, oy, 0x5c3a52); P.px(hx + 7, oy, 0x5c3a52); }
+      if (L.mustasch) { P.rect(hx + 3, oy + 2, hw - 6, 1, hs[1]); P.px(hx + 3, oy + 3, hs[1]); P.px(hx + hw - 4, oy + 3, hs[1]); }
     }
   }
   P.kontur();

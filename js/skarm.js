@@ -1,24 +1,24 @@
-// TCG Card Shop – ritytan, färgerna, paneler, knappar och pekskärmen.
+// Car Wash Tycoon – ritytan, färgerna, paneler, knappar och pekskärmen.
 // Canvas i heltalsskala: en bildpunkt = V.S skärmpixlar, samma storlek överallt (Drömgården-stilen, pixelstil.md).
 // Stående, logisk bredd ca 200–250. Allt ritas på hela bildpunkter.
-// Formspråket är butikens: paneler som kortpapp i grädde med plommonram och guldhörn, band som ett plommonfärgat
-// prisband med guldkant och knappar som runda brickor med en läpp.
+// Formspråket är biltvättens: paneler som en emaljskylt i grädde med blå ram och nitar i hörnen, rubrikband som
+// markisens röda och gräddvita ränder, och knappar som runda tvålbitar med en läpp och en liten glansbubbla.
 import { text, textW, wrap, LINE } from './font.js';
 
-// Drömgårdens ramper (ljus → mörk) och konceptets palett: plommon #2c1d2e, malva #7a4f6a, grädde #f6e6cf,
-// guld #f2b33d, orange #d9643a.
+// Drömgårdens ramper (ljus → mörk) och konceptets palett: kontur #2a1c1e, brun #7a4f3a, grädde #fff8ec,
+// röd #e85d4a, blå #4fb3d9. «plo» är spelets mörka grundton (brun asfalt/garage), «bla» emaljblått.
 export const PAL = {
   kontur: '#2a1c1e',
-  plo0: '#b98aa6', plo1: '#7a4f6a', plo2: '#5c3a52', plo3: '#43293e', plo4: '#2c1d2e',
+  plo0: '#b08a72', plo1: '#7a4f3a', plo2: '#5a3a2c', plo3: '#40281f', plo4: '#2a1c1e',
   gr0: '#fff8ec', gr1: '#f6e6cf', gr2: '#e8d2b0', gr3: '#d2b48a', gr4: '#a68660',
   gul0: '#fff0a0', gul1: '#f6d050', gul2: '#f2b33d', gul3: '#c8862a', gul4: '#8a5a20',
   ora0: '#ffbc8c', ora1: '#f08a50', ora2: '#d9643a', ora3: '#a8442c', ora4: '#702a22',
   filt0: '#9ad67e', filt1: '#62ac5e', filt2: '#448a4c', filt3: '#2e6a3c', filt4: '#1f4a2e',
   tra0: '#e8b878', tra1: '#c98e52', tra2: '#a46a3a', tra3: '#7c4a2a', tra4: '#56321e',
   sten0: '#d8d0c0', sten1: '#b0a898', sten2: '#8a8278', sten3: '#645e58', sten4: '#443e3c',
-  bla0: '#b8e4f4', bla1: '#6cc4e4', bla2: '#3e92c8', bla3: '#2a64a0', bla4: '#1e3e6e',
+  bla0: '#c4ecf8', bla1: '#7ccbe6', bla2: '#4fb3d9', bla3: '#2f80b0', bla4: '#1e4c78',
   rod0: '#ff9a84', rod1: '#e8604c', rod2: '#c23e3a', rod3: '#8c2636',
-  ink: '#3a2430', ink2: '#6e5060', ink3: '#9a8090',
+  ink: '#3a2622', ink2: '#6e5248', ink3: '#9a8478',
   vit: '#fff8ec', vit1: '#f0e4cc', vit2: '#d8c8ac',
   skugga: 'rgba(30,26,20,0.30)',
 };
@@ -73,38 +73,36 @@ export function skugga(cx, cy, rx, ry = Math.max(1, Math.round(rx * 0.4))) {
 }
 
 // ---------- paneler ----------
-// typ: 'papp' kortpapp i plommonram · 'plo' mörk plommonpanel (duellen, natt) · 'mork' halvgenomskinlig
+// typ: 'papp' emaljskylt i grädde med blå ram och nitar · 'plo' mörk panel · 'mork' halvgenomskinlig
 export function panel(x, y, w, h, typ = 'papp') {
   x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
-  if (typ === 'mork') { g.globalAlpha = 0.84; rect(x, y, w, h, PAL.plo4); g.globalAlpha = 1; rect(x, y, w, 1, PAL.plo2); rect(x, y + h - 1, w, 1, PAL.kontur); return; }
+  if (typ === 'mork') { g.globalAlpha = 0.86; rect(x, y, w, h, PAL.plo4); g.globalAlpha = 1; rect(x, y, w, 1, PAL.plo2); rect(x, y + h - 1, w, 1, PAL.kontur); return; }
   const mork = typ === 'plo';
   rect(x + 2, y, w - 4, h, PAL.kontur); rect(x, y + 2, w, h - 4, PAL.kontur); rect(x + 1, y + 1, w - 2, h - 2, PAL.kontur);
-  rect(x + 2, y + 1, w - 4, h - 2, PAL.plo1); rect(x + 1, y + 2, w - 2, h - 4, PAL.plo1);
-  rect(x + 3, y + 1, w - 6, 1, PAL.plo0);
-  rect(x + 1, y + h - 3, w - 2, 1, PAL.plo2);
+  rect(x + 2, y + 1, w - 4, h - 2, PAL.bla2); rect(x + 1, y + 2, w - 2, h - 4, PAL.bla2);
+  rect(x + 3, y + 1, w - 6, 1, PAL.bla0); rect(x + 1, y + 3, 1, h - 7, PAL.bla1);
+  rect(x + 1, y + h - 3, w - 2, 1, PAL.bla3); rect(x + w - 2, y + 3, 1, h - 6, PAL.bla3);
   rect(x + 3, y + 3, w - 6, h - 7, PAL.kontur);
-  rect(x + 4, y + 4, w - 8, h - 9, mork ? PAL.plo3 : PAL.gr1);
-  rect(x + 4, y + 4, w - 8, 1, mork ? PAL.plo2 : PAL.gr0);
-  rect(x + 4, y + h - 7, w - 8, 2, mork ? PAL.plo4 : PAL.gr2);
-  // guldhörn som på ett samlarkort
-  for (const [hx, hy, sx, sy] of [[x + 4, y + 4, 1, 1], [x + w - 5, y + 4, -1, 1], [x + 4, y + h - 6, 1, -1], [x + w - 5, y + h - 6, -1, -1]]) {
-    px(hx, hy, PAL.gul2); px(hx + sx, hy, PAL.gul2); px(hx, hy + sy, PAL.gul2); px(hx + sx * 2, hy, PAL.gul3); px(hx, hy + sy * 2, PAL.gul3);
-  }
+  rect(x + 4, y + 4, w - 8, h - 9, mork ? PAL.plo3 : PAL.gr0);
+  rect(x + 4, y + 4, w - 8, 1, mork ? PAL.plo2 : '#ffffff');
+  rect(x + 4, y + h - 7, w - 8, 2, mork ? PAL.plo4 : PAL.gr1);
+  // nitar i hörnen (blanka skruvar som på en emaljskylt)
+  for (const [nx, ny] of [[x + 1, y + 1], [x + w - 3, y + 1], [x + 1, y + h - 4], [x + w - 3, y + h - 4]]) { rect(nx, ny, 2, 2, PAL.sten1); px(nx, ny, '#ffffff'); }
 }
-// ett band med rubrik (plommon med guldkant), centrerat
-export function band(cx, y, s, f = PAL.plo2) {
+// ett rubrikband i markisens ränder, centrerat
+export function band(cx, y, s, f = PAL.rod1) {
   const w = textW(s) + 22, x = Math.round(cx - w / 2);
   rect(x - 6, y + 4, 7, 10, PAL.kontur); rect(x + w - 1, y + 4, 7, 10, PAL.kontur);
-  rect(x - 5, y + 5, 6, 8, PAL.plo3); rect(x + w - 1, y + 5, 6, 8, PAL.plo3);
+  for (let i = 0; i < 6; i++) { rect(x - 5 + i, y + 5, 1, 8, i % 4 < 2 ? PAL.rod2 : PAL.vit1); rect(x + w - 1 + i, y + 5, 1, 8, i % 4 < 2 ? PAL.rod2 : PAL.vit1); }
   px(x - 5, y + 9, PAL.kontur); px(x + w + 4, y + 9, PAL.kontur);
   rect(x + 1, y, w - 2, 16, PAL.kontur); rect(x, y + 1, w, 14, PAL.kontur);
   rect(x + 1, y + 1, w - 2, 14, f);
-  rect(x + 1, y + 1, w - 2, 1, PAL.gul1); rect(x + 1, y + 13, w - 2, 1, PAL.gul3);
+  for (let i = 0; i < w - 2; i++) if (Math.floor(i / 6) % 2 === 1) { px(x + 1 + i, y + 1, PAL.vit); px(x + 1 + i, y + 14, PAL.vit1); } else { px(x + 1 + i, y + 1, PAL.rod0); px(x + 1 + i, y + 14, PAL.rod3); }
   rect(x + 2, y + 2, w - 4, 1, 'rgba(255,255,255,0.18)');
-  text(g, s, cx, y + 4, { align: 'c', color: PAL.vit, shadow: PAL.plo4 });
+  text(g, s, cx, y + 4, { align: 'c', color: PAL.vit, shadow: PAL.kontur });
 }
 
-// ---------- knappar: runda brickor med en läpp som försvinner när man trycker ----------
+// ---------- knappar: runda tvålbitar med en läpp som försvinner när man trycker, och en glansbubbla ----------
 const FARG = {
   gul: [PAL.gul0, PAL.gul2, PAL.gul4, PAL.ink], ora: [PAL.ora0, PAL.ora2, PAL.ora4, PAL.vit],
   gron: [PAL.filt0, PAL.filt2, PAL.filt4, PAL.vit], plo: [PAL.plo0, PAL.plo1, PAL.plo4, PAL.vit],
@@ -118,6 +116,7 @@ export function platta(x, y, w, h, farg = 'gul', nere = false) {
   rect(x + 2, y + 1, w - 4, h + lapp - 2, m); rect(x + 1, y + 2, w - 2, h + lapp - 4, m);
   rect(x + 2, y + 1, w - 4, h - 2, b); rect(x + 1, y + 2, w - 2, h - 4, b);
   rect(x + 3, y + 1, w - 6, 1, l); rect(x + 1, y + 3, 1, h - 6, l);
+  if (w > 12 && h > 10) { px(x + 3, y + 3, '#ffffff'); px(x + 4, y + 2, l); }
   return y;
 }
 export function knappRita(x, y, w, h, s, o = {}) {

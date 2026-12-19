@@ -1,20 +1,19 @@
-// TCG Card Shop – guiden (grundregel 1c): spelaren gör för att komma framåt. Pekar ett steg på en knapp går guiden
-// vidare först när spelaren trycker på just den; resten av skärmen är nedtonad och knappen lyser. Guiden kan hoppas
-// över och startas om från inställningarna (Så spelar man). Sex steg (rapporten m2): gratispaketet, öppna det,
-// beställ en låda, hyllans pris, vitrinen och duellerna. Ett steg kan ha flera tryck (delar) med samma text.
-// Samlarens bud efter första paketet förklarar sig själv i sin ruta och är inget eget steg.
+// Car Wash Tycoon – guiden (grundregel 1c): spelaren gör för att komma framåt. Pekar ett steg på en knapp går guiden
+// vidare först när spelaren trycker på just den; resten av skärmen är nedtonad och knappen lyser. Tvättstegen går
+// vidare när spelaren har gjort dem (skum, skrubba, resten av bilen). Steget som bara förklarar dagens mål har «Nästa».
+// Guiden kan hoppas över och startas om från menyn (Så spelar man). Sex steg.
 import { g, V, PAL, rect, panel, stycke, knapp, nyaZonerMed, baraZon, wrap, LINE } from './skarm.js';
 import { S, spara } from './lager.js';
 import { T } from './sprak.js';
 
 // delar: [{ var: 'butik' | 'oppna' | rutans namn, zon: id-prefix som ska tryckas, till: händelse i stället för trycket }]
 const STEG = [
-  { id: 'gratis', delar: [{ var: 'butik', zon: ['gratispaket'] }], text: ['Welcome to your own card shop in Wickport! A free pack of Glimmerbeasts is waiting on the counter. Tap it.', 'Välkommen till din egen kortbutik i Wickport! Ett gratispaket Glimmerbeasts väntar på disken. Tryck på det.'] },
-  { id: 'oppna', topp: true, delar: [{ var: 'oppna', zon: ['paket', 'hog'], till: 'oppnat' }], text: ['Tap the pack to tear it open, then tap to flip the cards one by one. The last card is the special one!', 'Tryck på paketet för att riva upp det och tryck sedan för att vända korten ett i taget. Det sista kortet är det speciella!'] },
-  { id: 'lager', delar: [{ var: 'butik', zon: ['nav_lager'] }, { var: 'lager', zon: ['lada_0'] }], text: ['Customers buy packs from your shelves. Tap Order and buy a box of the Ember Series.', 'Kunderna köper paket från dina hyllor. Tryck på Beställ och köp en låda av Glödserien.'] },
-  { id: 'hylla', delar: [{ var: 'butik', zon: ['hylla0'] }, { var: 'hylla', zon: ['pris_'] }], text: ['Tap your shelf and pick a price. Fair sells fastest, High earns more per pack.', 'Tryck på hyllan och välj ett pris. Lagom säljer snabbast, Högt ger mer per paket.'] },
-  { id: 'vitrin', delar: [{ var: 'butik', zon: ['vitrin'] }, { var: 'vitrin', zon: ['vl_'] }, { var: 'valjKort', zon: ['nat_'] }], text: ['Put your best card in the display case. Collectors come in and pay extra for it!', 'Ställ ditt bästa kort i vitrinen. Samlare kommer in och betalar extra för det!'] },
-  { id: 'duell', delar: [{ var: 'butik', zon: ['nav_duell'] }], text: ['Regulars wait at the game table. Tap Duel to challenge one and win packs and coins!', 'Stamkunder väntar vid spelbordet. Tryck på Duell för att utmana en och vinna paket och mynt!'] },
+  { id: 'skum', delar: [{ var: 'spel', zon: ['bay'], till: 'skum' }], text: ['Your first customer wants a Wash + Wax! Drag your finger over the car to spray foam.', 'Din första kund vill ha Tvätt + Vax! Dra fingret över bilen för att spruta skum.'] },
+  { id: 'borste', delar: [{ var: 'spel', zon: ['bay'], till: 'borste' }], text: ['Now scrub off the mud. Drag back and forth until it is gone.', 'Skrubba nu bort leran. Dra fram och tillbaka tills den är borta.'] },
+  { id: 'resten', delar: [{ var: 'spel', zon: ['bay'], till: 'bil_klar' }], text: ['Rinse, dry and wax. The tool changes by itself, just keep dragging!', 'Skölj, torka och vaxa. Verktyget byts av sig självt, fortsätt bara att dra!'] },
+  { id: 'uppgr', delar: [{ var: 'spel', zon: ['nav_uppgr'] }, { var: 'uppgr', zon: ['utr_skum'] }], text: ['Coins buy better equipment. Tap Equipment and buy a Foam cannon.', 'För mynten köper du bättre utrustning. Tryck på Utrustning och köp en Skumkanon.'] },
+  { id: 'gata', delar: [{ var: 'spel', zon: ['gata_ny'] }, { var: 'personal', zon: ['ny_gata'] }, { var: 'personal', zon: ['anst_majken'] }], text: ['Open lane 2 and hire Majken. She washes cars on her own, even while you are away!', 'Öppna gata 2 och anställ Majken. Hon tvättar bilar själv, även när du är borta!'] },
+  { id: 'mal', delar: [{ var: 'spel', zon: ['dag_mal'], nasta: true }], text: ['Reach today\'s goal to finish the day. Stars from happy customers open the next place: Town Square!', 'Nå dagens mål för att klara dagen. Stjärnor från nöjda kunder öppnar nästa plats: Centrum!'] },
 ];
 
 let H = {};
@@ -23,6 +22,7 @@ export const guideAktiv = () => !S.guide.klar && S.guide.steg < STEG.length;
 const nu = () => STEG[S.guide.steg];
 const del = () => nu().delar[Math.min(S.guide.del | 0, nu().delar.length - 1)];
 export const guideSteg = () => (guideAktiv() ? nu().id : null);
+export const guideDel = () => (guideAktiv() ? S.guide.del | 0 : 0);
 
 function nasta() {
   const s = nu();
@@ -40,6 +40,7 @@ export function guideTryck(id) {
   if (!guideAktiv()) return;
   const d = del();
   if (d.zon && !d.till && d.zon.some((p) => id.startsWith(p))) nasta();
+  else if (id === 'guide_nasta') nasta();
 }
 // händelser från spelet
 export function guideHandelse(h) {
@@ -83,6 +84,7 @@ export function ritaGuide(ctx, t) {
   if (by < z.y) for (let i = 0; i < 4; i++) rect(ax - 3 + i, by + bh + 1 + i + studs, 7 - i * 2, 1, PAL.gul1);
   else for (let i = 0; i < 4; i++) rect(ax - 3 + i, by - 2 - i - studs, 7 - i * 2, 1, PAL.gul1);
 
-  baraZon(lista, null);
+  if (s.till) baraZon([], null); else baraZon(lista, null);
+  if (s.nasta) knapp('guide_nasta', bx + 6, by + bh - 6, 60, 14, T(['Next', 'Nästa']), () => {}, { farg: 'gron', nyp: 6 });
   knapp('guide_hoppa', bx + bw - 66, by + bh - 6, 60, 14, T(['Skip guide', 'Hoppa över']), () => hoppaOver(), { farg: 'papp', nyp: 6 });
 }

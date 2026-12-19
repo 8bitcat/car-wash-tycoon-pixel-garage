@@ -1,4 +1,4 @@
-// TCG Card Shop – språken. Varje text i spelet skrivs som paret [engelska, svenska] och slås upp med T().
+// Car Wash Tycoon – språken. Varje text i spelet skrivs som paret [engelska, svenska] och slås upp med T().
 // De andra tretton språken ligger i js/i18n/<kod>.js som en ordbok { "engelsk text": "översättning" }.
 // Saknas en översättning visas engelskan. {0}, {1} … byts mot argumenten.
 //   ?lang=fi   tvingar ett språk (prov och skärmbilder)
@@ -9,7 +9,7 @@ export const SPRAKLISTA = [
   ['fi', 'Suomi'], ['pl', 'Polski'], ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'],
 ];
 const KODER = SPRAKLISTA.map(([k]) => k);
-const MINNE = 'tcgcardshop.sprak';
+const MINNE = 'carwash.sprak';
 
 function valj() {
   const fraga = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch { return null; } })();

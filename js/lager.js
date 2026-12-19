@@ -1,33 +1,30 @@
-// TCG Card Shop – det som sparas (localStorage) och butikens ekonomi: lager, hyllor, vitrin, kort, rykte, gåvor och köp.
-import { SERIE, LADA, BYGG, KOP, GAVOR, rykteNiva, XP, PRISNIVA, prisFor, DUELL_VINSTER_PER_DAG } from './data.js';
-import { KORT, STARTLEK, serieKort, ANTAL, temaNu, temaKort } from './kort.js';
+// Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, utrustning, gator, personal,
+// dagens mål, Bilboken, gåvor och köp.
+import { PLATSER, BILAR, UTR, GATOR, PERSONAL, TRANING, KOP, GAVOR, AUTO_SEK, AUTO_BETALT, TALAMOD, BORTA_MAX_H, KEDJA_PER_MIN, SIDOR, dagMal } from './data.js';
 
-const NYCKEL = 'tcgcardshop.spar';
+const NYCKEL = 'carwash.spar';
 const DAG = 864e5;
 
 function ny() {
-  const kort = {};
-  for (const id of STARTLEK) kort[id] = 1;
   return {
-    v: 1, skapad: Date.now(), mynt: 500, xp: 0,
-    lager: [0, 0, 0, 0, 0],             // paket i lagret per serie
-    pris: [1, 1, 1, 1, 1],              // prisnivå per serie (0 lågt, 1 lagom, 2 högt)
-    hyllor: [0, -1, -1, -1],            // vilken serie varje hylla visar (-1 = tom). Index 3 = Glanshyllan.
-    bygg: {},
-    kort, album: [...STARTLEK],         // kort = antal ex per id, album = alla kort man någonsin haft
-    lek: [...STARTLEK],
-    vitrin: [null, null, null, null, null],
-    sidor: {}, omslag: '',
-    betyg: {}, gradering: null,          // graderade kort: id → betyg 1–10, och kortet hos graderaren { id, klar } (s4)
-    byten: {},                          // mina skickade bytesbud: bid → { ge, vill, kod } (s3)
-    handelse: { paket: 0, gava: '', uppdrag: { dag: '', start: 0, tagen: false } },   // månadens glansserie (s2)
-    duell: { vinster: 0, forluster: 0, dag: '', idag: 0, utmanare: '', kvall: '', turn: null, pokaler: 0, forstaVinst: 0 },
+    v: 1, skapad: Date.now(), mynt: 100,
+    plats: 0, platser: [0],                 // platsen man står på och de som är öppnade
+    stj: [0, 0, 0, 0, 0],                    // stjärnor per plats (öppnar nästa)
+    utr: {},                                 // utrustning: nyckel → nivå (0 = inte köpt)
+    gator: 1,                                // antal köpta gator (1 = bara din egen)
+    personal: {},                            // anställda: namn → nivå
+    dag: { n: 1, bilar: 0 },                 // dagens mål (skiftet)
+    bok: {},                                 // Bilboken: modell → antal tvättade
+    sidor: {},                               // Bilbokens fulla sidor: index → tid
+    borste: false,                           // den gyllene borsten (första sidan)
+    special: { dag: '', klar: false, modell: -1 },
+    tvattade: 0, auto: 0, intakt: 0, gick: 0, vecka: { v: '', n: 0 },
     gava: { i: 0, sista: '' }, svit: { n: 0, sista: '', bast: 0, forlat: '' },
-    sald: 0, intakt: 0, kunderGick: 0, oppnade: 0, borta: Date.now(),
-    kop: { own: {}, tx: [] }, erbj: { lada: 0, ladaSedd: false, pase: false, hylla: false, parm: false, agare: false },
-    guide: { steg: 0, klar: false },
-    dagar: [], sessioner: 0, glada: 0, nick: '', ljud: { musik: 0.7, ljud: 1 }, sett: {},
-    ab: Math.random() < 0.5 ? 'a' : 'b',   // G4: A/B-variant per installation (b får Startlådan redan i session 2)
+    borta: Date.now(),
+    kop: { own: {}, tx: [] }, erbj: { start: 0, startSedd: false, gata: false, gyllene: false },
+    guide: { steg: 0, del: 0, klar: false },
+    dagar: [], sessioner: 0, nick: '', ljud: { musik: 0.7, ljud: 1 }, sett: {},
+    ab: Math.random() < 0.5 ? 'a' : 'b',     // G4: A/B-variant per installation (b får Startpaketet redan i session 2)
   };
 }
 function lasIn() {
@@ -36,13 +33,13 @@ function lasIn() {
     if (s && s.v === 1) {
       const b = ny();
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
-      for (const k of ['duell', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'bygg', 'sidor', 'kort', 'handelse', 'byten', 'betyg']) s[k] = { ...b[k], ...(s[k] || {}) };
+      for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'utr', 'personal', 'bok', 'sidor', 'sett']) s[k] = { ...b[k], ...(s[k] || {}) };
       return s;
     }
   } catch { /* trasig sparning: börja om */ }
   return null;
 }
-const lasad = lasIn();
+const lasad = typeof localStorage === 'undefined' ? null : lasIn();
 export const S = lasad || ny();
 export const nySpelare = !lasad;
 let sparTimer = 0;
@@ -51,7 +48,7 @@ export function spara(direkt = false) {
   if (direkt) { clearTimeout(sparTimer); gor(); return; }
   clearTimeout(sparTimer); sparTimer = setTimeout(gor, 300);
 }
-window.addEventListener?.('pagehide', () => { S.borta = Date.now(); spara(true); });
+if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => { S.borta = Date.now(); spara(true); });
 
 // ---------- dagar (telefonens lokala datum) ----------
 export const idag = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -63,6 +60,7 @@ export function markeraDag() {
   spara();
 }
 export const speldagar = () => S.dagar.length;
+export function veckaNu(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return idag(x.getTime()); }
 
 // ---------- svit: dagar i rad med dagens gåva. En missad dag förlåts (men bara en i taget). ----------
 export function svitNu() {
@@ -78,26 +76,23 @@ function svitIdag() {
   else S.svit.n = 1;
   S.svit.sista = d; S.svit.bast = Math.max(S.svit.bast, S.svit.n);
 }
-
-// ---------- rykte ----------
-export const rykte = () => rykteNiva(S.xp);
-export const niva = () => rykteNiva(S.xp).niva;
-// ger erfarenhet; svarar med den nya nivån om spelaren gick upp, annars 0
-export function geXp(n) {
-  const fore = niva();
-  S.xp += Math.round(n);
-  const efter = niva();
-  spara();
-  return efter > fore ? efter : 0;
+export const gavaKlar = () => S.gava.sista !== idag();
+export function taGava() {
+  if (!gavaKlar()) return null;
+  svitIdag();
+  const gv = GAVOR[S.gava.i % GAVOR.length], bonus = 1 + Math.min(1, Math.max(0, svitNu() - 1) * 0.1);
+  const mynt = Math.round(gv.mynt * bonus * (1 + S.plats * 0.5));
+  S.mynt += mynt;
+  if (gv.stj) S.stj[S.plats] += gv.stj;
+  S.gava.i++; S.gava.sista = idag();
+  spara(true);
+  return { mynt, stj: gv.stj || 0 };
 }
-export const serieOppen = (e) => niva() >= SERIE[e].rykte;
-export const oppnaSerier = () => [0, 1, 2, 3, 4].filter(serieOppen);
-export const nyasteSerie = () => Math.max(...oppnaSerier());
 
-// ---------- köp och mynt ----------
-export const ager = (k) => !KOP[k]?.forbruk && (!!S.kop.own[k] || ((k === 'glanshylla') && !!S.kop.own.butiksagare));
-export const inkomstFaktor = () => (ager('butiksagare') ? 2 : 1);
-export function geMynt(n) { S.mynt += Math.round(n); spara(); }
+// ---------- köp ----------
+export const ager = (k) => !KOP[k]?.forbruk && (!!S.kop.own[k] || (['gyllene', 'extragata', 'lyxbox'].includes(k) && !!S.kop.own.allt));
+export const myntFaktor = () => (ager('gyllene') ? 2 : 1);
+export function geMynt(n) { S.mynt += Math.round(n); S.intakt += Math.max(0, Math.round(n)); spara(); }
 export function geProdukt(k) {
   const p = KOP[k];
   if (!p) return false;
@@ -105,224 +100,151 @@ export function geProdukt(k) {
   const forst = !S.kop.own[k];
   S.kop.own[k] = Date.now();
   if (forst && p.mynt) S.mynt += p.mynt;
-  if (k === 'startlada' && !S.omslag) S.omslag = 'glans';
-  if ((k === 'glanshylla' || k === 'butiksagare') && S.hyllor[3] < 0) S.hyllor[3] = nyasteSerie();
-  spara(true);
-  return true;
-}
-
-// ---------- utbyggnaderna ----------
-export const byggt = (k) => !!S.bygg[k] || (k === 'hall' && ager('butiksagare'));
-export function kanBygga(k) { const b = BYGG[k]; return !byggt(k) && niva() >= b.rykte; }
-export function bygg(k) {
-  const b = BYGG[k];
-  if (!kanBygga(k) || S.mynt < b.kost) return false;
-  S.mynt -= b.kost; S.bygg[k] = Date.now();
-  if (k === 'hylla2' && S.hyllor[1] < 0) S.hyllor[1] = oppnaSerier().find((e) => !S.hyllor.includes(e)) ?? 0;
-  if (k === 'hylla3' && S.hyllor[2] < 0) S.hyllor[2] = oppnaSerier().find((e) => !S.hyllor.includes(e)) ?? 0;
-  spara(true);
-  return true;
-}
-// hyllorna som finns: index 0–2 vanliga, 3 = Glanshyllan
-export const harHylla = (i) => i === 0 || (i === 1 && byggt('hylla2')) || (i === 2 && byggt('hylla3')) || (i === 3 && ager('glanshylla'));
-export const vitrinPlatser = () => 2 + (byggt('vitrin3') ? 1 : 0) + (byggt('vitrin4') ? 1 : 0) + (ager('startlada') ? 1 : 0);
-export function kundFaktor() {
-  let f = 1 + (niva() - 1) * 0.03;
-  for (const k of Object.keys(BYGG)) if (byggt(k)) f += BYGG[k].kunder || 0;
-  if (ager('glanshylla')) f += 0.5;
-  return f;
-}
-
-// ---------- grossisten och hyllan ----------
-export const ladaPris = (e) => SERIE[e].inkop * LADA;
-// butiksbiträdet (rapporten s1): när hyllorna är tomma beställer det en låda av hylla 1:s serie (annars den senaste öppna)
-export function bitradeBestall() {
-  if (!byggt('bitrade')) return -1;
-  const oppna = [0, 1, 2, 3, 4].filter((e) => serieOppen(e));
-  const e = S.hyllor[0] >= 0 && serieOppen(S.hyllor[0]) ? S.hyllor[0] : oppna[oppna.length - 1];
-  if (e == null || !kopLada(e)) return -1;
-  S.bitradeLador = (S.bitradeLador || 0) + 1;
-  return e;
-}
-export function kopLada(e) {
-  const c = ladaPris(e);
-  if (!serieOppen(e) || S.mynt < c) return false;
-  S.mynt -= c; S.lager[e] += LADA;
-  if (!S.hyllor.some((h, i) => harHylla(i) && h === e)) { const tom = S.hyllor.findIndex((h, i) => harHylla(i) && (h < 0 || S.lager[h] <= 0)); if (tom >= 0) S.hyllor[tom] = e; }
-  spara(true);
-  return true;
-}
-// en tom hylla (serien slut i lagret) får själv en serie som finns i lagret och inte redan står på en annan hylla
-export function fyllHyllor() {
-  let andrat = false;
-  for (let i = 0; i < 4; i++) {
-    if (!harHylla(i)) continue;
-    const e = S.hyllor[i];
-    if (e >= 0 && S.lager[e] > 0) continue;
-    const ny = [0, 1, 2, 3, 4].filter((x) => S.lager[x] > 0 && !S.hyllor.some((h, j) => j !== i && harHylla(j) && h === x)).sort((a, b) => S.lager[b] - S.lager[a])[0];
-    if (ny != null) { S.hyllor[i] = ny; andrat = true; }
+  if (k === 'startpaket') {
+    if (!S.personal.majken) S.personal.majken = 1;
+    if (S.gator < 2) S.gator = 2;
+    S.utr.skum = Math.max(1, S.utr.skum || 0);
   }
-  if (andrat) spara();
-  return andrat;
+  if ((k === 'extragata' || k === 'allt') && !S.personal.kalle) S.personal.kalle = 1;
+  spara(true);
+  return true;
 }
-export const hyllPris = (e) => prisFor(e, S.pris[e]);
-export const kopChans = (e) => PRISNIVA[S.pris[e]].kop;
-// en kund köper från hylla i: svarar med { antal, summa } eller null om hyllan är tom
-export function salj(i, onskat) {
-  const e = S.hyllor[i];
-  if (e == null || e < 0 || S.lager[e] <= 0) return null;
-  const antal = Math.min(onskat, S.lager[e]);
-  const summa = antal * hyllPris(e) * inkomstFaktor();
-  S.lager[e] -= antal; S.mynt += summa; S.sald += antal; S.intakt += summa;
-  spara();
-  return { antal, summa, e };
-}
-export const totaltLager = () => S.lager.reduce((a, b) => a + b, 0);
 
-// ---------- korten ----------
-export const antalAv = (id) => S.kort[id] | 0;
-export const harKort = (id) => S.album.includes(id);
-// ---------- gradering (rapporten s4): ett glans- eller legendariskt kort hos graderaren i en timme ----------
-export const GRAD_TID = 3600e3, GRAD_PRIS = 150;
-export const betygFaktor = (b) => (b >= 10 ? 5 : b === 9 ? 3 : b === 8 ? 2 : b === 7 ? 1.5 : b === 6 ? 1.2 : 1);
-export const kortVarde = (id) => Math.round(KORT[id].varde * (S.betyg[id] ? betygFaktor(S.betyg[id]) : 1));
-export const kanGraderas = (id) => !!KORT[id] && (KORT[id].sallsynt === 'glans' || KORT[id].sallsynt === 'legend') && (S.kort[id] | 0) > 0 && !S.betyg[id] && !S.gradering;
-export function skickaGradering(id) {
-  if (!kanGraderas(id) || S.mynt < GRAD_PRIS) return false;
-  S.mynt -= GRAD_PRIS; S.gradering = { id, klar: Date.now() + GRAD_TID }; spara(true);
-  return true;
-}
-const BETYG_VIKT = [[10, 5], [9, 15], [8, 25], [7, 25], [6, 15], [5, 8], [4, 4], [3, 2], [2, 0.6], [1, 0.4]];
-export function graderingKlar(slump = Math.random) {
-  const gr = S.gradering;
-  if (!gr || Date.now() < gr.klar) return null;
-  let r = slump() * 100, b = 7;
-  for (const [v, w] of BETYG_VIKT) { if (r < w) { b = v; break; } r -= w; }
-  S.gradering = null;
-  if ((S.kort[gr.id] | 0) > 0) S.betyg[gr.id] = b;
-  spara(true);
-  return { id: gr.id, b };
-}
-export const albumAntal = () => S.album.filter((id) => id < ANTAL).length;
-// ---------- månadens glansserie (rapporten s2, grundregel 11) ----------
-export const TEMA_PRIS = 600, UPPDRAG_PAKET = 15;
-export function handelseNu(nu = new Date()) {
-  const slut = new Date(nu.getFullYear(), nu.getMonth() + 1, 1).getTime();
-  return { m: temaNu(nu), slut, kvar: slut - nu.getTime(), nyckel: `${nu.getFullYear()}-${nu.getMonth() + 1}` };
-}
-export const temaAntal = (m) => temaKort(m).filter((c) => S.album.includes(c.id)).length;
-export const temaKomplett = (m) => temaAntal(m) === 15;
-export const temaGavaKlar = () => S.handelse.gava !== idag();
-export function taTemaGava() { if (!temaGavaKlar()) return false; S.handelse.gava = idag(); S.handelse.paket = (S.handelse.paket | 0) + 1; spara(true); return true; }
-export function kopTemaPaket() { if (S.mynt < TEMA_PRIS) return false; S.mynt -= TEMA_PRIS; S.handelse.paket = (S.handelse.paket | 0) + 1; spara(true); return true; }
-// dagens uppdrag: sälj 15 paket i dag → ett glanspaket
-export function uppdragNu() {
-  const u = S.handelse.uppdrag;
-  if (u.dag !== idag()) { u.dag = idag(); u.start = S.sald; u.tagen = false; spara(); }
-  return { gjort: Math.min(UPPDRAG_PAKET, S.sald - u.start), mal: UPPDRAG_PAKET, tagen: u.tagen };
-}
-export function taUppdrag() { const u = uppdragNu(); if (u.tagen || u.gjort < u.mal) return false; S.handelse.uppdrag.tagen = true; S.handelse.paket = (S.handelse.paket | 0) + 1; spara(true); return true; }
-// lägger korten i samlingen; svarar med de id som var nya i albumet
-export function laggTillKort(ids) {
-  const nya = [];
-  for (const id of ids) {
-    S.kort[id] = (S.kort[id] | 0) + 1;
-    if (!S.album.includes(id)) { S.album.push(id); nya.push(id); }
-  }
-  spara(true);
-  return nya;
-}
-export function taBortKort(id, n = 1) {
-  if ((S.kort[id] | 0) < n) return false;
-  S.kort[id] -= n;
-  if (S.kort[id] <= 0) { delete S.kort[id]; delete S.betyg[id]; S.lek = S.lek.filter((x) => x !== id || S.kort[x]); }
+// ---------- platser och stjärnor ----------
+export const plats = () => PLATSER[S.plats];
+export const platsPris = () => plats().pris;
+export const nastaPlats = () => PLATSER[S.plats + 1] || null;
+export const platsOppen = (i) => S.platser.includes(i);
+export const kanFlytta = () => { const n = nastaPlats(); return !!n && S.stj[S.plats] >= n.stj && S.mynt >= n.kost; };
+export function flytta() {
+  const n = nastaPlats();
+  if (!n || S.stj[S.plats] < n.stj || S.mynt < n.kost) return false;
+  S.mynt -= n.kost; S.plats++; if (!S.platser.includes(S.plats)) S.platser.push(S.plats);
   spara(true);
   return true;
 }
-// dubbletter: allt utöver ett ex per kort (och utöver korten i leken och vitrinen)
-export function dubbletter() {
+// gå tillbaka till en plats man redan öppnat (kedjan)
+export function bytPlats(i) { if (!platsOppen(i) || i === S.plats) return false; S.plats = i; spara(true); return true; }
+export function geStj(n) { S.stj[S.plats] += n; spara(); }
+// kedjan: de andra öppnade platserna tjänar lite per minut
+export const kedjaPerMin = () => S.platser.filter((i) => i !== S.plats).reduce((a, i) => a + PLATSER[i].pris * KEDJA_PER_MIN, 0) * myntFaktor();
+
+// ---------- utrustning ----------
+export const niva = (k) => S.utr[k] || 0;
+export const utrMax = (k) => UTR[k].kost.length;
+export const utrKost = (k) => UTR[k].kost[niva(k)] ?? null;
+export function kopUtr(k) {
+  const c = utrKost(k);
+  if (c == null || S.mynt < c) return false;
+  S.mynt -= c; S.utr[k] = niva(k) + 1; spara(true);
+  return true;
+}
+// penselns radie i bildpunkter för varje verktyg
+export function radie(verktyg) {
+  const bas = { skum: 9, borste: 7, skolj: 9, flakt: 10, vax: 8 }[verktyg] || 8;
+  return bas + niva(verktyg === 'vax' ? 'vax' : verktyg) * 2 + (S.borste && verktyg === 'borste' ? 2 : 0);
+}
+export const kundFaktor = () => 1 + niva('skylt') * 0.15;
+export const talamod = () => TALAMOD * (1 + niva('kaffe') * 0.25);
+
+// ---------- gator och personal ----------
+export const gatorTotalt = () => S.gator + (ager('extragata') ? 1 : 0);
+export const gataKost = () => GATOR[S.gator]?.kost ?? null;
+export const gataDag = () => GATOR[S.gator]?.dag ?? 99;
+export function kopGata() {
+  const c = gataKost();
+  if (c == null || S.mynt < c) return false;
+  S.mynt -= c; S.gator++; spara(true);
+  return true;
+}
+export const anstallda = () => Object.keys(S.personal).filter((n) => S.personal[n] > 0);
+export const kanAnstalla = (n) => !S.personal[n] && !PERSONAL[n].kop;
+export function anstall(n) {
+  const p = PERSONAL[n];
+  if (!kanAnstalla(n) || S.mynt < p.kost) return false;
+  S.mynt -= p.kost; S.personal[n] = 1; spara(true);
+  return true;
+}
+export const tranKost = (n) => TRANING[(S.personal[n] || 1) - 1] ?? null;
+export function trana(n) {
+  const c = tranKost(n);
+  if (!S.personal[n] || c == null || S.mynt < c) return false;
+  S.mynt -= c; S.personal[n]++; spara(true);
+  return true;
+}
+// gatorna 2… med personal: [{ gata, namn }] (gata 1 är spelarens)
+export function bemanning() {
+  const folk = anstallda().sort((a, b) => (a === 'kalle') - (b === 'kalle'));
   const ut = [];
-  for (const [id, n] of Object.entries(S.kort)) {
-    const i = +id, iVitrin = S.vitrin.filter((v) => v && v.id === i).length;
-    const kvar = n - 1 - iVitrin;
-    if (kvar > 0) ut.push({ id: i, n: kvar });
-  }
+  for (let gi = 1; gi < gatorTotalt(); gi++) ut.push({ gata: gi, namn: folk[gi - 1] || null });
   return ut;
 }
-export function saljDubbletter() {
-  let summa = 0, antal = 0;
-  for (const { id, n } of dubbletter()) { summa += KORT[id].varde * n; antal += n; S.kort[id] -= n; }
-  S.mynt += summa * inkomstFaktor();
-  spara(true);
-  return { summa: summa * inkomstFaktor(), antal };
+// sekunder per bil för en anställd (bilens storlek f)
+export function autoSek(namn, f = 1) {
+  const lv = S.personal[namn] || 1;
+  const utr = 1 + niva('skum') * 0.06 + niva('borste') * 0.06 + niva('skolj') * 0.04 + niva('flakt') * 0.04;
+  const tun = niva('tunnel') ? 1.35 : 1, pers = { majken: 1.1, bengt: 0.9, sigge: 1.3, kalle: 1.0 }[namn] || 1;
+  return AUTO_SEK * f / (utr * tun * pers * (1 + (lv - 1) * 0.12));
 }
-// en serie i albumet är komplett
-export const sidaKomplett = (e) => serieKort(e).every((c) => S.album.includes(c.id));
-export const sidaAntal = (e) => serieKort(e).filter((c) => S.album.includes(c.id)).length;
-export { ANTAL };
+export function autoBetalt(modell) {
+  const b = BILAR[modell], vax = niva('vax') ? 1.3 : 1;
+  return Math.round(platsPris() * b.f * AUTO_BETALT * vax * myntFaktor());
+}
 
-// ---------- leken (8 kort, ett ex av varje) ----------
-export const LEK_STORLEK = 8;
-export function bastaLeken() {
-  const ager_ = Object.keys(S.kort).map(Number).filter((id) => S.kort[id] > 0);
-  ager_.sort((a, b) => (KORT[b].kraft - KORT[b].kost * 0.6) - (KORT[a].kraft - KORT[a].kost * 0.6));
-  // blanda kostnaderna: minst tre kort som kostar 1
-  const ettor = ager_.filter((id) => KORT[id].kost === 1).slice(0, 3);
-  const rest = ager_.filter((id) => !ettor.includes(id)).slice(0, LEK_STORLEK - ettor.length);
-  S.lek = [...ettor, ...rest].slice(0, LEK_STORLEK);
+// ---------- dagens mål ----------
+export const dagensMal = () => dagMal(S.dag.n);
+// räknar en tvättad bil; svarar true när dagens mål nåddes just nu
+export function raknaBil() {
+  S.dag.bilar++;
+  const v = veckaNu();
+  if (S.vecka.v !== v) S.vecka = { v, n: 0 };
+  S.vecka.n++;
   spara();
+  return S.dag.bilar >= dagensMal();
 }
-export function lekGiltig() { S.lek = S.lek.filter((id) => (S.kort[id] | 0) > 0); return S.lek.length; }
+export function nastaDag() { S.dag.n++; S.dag.bilar = 0; spara(true); }
 
-// ---------- vitrinen ----------
-export function vitrinLagg(plats, id) {
-  if (plats >= vitrinPlatser() || S.vitrin[plats]) return false;
-  const iVitrin = S.vitrin.filter((v) => v && v.id === id).length;
-  if ((S.kort[id] | 0) - iVitrin <= 0) return false;
-  S.vitrin[plats] = { id, t: Date.now() };
+// ---------- Bilboken ----------
+export const iBoken = (m) => (S.bok[m] || 0) > 0;
+export const bokAntal = () => BILAR.filter((_, m) => iBoken(m)).length;
+// svarar med sidans index om en sida blev full just nu
+export function laggIBoken(m) {
+  const ny = !iBoken(m);
+  S.bok[m] = (S.bok[m] || 0) + 1;
+  let sida = -1;
+  if (ny) SIDOR.forEach((s, i) => { if (!S.sidor[i] && s.bilar.every(iBoken)) { S.sidor[i] = Date.now(); sida = i; if (s.pris.typ === 'borste') S.borste = true; else S.mynt += s.pris.mynt; } });
+  spara();
+  return { ny, sida };
+}
+
+// ---------- dagens specialbil (en om dagen, betalar tre gånger) ----------
+export function specialIdag() {
+  const d = idag();
+  if (S.special.dag !== d) {
+    const n = Math.floor(Date.parse(d + 'T12:00:00') / DAG);
+    S.special = { dag: d, klar: false, modell: [12, 13, 14][n % 3] };
+    spara();
+  }
+  return S.special;
+}
+
+// ---------- medan spelaren var borta ----------
+// gatorna med personal tvättar så länge kunderna räcker, högst 8 timmar. Kedjan tjänar per minut.
+export function bortaTvatt(nu = Date.now()) {
+  const sek = Math.min(BORTA_MAX_H * 3600, Math.max(0, (nu - (S.borta || nu)) / 1000));
+  S.borta = nu;
+  if (sek < 60) return null;
+  const folk = bemanning().filter((b) => b.namn);
+  const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
+  const kapacitet = folk.reduce((a, b) => a + sek / autoSek(b.namn, f), 0);
+  const kunder = sek / (PLATSER[S.plats].takt / kundFaktor());
+  const antal = Math.floor(Math.min(kapacitet, kunder));
+  const snitt = bilar.reduce((a, m) => a + autoBetalt(m), 0) / bilar.length;
+  const kedja = Math.round(kedjaPerMin() * sek / 60);
+  const summa = Math.round(antal * snitt) + kedja;
+  if (!summa) return { sek, antal: 0, summa: 0, kedja: 0, folk: folk.length };
+  S.mynt += summa; S.intakt += summa; S.auto += antal; S.tvattade += antal;
+  if (antal) { S.stj[S.plats] += Math.floor(antal / 4); S.dag.bilar += Math.floor(antal / 3); }
   spara(true);
-  return true;
-}
-export function vitrinTa(plats) { S.vitrin[plats] = null; spara(true); }
-export const vitrinKort = () => S.vitrin.slice(0, vitrinPlatser()).map((v, i) => (v ? { ...v, plats: i } : null)).filter(Boolean);
-// en samlare köper kortet på plats p för summan
-export function vitrinSalj(p, summa) {
-  const v = S.vitrin[p];
-  if (!v) return false;
-  S.vitrin[p] = null;
-  delete S.betyg[v.id];   // exet i vitrinen är det graderade
-  taBortKort(v.id);
-  S.mynt += summa * inkomstFaktor(); S.intakt += summa * inkomstFaktor();
-  spara(true);
-  return true;
-}
-
-// ---------- dagens gåva (gratispaket på disken) ----------
-export const gavaKlar = () => S.gava.sista !== idag();
-export function taGava() {
-  if (!gavaKlar()) return null;
-  svitIdag();
-  const gv = GAVOR[S.gava.i % 7], e = nyasteSerie();
-  const bonus = Math.min(1, Math.max(0, svitNu() - 1) * 0.1);
-  const mynt = Math.round(gv.mynt * (1 + bonus));
-  S.lager[e] += gv.paket; S.mynt += mynt;
-  const dagNr = S.gava.i % 7;
-  S.gava.i = (S.gava.i + 1) % 7; S.gava.sista = idag();
-  spara(true);
-  return { dag: dagNr, paket: gv.paket, e, mynt };
-}
-
-// ---------- dueller ----------
-export function duellDag() { if (S.duell.dag !== idag()) { S.duell.dag = idag(); S.duell.idag = 0; } }
-export const fullBelonning = () => { duellDag(); return S.duell.idag < DUELL_VINSTER_PER_DAG; };
-export const utmanareKlar = () => S.duell.utmanare === idag();
-
-// ---------- erbjudanden ----------
-// Startlådan (startpaketet, G2): efter första vunna duellen, från session 3 (variant b: session 2), i 72 timmar
-export function ladaErbjudande() {
-  if (ager('startlada')) return null;
-  if (!S.erbj.lada && (S.duell.vinster + S.duell.forluster) >= 1 && S.sessioner >= (S.ab === 'b' ? 2 : 3)) { S.erbj.lada = Date.now(); spara(); }
-  if (!S.erbj.lada) return null;
-  const kvar = S.erbj.lada + 72 * 3600e3 - Date.now();
-  return kvar > 0 ? kvar : null;
+  return { sek, antal, summa, kedja, folk: folk.length };
 }
