@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Ruuhka! Tuplasti asiakkaita 60 sekunnin ajan. Auta napauttamalla autoja!",
   "The rush is on! Help in the halls.": "Ruuhka on käynnissä! Auta halleissa.",
   "The next rush is ready in {0} minutes.": "Seuraava ruuhka on valmis {0} minuutin päästä.",
+  "Star Staff": "Tähtihenkilöstö",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Kolme tähtityöntekijää, jotka työskentelevät 50 % nopeammin: Stella, Rocco ja Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (tähtihenkilöstö): +{1} % nopeutta",
+  "Star staff": "Tähtihenkilöstö",
 };

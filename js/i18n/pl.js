@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Szczyt! Przez 60 sekund dwa razy więcej klientów. Dotykaj aut, żeby pomóc!",
   "The rush is on! Help in the halls.": "Trwa szczyt! Pomagaj w halach.",
   "The next rush is ready in {0} minutes.": "Następny szczyt będzie gotowy za {0} min.",
+  "Star Staff": "Gwiazdy personelu",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Trzy gwiazdy personelu, które pracują o 50% szybciej: Stella, Rocco i Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (gwiazda personelu): +{1}% szybkości",
+  "Star staff": "Gwiazda personelu",
 };

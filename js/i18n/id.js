@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Jam sibuk! Pelanggan dua kali lipat selama 60 detik. Ketuk mobil untuk membantu!",
   "The rush is on! Help in the halls.": "Jam sibuk sedang berlangsung! Bantu di aula.",
   "The next rush is ready in {0} minutes.": "Jam sibuk berikutnya siap dalam {0} menit.",
+  "Star Staff": "Staf bintang",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Tiga staf bintang yang bekerja 50% lebih cepat: Stella, Rocco, dan Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (staf bintang): +{1}% kecepatan",
+  "Star staff": "Staf bintang",
 };

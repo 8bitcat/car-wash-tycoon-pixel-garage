@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Spits! 60 seconden lang twee keer zoveel klanten. Tik op de auto's om te helpen!",
   "The rush is on! Help in the halls.": "Het is spits! Help mee in de hallen.",
   "The next rush is ready in {0} minutes.": "De volgende spits is over {0} minuten klaar.",
+  "Star Staff": "Sterpersoneel",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Drie sterwerknemers die 50% sneller werken: Stella, Rocco en Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (sterpersoneel): +{1}% snelheid",
+  "Star staff": "Sterpersoneel",
 };

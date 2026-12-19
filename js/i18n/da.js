@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Myldretid! Dobbelt så mange kunder i 60 sekunder. Tryk på bilerne og hjælp til!",
   "The rush is on! Help in the halls.": "Myldretiden er i gang! Hjælp til i hallerne.",
   "The next rush is ready in {0} minutes.": "Næste myldretid er klar om {0} minutter.",
+  "Star Staff": "Stjernepersonale",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Tre stjernemedarbejdere, der arbejder 50 % hurtigere: Stella, Rocco og Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (stjernepersonale): +{1} % fart",
+  "Star staff": "Stjernepersonale",
 };

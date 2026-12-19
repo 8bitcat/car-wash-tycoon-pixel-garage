@@ -7,7 +7,7 @@ import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
-import { S, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 
@@ -384,7 +384,7 @@ function ritaBil(b, t) {
 const ARB = new Map();          // nyckel hall:k → { x, y, t }
 // en nyanställd kommer gående in från kartans vänsterkant i stället för att dyka upp i hallen
 const NYA = new Set();
-export function nyAnstalld(hall) { NYA.add(`${hall}:${folk(hall).length - 1}`); }
+export function nyAnstalld(hall, k = folk(hall).length - 1) { NYA.add(`${hall}:${k}`); }
 const VERKTYG = {
   tvatt: (x, y, t) => { rect(x, y, 4, 3, PAL.gul1); px(x, y, PAL.gul0); },
   skolj: (x, y) => { rect(x, y, 4, 2, '#3d6cb8'); px(x + 4, y, '#b8d8ff'); },
@@ -398,7 +398,7 @@ function look(namn) { const k = namn.toLowerCase(); if (FOLK[k]) return FOLK[k];
 // en uppsättning personal per hall: med två banor går de till bilen som tvättas, och är båda banorna igång delar de
 // upp sig (första och tredje i bana 1, andra i bana 2)
 function gubbar(rad, bilar, t, dt, lista) {
-  const namn = folk(rad.id), igang = bilar.map((b) => !!(b && b.fas === 'jobb'));
+  const egna = folk(rad.id), namn = [...egna, ...stjarnFolk(rad.id)], igang = bilar.map((b) => !!(b && b.fas === 'jobb'));
   namn.forEach((n, k) => {
     const bana = igang[0] && igang[1] ? k % 2 : igang[1] ? 1 : 0, bil = bilar[bana], bx = K.BANA[bana];
     const nyckel = `${rad.id}:${k}`;
@@ -410,9 +410,10 @@ function gubbar(rad, bilar, t, dt, lista) {
       const sp = bilOvan(bil.modell, 'ner'), halv = sp.h / 2, sv = Math.sin(t * 0.9 + k * 2.1);
       if (k === 0) { mx = bx - 17; my = bil.y + sv * (halv - 8) + 8; dir = 2; }
       else if (k === 1) { mx = bx + 17; my = bil.y - sv * (halv - 8) + 8; dir = 2; spegel = true; }
-      else { mx = bx + Math.sin(t * 1.3) * 5; my = bil.y - halv + 1; dir = 0; }
+      else if (k === 2) { mx = bx + Math.sin(t * 1.3) * 5; my = bil.y - halv + 1; dir = 0; }
+      else { mx = bx - Math.sin(t * 1.1) * 5; my = bil.y + halv + 10; dir = 1; }               // den fjärde (stjärnpersonal) bakom bilen
     } else {
-      mx = bx + (k === 1 ? 20 : -20); my = rad.y + 30 + (k === 2 ? 24 : 0);
+      mx = bx + (k === 1 ? 20 : k === 3 ? 20 : -20); my = rad.y + 30 + (k >= 2 ? 24 : 0);
     }
     const dx = mx - a.x, dy = my - a.y, d = Math.hypot(dx, dy), fart = 34 * dt;
     const gar = d > 1.5;
@@ -422,6 +423,7 @@ function gubbar(rad, bilar, t, dt, lista) {
       const [sx, sy] = tillSkarm(Math.round(a.x - 8), Math.round(a.y - 26));
       skugga(sx + 8, sy + 25, 6, 2);
       bild(figur(look(n), dir, bildNr), sx, sy, spegel);
+      if (k >= egna.length) bild(ikon('stjarna'), sx + 2, sy - 11 + (Math.floor(t * 2) % 2));      // stjärnpersonalen har en stjärna över huvudet
       if (jobb) {
         const hx = spegel ? sx - 1 : dir === 2 ? sx + 13 : sx + 6, hy = sy + 15 + (Math.floor(t * 6) % 2);
         (VERKTYG[rad.id] || VERKTYG.tvatt)(hx, hy, t);

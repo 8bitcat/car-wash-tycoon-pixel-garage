@@ -230,6 +230,7 @@ function kopKlart(k) {
   ljud.spela('kassa');
   if (R.namn === 'erbjudande' || R.namn === 'butik') stang();
   if (k === 'lyxbox' || k === 'allt') { rensaCache(); spelaMusik(); }
+  if (k === 'personalpaket') for (const id of ['tvatt', 'skolj', 'tork']) if (lager.byggd(id)) karta.nyAnstalld(id, lager.folk(id).length);
   visa('beloning', { titel: T(['Thank you!', 'Tack!']), ikon: 'gava', text: T(['{0} is yours. Enjoy your car wash!', '{0} är din. Lycka till med biltvätten!'], T(D.KOP[k].namn)) });
 }
 

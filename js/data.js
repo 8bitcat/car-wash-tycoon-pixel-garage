@@ -143,10 +143,13 @@ export const GAVOR = [
 // ---------- köpen i App Store (usd = reservpris när App Store inte svarar) ----------
 export const KOP = {
   startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, an extra washer and a pressure arch in the Wash Hall.', '5 000 mynt, en extra tvättare och en högtrycksbåge i Tvätthallen.'], usd: '$1.99', mynt: 5000 },
+  personalpaket: { namn: ['Star Staff', 'Stjärnpersonal'], text: ['Three star employees who work 50% faster: Stella, Rocco and Mio.', 'Tre stjärnanställda som jobbar 50 % snabbare: Stella, Rocco och Mio.'], usd: '$1.99' },
   myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['10 minutes of your factory\'s income (now {0} coins).', '10 minuter av fabrikens intäkt (nu {0} mynt).'], usd: '$0.99', forbruk: true, mynt: 3000 },
   lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, checkered floors and rally music in every hall.', 'Neonskyltar, rutiga golv och rallymusik i alla hallar.'], usd: '$2.99' },
   extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['Lane 2 through every hall at every place: twice as many cars.', 'Bana 2 genom alla hallar på alla platser: dubbelt så många bilar.'], usd: '$3.99', popular: true },
   gyllene: { namn: ['Golden Foam', 'Gyllene skum'], text: ['Double coins from every car, forever.', 'Dubbla mynt från alla bilar, för alltid.'], usd: '$4.99' },
   allt: { namn: ['Car Wash King', 'Biltvättskung'], text: ['Golden Foam, the Extra Wash Lane, the Deluxe Bay and 100,000 coins.', 'Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt.'], usd: '$24.99', mynt: 100000, basta: true },
 };
-export const KOPORDNING = ['allt', 'startpaket', 'gyllene', 'extragata', 'lyxbox', 'myntficka'];
+export const KOPORDNING = ['allt', 'startpaket', 'gyllene', 'extragata', 'personalpaket', 'lyxbox', 'myntficka'];
+// Stjärnpersonalen (köpet personalpaket, rapporten p7): en i var och en av de tre första hallarna, 50 % snabbare
+export const STJARNOR = [{ namn: 'Stella', hall: 'tvatt' }, { namn: 'Rocco', hall: 'skolj' }, { namn: 'Mio', hall: 'tork' }];

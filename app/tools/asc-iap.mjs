@@ -56,6 +56,7 @@ const PRODUKTER = [
   { sku: PFX + 'lyxbox', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Deluxe Bay', 'Neon signs, checkered floor, rally music'], sv: ['Lyxboxen', 'Neonskyltar, rutigt golv och rallymusik'] } },
   { sku: PFX + 'extragata', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Extra Wash Lane', 'Lane 2 through every hall: twice the cars'], sv: ['Extra tvättgata', 'Bana 2 i alla hallar: dubbelt så många bilar'] } },
   { sku: PFX + 'gyllene', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Golden Foam', 'Double coins from every car'], sv: ['Gyllene skum', 'Dubbla mynt från alla bilar'] } },
+  { sku: PFX + 'personalpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Star Staff', '3 star employees who work 50% faster'], sv: ['Stjärnpersonal', '3 stjärnanställda som jobbar 50 % snabbare'] } },
   { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['Car Wash King', 'Golden Foam, Lane 2, Deluxe Bay, 100,000'], sv: ['Biltvättskung', 'Gyllene skum, Bana 2, Lyxboxen, 100 000'] } },
 ];
 // 1.2: köpens namn och text på de övriga 13 språken ur tools/i18n/butik-<id>.json

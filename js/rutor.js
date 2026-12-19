@@ -3,10 +3,10 @@
 // glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
+import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
-import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR } from './data.js';
+import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
@@ -49,7 +49,7 @@ const ink = PAL.ink, ink2 = PAL.ink2;
 // köpets text; Myntspann visar vad den ger just nu
 const kopText = (k) => T(KOP[k].text, tal(spannMynt()));
 // små rutor som visar vad ett köp innehåller
-const CHIPS = { startpaket: () => [['mynt', tal(5000)], ['personal', T(['Washer', 'Tvättare'])], ['skum', T(['Arch', 'Båge'])]] };
+const CHIPS = { startpaket: () => [['mynt', tal(5000)], ['personal', T(['Washer', 'Tvättare'])], ['skum', T(['Arch', 'Båge'])]], personalpaket: () => STJARNOR.map((x) => ['stjarna', x.namn]) };
 function chip(x, y, ik, s) {
   const c = GR.ikon(ik), w = c.width + textW(s) + 7;
   rect(x, y, w, 15, PAL.tra2); rect(x + 1, y + 1, w - 2, 13, PAL.pap0 || PAL.vit);
@@ -138,7 +138,7 @@ function siluett(m, L) {
   return skuggBilar.get(k);
 }
 const pris = (k) => (H.pris && H.pris(k)) || KOP[k].usd;
-const KOPIKON = { startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna' };
+const KOPIKON = { startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna', personalpaket: 'personal' };
 export { ovanpa };
 const kopIkon = (k) => GR.ikon(KOPIKON[k] || 'mynt');
 const stor = (s, x, y, f) => skriv(s, x, y, { color: f, scale: 2 });
@@ -243,6 +243,7 @@ const RUTA = {
       } else skriv('?', fx + 18, y + 16, { align: 'c', color: PAL.gr4 });
     }
     y += 44;
+    for (const sn of stjarnFolk(id)) { bild(GR.ikon('stjarna'), r.ix, y - 2); skriv(T(['{0} (star staff): +{1}% speed', '{0} (stjärnpersonal): +{1} % fart'], sn, Math.round(STJARN_F * 100)), r.ix + 15, y, { color: PAL.gul4 }); y += 13; }
     const fk = folkKost(id);
     if (fk != null) {
       knapp('anst', r.ix, y, r.iw, 22, T(['Hire a {0} · {1}', 'Anställ en {0} · {1}'], T(roll), tal(fk)), () => (anstall(id) ? H.anstalld && H.anstalld(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
@@ -303,12 +304,24 @@ const RUTA = {
     }
     y += 2;
     const alla = [];
+    for (const id of byggdaHallar()) stjarnFolk(id).forEach((n) => alla.push({ id, i: -1, n, stjarna: true }));
     for (const id of byggdaHallar()) folk(id).forEach((n, i) => alla.push({ id, i, n }));
     const radH = 38;
     d._h = y - r.y + alla.length * radH + 12;
     const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, alla.length * radH);
     alla.forEach((p, k) => {
-      const ry = y + rr.dy + k * radH, eg = egenskap(p.n), E = EGENSKAP[eg], xp = xpAv(p.id, p.i), nv = niva(xp);
+      const ry = y + rr.dy + k * radH;
+      if (p.stjarna) {
+        // stjärnpersonalen: ingen nivå, alltid 50 % snabbare
+        bricka(r.ix - 2, ry, r.iw + 4, radH - 3, false, PAL.gul3);
+        const L0 = utseende([...p.n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0), 'personal');
+        bild(figur(L0, 0, 0), r.ix + 2, ry + 4); bild(GR.ikon('stjarna'), r.ix + 5, ry - 3);
+        skriv(p.n, r.ix + 22, ry + 4, { color: ink }); skriv(T(hallDef(p.id).namn), r.ix + 22 + textW(p.n) + 6, ry + 4, { color: ink2 });
+        skriv(T(['Star staff', 'Stjärnpersonal']), r.ix + r.iw - 2, ry + 4, { align: 'r', color: PAL.gul4 });
+        bild(GR.ikon('stjarna'), r.ix + 22, ry + 22); skriv(T(['+{0}% speed in the hall', '+{0} % fart i hallen'], Math.round(STJARN_F * 100)), r.ix + 36, ry + 24, { color: PAL.filt3 });
+        return;
+      }
+      const eg = egenskap(p.n), E = EGENSKAP[eg], xp = xpAv(p.id, p.i), nv = niva(xp);
       const vald = d.namn === p.n && d.hall === p.id;
       bricka(r.ix - 2, ry, r.iw + 4, radH - 3, vald, PAL.tra2);
       const L = FOLK[p.n.toLowerCase()] || utseende([...p.n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0), 'personal');
@@ -506,7 +519,7 @@ const RUTA = {
     const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 92;
     const klocka = (H.startKvar && H.startKvar()) || 0;
     const radH = (k) => (CHIPS[k] ? 46 : Math.max(46, wrap(kopText(k), textB).length * LINE + 24));
-    const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
+    const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'personalpaket', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'personalpaket', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
     const ordning = bas.filter((k) => KOP[k]).sort((a, b) => Number(ager(a)) - Number(ager(b)));
     const fot = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
     const innehall = ordning.reduce((s, k) => s + radH(k) + 4, 0) + 30 + wrap(fot, inre).length * LINE;

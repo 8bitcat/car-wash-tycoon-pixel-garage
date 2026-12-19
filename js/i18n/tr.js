@@ -407,4 +407,8 @@ export default {
   "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Yoğunluk! 60 saniye boyunca iki kat müşteri. Yardım için arabalara dokun!",
   "The rush is on! Help in the halls.": "Yoğunluk sürüyor! Salonlarda yardım et.",
   "The next rush is ready in {0} minutes.": "Sonraki yoğunluk {0} dakika sonra hazır.",
+  "Star Staff": "Yıldız personel",
+  "Three star employees who work 50% faster: Stella, Rocco and Mio.": "%50 daha hızlı çalışan üç yıldız çalışan: Stella, Rocco ve Mio.",
+  "{0} (star staff): +{1}% speed": "{0} (yıldız personel): +%{1} hız",
+  "Star staff": "Yıldız personel",
 };

@@ -1,7 +1,7 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
 import { PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
-  KEDJA_PER_MIN, SIDOR, dagMal } from './data.js';
+  KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
 const DAG = 864e5;
@@ -277,11 +277,14 @@ export function geXp(id, n = 1) {
   h.folk.forEach((namn, i) => { const fore = niva(h.xp[i] || 0); h.xp[i] = (h.xp[i] || 0) + n; const ny = niva(h.xp[i]); if (ny > fore) upp.push({ namn, niva: ny, id }); });
   return upp;
 }
+// stjärnpersonalen i en hall (köpet personalpaket): jobbar 50 % snabbare och följer med till alla platser
+export const STJARN_F = 0.5;
+export const stjarnFolk = (id) => (ager('personalpaket') && byggd(id) ? STJARNOR.filter((s) => s.hall === id).map((s) => s.namn) : []);
 // sekunder för en bil (storlek f) i hallen
 export function hallSek(id, f = 1) {
   const h = hallDef(id), n = Math.max(1, folk(id).length), m = maskin(id);
   const mf = m ? h.maskiner[m - 1].f : 1;
-  return h.sek * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1) * (1 + bonus('snabb', id)));
+  return h.sek * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1) * (1 + bonus('snabb', id)) * (1 + STJARN_F * stjarnFolk(id).length));
 }
 // vad en bil betalar (utan dricks): Tvätthallen ger grundpriset och varje byggd hall lägger till sin andel
 export const andel = () => hallar().reduce((a, id) => a + hallDef(id).andel, 0);
