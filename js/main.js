@@ -81,7 +81,7 @@ fabrik.fabrikHandelser({
     const kx = b.x, ky = fabrik.L.kassa + 6;
     siffra(kx, ky, '+' + tal(summa));
     if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
-    spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky - 16 };
+    spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky + (dricks ? 22 : 11) };   // stjärnorna på en egen rad under beloppet
     const [sx, sy] = karta.tillSkarm(kx, ky);
     karta.kassaBetalt(summa, stj);
     const fran = sy > KAM.top && sy < KAM.bot ? [sx, sy] : karta.kassaremsaPunkt();
@@ -360,16 +360,17 @@ function ritaSiffror(dt) {
   });
   g.restore();
 }
-// kundens stjärnor stiger upp vid kassan när bilen kör ut
+// kundens stjärnor stiger upp vid kassan när bilen kör ut, på en egen rad under beloppet och i samma takt som det
 function ritaKvitto() {
   const k = spel.kvitto;
   if (!k) return;
-  const a = (performance.now() - k.t) / 1600;
-  if (a >= 1) { spel.kvitto = null; return; }
+  const a = (performance.now() - k.t) / 1000;
+  if (a >= 1.4) { spel.kvitto = null; return; }
   const [sx, sy] = karta.tillSkarm(k.x, k.y);
-  if (sy < KAM.top || sy > KAM.bot - 12) return;
-  const x0 = Math.round(sx - k.n * 6), y0 = sy - Math.round(a * 8);
-  for (let i = 0; i < k.n; i++) if (a * 6 > i * 0.4) bild(ikon('stjarna'), x0 + i * 12, y0);
+  const y0 = Math.round(sy - a * 16);
+  if (y0 < KAM.top || y0 > KAM.bot - 12) return;
+  const x0 = Math.round(sx - k.n * 6);
+  for (let i = 0; i < k.n; i++) if (a > i * 0.08) bild(ikon('stjarna'), x0 + i * 12, y0);
 }
 
 // ---------- mynten flyger till LCD:n, som väntar in dem och räknar upp ----------
