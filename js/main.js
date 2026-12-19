@@ -217,7 +217,7 @@ rutor.handlingar({
     if (['dagklar', 'bort', 'gava'].includes(namn)) setTimeout(visaErbjudande, 50);
   },
   byggt(id) {
-    ljud.spela('build'); mat('hall_' + id); rensaCache();
+    ljud.spela('build'); mat('hall_' + id); rensaCache(); karta.byggStart(id);
     meddela(T(['The {0} is built! Cars pay more now.', '{0} är byggd! Bilarna betalar mer nu.'], T(lager.hallDef(id).namn)), PAL.gul0);
     const r = fabrik.layout().rader.find((x) => x.id === id); if (r) karta.visaRad(r.y);
   },

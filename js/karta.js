@@ -538,6 +538,7 @@ export function rita(t, dt, o = {}) {
     bild(ikon(lasT ? 'las' : 'mynt'), sx - 22, sy + 12);
     skriv(lasT ? T(['Day {0}', 'Dag {0}'], hallDag(r.id)) : tal(hallKost(r.id)), sx - 8, sy + 14, { color: lasT ? PAL.ink2 : S.mynt >= hallKost(r.id) ? PAL.filt3 : PAL.rod2 });
   }
+  ritaBygge(synlig);
   lappar(synlig);
   ritaKassaremsa(t);
   g.restore();
@@ -550,6 +551,27 @@ function lapp(sx, sy, s, list, hoger = false) {
   skriv(s, x + 5, y + 2, { color: PAL.ink });
   return w;
 }
+// ---------- bygget av en hall: väggarna växer upp ur gruset bakom en byggställning, med damm och till sist glitter ----------
+const BYGG_S = 2.2;
+let BYGGE = null;
+export function byggStart(id) { BYGGE = { id, t0: performance.now() / 1000, klar: false }; }
+function ritaBygge(synlig) {
+  if (!BYGGE) return;
+  const p = (performance.now() / 1000 - BYGGE.t0) / BYGG_S, r = L.rader.find((x) => x.id === BYGGE.id);
+  if (!r || p >= 1) { if (r && !BYGGE.klar) partikel('glitter', (HX0 + HX1) / 2, r.y + K.HALL_H / 2, 14); BYGGE = null; return; }
+  if (!synlig(r.y, r.y + K.HALL_H)) return;
+  const e = 1 - (1 - p) * (1 - p), tak = Math.round(K.HALL_H * (1 - e)), w = HX1 - HX0, [sx, sy] = tillSkarm(HX0, r.y);
+  // det som inte är byggt än är fortfarande byggplatsen
+  if (tak > 0) g.drawImage(byggplats(r.id), 0, 0, w, tak, sx, sy, w, tak);
+  // byggställningen vid kanten: en planka och stolpar uppåt
+  const ky = sy + tak;
+  if (tak > 2) {
+    for (let x = 6; x < w - 2; x += 20) { rect(sx + x, Math.max(sy, ky - 16), 2, Math.min(16, tak), PAL.tra2); rect(sx + x, Math.max(sy, ky - 16), 1, Math.min(16, tak), PAL.tra1); }
+    rect(sx + 2, ky - 3, w - 4, 3, PAL.tra1); rect(sx + 2, ky - 3, w - 4, 1, PAL.tra0); rect(sx + 2, ky, w - 4, 1, PAL.tra3);
+  }
+  if (Math.random() < 0.6) partikel('damm', HX0 + 6 + Math.random() * (w - 12), r.y + tak, 2);
+}
+
 // flaskhalsen och köpen syns på hallarna, tomterna säger vad de är och kostar
 function lappar(synlig) {
   const fl = S.tvattade > 0 ? flaskhals() : null;
