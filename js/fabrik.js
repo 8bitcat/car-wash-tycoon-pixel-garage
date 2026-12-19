@@ -57,23 +57,29 @@ function nyBil(special = false) {
   let modell = p.bilar[Math.floor(Math.random() * p.bilar.length)];
   if (special) modell = specialIdag().modell;
   const m = BILAR[modell];
-  return { id: ++nr, modell, special, x: -30, y: 22, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
+  return { id: ++nr, modell, special, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
     lera: m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
 }
 // guiden: en bestämd första bil (den leriga pickupen) som inte tröttnar
 export function forstaKund() { const b = nyBil(); b.modell = 0; b.lera = BILAR[0].lera; b.talamod = 1e9; F.ko.push(b); F.bilar.push(b); return b; }
 export const koLangd = () => F.ko.length;
 
+// gatan har två filer: kön och bilarna som svänger in i den nedre, de som kör förbi i den övre
+const KOFIL = 25, FORBIFIL = 11;
+const langd = (b) => (b ? Math.round(36 * Math.sqrt(BILAR[b.modell].f)) + (BILAR[b.modell].typ === 'limo' ? 6 : 0) + 2 : 40);
 // köplatserna: först infarten (två platser ovanför ljuset), sedan gatan åt vänster
 function koPlats(i) {
   const fram = L.h0 - 24 - K.KO_STEG;
   if (i < 2) return { x: K.BANA[0], y: fram - i * K.KO_STEG, rikt: 'ner' };
-  return { x: K.BANA[0] - 30 - (i - 2) * 34, y: 22, rikt: 'hoger' };
+  // på gatan: bil efter bil med 5 bildpunkters lucka, efter hur långa de är (bussen tar mer plats än minibilen)
+  let kant = K.BANA[0] - 16, x = kant;
+  for (let j = 2; j <= i; j++) { const l = langd(F.ko[j]); x = kant - l / 2; kant = x - l / 2 - 5; }
+  return { x: Math.round(x), y: KOFIL, rikt: 'hoger' };
 }
 // en väg till (x, y): på gatan kör bilen först i sidled, i infarten och fabriken rakt ner
 function vagTill(b, x, y) {
   const v = [];
-  if (b.y < K.VAG && y >= K.VAG) v.push([x, 22]);
+  if (b.y < K.VAG && y >= K.VAG) v.push([x, KOFIL]);
   else if (Math.abs(b.x - x) > 1 && Math.abs(b.y - y) > 1 && y > K.VAG) v.push([x, b.y + Math.min(20, Math.max(0, y - b.y) * 0.5)]);
   v.push([x, y]);
   b.vag = v;
@@ -124,7 +130,7 @@ export function uppdatera(dt, o = {}) {
       F.nasta = (PLATSER[S.plats].takt / kundFaktor()) * (0.7 + Math.random() * 0.6);
       const sp = specialIdag(), harSp = F.bilar.some((b) => b.special);
       const b = nyBil(!sp.klar && !harSp && S.tvattade >= 3 && Math.random() < 0.25);
-      if (F.ko.length >= KO_MAX) { b.fas = 'forbi'; b.vag = [[K.W + 40, 22]]; F.gick++; S.gick++; H.full?.(b); }
+      if (F.ko.length >= KO_MAX) { b.fas = 'forbi'; b.y = FORBIFIL; b.vag = [[K.W + 40, FORBIFIL]]; F.gick++; S.gick++; H.full?.(b); }
       else F.ko.push(b);
       F.bilar.push(b);
     }
@@ -132,7 +138,7 @@ export function uppdatera(dt, o = {}) {
   // kön: tålamodet och platserna
   for (const b of F.ko) { if (!b.special) b.vantat += dt; }
   const arga = F.ko.filter((b, i) => i >= 2 && b.vantat > b.talamod && b.y < K.VAG);
-  for (const b of arga) { F.ko.splice(F.ko.indexOf(b), 1); b.fas = 'forbi'; b.arg = true; b.vag = [[K.W + 40, 22]]; F.gick++; S.gick++; H.gick?.(b); }
+  for (const b of arga) { F.ko.splice(F.ko.indexOf(b), 1); b.fas = 'forbi'; b.arg = true; b.vag = [[b.x + 12, FORBIFIL], [K.W + 40, FORBIFIL]]; F.gick++; S.gick++; H.gick?.(b); }
   F.ko.forEach((b, i) => {
     const p = koPlats(i);
     const sista = b.vag[b.vag.length - 1];
