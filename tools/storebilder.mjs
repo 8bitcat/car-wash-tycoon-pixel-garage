@@ -3,7 +3,7 @@
 //   → app/store/skarmbilder/<språk>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken med köpen, 1242×2208)
 //   node tools/storebilder.mjs alla → alla 15 språk
-// Bilderna (fabriken på Hamnen med fem hallar och bana 2): 1 kön vid rödljuset och Tvätthallen, 2 putsen och vaxet längre ner,
+// Bilderna (fabriken på Hamnen med fem hallar och bana 2): 1 fabriken med bilar i båda banorna, 2 putsen och vaxet längre ner,
 // 3 Tvätthallen med personal och maskin, 4 hallarna, 5 runt biltvätten, 6 Bilboken.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -67,8 +67,8 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   const kamera = (rad) => ev((rad) => { const r = window.__FL.rader[rad]; window.__K.mal = Math.max(0, r ? r.y - 30 : 0); }, rad);
   // fabriken får gå en stund så att kön, hallarna och bilarna fylls
   await ev(() => window.__sim(70)); await stang();
-  // 1. kön vid rödljuset och Tvätthallen
-  await ev(() => { window.__K.mal = 0; window.__K.y = 0; }); await bild(1500, 1); await stang();
+  // 1. fabriken: rödljusen och hallarna uppifrån med bilar i båda banorna (rapporten p6: första bilden visar fabriken)
+  await ev(() => { const y = Math.max(0, window.__FL.rader[0].y - 34); window.__K.mal = y; window.__K.y = y; }); await bild(1500, 1); await stang();
   // 2. putsen och vaxet längre ner
   await ev(() => window.__sim(6)); await stang();
   await kamera(2); await bild(1800, 2); await stang();
