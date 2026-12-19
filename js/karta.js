@@ -377,6 +377,9 @@ function ritaBil(b, t) {
 
 // ---------- gubbarna ----------
 const ARB = new Map();          // nyckel hall:k → { x, y, t }
+// en nyanställd kommer gående in från kartans vänsterkant i stället för att dyka upp i hallen
+const NYA = new Set();
+export function nyAnstalld(hall) { NYA.add(`${hall}:${folk(hall).length - 1}`); }
 const VERKTYG = {
   tvatt: (x, y, t) => { rect(x, y, 4, 3, PAL.gul1); px(x, y, PAL.gul0); },
   skolj: (x, y) => { rect(x, y, 4, 2, '#3d6cb8'); px(x + 4, y, '#b8d8ff'); },
@@ -395,7 +398,7 @@ function gubbar(rad, bilar, t, dt, lista) {
     const bana = igang[0] && igang[1] ? k % 2 : igang[1] ? 1 : 0, bil = bilar[bana], bx = K.BANA[bana];
     const nyckel = `${rad.id}:${k}`;
     let a = ARB.get(nyckel);
-    if (!a) { a = { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; ARB.set(nyckel, a); }
+    if (!a) { a = NYA.delete(nyckel) ? { x: -12, y: rad.y + K.HALL_H + 18 } : { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; ARB.set(nyckel, a); }
     let mx, my, dir = 0, spegel = false;
     const jobb = bil && bil.fas === 'jobb';
     if (jobb) {

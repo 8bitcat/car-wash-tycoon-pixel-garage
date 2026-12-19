@@ -221,7 +221,7 @@ rutor.handlingar({
     meddela(T(['The {0} is built! Cars pay more now.', '{0} är byggd! Bilarna betalar mer nu.'], T(lager.hallDef(id).namn)), PAL.gul0);
     const r = fabrik.layout().rader.find((x) => x.id === id); if (r) karta.visaRad(r.y);
   },
-  anstalld(id) { ljud.spela('cheer'); mat('anstalld_' + id + '_' + lager.folk(id).length); meddela(T(['{0} is hired and gets to work!', '{0} är anställd och börjar jobba!'], lager.folk(id).at(-1)), PAL.gul0); },
+  anstalld(id) { karta.nyAnstalld(id); ljud.spela('cheer'); mat('anstalld_' + id + '_' + lager.folk(id).length); meddela(T(['{0} is hired and gets to work!', '{0} är anställd och börjar jobba!'], lager.folk(id).at(-1)), PAL.gul0); },
   maskin(id) { ljud.spela('levelup'); mat(`maskin_${id}_${lager.maskin(id)}`); meddela(T(['{0} is in place. The hall is much faster now!', '{0} är på plats. Hallen går mycket fortare nu!'], T(lager.hallDef(id).maskiner[lager.maskin(id) - 1].namn)), PAL.gul0); },
   omrKopt(k) {
     ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
