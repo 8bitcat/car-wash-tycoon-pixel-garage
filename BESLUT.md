@@ -11,3 +11,4 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
 - 2026-12-19: Publikt repo 8bitcat/car-wash-tycoon-pixel-garage med GitHub Pages för integritets- och supportsidan (samma upplägg som TCG). Ingen hemlighet i repot (kontrollerat före push).
 - 2026-12-19: 1.0 skickas in med syntljudet. AI-ljudet (job-000303) släpps senare med självuppdatering när Carl godkänt det på ljudbibliotekssidan.
 - 2026-12-19: Butiksbilder: 1 skölj på Hamnen, 2 skum på lerig bil vid Rallybanan, 3 glansen, 4 Bilboken, 5 Platser, 6 Personal. iPhone 6,9" + iPad 13" på 15 språk (6,5" hoppas över, 6,9" räcker).
+- 2026-12-19: Inskicket pausat. Spelet byggs om till en biltvättsfabrik av en annan session (enligt Carls önskan via sessionen «Pixel car wash fabrik spel»).

@@ -31,3 +31,8 @@ Sessionen som äger spelet: «Car Wash Tycoon: Pixel Garage» (Claude Code i VS 
 - 1.0 (1) ligger i TestFlight. Kvar: storebilder (tools/storebilder-alla.sh, logg ../storebilder.log) → `node app/tools/asc-iap.mjs allt` (granskningsbilden)
   → `node app/tools/asc-app.mjs bilder` → `bygge` → `koll` → `skicka` (AFTER_APPROVAL, köpen i samma inskick) → `python fas.py inskickad …`.
 - AI-ljudet (job-000303) släpps senare med självuppdatering efter Carls godkännande.
+
+## Överlämnat 2026-12-19 ~15:40
+Carl vill bygga om spelet från grunden till en biltvättsfabrik (sessionen «Pixel car wash fabrik spel» / kingensdator-wiggly-leaf tar över).
+Inskicket av 1.0 väntar. 1.0 (1) står kvar i TestFlight. Det halvfärdiga Drömgården-arbetet ligger i 76cd9a3 (WIP).
+AI-ljudet (job-000303) ligger i audio/ men är inte godkänt av Carl och följer med nästa bygge om mappen ligger kvar.
