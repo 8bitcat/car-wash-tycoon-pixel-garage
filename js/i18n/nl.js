@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Machines zijn veel sneller dan handen. Deze trakteer ik ook: koop een hogedrukboog!",
   "From Bengt": "Van Bengt",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Je wasstraat is open! Hier zijn {0} munten om mee te beginnen. Open elke dag het Cadeau voor meer.",
+  "10 minutes of your factory's income (now {0} coins).": "10 minuten inkomsten van je fabriek (nu {0} munten).",
+  "Washer": "Wasser",
+  "Arch": "Boog",
 };

@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Mesin jauh lebih pantas daripada tangan. Yang ini pun saya belanja: beli gerbang tekanan!",
   "From Bengt": "Daripada Bengt",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Tempat cuci keretamu sudah dibuka! Ini {0} syiling untuk bermula. Buka Hadiah setiap hari untuk dapat lagi.",
+  "10 minutes of your factory's income (now {0} coins).": "Pendapatan kilangmu selama 10 minit (kini {0} syiling).",
+  "Washer": "Pencuci",
+  "Arch": "Gerbang",
 };

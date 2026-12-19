@@ -358,5 +358,50 @@
   "tr": "Oto yıkaman açıldı! Başlangıç için {0} jeton. Daha fazlası için her gün Hediye'yi aç.",
   "id": "Tempat cuci mobilmu sudah buka! Ini {0} koin untuk mulai. Buka Hadiah setiap hari untuk dapat lebih.",
   "ms": "Tempat cuci keretamu sudah dibuka! Ini {0} syiling untuk bermula. Buka Hadiah setiap hari untuk dapat lagi."
+ },
+ "10 minutes of your factory's income (now {0} coins).": {
+  "de": "10 Minuten Einnahmen deiner Fabrik (jetzt {0} Münzen).",
+  "fr": "10 minutes de revenus de ton usine (en ce moment {0} pièces).",
+  "es": "10 minutos de ingresos de tu fábrica (ahora {0} monedas).",
+  "it": "10 minuti di incassi della tua fabbrica (ora {0} monete).",
+  "pt": "10 minutos da renda da sua fábrica (agora {0} moedas).",
+  "nl": "10 minuten inkomsten van je fabriek (nu {0} munten).",
+  "da": "10 minutters indtægt fra din fabrik (nu {0} mønter).",
+  "nb": "10 minutter av fabrikkens inntekt (nå {0} mynter).",
+  "fi": "10 minuuttia tehtaasi tuloja (nyt {0} kolikkoa).",
+  "pl": "10 minut przychodu twojej fabryki (teraz {0} monet).",
+  "tr": "Fabrikanın 10 dakikalık geliri (şu an {0} jeton).",
+  "id": "Pendapatan pabrikmu selama 10 menit (sekarang {0} koin).",
+  "ms": "Pendapatan kilangmu selama 10 minit (kini {0} syiling)."
+ },
+ "Washer": {
+  "de": "Wäscher",
+  "fr": "Laveur",
+  "es": "Lavador",
+  "it": "Lavatore",
+  "pt": "Lavador",
+  "nl": "Wasser",
+  "da": "Vasker",
+  "nb": "Vasker",
+  "fi": "Pesijä",
+  "pl": "Myjący",
+  "tr": "Yıkayıcı",
+  "id": "Pencuci",
+  "ms": "Pencuci"
+ },
+ "Arch": {
+  "de": "Bogen",
+  "fr": "Arche",
+  "es": "Arco",
+  "it": "Arco",
+  "pt": "Arco",
+  "nl": "Boog",
+  "da": "Bue",
+  "nb": "Bue",
+  "fi": "Kaari",
+  "pl": "Łuk",
+  "tr": "Kemer",
+  "id": "Lengkung",
+  "ms": "Gerbang"
  }
 }

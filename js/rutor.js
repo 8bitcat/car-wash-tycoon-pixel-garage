@@ -5,7 +5,7 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar } from './lager.js';
+  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
@@ -46,6 +46,17 @@ let glid = 0;                                        // hur långt ner arket rit
 let morker = 0.55;
 const ink = PAL.ink, ink2 = PAL.ink2;
 // ett ark: bredd w (högst skärmen), höjd h, rubrik på skylten. Returnerar innerytan.
+// köpets text; Myntspann visar vad den ger just nu
+const kopText = (k) => T(KOP[k].text, tal(spannMynt()));
+// små rutor som visar vad ett köp innehåller
+const CHIPS = { startpaket: () => [['mynt', tal(5000)], ['personal', T(['Washer', 'Tvättare'])], ['skum', T(['Arch', 'Båge'])]] };
+function chip(x, y, ik, s) {
+  const c = GR.ikon(ik), w = c.width + textW(s) + 7;
+  rect(x, y, w, 15, PAL.tra2); rect(x + 1, y + 1, w - 2, 13, PAL.pap0 || PAL.vit);
+  bild(c, x + 2, y + ((15 - c.height) >> 1));
+  skriv(s, x + c.width + 4, y + 4, { color: ink });
+  return w;
+}
 function ark(w, h, titel, o = {}) {
   g.globalAlpha = morker; rect(0, 0, V.W, V.H, PAL.plo4); g.globalAlpha = 1;
   zon('dimma', 0, 0, V.W, V.H, null, { ljud: null });
@@ -364,16 +375,17 @@ const RUTA = {
     knapp('bok_fram', r.ix + halv + 4, by, halv, 22, '>', () => { d.sida = (nr + 1) % SIDOR.length; }, { farg: 'papp' });
   },
 
-  // butiken: köpen i App Store
+  // butiken: köpen i App Store. Startpaketet först när klockan går, sedan det som gör mest för spelet; det köpta sist
   butik(d) {
-    const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 84;
-    const radH = (k) => Math.max(46, wrap(T(KOP[k].text), textB).length * LINE + 24);
-    const ordning = [...KOPORDNING].sort((a, b) => Number(ager(a)) - Number(ager(b)));
+    const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 92;
+    const klocka = (H.startKvar && H.startKvar()) || 0;
+    const radH = (k) => (CHIPS[k] ? 46 : Math.max(46, wrap(kopText(k), textB).length * LINE + 24));
+    const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
+    const ordning = bas.filter((k) => KOP[k]).sort((a, b) => Number(ager(a)) - Number(ager(b)));
     const fot = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
     const innehall = ordning.reduce((s, k) => s + radH(k) + 4, 0) + 30 + wrap(fot, inre).length * LINE;
     const r = ark(bredd, Math.min(V.H - V.top - V.bot - 36, innehall + 34), T(['Shop', 'Butik']));
     const rr = rulla(r.ix - 2, r.iy + 4, r.iw + 4, r.h - 28, innehall);
-    const klocka = (H.startKvar && H.startKvar()) || 0;
     let y = r.iy + 4 + rr.dy;
     for (const k of ordning) {
       const p = KOP[k], ag = ager(k), h = radH(k);
@@ -389,7 +401,8 @@ const RUTA = {
       else if (p.popular) lapp = T(['Popular', 'Populärast']);
       else if (k === 'lyxbox' && S.dag.n >= 3) lapp = T(['New', 'Nytt']);
       if (lapp && !ag) { const lw = textW(lapp) + 6, lx = r.ix + r.iw - lw; rect(lx, y + 3, lw, 10, PAL.rod2); skriv(lapp, lx + lw / 2, y + 4, { align: 'c', color: PAL.vit }); }
-      stycke(T(p.text), r.ix + 20, y + 16, textB, { color: ink2 });
+      if (CHIPS[k]) CHIPS[k]().reduce((cx, [ik, s]) => cx + chip(cx, y + 18, ik, s) + 3, r.ix + 20);
+      else stycke(kopText(k), r.ix + 20, y + 16, textB, { color: ink2 });
       knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
       y += h + 4;
     }
@@ -594,7 +607,7 @@ const RUTA = {
     skriv(T(p.namn), V.W / 2, r.iy + 19, { align: 'c', color: ink });
     let y = r.iy + 31;
     if (d.skal) y += stycke(d.skal, r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }) + 3;
-    stycke(T(p.text), r.ix, y, r.iw, { color: ink2, align: 'c' });
+    stycke(kopText(d.k), r.ix, y, r.iw, { color: ink2, align: 'c' });
     if (d.kvar) skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, r.y + r.h - 70, { align: 'c', color: PAL.rod2 });
     knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k), { farg: 'gron', ljud: null });
     knapp('erbj_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), stang, { farg: 'papp' });

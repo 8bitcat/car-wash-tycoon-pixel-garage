@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Makineler ellerden çok daha hızlı. Bu da benden: bir basınçlı kemer al!",
   "From Bengt": "Bengt'ten",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Oto yıkaman açıldı! Başlangıç için {0} jeton. Daha fazlası için her gün Hediye'yi aç.",
+  "10 minutes of your factory's income (now {0} coins).": "Fabrikanın 10 dakikalık geliri (şu an {0} jeton).",
+  "Washer": "Yıkayıcı",
+  "Arch": "Kemer",
 };

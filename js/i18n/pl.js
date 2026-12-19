@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Maszyny są dużo szybsze niż ręce. Tę też funduję: kup łuk ciśnieniowy!",
   "From Bengt": "Od Bengta",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Twoja myjnia jest otwarta! Oto {0} monet na start. Otwieraj Prezent codziennie, by dostać więcej.",
+  "10 minutes of your factory's income (now {0} coins).": "10 minut przychodu twojej fabryki (teraz {0} monet).",
+  "Washer": "Myjący",
+  "Arch": "Łuk",
 };

@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Maskiner er mye raskere enn hender. Denne spanderer jeg også: kjøp en høytrykksbue!",
   "From Bengt": "Fra Bengt",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Bilvasken din er åpen! Her er {0} mynter å starte med. Åpne Gaven hver dag for flere.",
+  "10 minutes of your factory's income (now {0} coins).": "10 minutter av fabrikkens inntekt (nå {0} mynter).",
+  "Washer": "Vasker",
+  "Arch": "Bue",
 };

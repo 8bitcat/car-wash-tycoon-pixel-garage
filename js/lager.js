@@ -96,7 +96,7 @@ export function geMynt(n) { S.mynt += Math.round(n); S.intakt += Math.max(0, Mat
 export function geProdukt(k) {
   const p = KOP[k];
   if (!p) return false;
-  if (p.forbruk) { S.mynt += p.mynt; S.kop.antal = (S.kop.antal || 0) + 1; spara(true); return true; }
+  if (p.forbruk) { S.mynt += k === 'myntficka' ? spannMynt() : p.mynt; S.kop.antal = (S.kop.antal || 0) + 1; spara(true); return true; }
   const forst = !S.kop.own[k];
   S.kop.own[k] = Date.now();
   if (forst && p.mynt) S.mynt += p.mynt;
@@ -192,6 +192,13 @@ export function bilPris(modell, special = false) {
 export function flaskhals(f = 1) { return hallar().reduce((b, id) => (!b || hallSek(id, f) > hallSek(b, f) ? id : b), null); }
 // fabrikens takt i bilar per sekund (utan kundernas begränsning)
 export const kapacitet = (f = 1) => banor() / hallSek(flaskhals(f), f);
+// vad fabriken tjänar i minuten (full takt, snittbilen på platsen) och vad Myntspann ger: 10 minuter, minst 3 000
+export function fabrikPerMin() {
+  if (!hallar().length) return 0;
+  const m = PLATSER[S.plats].bilar, snitt = m.reduce((a, b) => a + bilPris(b), 0) / m.length;
+  return kapacitet() * 60 * snitt;
+}
+export const spannMynt = () => Math.max(3000, Math.round(fabrikPerMin() * 10 / 100) * 100);
 
 // ---------- dagens mål ----------
 export const dagensMal = () => dagMal(S.dag.n);

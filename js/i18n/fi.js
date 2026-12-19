@@ -338,4 +338,7 @@ export default {
   "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Koneet ovat paljon käsiä nopeampia. Tämänkin tarjoan minä: osta painepesukaari!",
   "From Bengt": "Bengtiltä",
   "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Autopesulasi on auki! Tässä {0} kolikkoa alkuun. Avaa Lahja joka päivä saadaksesi lisää.",
+  "10 minutes of your factory's income (now {0} coins).": "10 minuuttia tehtaasi tuloja (nyt {0} kolikkoa).",
+  "Washer": "Pesijä",
+  "Arch": "Kaari",
 };
