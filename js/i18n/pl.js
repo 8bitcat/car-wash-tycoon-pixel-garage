@@ -342,4 +342,5 @@ export default {
   "Washer": "Myjący",
   "Arch": "Łuk",
   "With Golden Foam it would have been +{0}": "Ze Złotą pianą byłoby +{0}",
+  "You need {0} more coins": "Brakuje ci {0} monet",
 };

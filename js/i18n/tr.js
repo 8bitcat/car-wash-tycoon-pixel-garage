@@ -342,4 +342,5 @@ export default {
   "Washer": "Yıkayıcı",
   "Arch": "Kemer",
   "With Golden Foam it would have been +{0}": "Altın Köpük ile +{0} olurdu",
+  "You need {0} more coins": "{0} jeton eksik",
 };

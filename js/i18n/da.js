@@ -342,4 +342,5 @@ export default {
   "Washer": "Vasker",
   "Arch": "Bue",
   "With Golden Foam it would have been +{0}": "Med Gyldent skum var det blevet +{0}",
+  "You need {0} more coins": "Du mangler {0} mønter",
 };

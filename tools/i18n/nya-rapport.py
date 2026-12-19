@@ -33,6 +33,7 @@ T = {
 "Washer": ["Wäscher", "Laveur", "Lavador", "Lavatore", "Lavador", "Wasser", "Vasker", "Vasker", "Pesijä", "Myjący", "Yıkayıcı", "Pencuci", "Pencuci"],
 "Arch": ["Bogen", "Arche", "Arco", "Arco", "Arco", "Boog", "Bue", "Bue", "Kaari", "Łuk", "Kemer", "Lengkung", "Gerbang"],
 "With Golden Foam it would have been +{0}": ["Mit Goldschaum wären es +{0} gewesen", "Avec la Mousse dorée, ça aurait fait +{0}", "Con Espuma dorada habrían sido +{0}", "Con la Schiuma d'oro sarebbero stati +{0}", "Com a Espuma Dourada teria sido +{0}", "Met Gouden Schuim was het +{0} geweest", "Med Gyldent skum var det blevet +{0}", "Med Gyllent skum hadde det blitt +{0}", "Kultavaahdolla olisi tullut +{0}", "Ze Złotą pianą byłoby +{0}", "Altın Köpük ile +{0} olurdu", "Dengan Busa Emas jadi +{0}", "Dengan Buih Emas jadi +{0}"],
+"You need {0} more coins": ["Dir fehlen {0} Münzen", "Il te manque {0} pièces", "Te faltan {0} monedas", "Ti mancano {0} monete", "Faltam {0} moedas", "Je mist nog {0} munten", "Du mangler {0} mønter", "Du mangler {0} mynter", "Sinulta puuttuu {0} kolikkoa", "Brakuje ci {0} monet", "{0} jeton eksik", "Kurang {0} koin", "Kurang {0} syiling"],
 }
 ut = {en: dict(zip(K, v)) for en, v in T.items()}
 assert all(len(v) == 13 for v in T.values()), [en for en, v in T.items() if len(v) != 13]

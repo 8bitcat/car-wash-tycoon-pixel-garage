@@ -418,5 +418,20 @@
   "tr": "Altın Köpük ile +{0} olurdu",
   "id": "Dengan Busa Emas jadi +{0}",
   "ms": "Dengan Buih Emas jadi +{0}"
+ },
+ "You need {0} more coins": {
+  "de": "Dir fehlen {0} Münzen",
+  "fr": "Il te manque {0} pièces",
+  "es": "Te faltan {0} monedas",
+  "it": "Ti mancano {0} monete",
+  "pt": "Faltam {0} moedas",
+  "nl": "Je mist nog {0} munten",
+  "da": "Du mangler {0} mønter",
+  "nb": "Du mangler {0} mynter",
+  "fi": "Sinulta puuttuu {0} kolikkoa",
+  "pl": "Brakuje ci {0} monet",
+  "tr": "{0} jeton eksik",
+  "id": "Kurang {0} koin",
+  "ms": "Kurang {0} syiling"
  }
 }

@@ -342,4 +342,5 @@ export default {
   "Washer": "Laveur",
   "Arch": "Arche",
   "With Golden Foam it would have been +{0}": "Avec la Mousse dorée, ça aurait fait +{0}",
+  "You need {0} more coins": "Il te manque {0} pièces",
 };

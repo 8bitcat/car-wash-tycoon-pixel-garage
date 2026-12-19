@@ -342,4 +342,5 @@ export default {
   "Washer": "Pesijä",
   "Arch": "Kaari",
   "With Golden Foam it would have been +{0}": "Kultavaahdolla olisi tullut +{0}",
+  "You need {0} more coins": "Sinulta puuttuu {0} kolikkoa",
 };

@@ -322,11 +322,14 @@ const RUTA = {
     let y = r.iy;
     const perMin = kedjaPerMin();
     if (perMin > 0) y += stycke(T(['Your other car washes earn {0} coins a minute.', 'Dina andra biltvättar tjänar {0} mynt i minuten.'], tal(perMin)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4;
-    d._h = y - r.y + PLATSER.length * 58 + 12;
-    const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, PLATSER.length * 58);
+    // nästa plats för dyr: en rad med hur många mynt som saknas och ett köp som hjälper (Gyllene skum, annars Myntspann)
+    const ni = S.plats + 1, kopRad = ni < PLATSER.length && !platsOppen(ni) && S.mynt < PLATSER[ni].kost ? 34 : 0;
+    const radY = (i) => i * 58 + (i > ni ? kopRad : 0), totalt = PLATSER.length * 58 + kopRad;
+    d._h = y - r.y + totalt + 12;
+    const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, totalt);
     PLATSER.forEach((p, i) => {
-      const ry = y + rr.dy + i * 58, oppnad = platsOppen(i), har = i === S.plats, nasta = !oppnad && i === S.plats + 1, syns = oppnad || nasta;
-      bricka(r.ix - 2, ry, r.iw + 4, 54, har, PAL.filt2);
+      const ry = y + rr.dy + radY(i), oppnad = platsOppen(i), har = i === S.plats, nasta = !oppnad && i === S.plats + 1, syns = oppnad || nasta;
+      bricka(r.ix - 2, ry, r.iw + 4, 54 + (nasta ? kopRad : 0), har, PAL.filt2);
       skriv(T(p.namn), r.ix + 4, ry + 4, { color: syns ? ink : PAL.ink3 });
       skriv(T(['{0} per wash', '{0} per tvätt'], tal(p.pris)), r.ix + 4, ry + 15, { color: ink2 });
       p.bilar.slice(0, 3).reduce((bx, m) => { const c = syns ? bil(m, 26).c : siluett(m, 26); bild(c, bx, ry + 42 - c.height); return bx + c.width + 3; }, r.ix + 4);
@@ -343,6 +346,11 @@ const RUTA = {
           if (H.saknas) H.saknas(saknas > 0 ? T(['Earn {0} more stars first.', 'Samla {0} stjärnor till först.'], saknas) : null);
         };
         knapp('flytta', hx - 88, ry + 24, 86, 22, tal(p.kost), flyttaHit, { farg: kanFlytta() ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+        if (kopRad) {
+          const k = ager('gyllene') ? 'myntficka' : 'gyllene';
+          skriv(T(['You need {0} more coins', 'Du saknar {0} mynt'], tal(p.kost - S.mynt)), r.ix + 4, ry + 52, { color: PAL.rod2 });
+          knapp('plats_kop', r.ix + 2, ry + 63, r.iw - 4, 20, `${T(KOP[k].namn)} · ${pris(k)}`, () => { if (H.mat) H.mat('platser_kop_' + k); if (H.kop) H.kop(k, 'platser'); }, { farg: 'gron', ikon: GR.ikon(k === 'gyllene' ? 'skum' : 'mynt'), ljud: null });
+        }
       } else bild(GR.ikon('las'), hx - 14, ry + 4);
     });
     rullaKlar(rr);

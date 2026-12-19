@@ -342,4 +342,5 @@ export default {
   "Washer": "Pencuci",
   "Arch": "Lengkung",
   "With Golden Foam it would have been +{0}": "Dengan Busa Emas jadi +{0}",
+  "You need {0} more coins": "Kurang {0} koin",
 };
