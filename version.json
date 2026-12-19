@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "title": "Kunder med önskemål betalar dubbelt, lerdag en dag i veckan och förmän som sköter hallarna",
-  "zip": "app-paket/carwash-1.0.2.zip",
-  "sha256": "217fd8dcd0721e4bcb7c591eb0359aa2ff0232e8d613b1327b34d10bb74c7bf4"
+  "version": "1.0.3",
+  "title": "Personal med egenskaper och nivåer, guldbilar och dekorationer, franchise med Glansmärken, veckans pokal och rusning vid kassan",
+  "zip": "app-paket/carwash-1.0.3.zip",
+  "sha256": "2201a8fdfbc9fd20f384b13a93befd92bdd445ae5882d88a40d0a828e35a2399"
 }
