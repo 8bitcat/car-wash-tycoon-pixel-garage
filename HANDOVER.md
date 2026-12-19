@@ -50,3 +50,4 @@ AI-ljudet (job-000303) ligger i audio/ men är inte godkänt av Carl och följer
 - 1.0 (3) inskickad till App Review (inskick 7f97340d, AFTER_APPROVAL) med 7 köp. Rapportens 31 delar klara (31/31).
 - Självuppdateringen på Pages står på 1.0.3; bygget har samma kod + Stjärnpersonal (köpet kräver bygget).
 - Nästa: vänta på App Review. Avslag → läs APPLE-FEL.md, rätta, nytt bygge via byggkön.
+- Svar till Apple i Resolution Center om de hör av sig. Vid 4.3 (likhet): likhetskollen mot TCG ligger på 13–14 %; beskriv det egna (biltvättsfabriken med rödljus, hallar, förmän, lerdag, franchise, veckopokal). Ändra aldrig priset på köpen efter godkännande.
