@@ -123,7 +123,7 @@ function efterBil(bilen) {
     mat('bok_sida_' + bok.sida); ljud.spela('cheer');
     att.push(['beloning', {
       titel: T(['Car Book page complete!', 'En sida i Bilboken är full!']), ikon: borste ? 'borste' : 'mynt',
-      text: borste ? T(['You earned the Golden Brush: +20% tips and a wider brush, forever.', 'Du fick Gyllene borsten: +20 % dricks och en bredare borste, för alltid.']) : T(['{0} coins from the Car Book club!', '{0} mynt från Bilboksklubben!'], tal(sida.pris.mynt)),
+      text: borste ? T(['You earned the Golden Brush: +20% tips from every car, forever.', 'Du fick Gyllene borsten: +20 % dricks från varje bil, för alltid.']) : T(['{0} coins from the Car Book club!', '{0} mynt från Bilboksklubben!'], tal(sida.pris.mynt)),
       sedan: () => gladStund('bok', lager.speldagar()),
     }]);
   }
@@ -179,7 +179,7 @@ async function kop(k) {
 }
 function kopKlart(k) {
   ljud.spela('kassa');
-  if (['erbjudande', 'butik'].includes(R.namn)) stang();
+  if (R.namn === 'erbjudande' || R.namn === 'butik') stang();
   if (k === 'lyxbox' || k === 'allt') { rensaCache(); spelaMusik(); }
   visa('beloning', { titel: T(['Thank you!', 'Tack!']), ikon: 'gava', text: T(['{0} is yours. Enjoy your car wash!', '{0} är din. Lycka till med biltvätten!'], T(D.KOP[k].namn)) });
 }

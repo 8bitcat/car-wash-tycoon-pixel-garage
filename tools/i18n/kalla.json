@@ -1,13 +1,5 @@
 [
  {
-  "en": "#9cc8f4",
-  "sv": "#5a90dc"
- },
- {
-  "en": "#fff8ec",
-  "sv": "#f0e4cc"
- },
- {
   "en": "Country Road",
   "sv": "Landsvägen"
  },
@@ -100,144 +92,200 @@
   "sv": "Specialbilar"
  },
  {
-  "en": "Wash",
-  "sv": "Tvätt"
+  "en": "Wash Hall",
+  "sv": "Tvätthallen"
  },
  {
-  "en": "Wash + Wax",
-  "sv": "Tvätt + Vax"
+  "en": "Foam and scrub off the mud.",
+  "sv": "Skum och skrubba bort leran."
  },
  {
-  "en": "Foam",
-  "sv": "Skum"
- },
- {
-  "en": "Brush",
-  "sv": "Borste"
- },
- {
-  "en": "Rinse",
-  "sv": "Skölj"
- },
- {
-  "en": "Dry",
-  "sv": "Fläkt"
- },
- {
-  "en": "Wax",
-  "sv": "Vax"
- },
- {
-  "en": "Foam cannon",
-  "sv": "Skumkanon"
- },
- {
-  "en": "A wider foam spray. Staff lanes wash faster.",
-  "sv": "Bredare skumstråle. Gatorna med personal tvättar snabbare."
+  "en": "Pressure arch",
+  "sv": "Högtrycksbåge"
  },
  {
   "en": "Rotating brushes",
   "sv": "Roterande borstar"
  },
  {
-  "en": "Scrub off more mud with each swipe.",
-  "sv": "Skrubba bort mer lera i varje drag."
+  "en": "Brush tunnel",
+  "sv": "Borsttunnel"
  },
  {
-  "en": "Pressure washer",
-  "sv": "Högtryck"
+  "en": "Rinse Hall",
+  "sv": "Sköljhallen"
  },
  {
-  "en": "Rinse off the foam faster.",
-  "sv": "Skölj bort skummet snabbare."
+  "en": "Rinse away the foam. Cars pay more.",
+  "sv": "Skölj bort skummet. Bilarna betalar mer."
  },
  {
-  "en": "Air dryer",
-  "sv": "Fläkt"
+  "en": "Rinse arch",
+  "sv": "Sköljbåge"
  },
  {
-  "en": "Blow the car dry in no time.",
-  "sv": "Blås bilen torr på nolltid."
+  "en": "Side jets",
+  "sv": "Sidomunstycken"
  },
  {
-  "en": "Wax robot",
-  "sv": "Vaxrobot"
+  "en": "Rain wall",
+  "sv": "Regnvägg"
  },
  {
-  "en": "Wider polish, and staff lanes wax every car (+30%).",
-  "sv": "Bredare polering, och gatorna med personal vaxar varje bil (+30 %)."
+  "en": "Dry Hall",
+  "sv": "Torkhallen"
+ },
+ {
+  "en": "Towels first, big blowers later.",
+  "sv": "Handdukar först, stora fläktar sedan."
+ },
+ {
+  "en": "Blowers",
+  "sv": "Fläktar"
+ },
+ {
+  "en": "Dryer arch",
+  "sv": "Torkbåge"
+ },
+ {
+  "en": "Hot air tunnel",
+  "sv": "Varmluftstunnel"
+ },
+ {
+  "en": "Polish Shop",
+  "sv": "Putshallen"
+ },
+ {
+  "en": "Polishers make every car shine.",
+  "sv": "Putsarna får varje bil att glänsa."
+ },
+ {
+  "en": "Polishing machine",
+  "sv": "Polermaskin"
+ },
+ {
+  "en": "Polishing arms",
+  "sv": "Polerarmar"
+ },
+ {
+  "en": "Polishing robot",
+  "sv": "Polerrobot"
+ },
+ {
+  "en": "Wax Hall",
+  "sv": "Vaxhallen"
+ },
+ {
+  "en": "A coat of wax. Customers love it.",
+  "sv": "Ett lager vax. Kunderna älskar det."
+ },
+ {
+  "en": "Wax sprayer",
+  "sv": "Vaxspruta"
+ },
+ {
+  "en": "Wax arch",
+  "sv": "Vaxbåge"
+ },
+ {
+  "en": "Ceramic robot",
+  "sv": "Keramikrobot"
+ },
+ {
+  "en": "Interior",
+  "sv": "Interiören"
+ },
+ {
+  "en": "Vacuum and wipe inside the car.",
+  "sv": "Dammsug och torka inuti bilen."
+ },
+ {
+  "en": "Big vacuum",
+  "sv": "Industridammsugare"
+ },
+ {
+  "en": "Steam cleaner",
+  "sv": "Ångtvätt"
+ },
+ {
+  "en": "Cleaning robot",
+  "sv": "Städrobot"
+ },
+ {
+  "en": "washer",
+  "sv": "tvättare"
+ },
+ {
+  "en": "polisher",
+  "sv": "putsare"
+ },
+ {
+  "en": "cleaner",
+  "sv": "städare"
+ },
+ {
+  "en": "Waiting room",
+  "sv": "Väntrum och kafé"
+ },
+ {
+  "en": "Customers wait 30% longer per level.",
+  "sv": "Kunderna väntar 30 % längre per nivå."
  },
  {
   "en": "Big sign",
   "sv": "Reklamskylt"
  },
  {
-  "en": "+15% more customers per level.",
-  "sv": "+15 % fler kunder per nivå."
+  "en": "+20% more customers per level.",
+  "sv": "+20 % fler kunder per nivå."
  },
  {
-  "en": "Coffee corner",
-  "sv": "Kaffehörna"
+  "en": "Staff room",
+  "sv": "Personalrum"
  },
  {
-  "en": "Customers wait 25% longer per level.",
-  "sv": "Kunderna väntar 25 % längre per nivå."
+  "en": "All staff work 10% faster per level.",
+  "sv": "All personal jobbar 10 % snabbare per nivå."
  },
  {
-  "en": "Wash tunnel",
-  "sv": "Tvättunnel"
+  "en": "Lane 2",
+  "sv": "Bana 2"
  },
  {
-  "en": "Send your car through the tunnel with one tap, and staff lanes wash 35% faster.",
-  "sv": "Skicka din bil genom tunneln med ett tryck, och gatorna med personal tvättar 35 % snabbare."
- },
- {
-  "en": "Fast and cheerful, always in her red cap.",
-  "sv": "Snabb och glad, alltid i röd keps."
- },
- {
-  "en": "Uncle Bengt in his blue overalls. Slow but thorough.",
-  "sv": "Farbror Bengt i blå overall. Långsam men noggrann."
- },
- {
-  "en": "A rally fan who washes like a pit crew.",
-  "sv": "Rallyfantast som tvättar som ett depåteam."
- },
- {
-  "en": "Comes with the Extra Wash Lane.",
-  "sv": "Följer med Extra tvättgata."
+  "en": "A second lane through every hall: twice as many cars.",
+  "sv": "En andra bana genom alla hallar: dubbelt så många bilar."
  },
  {
   "en": "Starter Pack",
   "sv": "Startpaket"
  },
  {
-  "en": "5,000 coins, Majken hired right away and a red foam cannon.",
-  "sv": "5 000 mynt, Majken anställd direkt och en röd skumkanon."
+  "en": "5,000 coins, an extra washer and a pressure arch in the Wash Hall.",
+  "sv": "5 000 mynt, en extra tvättare och en högtrycksbåge i Tvätthallen."
  },
  {
   "en": "Coin Bucket",
   "sv": "Myntspann"
  },
  {
-  "en": "3,000 coins for new equipment.",
-  "sv": "3 000 mynt till ny utrustning."
+  "en": "3,000 coins for new halls and machines.",
+  "sv": "3 000 mynt till nya hallar och maskiner."
  },
  {
   "en": "Deluxe Bay",
   "sv": "Lyxboxen"
  },
  {
-  "en": "Neon signs, a checkered floor and rally music in your wash bay.",
-  "sv": "Neonskyltar, rutigt golv och rallymusik i tvättboxen."
+  "en": "Neon signs, checkered floors and rally music in every hall.",
+  "sv": "Neonskyltar, rutiga golv och rallymusik i alla hallar."
  },
  {
   "en": "Extra Wash Lane",
   "sv": "Extra tvättgata"
  },
  {
-  "en": "One more lane at every place, with Kalle who washes on his own.",
-  "sv": "En gata till på varje plats, med Kalle som tvättar själv."
+  "en": "Lane 2 through every hall at every place: twice as many cars.",
+  "sv": "Bana 2 genom alla hallar på alla platser: dubbelt så många bilar."
  },
  {
   "en": "Golden Foam",
@@ -256,24 +304,20 @@
   "sv": "Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt."
  },
  {
-  "en": "Your first customer wants a Wash + Wax! Drag your finger over the car to spray foam.",
-  "sv": "Din första kund vill ha Tvätt + Vax! Dra fingret över bilen för att spruta skum."
+  "en": "Cars wait at the red light and drive in when the hall is free. Tap the car in the Wash Hall to help Majken scrub!",
+  "sv": "Bilarna väntar vid rödljuset och kör in när hallen är ledig. Tryck på bilen i Tvätthallen och hjälp Majken att skrubba!"
  },
  {
-  "en": "Now scrub off the mud. Drag back and forth until it is gone.",
-  "sv": "Skrubba nu bort leran. Dra fram och tillbaka tills den är borta."
+  "en": "Nice! Build a Rinse Hall below. Every hall makes the cars pay more.",
+  "sv": "Snyggt! Bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer."
  },
  {
-  "en": "Rinse, dry and wax. The tool changes by itself, just keep dragging!",
-  "sv": "Skölj, torka och vaxa. Verktyget byts av sig självt, fortsätt bara att dra!"
+  "en": "Tap the Wash Hall and hire one more washer. Two scrub faster than one!",
+  "sv": "Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!"
  },
  {
-  "en": "Coins buy better equipment. Tap Equipment and buy a Foam cannon.",
-  "sv": "För mynten köper du bättre utrustning. Tryck på Utrustning och köp en Skumkanon."
- },
- {
-  "en": "Open lane 2 and hire Majken. She washes cars on her own, even while you are away!",
-  "sv": "Öppna gata 2 och anställ Majken. Hon tvättar bilar själv, även när du är borta!"
+  "en": "Machines are much faster than hands. Buy a Pressure arch!",
+  "sv": "Maskiner är mycket snabbare än händer. Köp en Högtrycksbåge!"
  },
  {
   "en": "Reach today's goal to finish the day. Stars from happy customers open the next place: Town Square!",
@@ -288,8 +332,20 @@
   "sv": "Hoppa över"
  },
  {
+  "en": "Day {0}",
+  "sv": "Dag {0}"
+ },
+ {
   "en": "Tip +{0}",
   "sv": "Dricks +{0}"
+ },
+ {
+  "en": "A customer got tired of waiting and drove off!",
+  "sv": "En kund tröttnade på att vänta och åkte iväg!"
+ },
+ {
+  "en": "The queue is full and customers are leaving! Lane 2 washes twice as many cars.",
+  "sv": "Kön är full och kunderna åker iväg! Bana 2 tvättar dubbelt så många bilar."
  },
  {
   "en": "Today's special car!",
@@ -312,20 +368,12 @@
   "sv": "En sida i Bilboken är full!"
  },
  {
-  "en": "You earned the Golden Brush: +20% tips and a wider brush, forever.",
-  "sv": "Du fick Gyllene borsten: +20 % dricks och en bredare borste, för alltid."
+  "en": "You earned the Golden Brush: +20% tips from every car, forever.",
+  "sv": "Du fick Gyllene borsten: +20 % dricks från varje bil, för alltid."
  },
  {
   "en": "{0} coins from the Car Book club!",
   "sv": "{0} mynt från Bilboksklubben!"
- },
- {
-  "en": "A customer got tired of waiting and drove off!",
-  "sv": "En kund tröttnade på att vänta och åkte iväg!"
- },
- {
-  "en": "The queue is full and customers are leaving! One more lane washes them right away.",
-  "sv": "Kön är full och kunderna åker iväg! En gata till tvättar dem direkt."
  },
  {
   "en": "A one-time offer for new car wash owners!",
@@ -348,12 +396,32 @@
   "sv": "Köpet gick inte igenom."
  },
  {
+  "en": "erbjudande",
+  "sv": "butik"
+ },
+ {
   "en": "Thank you!",
   "sv": "Tack!"
  },
  {
   "en": "{0} is yours. Enjoy your car wash!",
   "sv": "{0} är din. Lycka till med biltvätten!"
+ },
+ {
+  "en": "No connection right now.",
+  "sv": "Inget nät just nu."
+ },
+ {
+  "en": "The {0} is built! Cars pay more now.",
+  "sv": "{0} är byggd! Bilarna betalar mer nu."
+ },
+ {
+  "en": "{0} is hired and gets to work!",
+  "sv": "{0} är anställd och börjar jobba!"
+ },
+ {
+  "en": "{0} is in place. The hall is much faster now!",
+  "sv": "{0} är på plats. Hallen går mycket fortare nu!"
  },
  {
   "en": "{0} level {1}!",
@@ -364,20 +432,8 @@
   "sv": "Inte tillräckligt med mynt än."
  },
  {
-  "en": "Double coins from every car gets you to the tunnel much faster.",
-  "sv": "Dubbla mynt från varje bil tar dig till tunneln mycket snabbare."
- },
- {
-  "en": "Lane {0} is open! Hire someone to run it.",
-  "sv": "Gata {0} är öppen! Anställ någon som sköter den."
- },
- {
-  "en": "{0} is hired and starts washing!",
-  "sv": "{0} är anställd och börjar tvätta!"
- },
- {
-  "en": "{0} got faster!",
-  "sv": "{0} blev snabbare!"
+  "en": "Double coins from every car gets you to Lane 2 much faster.",
+  "sv": "Dubbla mynt från varje bil tar dig till Bana 2 mycket snabbare."
  },
  {
   "en": "Welcome to {0}!",
@@ -388,16 +444,16 @@
   "sv": "Nya bilar och högre priser: {0} mynt per tvätt. Din gamla biltvätt fortsätter att tjäna pengar åt dig."
  },
  {
-  "en": "Daily gift!",
-  "sv": "Dagens gåva!"
- },
- {
   "en": "{0} coins and {1} stars!",
   "sv": "{0} mynt och {1} stjärnor!"
  },
  {
   "en": "{0} coins for the car wash!",
   "sv": "{0} mynt till biltvätten!"
+ },
+ {
+  "en": "Daily gift!",
+  "sv": "Dagens gåva!"
  },
  {
   "en": "Purchases are made in the app.",
@@ -420,10 +476,6 @@
   "sv": "Kompiskoden är raderad. Du har fått en ny."
  },
  {
-  "en": "No connection right now.",
-  "sv": "Inget nät just nu."
- },
- {
   "en": "Friend added!",
   "sv": "Kompis tillagd!"
  },
@@ -444,12 +496,12 @@
   "sv": "Din biltvätt är öppen. Lycka till!"
  },
  {
-  "en": "Equipment",
-  "sv": "Utrustning"
+  "en": "Halls",
+  "sv": "Hallar"
  },
  {
-  "en": "Staff",
-  "sv": "Personal"
+  "en": "Around",
+  "sv": "Runtom"
  },
  {
   "en": "Places",
@@ -458,26 +510,6 @@
  {
   "en": "Car Book",
   "sv": "Bilboken"
- },
- {
-  "en": "Shop",
-  "sv": "Butik"
- },
- {
-  "en": "Next car is coming…",
-  "sv": "Nästa bil kör in …"
- },
- {
-  "en": "Waiting for the next car…",
-  "sv": "Väntar på nästa bil …"
- },
- {
-  "en": "Tunnel",
-  "sv": "Tunnel"
- },
- {
-  "en": "Menu",
-  "sv": "Meny"
  },
  {
   "en": "Day {0}: {1}/{2} cars",
@@ -498,6 +530,10 @@
  {
   "en": "Today a {0} comes to wash. It pays three times the price!",
   "sv": "I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!"
+ },
+ {
+  "en": "Shop",
+  "sv": "Butik"
  },
  {
   "en": "update ready",
@@ -544,28 +580,88 @@
   "sv": "Leriga bilar i hela Glimmersby! Dags att öppna biltvätten igen?"
  },
  {
-  "en": "Max",
-  "sv": "Max"
+  "en": "Every car pays about {0} more when the {1} is built.",
+  "sv": "Varje bil betalar ungefär {0} mer när {1} är byggd."
  },
  {
-  "en": "Lanes and staff",
-  "sv": "Gator och personal"
- },
- {
-  "en": "You have {0} staff lanes and {1} staff. Staff wash cars on their own, even while you are away.",
-  "sv": "Du har {0} gator med personal och {1} anställda. Personalen tvättar bilar själv, även när du är borta."
- },
- {
-  "en": "Open lane {0} · {1}",
-  "sv": "Öppna gata {0} · {1}"
- },
- {
-  "en": "Lane {0} opens on day {1}",
-  "sv": "Gata {0} öppnar dag {1}"
+  "en": "Build the halls before it first.",
+  "sv": "Bygg hallarna före den först."
  },
  {
   "en": "Reach day {0} first.",
   "sv": "Nå dag {0} först."
+ },
+ {
+  "en": "Build · {0}",
+  "sv": "Bygg · {0}"
+ },
+ {
+  "en": "Opens on day {0}",
+  "sv": "Öppnar dag {0}"
+ },
+ {
+  "en": "{0} s per car",
+  "sv": "{0} s per bil"
+ },
+ {
+  "en": "Bottleneck!",
+  "sv": "Flaskhals!"
+ },
+ {
+  "en": "Staff {0}/{1}",
+  "sv": "Personal {0}/{1}"
+ },
+ {
+  "en": "Full",
+  "sv": "Fullt"
+ },
+ {
+  "en": "Hire a {0}: the hall gets faster.",
+  "sv": "Anställ en {0}: hallen går fortare."
+ },
+ {
+  "en": "Machine",
+  "sv": "Maskin"
+ },
+ {
+  "en": "By hand",
+  "sv": "För hand"
+ },
+ {
+  "en": "Next: {0}, {1} times faster than by hand.",
+  "sv": "Nästa: {0}, {1} gånger snabbare än för hand."
+ },
+ {
+  "en": "The best machine there is!",
+  "sv": "Den bästa maskinen som finns!"
+ },
+ {
+  "en": "Cars drive through the halls in order. Every hall makes them pay more; the slowest hall decides how many cars you wash.",
+  "sv": "Bilarna kör genom hallarna i tur och ordning. Varje hall gör att de betalar mer; den långsammaste hallen avgör hur många bilar du hinner."
+ },
+ {
+  "en": "A car pays {0} now",
+  "sv": "En bil betalar {0} nu"
+ },
+ {
+  "en": "{0} s · {1} staff · {2}",
+  "sv": "{0} s · {1} pers. · {2}"
+ },
+ {
+  "en": "by hand",
+  "sv": "för hand"
+ },
+ {
+  "en": "Around the car wash",
+  "sv": "Runt biltvätten"
+ },
+ {
+  "en": "Owned",
+  "sv": "Köpt"
+ },
+ {
+  "en": "Max",
+  "sv": "Max"
  },
  {
   "en": "Glimmersby",
@@ -592,8 +688,8 @@
   "sv": "Samla {0} stjärnor till först."
  },
  {
-  "en": "Full page: the Golden Brush (+20% tips, wider brush).",
-  "sv": "Full sida: Gyllene borsten (+20 % dricks, bredare borste)."
+  "en": "Full page: the Golden Brush (+20% tips).",
+  "sv": "Full sida: Gyllene borsten (+20 % dricks)."
  },
  {
   "en": "Full page: {0} coins.",
@@ -624,20 +720,12 @@
   "sv": "Nytt"
  },
  {
-  "en": "Owned",
-  "sv": "Köpt"
- },
- {
   "en": "Restore purchases",
   "sv": "Återställ köp"
  },
  {
   "en": "Daily gift",
   "sv": "Dagens gåva"
- },
- {
-  "en": "Day {0}",
-  "sv": "Dag {0}"
  },
  {
   "en": "Streak: {0} days · +{1}% coins",
@@ -664,10 +752,6 @@
   "sv": "Du var borta i {0} h {1} min."
  },
  {
-  "en": "Hire staff for your lanes and they will wash cars while you are away!",
-  "sv": "Anställ personal till gatorna, så tvättar de bilar medan du är borta!"
- },
- {
   "en": "Your other car washes earned {0}.",
   "sv": "Dina andra biltvättar tjänade {0}."
  },
@@ -678,10 +762,6 @@
  {
   "en": "Collect",
   "sv": "Ta emot"
- },
- {
-  "en": "To the staff",
-  "sv": "Till personalen"
  },
  {
   "en": "Day {0} done!",
@@ -780,6 +860,10 @@
   "sv": "(utan nät)"
  },
  {
+  "en": "Menu",
+  "sv": "Meny"
+ },
+ {
   "en": "Continue",
   "sv": "Fortsätt"
  },
@@ -808,16 +892,16 @@
   "sv": "Betygsätt"
  },
  {
-  "en": "More games",
-  "sv": "Fler spel"
- },
- {
   "en": "Privacy",
   "sv": "Integritet"
  },
  {
   "en": "Support",
   "sv": "Hjälp"
+ },
+ {
+  "en": "More games",
+  "sv": "Fler spel"
  },
  {
   "en": "Car Wash Tycoon collects anonymous statistics (no name, no tracking) to make the game better.",
@@ -854,46 +938,6 @@
  {
   "en": "Reward!",
   "sv": "Belöning!"
- },
- {
-  "en": "#bfe6f6",
-  "sv": "#a8dcf4"
- },
- {
-  "en": "#c8e8f8",
-  "sv": "#a8d4f0"
- },
- {
-  "en": "#c0dcf0",
-  "sv": "#98c4e8"
- },
- {
-  "en": "#f8e0b0",
-  "sv": "#f2c890"
- },
- {
-  "en": "#ffd8b8",
-  "sv": "#f6b8a0"
- },
- {
-  "en": "CAR WASH",
-  "sv": "BILTVÄTT"
- },
- {
-  "en": "Hire",
-  "sv": "Anställ"
- },
- {
-  "en": "Lane {0}",
-  "sv": "Gata {0}"
- },
- {
-  "en": "Waiting for customers…",
-  "sv": "Väntar på kunder …"
- },
- {
-  "en": "Queue full!",
-  "sv": "Kön är full!"
  },
  {
   "en": "Run a car wash with me in Car Wash Tycoon! Add my friend code {0} and let's see who washes the most cars this week.",

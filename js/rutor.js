@@ -166,7 +166,7 @@ const RUTA = {
     if (!har) {
       const kost = hallKost(id), dag = hallDag(id), nasta = nastaHall() === id, dagOk = S.dag.n >= dag;
       const pris = Math.round(PLATSER[S.plats].pris * h.andel * (ager('gyllene') ? 2 : 1));
-      y += stycke(T(['Every car pays about {0} more when the {1} is built.', 'Varje bil betalar ungefär {0} mer när {1} är byggd.'], tal(pris), T(h.namn).toLowerCase()), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 6;
+      y += stycke(T(['Every car pays about {0} more when the {1} is built.', 'Varje bil betalar ungefär {0} mer när {1} är byggd.'], tal(pris), SPRAK === 'sv' || SPRAK === 'da' || SPRAK === 'nb' ? T(h.namn).toLowerCase() : T(h.namn)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 6;
       if (!nasta) { stycke(T(['Build the halls before it first.', 'Bygg hallarna före den först.']), r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }); return; }
       const gor = () => {
         if (!dagOk) return H.toast && H.toast(T(['Reach day {0} first.', 'Nå dag {0} först.'], dag));
@@ -230,7 +230,8 @@ const RUTA = {
       } else if (nasta) {
         const kost = hallKost(h.id), dagOk = S.dag.n >= hallDag(h.id);
         knapp('bygg_' + h.id, hx - 78, ry + 7, 78, 22, dagOk ? tal(kost) : T(['Day {0}', 'Dag {0}'], hallDag(h.id)), () => ovanpa('hall', { id: h.id }), { farg: dagOk && S.mynt >= kost ? 'gron' : 'gra', ikon: GR.ikon(dagOk ? 'bygg' : 'las') });
-        skriv(T(h.text), r.ix + 4, ry + 18, { color: ink2 });
+        const rader = wrap(T(h.text), hx - 84 - r.ix).slice(0, 2);
+        rader.forEach((s2, j) => skriv(s2, r.ix + 4, ry + (rader.length > 1 ? 14 : 18) + j * 10, { color: ink2 }));
       } else bild(GR.ikon('las'), hx - 14, ry + 4);
     });
     rullaKlar(rr);
@@ -309,7 +310,7 @@ const RUTA = {
       if (har) skriv('×' + S.bok[m], fx + spalt - 3, fy + 3, { align: 'r', color: ink2 });
     });
     const belo = sida.pris.typ === 'borste'
-      ? T(['Full page: the Golden Brush (+20% tips, wider brush).', 'Full sida: Gyllene borsten (+20 % dricks, bredare borste).'])
+      ? T(['Full page: the Golden Brush (+20% tips).', 'Full sida: Gyllene borsten (+20 % dricks).'])
       : T(['Full page: {0} coins.', 'Full sida: {0} mynt.'], tal(sida.pris.mynt));
     const klar = S.sidor[nr];
     stycke(klar ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : belo, r.ix, r.y + r.h - 58, r.iw, { color: klar ? PAL.filt3 : PAL.ora3, align: 'c' });
