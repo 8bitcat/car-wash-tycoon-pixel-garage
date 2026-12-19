@@ -1,456 +1,534 @@
-// Car Wash Tycoon – alla rutor och menyer, ritade som emaljskyltar med blå ram och nitar (skarm.js panel/band/knapp).
-// En ruta i taget; nästa i kön visas när den förra stängs. main.js ger handlingarna (H), så att modulerna inte
-// importerar varandra i cirkel. All grafik ritas i sin egen storlek (en bildpunkt överallt, pixelstil.md).
+// Car Wash Tycoon – rutorna: varje meny är ett ark som glider upp nerifrån som ett garageport-skynke, med en gul
+// registreringsskylt som rubrik och en röd stoppknapp i hörnet. Ett ark i taget; nästa i kön visas när det förra har
+// glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, ager, niva, utrMax, utrKost, kopUtr, plats, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu,
-  gatorTotalt, gataKost, gataDag, kopGata, anstallda, kanAnstalla, anstall, tranKost, trana, bemanning, autoSek, iBoken, bokAntal, dagensMal, speldagar } from './lager.js';
-import { PLATSER, BILAR, UTR, UTRORDNING, PERSONAL, PERSONALORDNING, KOP, KOPORDNING, GAVOR, SIDOR, BESTALL, TRANING } from './data.js';
+import { S, ager, niva, utrMax, utrKost, kopUtr, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu,
+  gatorTotalt, gataKost, gataDag, kopGata, anstallda, anstall, tranKost, trana, iBoken } from './lager.js';
+import { PLATSER, BILAR, UTR, UTRORDNING, PERSONAL, PERSONALORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 
-export const R = { namn: null, data: null, ko: [], t0: 0, box: null, stanger: null, yttre: 0 };
+// ---------- arkens kö ----------
+export const R = { namn: null, data: null, ko: [], t0: 0, ner: null };
 let H = {};
-export const handlingar = (h) => { H = h; };
+export function handlingar(h) { H = h; }
+const ljud = (n) => H.ljud && H.ljud(n);
 export function visa(namn, data = {}) {
-  if (R.namn) { R.ko.push([namn, data]); return; }
-  R.namn = namn; R.data = data; R.t0 = performance.now(); H.ljud?.('open');
-  H.visad?.(namn, data);
+  if (R.namn) { R.ko.push({ namn, data }); return; }
+  Object.assign(R, { namn, data, t0: performance.now() });
+  ljud('open');
+  if (H.visad) H.visad(namn, data);
 }
-export function ovanpa(namn, data = {}) { if (R.namn) R.ko.unshift([R.namn, R.data]); R.namn = null; visa(namn, data); }
+// lägg ett ark ovanpå det som är öppet (det öppna kommer tillbaka när det nya stängs)
+function ovanpa(namn, data = {}) {
+  if (R.namn) R.ko.unshift({ namn: R.namn, data: R.data });
+  R.namn = null;
+  visa(namn, data);
+}
 export function stang() {
-  const var_ = R.namn, d = R.data;
-  // stängningen (rapporten a5): spara rutans bild och krymp den på 0,15 s
-  try { if (R.box && g.canvas) { const c = document.createElement('canvas'); c.width = g.canvas.width; c.height = g.canvas.height; c.getContext('2d').drawImage(g.canvas, 0, 0); R.stanger = { c, box: R.box, t0: performance.now() }; } } catch { R.stanger = null; }
-  R.namn = null; R.data = null; R.box = null;
-  H.stangd?.(var_, d);
-  const n = R.ko.shift();
-  if (n) visa(n[0], n[1]);
+  const gammal = { namn: R.namn, data: R.data };
+  R.ner = gammal.namn ? { ...gammal, t0: performance.now() } : null;
+  R.namn = null; R.data = null;
+  if (H.stangd) H.stangd(gammal.namn, gammal.data);
+  const nasta = R.ko.shift();
+  if (nasta) visa(nasta.namn, nasta.data);
 }
-export const oppen = () => !!R.namn;
-// timmar och minuter, till erbjudandets klocka
-export const timmar = (ms) => { const m = Math.max(0, Math.floor(ms / 60000)); return `${Math.floor(m / 60)} h ${m % 60} min`; };
+export function oppen() { return R.namn != null; }
+export function timmar(ms) { const min = Math.max(0, Math.floor(ms / 60000)); return `${Math.floor(min / 60)} h ${min % 60} min`; }
 
-// ---------- byggstenar ----------
-function dimma(a = 0.55) { if (R.yttre) a = Math.max(0, 1 - (1 - a) / (1 - R.yttre)); g.globalAlpha = a; rect(0, 0, V.W, V.H, PAL.plo4); g.globalAlpha = 1; zon('dimma', 0, 0, V.W, V.H, null, { ljud: null }); }
-function ram(w, h, titel, o = {}) {
-  dimma(o.dimma ?? 0.55);
-  w = Math.min(w, V.W - 10); h = Math.min(h, V.H - V.top - V.bot - 20);
-  const x = Math.round((V.W - w) / 2), y = Math.max(V.top + 12, Math.round((V.H - h) / 2) + (o.ner || 0));
-  zon('ram', x, y, w, h, null, { ljud: null, nyp: 0 });
-  R.box = { x: x - 3, y: y - 14, w: w + 6, h: h + 18 };
-  panel(x, y, w, h, o.typ || 'papp');
-  if (titel) band(V.W / 2, y - 7, titel, o.bandFarg);
-  if (o.stang !== false) { knapp('stang', x + w - 19, y - 6, 17, 16, '', () => stang(), { farg: 'ora', ljud: 'close', nyp: 8 }); kryss(x + w - 11, y + 1); }
-  return { x, y, w, h, ix: x + 10, iy: y + 16, iw: w - 20 };
-}
-function kryss(cx, cy) { for (let i = -2; i <= 2; i++) { px(cx + i, cy + i, PAL.vit); px(cx + i, cy - i, PAL.vit); } }
+// ---------- arkets ram ----------
+const GLID = 170;                                   // ms upp och ner
+const mjuk = (a) => 1 - Math.pow(1 - Math.min(1, Math.max(0, a)), 3);
+let glid = 0;                                        // hur långt ner arket ritas just nu (bildpunkter)
+let morker = 0.55;
 const ink = PAL.ink, ink2 = PAL.ink2;
+// ett ark: bredd w (högst skärmen), höjd h, rubrik på skylten. Returnerar innerytan.
+function ark(w, h, titel, o = {}) {
+  g.globalAlpha = morker; rect(0, 0, V.W, V.H, PAL.plo4); g.globalAlpha = 1;
+  zon('dimma', 0, 0, V.W, V.H, null, { ljud: null });
+  const bw = Math.min(w + 12, V.W - 6, 300), bh = Math.min(h, V.H - V.top - V.bot - 26);
+  const x = Math.round((V.W - bw) / 2), y = V.H - V.bot - bh - 4 + glid;
+  zon('ram', x, y, bw, bh, null, { ljud: null, nyp: 0 });
+  panel(x, y, bw, bh, o.typ || 'papp');
+  if (titel) band(V.W / 2, y - 7, titel, o.skylt);
+  if (o.stang !== false) {
+    knapp('stang', x + bw - 21, y - 5, 19, 17, '', stang, { farg: 'rod', ljud: 'close', nyp: 8 });
+    const cx = x + bw - 12, cy = y + 1 + (pek.ner && pek.zon?.id === 'stang' ? 2 : 0);
+    for (let i = -2; i <= 2; i++) { px(cx + i, cy + i, PAL.vit); px(cx + i, cy - i, PAL.vit); }
+  }
+  return { x, y, w: bw, h: bh, ix: x + 10, iy: y + 16, iw: bw - 20 };
+}
+// rullande innehåll: dra med fingret
 function rulla(x, y, w, h, total) {
-  const d = R.data, max = Math.max(0, total - h);
-  d.sy = Math.max(0, Math.min(max, d.sy || 0));
-  if (max > 0 && pek.ner && pek.drag && pek.x0 >= x && pek.x0 < x + w && pek.y0 >= y && pek.y0 < y + h) {
+  const d = R.data || {}, max = Math.max(0, total - h);
+  d.sy = Math.min(max, Math.max(0, d.sy || 0));
+  const inne = pek.x0 >= x && pek.x0 < x + w && pek.y0 >= y && pek.y0 < y + h;
+  if (max && pek.ner && pek.drag && inne) {
     if (d.sy0 == null) d.sy0 = d.sy;
-    d.sy = Math.max(0, Math.min(max, d.sy0 - (pek.y - pek.y0))); pek.rullar = true;
+    d.sy = Math.min(max, Math.max(0, d.sy0 + pek.y0 - pek.y));
+    pek.rullar = true;
   } else if (!pek.ner) d.sy0 = null;
   g.save(); g.beginPath(); g.rect(x - 4, y, w + 8, h); g.clip();
-  return { dy: -Math.round(d.sy), fran: zonAntal(), x, y, w, h, max };
+  return { dy: -Math.round(d.sy), fran: zonAntal(), x, y, w, h, max, d };
 }
-function rullaSlut(r) {
+function rullaKlar(rr) {
   g.restore();
-  klippZoner(r.fran, r.y, r.y + r.h);
-  if (r.max > 0) {
-    const d = R.data, lh = Math.max(12, Math.round(r.h * r.h / (r.h + r.max))), ly = r.y + Math.round((r.h - lh) * (d.sy / r.max));
-    rect(r.x + r.w + 3, r.y, 2, r.h, PAL.gr2); rect(r.x + r.w + 3, ly, 2, lh, PAL.plo1);
+  klippZoner(rr.fran, rr.y, rr.y + rr.h);
+  if (!rr.max) return;
+  const lang = Math.max(12, Math.round(rr.h * rr.h / (rr.h + rr.max))), top = rr.y + Math.round((rr.h - lang) * rr.d.sy / rr.max);
+  rect(rr.x + rr.w + 3, rr.y, 2, rr.h, PAL.gr2);
+  rect(rr.x + rr.w + 3, top, 2, lang, PAL.bla3);
+}
+// en rad i en lista: ljus bricka med en färgad list till vänster
+function bricka(x, y, w, h, markerad = false, list = PAL.bla2) {
+  rect(x, y + 1, w, h - 1, PAL.gr2);
+  rect(x, y, w, h - 2, markerad ? PAL.gul0 : PAL.vit);
+  rect(x, y, 2, h - 2, markerad ? PAL.gul2 : list);
+}
+const myntIkon = () => GR.ikon('mynt');
+// nivån som små lampor i en rad
+function lampor(x, y, n, max) {
+  for (let i = 0; i < max; i++) {
+    const lx = x + i * 6;
+    rect(lx, y, 5, 5, PAL.kontur);
+    rect(lx + 1, y + 1, 3, 3, i < n ? PAL.bla2 : PAL.gr2);
+    if (i < n) px(lx + 1, y + 1, PAL.bla0);
   }
 }
-function rad(x, y, w, h, markerad = false) { rect(x, y, w, h, markerad ? PAL.gul0 : PAL.gr0); rect(x, y, w, 1, PAL.gr3); rect(x, y + h - 1, w, 1, PAL.gr3); }
-const mynt = () => GR.ikon('mynt');
-const kanKopa = (c) => S.mynt >= c;
-function guldRam(x, y, w, h, f = PAL.gul2) { rect(x - 1, y - 1, w + 2, 2, f); rect(x - 1, y + h - 1, w + 2, 2, f); rect(x - 1, y, 2, h, f); rect(x + w - 1, y, 2, h, f); }
-
-// rutorna poppar in och ut på 0,15 s (rapporten a5): en ram som växer från mitten i jämna steg om 2 bildpunkter,
-// så att pixlarna aldrig skalas. Dimman tonar in utanför.
-const POP = 150;
-const lugnUt = (a) => 1 - (1 - a) ** 2;
-function popKlipp(e) {
-  const hw = Math.ceil(V.W / 2 * e / 2) * 2, hh = Math.ceil((V.H / 2) * e / 2) * 2;
-  g.beginPath(); g.rect(Math.round(V.W / 2) - hw, Math.round(V.H / 2) - hh, hw * 2, hh * 2); g.clip();
+// såpbubblor som stiger (firandet i arken för belöningar och klar dag)
+function bubblor(r, t) {
+  for (let i = 0; i < 16; i++) {
+    const a = (t * 0.35 + i * 0.173) % 1, bx = Math.round(r.x + 8 + ((i * 53) % (r.w - 16)) + Math.sin(t * 2 + i) * 3), by = Math.round(r.y - 4 - a * 60);
+    const s = 1 + (i % 3);
+    g.globalAlpha = 1 - a;
+    rect(bx - s, by, s * 2 + 1, 1, PAL.bla0); rect(bx, by - s, 1, s * 2 + 1, PAL.bla0); px(bx, by, PAL.vit);
+    g.globalAlpha = 1;
+  }
 }
+// en mörk siluett för bilar man inte har tvättat än
+const skuggBilar = new Map();
+function siluett(m, L) {
+  const k = `${m}:${L}`;
+  if (!skuggBilar.has(k)) {
+    const b = bil(m, L), c = document.createElement('canvas');
+    c.width = b.w; c.height = b.h;
+    const k2 = c.getContext('2d');
+    k2.drawImage(b.c, 0, 0); k2.globalCompositeOperation = 'source-atop'; k2.fillStyle = PAL.plo2; k2.fillRect(0, 0, b.w, b.h);
+    skuggBilar.set(k, c);
+  }
+  return skuggBilar.get(k);
+}
+const pris = (k) => (H.pris && H.pris(k)) || KOP[k].usd;
+const KOPIKON = { startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna' };
+const kopIkon = (k) => GR.ikon(KOPIKON[k] || 'mynt');
+const stor = (s, x, y, f) => skriv(s, x, y, { color: f, scale: 2 });
+// myntsumma i stor stil, centrerad
+function storSumma(summa, y) {
+  const s = '+' + tal(summa), bredd = textW(s, 2) + 16, x = Math.round(V.W / 2 - bredd / 2);
+  bild(myntIkon(), x, y + 1); stor(s, x + 16, y, PAL.gul4);
+  return 20;
+}
+const okKnapp = (id, r, s, f, farg = 'gul') => knapp(id, r.ix + 26, r.y + r.h - 31, r.iw - 52, 22, s, f, { farg });
+
+// ---------- ritningen: arket glider upp när det öppnas och ner när det stängs ----------
 export function ritaRuta(t) {
   const nu = performance.now();
-  if (!R.namn) {
-    const st = R.stanger;
-    if (!st) return;
-    const a = (nu - st.t0) / POP;
-    if (a >= 1) { R.stanger = null; return; }
-    const e = 1 - lugnUt(a);
-    const sk = g.canvas.width / V.W, b = st.box;
-    g.save(); popKlipp(Math.max(0.05, e));
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.drawImage(st.c, Math.round(b.x * sk), Math.round(b.y * sk), Math.round(b.w * sk), Math.round(b.h * sk), Math.round(b.x * sk), Math.round(b.y * sk), Math.round(b.w * sk), Math.round(b.h * sk));
-    g.restore();
+  if (R.namn) {
+    R.ner = null;
+    const a = mjuk((nu - R.t0) / GLID);
+    glid = Math.round((1 - a) * 0.6 * V.H); morker = 0.55 * a;
+    try { RUTA[R.namn] && RUTA[R.namn](R.data || {}, t); } finally { glid = 0; morker = 0.55; }
     return;
   }
-  R.stanger = null;
-  const f = RUTA[R.namn];
-  if (!f) return;
-  const a = (nu - R.t0) / POP;
-  if (a >= 1) { f(R.data || {}, t); return; }
-  const e = 0.35 + 0.65 * lugnUt(Math.max(0, a));
-  R.yttre = 0.55 * lugnUt(Math.max(0, a));
-  g.globalAlpha = R.yttre; rect(0, 0, V.W, V.H, PAL.plo4); g.globalAlpha = 1;
-  g.save(); popKlipp(e);
-  try { f(R.data || {}, t); } finally { g.restore(); R.yttre = 0; }
+  const n = R.ner;
+  if (!n) return;
+  const a = (nu - n.t0) / GLID;
+  if (a >= 1 || !RUTA[n.namn]) { R.ner = null; return; }
+  const fran = zonAntal(), sparad = R.data;
+  R.data = n.data;
+  glid = Math.round(mjuk(a) * 0.6 * V.H); morker = 0.55 * (1 - mjuk(a));
+  try { RUTA[n.namn](n.data || {}, t); } finally { glid = 0; morker = 0.55; R.data = sparad; klippZoner(fran, 0, 0); }
 }
 
-// en bil man inte har tvättat än: mörk siluett
-const silCache = new Map();
-function silhuett(m, L) {
-  const k = m + '_' + L;
-  if (silCache.has(k)) return silCache.get(k);
-  const b = bil(m, L), c = document.createElement('canvas'); c.width = b.w; c.height = b.h;
-  const x = c.getContext('2d'); x.drawImage(b.c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = PAL.plo2; x.fillRect(0, 0, b.w, b.h);
-  silCache.set(k, c); return c;
-}
-const pris = (k) => H.pris?.(k) || KOP[k].usd;
-function nivaPrickar(x, y, n, max) { for (let i = 0; i < max; i++) { rect(x + i * 6, y, 5, 5, PAL.kontur); rect(x + i * 6 + 1, y + 1, 3, 3, i < n ? PAL.gul2 : PAL.gr2); if (i < n) px(x + i * 6 + 1, y + 1, PAL.gul0); } }
-function kopIkon(k) { return GR.ikon({ startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna' }[k] || 'mynt'); }
-
+// ---------- arken ----------
 const RUTA = {
-  // ===== utrustningen =====
-  uppgr() {
-    const r = ram(Math.min(244, V.W - 8), V.H - V.top - V.bot - 34, T(['Equipment', 'Utrustning']));
-    // radens höjd följer beskrivningen, så att långa språk (finska, tyska) får plats med tre rader
-    const hojd = (k) => Math.max(46, 27 + wrap(T(UTR[k].text), r.iw - 76).length * LINE);
-    const total = UTRORDNING.reduce((a, k) => a + hojd(k), 0);
-    const RR = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, total);
-    let y = r.iy + RR.dy;
+  // utrustningen: en rad per sak, med nivålampor och köpknapp
+  uppgr(d) {
+    const r = ark(236, V.H - V.top - V.bot - 40, T(['Equipment', 'Utrustning']));
+    const textB = r.iw - 76, radH = (k) => Math.max(46, 27 + wrap(T(UTR[k].text), textB).length * LINE);
+    const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, UTRORDNING.reduce((s, k) => s + radH(k), 0));
+    let y = r.iy + rr.dy;
     for (const k of UTRORDNING) {
-      const u = UTR[k], n = niva(k), max = utrMax(k), kost = utrKost(k), radH = hojd(k);
-      rad(r.ix - 2, y, r.iw + 4, radH - 4, R.data?.markera === k);
-      bild(GR.ikon(u.ikon), r.ix, y + 4);
-      skriv(T(u.namn), r.ix + 16, y + 5, { color: ink });
-      nivaPrickar(r.ix + 16, y + 15, n, max);
-      stycke(T(u.text), r.ix + 2, y + 23, r.iw - 76, { color: ink2 });
-      if (kost == null) skriv(T(['Max', 'Max']), r.ix + r.iw - 34, y + 16, { align: 'c', color: PAL.filt3 });
-      else knapp('utr_' + k, r.ix + r.iw - 70, y + 10, 70, 22, tal(kost), () => { if (kopUtr(k)) H.kopt?.(k); else { H.saknas?.(); if (k === 'tunnel') H.tunnelLas?.(); } }, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: mynt(), ljud: null });
-      y += radH;
+      const u = UTR[k], h = radH(k), kost = utrKost(k);
+      bricka(r.ix - 2, y, r.iw + 4, h - 4, d.markera === k);
+      bild(GR.ikon(u.ikon), r.ix + 2, y + 4);
+      skriv(T(u.namn), r.ix + 18, y + 5, { color: ink });
+      lampor(r.ix + 18, y + 15, niva(k), utrMax(k));
+      stycke(T(u.text), r.ix + 4, y + 23, textB, { color: ink2 });
+      const kx = r.ix + r.iw - 70;
+      if (kost == null) skriv(T(['Max', 'Max']), kx + 36, y + 16, { align: 'c', color: PAL.filt3 });
+      else {
+        const kop = () => { if (kopUtr(k)) return H.kopt && H.kopt(k); if (H.saknas) H.saknas(); if (k === 'tunnel' && H.tunnelLas) H.tunnelLas(); };
+        knapp('utr_' + k, kx, y + 10, 70, 22, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+      }
+      y += h;
     }
-    rullaSlut(RR);
+    rullaKlar(rr);
   },
 
-  // ===== gatorna och personalen =====
-  personal() {
-    const r = ram(Math.min(244, V.W - 8), V.H - V.top - V.bot - 34, T(['Lanes and staff', 'Gator och personal']), { bandFarg: PAL.bla3 });
+  // gatorna och personalen
+  personal(d) {
+    const r = ark(236, V.H - V.top - V.bot - 40, T(['Lanes and staff', 'Gator och personal']));
     let y = r.iy;
-    const auto = gatorTotalt() - 1, folk = anstallda().length;
-    y += stycke(T(['You have {0} staff lanes and {1} staff. Staff wash cars on their own, even while you are away.', 'Du har {0} gator med personal och {1} anställda. Personalen tvättar bilar själv, även när du är borta.'], auto, folk), r.ix, y, r.iw, { color: ink2, align: 'c' }) + 4;
-    const kost = gataKost();
-    if (kost != null) {
-      const kan = S.dag.n >= gataDag();
-      knapp('ny_gata', r.ix, y, r.iw, 22, kan ? T(['Open lane {0} · {1}', 'Öppna gata {0} · {1}'], S.gator + 1, tal(kost)) : T(['Lane {0} opens on day {1}', 'Gata {0} öppnar dag {1}'], S.gator + 1, gataDag()),
-        () => { if (!kan) { H.toast?.(T(['Reach day {0} first.', 'Nå dag {0} först.'], gataDag())); return; } if (kopGata()) H.nyGata?.(); else H.saknas?.(); }, { farg: kan && S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('gata'), ljud: null });
+    const intro = T(['You have {0} staff lanes and {1} staff. Staff wash cars on their own, even while you are away.', 'Du har {0} gator med personal och {1} anställda. Personalen tvättar bilar själv, även när du är borta.'], gatorTotalt() - 1, anstallda().length);
+    y += stycke(intro, r.ix, y, r.iw, { color: ink2, align: 'c' }) + 4;
+    const gk = gataKost();
+    if (gk != null) {
+      const dagOk = S.dag.n >= gataDag(), nr = S.gator + 1;
+      const etikett = dagOk ? T(['Open lane {0} · {1}', 'Öppna gata {0} · {1}'], nr, tal(gk)) : T(['Lane {0} opens on day {1}', 'Gata {0} öppnar dag {1}'], nr, gataDag());
+      const oppna = () => {
+        if (!dagOk) return H.toast && H.toast(T(['Reach day {0} first.', 'Nå dag {0} först.'], gataDag()));
+        if (kopGata()) { if (H.nyGata) H.nyGata(); } else if (H.saknas) H.saknas();
+      };
+      knapp('ny_gata', r.ix, y, r.iw, 22, etikett, oppna, { farg: dagOk && S.mynt >= gk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('gata'), ljud: null });
       y += 26;
     }
-    const radH = 46, lista = PERSONALORDNING.filter((n) => !PERSONAL[n].kop || S.personal[n]);
-    const RR = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, lista.length * radH);
-    let yy = y + RR.dy;
-    for (const n of lista) {
-      const p = PERSONAL[n], lv = S.personal[n] || 0;
-      rad(r.ix - 2, yy, r.iw + 4, radH - 4, R.data?.markera === n);
-      bild(figur(FOLK[n], 0, 0), r.ix, yy + 8);
-      skriv(p.namn, r.ix + 20, yy + 5, { color: ink });
-      if (lv) nivaPrickar(r.ix + 20 + textW(p.namn) + 6, yy + 5, lv, 5);
-      stycke(T(p.text), r.ix + 20, yy + 16, r.iw - 92, { color: ink2 });
-      if (!lv) knapp('anst_' + n, r.ix + r.iw - 70, yy + 10, 70, 22, tal(p.kost), () => { if (anstall(n)) H.anstalld?.(n); else H.saknas?.(); }, { farg: S.mynt >= p.kost ? 'gron' : 'gra', tryckAv: true, ikon: mynt(), ljud: null });
-      else {
+    const folk = PERSONALORDNING.filter((n) => !PERSONAL[n].kop || S.personal[n]);
+    const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, folk.length * 46);
+    let ry = y + rr.dy;
+    for (const n of folk) {
+      const p = PERSONAL[n], lv = S.personal[n] || 0, kx = r.ix + r.iw - 70;
+      bricka(r.ix - 2, ry, r.iw + 4, 42, d.markera === n, PAL.ora2);
+      bild(figur(FOLK[n], 0, 0), r.ix + 2, ry + 8);
+      skriv(p.namn, r.ix + 22, ry + 5, { color: ink });
+      if (lv) lampor(r.ix + 28 + textW(p.namn), ry + 5, lv, 5);
+      stycke(T(p.text), r.ix + 22, ry + 16, r.iw - 94, { color: ink2 });
+      if (!lv) {
+        knapp('anst_' + n, kx, ry + 10, 70, 22, tal(p.kost), () => (anstall(n) ? H.anstalld && H.anstalld(n) : H.saknas && H.saknas()), { farg: S.mynt >= p.kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+      } else {
         const tk = tranKost(n);
-        if (tk == null) skriv(T(['Max', 'Max']), r.ix + r.iw - 34, yy + 16, { align: 'c', color: PAL.filt3 });
-        else knapp('tran_' + n, r.ix + r.iw - 70, yy + 10, 70, 22, tal(tk), () => { if (trana(n)) H.tranad?.(n); else H.saknas?.(); }, { farg: S.mynt >= tk ? 'bla' : 'gra', tryckAv: true, ikon: GR.ikon('uppgr'), ljud: null });
+        if (tk == null) skriv(T(['Max', 'Max']), kx + 36, ry + 16, { align: 'c', color: PAL.filt3 });
+        else knapp('tran_' + n, kx, ry + 10, 70, 22, tal(tk), () => (trana(n) ? H.tranad && H.tranad(n) : H.saknas && H.saknas()), { farg: S.mynt >= tk ? 'bla' : 'gra', tryckAv: true, ikon: GR.ikon('uppgr'), ljud: null });
       }
-      yy += radH;
+      ry += 46;
     }
-    rullaSlut(RR);
+    rullaKlar(rr);
   },
 
-  // ===== platserna (progressionen) =====
-  platser(d, t) {
-    const r = ram(Math.min(244, V.W - 8), V.H - V.top - V.bot - 34, T(['Glimmersby', 'Glimmersby']), { bandFarg: PAL.filt3 });
+  // platserna i Glimmersby
+  platser() {
+    const r = ark(236, V.H - V.top - V.bot - 40, T(['Glimmersby', 'Glimmersby']));
     let y = r.iy;
-    const km = kedjaPerMin();
-    if (km > 0) { y += stycke(T(['Your other car washes earn {0} coins a minute.', 'Dina andra biltvättar tjänar {0} mynt i minuten.'], tal(km)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4; }
-    const radH = 58;
-    const RR = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, PLATSER.length * radH);
-    let yy = y + RR.dy;
+    const perMin = kedjaPerMin();
+    if (perMin > 0) y += stycke(T(['Your other car washes earn {0} coins a minute.', 'Dina andra biltvättar tjänar {0} mynt i minuten.'], tal(perMin)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4;
+    const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, PLATSER.length * 58);
     PLATSER.forEach((p, i) => {
-      const har = platsOppen(i), nu = i === S.plats, nasta = i === S.plats + 1 && !har;
-      rad(r.ix - 2, yy, r.iw + 4, radH - 4, nu);
-      skriv(T(p.namn), r.ix + 2, yy + 4, { color: har || nasta ? ink : PAL.ink3 });
-      skriv(T(['{0} per wash', '{0} per tvätt'], tal(p.pris)), r.ix + 2, yy + 15, { color: ink2 });
-      // bilarna som kommer dit
-      let bx = r.ix + 2;
-      for (const m of p.bilar.slice(0, 3)) { const L = 26, c = har || nasta ? bil(m, L).c : silhuett(m, L); bild(c, bx, yy + 42 - c.height); bx += c.width + 3; }
-      if (nu) skriv(T(['You are here', 'Du är här']), r.ix + r.iw - 2, yy + 4, { align: 'r', color: PAL.filt3 });
-      else if (har) knapp('plats_' + i, r.ix + r.iw - 64, yy + 14, 64, 22, T(['Go', 'Åk dit']), () => { if (bytPlats(i)) { stang(); H.plats?.(i); } }, { farg: 'bla' });
+      const ry = y + rr.dy + i * 58, oppnad = platsOppen(i), har = i === S.plats, nasta = !oppnad && i === S.plats + 1, syns = oppnad || nasta;
+      bricka(r.ix - 2, ry, r.iw + 4, 54, har, PAL.filt2);
+      skriv(T(p.namn), r.ix + 4, ry + 4, { color: syns ? ink : PAL.ink3 });
+      skriv(T(['{0} per wash', '{0} per tvätt'], tal(p.pris)), r.ix + 4, ry + 15, { color: ink2 });
+      p.bilar.slice(0, 3).reduce((bx, m) => { const c = syns ? bil(m, 26).c : siluett(m, 26); bild(c, bx, ry + 42 - c.height); return bx + c.width + 3; }, r.ix + 4);
+      const hx = r.ix + r.iw;
+      if (har) skriv(T(['You are here', 'Du är här']), hx - 2, ry + 4, { align: 'r', color: PAL.filt3 });
+      else if (oppnad) knapp('plats_' + i, hx - 64, ry + 14, 64, 22, T(['Go', 'Åk dit']), () => { if (bytPlats(i)) { stang(); if (H.plats) H.plats(i); } }, { farg: 'bla' });
       else if (nasta) {
-        const stj = S.stj[S.plats], kan = kanFlytta();
-        bild(GR.ikon('stjarna'), r.ix + r.iw - 88, yy + 3);
-        skriv(`${tal(Math.min(stj, p.stj))}/${tal(p.stj)}`, r.ix + r.iw - 74, yy + 5, { color: stj >= p.stj ? PAL.filt3 : PAL.ora3 });
-        stapel(r.ix + r.iw - 88, yy + 15, 86, 5, stj / p.stj, PAL.gul2, PAL.gr2);
-        knapp('flytta', r.ix + r.iw - 88, yy + 24, 86, 22, tal(p.kost), () => { if (flytta()) { stang(); H.flyttat?.(S.plats); } else H.saknas?.(stj < p.stj ? T(['Earn {0} more stars first.', 'Samla {0} stjärnor till först.'], p.stj - stj) : null); }, { farg: kan ? 'gron' : 'gra', tryckAv: true, ikon: mynt(), ljud: null });
-      } else { bild(GR.ikon('las'), r.ix + r.iw - 14, yy + 4); }
-      yy += radH;
+        const stj = S.stj[S.plats], saknas = p.stj - stj;
+        bild(GR.ikon('stjarna'), hx - 88, ry + 3);
+        skriv(`${tal(Math.min(stj, p.stj))}/${tal(p.stj)}`, hx - 74, ry + 5, { color: saknas <= 0 ? PAL.filt3 : PAL.ora3 });
+        stapel(hx - 88, ry + 15, 86, 5, stj / p.stj, PAL.gul2, PAL.gr2);
+        const flyttaHit = () => {
+          if (flytta()) { stang(); if (H.flyttat) H.flyttat(S.plats); return; }
+          if (H.saknas) H.saknas(saknas > 0 ? T(['Earn {0} more stars first.', 'Samla {0} stjärnor till först.'], saknas) : null);
+        };
+        knapp('flytta', hx - 88, ry + 24, 86, 22, tal(p.kost), flyttaHit, { farg: kanFlytta() ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+      } else bild(GR.ikon('las'), hx - 14, ry + 4);
     });
-    rullaSlut(RR);
+    rullaKlar(rr);
   },
 
-  // ===== Bilboken =====
+  // Bilboken: sex bilar per sida
   bok(d) {
-    const r = ram(Math.min(240, V.W - 8), 300, T(['Car Book', 'Bilboken']), { bandFarg: PAL.bla3 });
-    const sida = d.sida || 0, s = SIDOR[sida];
-    skriv(T(s.namn), V.W / 2, r.iy, { align: 'c', color: ink });
-    skriv(`${s.bilar.filter(iBoken).length}/${s.bilar.length}`, V.W / 2, r.iy + 11, { align: 'c', color: ink2 });
-    const kol = 2, cw = Math.floor((r.iw - 4) / kol);
-    s.bilar.forEach((m, i) => {
-      const x = r.ix + (i % kol) * (cw + 4), y = r.iy + 24 + Math.floor(i / kol) * 52;
-      rect(x, y, cw, 48, PAL.kontur); rect(x + 1, y + 1, cw - 2, 46, iBoken(m) ? PAL.gr0 : PAL.gr2);
-      const L = Math.min(cw - 10, langdLiten(m) + 10), c = iBoken(m) ? bil(m, L).c : silhuett(m, L);
-      bild(c, x + Math.round((cw - c.width) / 2), y + 32 - c.height);
-      skriv(iBoken(m) ? T(BILAR[m].namn) : '???', x + cw / 2, y + 36, { align: 'c', color: iBoken(m) ? ink : PAL.ink3 });
-      if (BILAR[m].special) bild(GR.ikon('stjarna'), x + 2, y + 2);
-      if (iBoken(m)) skriv('×' + S.bok[m], x + cw - 3, y + 3, { align: 'r', color: ink2 });
+    const r = ark(236, 304, T(['Car Book', 'Bilboken']));
+    const nr = d.sida || 0, sida = SIDOR[nr], spalt = Math.floor((r.iw - 4) / 2);
+    skriv(T(sida.namn), V.W / 2, r.iy, { align: 'c', color: ink });
+    skriv(`${sida.bilar.filter(iBoken).length}/${sida.bilar.length}`, V.W / 2, r.iy + 11, { align: 'c', color: ink2 });
+    sida.bilar.forEach((m, i) => {
+      const fx = r.ix + (i % 2) * (spalt + 4), fy = r.iy + 24 + (i >> 1) * 52, har = iBoken(m);
+      rect(fx, fy, spalt, 48, PAL.kontur);
+      rect(fx + 1, fy + 1, spalt - 2, 46, har ? PAL.vit : PAL.gr2);
+      rect(fx + 1, fy + 33, spalt - 2, 1, har ? PAL.gr2 : PAL.gr3);
+      const L = Math.min(spalt - 10, langdLiten(m) + 10), c = har ? bil(m, L).c : siluett(m, L);
+      bild(c, fx + ((spalt - c.width) >> 1), fy + 32 - c.height);
+      skriv(har ? T(BILAR[m].namn) : '???', fx + spalt / 2, fy + 36, { align: 'c', color: har ? ink : PAL.ink3 });
+      if (BILAR[m].special) bild(GR.ikon('stjarna'), fx + 2, fy + 2);
+      if (har) skriv('×' + S.bok[m], fx + spalt - 3, fy + 3, { align: 'r', color: ink2 });
     });
-    const py = r.y + r.h - 58;
-    const prisTxt = s.pris.typ === 'borste' ? T(['Full page: the Golden Brush (+20% tips, wider brush).', 'Full sida: Gyllene borsten (+20 % dricks, bredare borste).']) : T(['Full page: {0} coins.', 'Full sida: {0} mynt.'], tal(s.pris.mynt));
-    stycke(S.sidor[sida] ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : prisTxt, r.ix, py, r.iw, { color: S.sidor[sida] ? PAL.filt3 : PAL.ora3, align: 'c' });
-    const bw = Math.floor(r.iw / 2) - 2;
-    knapp('bok_bak', r.ix, r.y + r.h - 32, bw, 22, '<', () => { d.sida = (sida + SIDOR.length - 1) % SIDOR.length; }, { farg: 'papp' });
-    knapp('bok_fram', r.ix + bw + 4, r.y + r.h - 32, bw, 22, '>', () => { d.sida = (sida + 1) % SIDOR.length; }, { farg: 'papp' });
+    const belo = sida.pris.typ === 'borste'
+      ? T(['Full page: the Golden Brush (+20% tips, wider brush).', 'Full sida: Gyllene borsten (+20 % dricks, bredare borste).'])
+      : T(['Full page: {0} coins.', 'Full sida: {0} mynt.'], tal(sida.pris.mynt));
+    const klar = S.sidor[nr];
+    stycke(klar ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : belo, r.ix, r.y + r.h - 58, r.iw, { color: klar ? PAL.filt3 : PAL.ora3, align: 'c' });
+    const halv = (r.iw >> 1) - 2, by = r.y + r.h - 32;
+    knapp('bok_bak', r.ix, by, halv, 22, '<', () => { d.sida = (nr + SIDOR.length - 1) % SIDOR.length; }, { farg: 'papp' });
+    knapp('bok_fram', r.ix + halv + 4, by, halv, 22, '>', () => { d.sida = (nr + 1) % SIDOR.length; }, { farg: 'papp' });
   },
 
-  // ===== butiken (köp i appen) =====
+  // butiken: köpen i App Store
   butik(d) {
-    const maxH = V.H - V.top - V.bot - 30;
-    const r0w = Math.min(244, V.W - 8), iw = r0w - 20, textB = iw - 84;
-    const hojd = (k) => Math.max(46, 18 + wrap(T(KOP[k].text), textB).length * LINE + 6);
-    const rader = KOPORDNING.slice().sort((a, b) => ager(a) - ager(b));
-    const not = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
-    const total = rader.reduce((a, k) => a + hojd(k) + 4, 0) + 26 + wrap(not, iw).length * LINE + 4;
-    const r = ram(r0w, Math.min(maxH, total + 34), T(['Shop', 'Butik']), { bandFarg: PAL.ora3 });
-    const RR = rulla(r.ix - 2, r.iy + 4, r.iw + 4, r.h - 28, total);
-    let y = r.iy + 4 + RR.dy;
-    const kvar = H.startKvar?.() || 0;
-    for (const k of rader) {
-      const p = KOP[k], ag = ager(k), h = hojd(k);
-      const mark = d.markera === k || p.basta || (k === 'startpaket' && kvar && !ag);
-      rect(r.ix - 2, y, r.iw + 4, h, PAL.kontur); rect(r.ix - 1, y + 1, r.iw + 2, h - 2, mark ? PAL.gul0 : PAL.gr0); rect(r.ix - 1, y + 1, r.iw + 2, 1, PAL.vit);
-      bild(kopIkon(k), r.ix + 2, y + 4);
-      skriv(T(p.namn), r.ix + 18, y + 4, { color: ink });
-      const tagg = k === 'startpaket' && kvar ? T(['{0} left', '{0} kvar'], timmar(kvar).replace(/ \d+ min$/, '')) : p.basta ? T(['Best value', 'Bäst värde']) : p.popular ? T(['Popular', 'Populärast']) : (k === 'lyxbox' && S.dag.n >= 3 && !ag) ? T(['New', 'Nytt']) : null;
-      if (tagg && !ag) { const w = textW(tagg) + 6; rect(r.ix + r.iw - w, y + 3, w, 10, PAL.ora2); skriv(tagg, r.ix + r.iw - w / 2, y + 4, { align: 'c', color: PAL.vit }); }
-      stycke(T(p.text), r.ix + 18, y + 16, textB, { color: ink2 });
-      knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop?.(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
+    const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 84;
+    const radH = (k) => Math.max(46, wrap(T(KOP[k].text), textB).length * LINE + 24);
+    const ordning = [...KOPORDNING].sort((a, b) => Number(ager(a)) - Number(ager(b)));
+    const fot = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
+    const innehall = ordning.reduce((s, k) => s + radH(k) + 4, 0) + 30 + wrap(fot, inre).length * LINE;
+    const r = ark(bredd, Math.min(V.H - V.top - V.bot - 36, innehall + 34), T(['Shop', 'Butik']));
+    const rr = rulla(r.ix - 2, r.iy + 4, r.iw + 4, r.h - 28, innehall);
+    const klocka = (H.startKvar && H.startKvar()) || 0;
+    let y = r.iy + 4 + rr.dy;
+    for (const k of ordning) {
+      const p = KOP[k], ag = ager(k), h = radH(k);
+      const lyft = !ag && (d.markera === k || p.basta || (k === 'startpaket' && klocka));
+      rect(r.ix - 2, y, r.iw + 4, h, PAL.kontur);
+      rect(r.ix - 1, y + 1, r.iw + 2, h - 2, lyft ? PAL.gul0 : PAL.vit);
+      rect(r.ix - 1, y + 1, 3, h - 2, lyft ? PAL.gul2 : PAL.bla2);
+      bild(kopIkon(k), r.ix + 4, y + 4);
+      skriv(T(p.namn), r.ix + 20, y + 4, { color: ink });
+      let lapp = null;
+      if (k === 'startpaket' && klocka) lapp = T(['{0} left', '{0} kvar'], timmar(klocka).replace(/ \d+ min$/, ''));
+      else if (p.basta) lapp = T(['Best value', 'Bäst värde']);
+      else if (p.popular) lapp = T(['Popular', 'Populärast']);
+      else if (k === 'lyxbox' && S.dag.n >= 3) lapp = T(['New', 'Nytt']);
+      if (lapp && !ag) { const lw = textW(lapp) + 6, lx = r.ix + r.iw - lw; rect(lx, y + 3, lw, 10, PAL.rod2); skriv(lapp, lx + lw / 2, y + 4, { align: 'c', color: PAL.vit }); }
+      stycke(T(p.text), r.ix + 20, y + 16, textB, { color: ink2 });
+      knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
       y += h + 4;
     }
-    knapp('aterstall', r.ix, y + 2, r.iw, 22, T(['Restore purchases', 'Återställ köp']), () => H.aterstall?.(), { farg: 'papp' });
-    stycke(not, r.ix, y + 28, r.iw, { color: PAL.gr4, align: 'c' });
-    rullaSlut(RR);
+    knapp('aterstall', r.ix, y + 2, r.iw, 22, T(['Restore purchases', 'Återställ köp']), () => H.aterstall && H.aterstall(), { farg: 'papp' });
+    stycke(fot, r.ix, y + 30, r.iw, { color: PAL.gr4, align: 'c' });
+    rullaKlar(rr);
   },
 
-  // ===== dagens gåva och svit =====
+  // dagens gåva: sju dagar som parkeringsrutor
   gava(d, t) {
-    const r = ram(232, 246, T(['Daily gift', 'Dagens gåva']), { bandFarg: PAL.ora3 });
-    const dagIdx = S.gava.i % 7, klar = gavaKlar();
-    const cw = Math.floor((r.iw - 6) / 4), ch = 48;
-    GAVOR.forEach((gv, i) => {
-      const x = r.ix + (i % 4) * (cw + 2) + (i >= 4 ? Math.floor(cw / 2) : 0), y = r.iy + Math.floor(i / 4) * (ch + 4);
-      const nu = i === dagIdx;
-      rect(x, y, cw, ch, PAL.kontur); rect(x + 1, y + 1, cw - 2, ch - 2, nu && klar ? PAL.gul0 : i < dagIdx ? PAL.gr2 : PAL.gr0);
-      skriv(T(['Day {0}', 'Dag {0}'], i + 1), x + cw / 2, y + 3, { align: 'c', color: ink2 });
-      const ik = gv.stor ? GR.ikon('gava') : GR.ikon('mynt');
-      bild(ik, x + Math.floor((cw - ik.width) / 2), y + 15);
-      skriv(tal(Math.round(gv.mynt * (1 + S.plats * 0.5))), x + cw / 2, y + 30, { align: 'c', color: ink });
-      if (gv.stj) skriv('+' + gv.stj + '*', x + cw / 2, y + 39, { align: 'c', color: PAL.gul4 });
-      if (i < dagIdx) bild(GR.ikon('bock'), x + cw - 13, y + 1);
-      if (nu && klar && Math.floor(t * 3) % 2) guldRam(x + 1, y + 1, cw - 2, ch - 2, PAL.ora2);
-    });
-    let y = r.iy + 2 * (ch + 4) + 4;
+    const r = ark(226, 250, T(['Daily gift', 'Dagens gåva']));
+    const idag = S.gava.i % 7, kan = gavaKlar(), rw = Math.floor((r.iw - 6) / 4), rh = 48;
+    for (let i = 0; i < GAVOR.length; i++) {
+      const gv = GAVOR[i], rad2 = i >= 4, gx = r.ix + (i % 4) * (rw + 2) + (rad2 ? rw >> 1 : 0), gy = r.iy + (rad2 ? rh + 4 : 0);
+      const denna = i === idag, tagen = i < idag;
+      rect(gx, gy, rw, rh, PAL.kontur);
+      rect(gx + 1, gy + 1, rw - 2, rh - 2, denna && kan ? PAL.gul0 : tagen ? PAL.gr2 : PAL.vit);
+      rect(gx + 1, gy + 1, rw - 2, 10, tagen ? PAL.sten1 : PAL.bla3);
+      skriv(T(['Day {0}', 'Dag {0}'], i + 1), gx + rw / 2, gy + 3, { align: 'c', color: PAL.vit });
+      const ik = GR.ikon(gv.stor ? 'gava' : 'mynt');
+      bild(ik, gx + ((rw - ik.width) >> 1), gy + 15);
+      skriv(tal(Math.round(gv.mynt * (1 + S.plats * 0.5))), gx + rw / 2, gy + 30, { align: 'c', color: ink });
+      if (gv.stj) skriv(`+${gv.stj}*`, gx + rw / 2, gy + 39, { align: 'c', color: PAL.gul4 });
+      if (tagen) bild(GR.ikon('bock'), gx + rw - 13, gy + 12);
+      if (denna && kan && Math.floor(t * 3) % 2) { rect(gx, gy, rw, 2, PAL.ora2); rect(gx, gy + rh - 2, rw, 2, PAL.ora2); rect(gx, gy, 2, rh, PAL.ora2); rect(gx + rw - 2, gy, 2, rh, PAL.ora2); }
+    }
     const sv = svitNu();
+    let y = r.iy + 2 * (rh + 4) + 4;
     skriv(T(['Streak: {0} days · +{1}% coins', 'Svit: {0} dagar · +{1} % mynt'], sv, Math.min(100, Math.max(0, sv - 1) * 10)), r.ix, y, { color: ink });
     y += 12;
     stycke(T(['A new gift waits every day you open the car wash. A missed day is forgiven.', 'En ny gåva väntar varje dag du öppnar biltvätten. En missad dag förlåts.']), r.ix, y, r.iw, { color: ink2 });
-    knapp('ta_gava', r.ix, r.y + r.h - 36, r.iw, 26, klar ? T(['Take it', 'Ta den']) : T(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if (klar) { stang(); H.gava?.(); } }, { farg: klar ? 'ora' : 'gra', av: !klar, ljud: null });
+    const ta = () => { if (!kan) return; stang(); if (H.gava) H.gava(); };
+    knapp('ta_gava', r.ix, r.y + r.h - 36, r.iw, 26, kan ? T(['Take it', 'Ta den']) : T(['Come back tomorrow', 'Kom tillbaka i morgon']), ta, { farg: kan ? 'ora' : 'gra', av: !kan, ljud: null });
   },
-  // medan du var borta
+
+  // det personalen tvättade medan spelaren var borta
   bort(d) {
-    const res = d.res;
-    const tim = Math.floor(res.sek / 3600), min = Math.floor(res.sek / 60) % 60;
-    const forst = res.antal ? T(['You were away for {0} h {1} min. Your staff washed {2} cars.', 'Du var borta i {0} h {1} min. Personalen tvättade {2} bilar.'], tim, min, res.antal)
-      : res.folk ? T(['You were away for {0} h {1} min.', 'Du var borta i {0} h {1} min.'], tim, min) : T(['Hire staff for your lanes and they will wash cars while you are away!', 'Anställ personal till gatorna, så tvättar de bilar medan du är borta!']);
+    const res = d.res, h = Math.floor(res.sek / 3600), m = Math.floor(res.sek / 60) % 60;
+    let forst;
+    if (res.antal) forst = T(['You were away for {0} h {1} min. Your staff washed {2} cars.', 'Du var borta i {0} h {1} min. Personalen tvättade {2} bilar.'], h, m, res.antal);
+    else if (res.folk) forst = T(['You were away for {0} h {1} min.', 'Du var borta i {0} h {1} min.'], h, m);
+    else forst = T(['Hire staff for your lanes and they will wash cars while you are away!', 'Anställ personal till gatorna, så tvättar de bilar medan du är borta!']);
     const kedja = res.kedja ? T(['Your other car washes earned {0}.', 'Dina andra biltvättar tjänade {0}.'], tal(res.kedja)) : '';
-    const hText = wrap(forst, 196).length * LINE + (kedja ? wrap(kedja, 196).length * LINE + 4 : 0);
-    const r = ram(220, 96 + hText, T(['The till is full!', 'Kassan är full!']), { stang: false, bandFarg: PAL.filt3 });
+    const textH = wrap(forst, 196).length * LINE + (kedja ? wrap(kedja, 196).length * LINE + 4 : 0);
+    const r = ark(212, 98 + textH, T(['The till is full!', 'Kassan är full!']), { stang: false });
     let y = r.iy + 2;
     y += stycke(forst, r.ix, y, r.iw, { color: ink, align: 'c' }) + 4;
-    if (res.summa) { const s = '+' + tal(res.summa), w = textW(s, 2) + 16, x0 = Math.round(V.W / 2 - w / 2); bild(mynt(), x0, y + 1); skriv(s, x0 + 16, y, { color: PAL.gul4, scale: 2 }); y += 20; }
-    if (kedja) y += stycke(kedja, r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4;
-    knapp('bort_ok', r.ix + 30, r.y + r.h - 32, r.iw - 60, 22, res.folk ? T(['Collect', 'Ta emot']) : T(['To the staff', 'Till personalen']), () => { stang(); if (!res.folk) visa('personal'); }, { farg: 'gul' });
+    if (res.summa) y += storSumma(res.summa, y);
+    if (kedja) stycke(kedja, r.ix, y, r.iw, { color: PAL.filt3, align: 'c' });
+    okKnapp('bort_ok', r, res.folk ? T(['Collect', 'Ta emot']) : T(['To the staff', 'Till personalen']), () => { stang(); if (!res.folk) visa('personal'); });
   },
+
   // dagens mål är nått
   dagklar(d, t) {
-    const r = ram(220, 168, T(['Day {0} done!', 'Dag {0} klar!'], d.n), { stang: false, bandFarg: PAL.filt3 });
+    const r = ark(212, 170, T(['Day {0} done!', 'Dag {0} klar!'], d.n), { stang: false });
+    bubblor(r, t);
     let y = r.iy + 2;
     y += stycke(T(['You washed {0} cars today. The town is talking about your car wash!', 'Du tvättade {0} bilar i dag. Hela stan pratar om din biltvätt!'], d.bilar), r.ix, y, r.iw, { color: ink, align: 'c' }) + 6;
-    const s = '+' + tal(d.mynt), w = textW(s, 2) + 16, x0 = Math.round(V.W / 2 - w / 2); bild(mynt(), x0, y + 1); skriv(s, x0 + 16, y, { color: PAL.gul4, scale: 2 }); y += 20;
-    skriv(T(['+{0} stars', '+{0} stjärnor'], d.stj), V.W / 2, y, { align: 'c', color: PAL.gul4 }); y += 12;
-    skriv(T(['Next goal: {0} cars', 'Nästa mål: {0} bilar'], d.nasta), V.W / 2, y, { align: 'c', color: ink2 });
-    const F = [PAL.gul1, PAL.ora2, PAL.bla1, PAL.filt0];
-    for (let i = 0; i < 24; i++) { const a = ((t * 0.5 + i * 0.37) % 1), x = Math.round(V.W / 2 + Math.sin(i * 2.3) * (40 + a * 70)), yy = Math.round(r.y + a * 90 - 20); rect(x, yy, 2, 1, F[i % 4]); }
-    knapp('dag_ok', r.ix + 30, r.y + r.h - 32, r.iw - 60, 22, T(['Next day', 'Nästa dag']), () => { stang(); d.sedan?.(); }, { farg: 'gul' });
-  },
-  // en tvättad bil: kvittot (bara för specialbilar och nya modeller i Bilboken)
-  nybil(d) {
-    const m = d.modell, c = bil(m, Math.min(110, langdLiten(m) * 3)).c;
-    const r = ram(220, 120 + c.height, d.titel, { stang: false, bandFarg: PAL.bla3 });
-    bild(c, V.W / 2 - Math.floor(c.width / 2), r.iy + 4);
-    stycke(d.text, r.ix, r.iy + c.height + 10, r.iw, { color: ink, align: 'c' });
-    knapp('nybil_ok', r.ix + 30, r.y + r.h - 32, r.iw - 60, 22, T(['Nice!', 'Toppen!']), () => { stang(); d.sedan?.(); }, { farg: 'gul' });
+    y += storSumma(d.mynt, y);
+    skriv(T(['+{0} stars', '+{0} stjärnor'], d.stj), V.W / 2, y, { align: 'c', color: PAL.gul4 });
+    skriv(T(['Next goal: {0} cars', 'Nästa mål: {0} bilar'], d.nasta), V.W / 2, y + 12, { align: 'c', color: ink2 });
+    okKnapp('dag_ok', r, T(['Next day', 'Nästa dag']), () => { stang(); if (d.sedan) d.sedan(); });
   },
 
-  // ===== kompisar =====
+  // kvittot för en specialbil eller en ny bil i Bilboken
+  nybil(d) {
+    const c = bil(d.modell, Math.min(110, langdLiten(d.modell) * 3)).c;
+    const r = ark(212, 122 + c.height, d.titel, { stang: false });
+    bild(c, V.W / 2 - (c.width >> 1), r.iy + 4);
+    rect(r.ix + 10, r.iy + 5 + c.height, r.iw - 20, 1, PAL.gr2);
+    stycke(d.text, r.ix, r.iy + c.height + 10, r.iw, { color: ink, align: 'c' });
+    okKnapp('nybil_ok', r, T(['Nice!', 'Toppen!']), () => { stang(); if (d.sedan) d.sedan(); });
+  },
+
+  // kompisarna och koden
   vanner(d) {
-    const r = ram(236, 290, T(['Friends', 'Kompisar']), { bandFarg: PAL.bla3 });
-    const kod = H.minKod?.() || '······';
+    const r = ark(230, 294, T(['Friends', 'Kompisar']));
+    const kod = String((H.minKod && H.minKod()) || '······');
     skriv(T(['Your friend code', 'Din kompiskod']), V.W / 2, r.iy, { align: 'c', color: ink2 });
-    skriv(String(kod).replace(/(\d{3})(\d{3})/, '$1 $2'), V.W / 2, r.iy + 11, { align: 'c', color: PAL.ora3, scale: 2 });
-    const bw = Math.floor(r.iw / 2) - 2;
-    knapp('bjud', r.ix, r.iy + 32, bw, 22, T(['Invite', 'Bjud in']), () => H.bjudIn?.(), { farg: 'gron', ikon: GR.ikon('dela') });
-    knapp('laggtill', r.ix + bw + 4, r.iy + 32, bw, 22, T(['Add code', 'Lägg till']), () => ovanpa('kod', { s: '' }), { farg: 'papp' });
+    rect(r.ix + 30, r.iy + 9, r.iw - 60, 19, PAL.gul1); rect(r.ix + 30, r.iy + 9, r.iw - 60, 1, PAL.gul0);
+    skriv(kod.replace(/(\d{3})(\d{3})/, '$1 $2'), V.W / 2, r.iy + 12, { align: 'c', color: PAL.kontur, scale: 2 });
+    const halv = (r.iw >> 1) - 2;
+    knapp('bjud', r.ix, r.iy + 33, halv, 22, T(['Invite', 'Bjud in']), () => H.bjudIn && H.bjudIn(), { farg: 'gron', ikon: GR.ikon('dela') });
+    knapp('laggtill', r.ix + halv + 4, r.iy + 33, halv, 22, T(['Add code', 'Lägg till']), () => ovanpa('kod', { s: '' }), { farg: 'papp' });
     let y = r.iy + 62;
-    const lista = H.vanLista?.() || [];
-    if (!lista.length) y += stycke(T(['No friends yet. Share your code and see who washes the most cars this week.', 'Inga kompisar än. Dela din kod, så ser du vem som tvättar flest bilar den här veckan.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    for (const v of lista.slice(0, 7)) {
-      rad(r.ix - 2, y, r.iw + 4, 20);
-      if (v.inne) rect(r.ix + 2, y + 7, 5, 5, PAL.filt2);
-      skriv(v.namn, r.ix + 10, y + 6, { color: ink });
-      skriv(T(['Place {0}', 'Plats {0}'], (v.rang || 1)), r.ix + r.iw - 2, y + 6, { align: 'r', color: v.idag ? PAL.filt3 : PAL.gr4 });
+    const lista = (H.vanLista && H.vanLista()) || [];
+    if (!lista.length) stycke(T(['No friends yet. Share your code and see who washes the most cars this week.', 'Inga kompisar än. Dela din kod, så ser du vem som tvättar flest bilar den här veckan.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
+    lista.slice(0, 7).forEach((v) => {
+      bricka(r.ix - 2, y, r.iw + 4, 20, false, v.inne ? PAL.filt2 : PAL.gr3);
+      skriv(v.namn, r.ix + 6, y + 6, { color: ink });
+      skriv(T(['Place {0}', 'Plats {0}'], v.rang || 1), r.ix + r.iw - 2, y + 6, { align: 'r', color: v.idag ? PAL.filt3 : PAL.gr4 });
       y += 22;
-    }
-    const bw2 = Math.floor(r.iw / 2) - 2;
-    knapp('topp_v', r.ix, r.y + r.h - 54, bw2, 18, T(['Top list', 'Topplista']), () => ovanpa('topp'), { farg: 'gul', ikon: GR.ikon('topp') });
-    knapp('nollstall', r.ix + bw2 + 4, r.y + r.h - 54, bw2, 18, d.bek ? T(['Tap again', 'Tryck igen']) : T(['New code', 'Ny kod']), () => { if (!d.bek) { d.bek = true; return; } d.bek = false; H.nollstall?.(); }, { farg: d.bek ? 'ora' : 'gra' });
+    });
+    const nollstall = () => { if (d.bek) { d.bek = false; if (H.nollstall) H.nollstall(); } else d.bek = true; };
+    knapp('topp_v', r.ix, r.y + r.h - 54, halv, 18, T(['Top list', 'Topplista']), () => ovanpa('topp'), { farg: 'gul', ikon: GR.ikon('topp') });
+    knapp('nollstall', r.ix + halv + 4, r.y + r.h - 54, halv, 18, d.bek ? T(['Tap again', 'Tryck igen']) : T(['New code', 'Ny kod']), nollstall, { farg: d.bek ? 'ora' : 'gra' });
     knapp('fler_v', r.ix, r.y + r.h - 32, r.iw, 22, T(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => ovanpa('fler'), { farg: 'bla', ikon: GR.ikon('fler') });
   },
+  // knappsatsen för en kompis kod, som på en betalautomat
   kod(d) {
-    const r = ram(200, 240, T(['Friend code', 'Kompiskod']));
-    const s = d.s || '';
-    rect(r.ix, r.iy, r.iw, 22, PAL.gr2);
-    skriv((s + '······'.slice(s.length)).replace(/(.{3})(.{3})/, '$1 $2'), V.W / 2, r.iy + 4, { align: 'c', color: ink, scale: 2 });
-    const kw = Math.floor((r.iw - 8) / 3);
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '<', '0', 'OK'].forEach((tk, i) => {
-      const x = r.ix + (i % 3) * (kw + 4), y = r.iy + 28 + Math.floor(i / 3) * 26;
-      knapp('tk' + tk, x, y, kw, 22, tk, () => {
-        if (tk === '<') d.s = s.slice(0, -1);
-        else if (tk === 'OK') { if (s.length === 6) { H.laggTill?.(s); stang(); } }
-        else if (s.length < 6) d.s = s + tk;
-      }, { farg: tk === 'OK' ? (s.length === 6 ? 'gron' : 'gra') : 'papp' });
+    const r = ark(196, 246, T(['Friend code', 'Kompiskod']));
+    const s = d.s || '', fylld = s.length === 6;
+    rect(r.ix, r.iy, r.iw, 22, PAL.plo3); rect(r.ix + 1, r.iy + 1, r.iw - 2, 20, PAL.filt4);
+    skriv((s + '------'.slice(s.length)).replace(/(.{3})(.{3})/, '$1 $2'), V.W / 2, r.iy + 4, { align: 'c', color: PAL.filt0, scale: 2 });
+    const tw = Math.floor((r.iw - 8) / 3);
+    const tangent = (tk) => {
+      if (tk === '<') d.s = s.slice(0, -1);
+      else if (tk === 'OK') { if (fylld) { if (H.laggTill) H.laggTill(s); stang(); } }
+      else if (!fylld) d.s = s + tk;
+    };
+    '123456789<0'.split('').concat('OK').forEach((tk, i) => {
+      const farg = tk === 'OK' ? (fylld ? 'gron' : 'gra') : tk === '<' ? 'gul' : 'papp';
+      knapp('tk' + tk, r.ix + (i % 3) * (tw + 4), r.iy + 28 + Math.floor(i / 3) * 26, tw, 22, tk, () => tangent(tk), { farg });
     });
   },
+  // veckans topplista
   topp() {
-    const r = ram(236, 290, T(['Weekly top list', 'Veckans topplista']), { bandFarg: PAL.gul3 });
-    const tp = H.topp?.();
+    const r = ark(230, 294, T(['Weekly top list', 'Veckans topplista']));
+    const lista = H.topp && H.topp();
     let y = r.iy;
     y += stycke(T(['Most cars washed this week.', 'Flest tvättade bilar den här veckan.']), r.ix + 4, y, r.iw - 8, { color: ink2, align: 'c' }) + 4;
-    if (!tp) skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.gr4 });
-    else {
-      for (const e of (tp.topp || []).slice(0, 10)) {
-        rad(r.ix - 2, y, r.iw + 4, 17, e.jag);
-        skriv(`${e.plats}.`, r.ix + 2, y + 5, { color: ink2 });
-        skriv(e.namn, r.ix + 18, y + 5, { color: ink });
-        skriv(T(['{0} cars', '{0} bilar'], e.lager), r.ix + r.iw - 2, y + 5, { align: 'r', color: PAL.filt3 });
-        y += 18;
-      }
-      if (!(tp.topp || []).length) y += stycke(T(['Nobody is on the list this week yet. Wash a car and be first!', 'Ingen står på listan den här veckan än. Tvätta en bil och bli först!']), r.ix, y, r.iw, { color: ink2, align: 'c' });
-      if (tp.min) { y += 4; skriv(T(['You: place {0} of {1}', 'Du: plats {0} av {1}'], tp.min.plats, tp.antal), V.W / 2, y, { align: 'c', color: PAL.ora3 }); }
-      if (tp.cachad) skriv(T(['(offline)', '(utan nät)']), V.W / 2, r.y + r.h - 22, { align: 'c', color: PAL.gr4 });
+    if (!lista) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.gr4 }); return; }
+    const rader = (lista.topp || []).slice(0, 10);
+    for (const e of rader) {
+      bricka(r.ix - 2, y, r.iw + 4, 17, e.jag, e.plats <= 3 ? PAL.gul2 : PAL.bla2);
+      skriv(e.plats + '.', r.ix + 4, y + 5, { color: ink2 });
+      skriv(e.namn, r.ix + 20, y + 5, { color: ink });
+      skriv(T(['{0} cars', '{0} bilar'], e.lager), r.ix + r.iw - 2, y + 5, { align: 'r', color: PAL.filt3 });
+      y += 18;
     }
+    if (!rader.length) y += stycke(T(['Nobody is on the list this week yet. Wash a car and be first!', 'Ingen står på listan den här veckan än. Tvätta en bil och bli först!']), r.ix, y, r.iw, { color: ink2, align: 'c' });
+    if (lista.min) skriv(T(['You: place {0} of {1}', 'Du: plats {0} av {1}'], lista.min.plats, lista.antal), V.W / 2, y + 4, { align: 'c', color: PAL.ora3 });
+    if (lista.cachad) skriv(T(['(offline)', '(utan nät)']), V.W / 2, r.y + r.h - 22, { align: 'c', color: PAL.gr4 });
   },
 
-  // ===== menyn: inställningar och paus =====
+  // menyn: pausar spelet och samlar inställningarna i en lista med reglage
   install() {
-    const r = ram(232, 274, T(['Menu', 'Meny']));
+    const r = ark(226, 284, T(['Menu', 'Meny']));
     let y = r.iy;
-    const bw = Math.floor(r.iw / 2) - 2;
-    knapp('in_fortsatt', r.ix, y, r.iw, 22, T(['Continue', 'Fortsätt']), () => stang(), { farg: 'gron' });
-    y += 26;
-    const rader = [
-      [['m', T(['Music', 'Musik']) + (S.ljud.musik > 0 ? ' ✓' : ' ✗'), () => H.vaxlaMusik?.()], ['l', T(['Sound', 'Ljud']) + (S.ljud.ljud > 0 ? ' ✓' : ' ✗'), () => H.vaxlaLjud?.()]],
-      [['n', T(['Notifications', 'Notiser']) + (H.notisPa?.() ? ' ✓' : ' ✗'), () => H.vaxlaNotis?.()], ['s', sprakNamn(), () => ovanpa('sprak')]],
-      [['g', T(['How to play', 'Så spelar man']), () => { stang(); H.guide?.(); }], ['a', T(['Restore', 'Återställ köp']), () => H.aterstall?.()]],
-      [['b', T(['Rate the game', 'Betygsätt']), () => H.betyg?.()], ['f', T(['More games', 'Fler spel']), () => ovanpa('fler')]],
-      [['i', T(['Privacy', 'Integritet']), () => H.lank?.('privacy')], ['h', T(['Support', 'Hjälp']), () => H.lank?.('support')]],
+    knapp('in_fortsatt', r.ix, y, r.iw, 22, T(['Continue', 'Fortsätt']), stang, { farg: 'gron' });
+    y += 27;
+    // tre reglage på var sin rad: på/av som en strömbrytare
+    const reglage = [
+      ['m', T(['Music', 'Musik']), S.ljud.musik > 0, () => H.vaxlaMusik && H.vaxlaMusik()],
+      ['l', T(['Sound', 'Ljud']), S.ljud.ljud > 0, () => H.vaxlaLjud && H.vaxlaLjud()],
+      ['n', T(['Notifications', 'Notiser']), !!(H.notisPa && H.notisPa()), () => H.vaxlaNotis && H.vaxlaNotis()],
     ];
-    for (const par of rader) { par.forEach(([id, s, f], i) => knapp('in_' + id, r.ix + i * (bw + 4), y, bw, 22, s, f, { farg: id === 'f' ? 'bla' : 'papp' })); y += 26; }
-    knapp('in_kompisar', r.ix, y, r.iw, 22, T(['Friends', 'Kompisar']), () => ovanpa('vanner'), { farg: 'papp', ikon: GR.ikon('vanner') });
-    y += 28;
+    for (const [id, namn, pa, f] of reglage) {
+      bricka(r.ix - 2, y, r.iw + 4, 19, false, pa ? PAL.filt2 : PAL.sten2);
+      skriv(namn, r.ix + 6, y + 5, { color: ink });
+      const sx = r.ix + r.iw - 26;
+      rect(sx, y + 3, 24, 11, PAL.kontur); rect(sx + 1, y + 4, 22, 9, pa ? PAL.filt2 : PAL.sten2);
+      rect(pa ? sx + 12 : sx + 1, y + 4, 11, 9, PAL.vit); rect(pa ? sx + 12 : sx + 1, y + 12, 11, 1, PAL.gr3);
+      zon('in_' + id, r.ix - 2, y, r.iw + 4, 19, f);
+      y += 21;
+    }
+    y += 3;
+    const halv = (r.iw >> 1) - 2;
+    const par = [
+      [['s', sprakNamn(), () => ovanpa('sprak')], ['g', T(['How to play', 'Så spelar man']), () => { stang(); if (H.guide) H.guide(); }]],
+      [['a', T(['Restore', 'Återställ köp']), () => H.aterstall && H.aterstall()], ['b', T(['Rate the game', 'Betygsätt']), () => H.betyg && H.betyg()]],
+      [['i', T(['Privacy', 'Integritet']), () => H.lank && H.lank('privacy')], ['h', T(['Support', 'Hjälp']), () => H.lank && H.lank('support')]],
+      [['k', T(['Friends', 'Kompisar']), () => ovanpa('vanner')], ['f', T(['More games', 'Fler spel']), () => ovanpa('fler')]],
+    ];
+    for (const rad of par) {
+      rad.forEach(([id, s, f], i) => knapp(id === 'k' ? 'in_kompisar' : 'in_' + id, r.ix + i * (halv + 4), y, halv, 21, s, f, { farg: id === 'f' ? 'bla' : 'papp' }));
+      y += 25;
+    }
+    y += 2;
     stycke(T(['Car Wash Tycoon collects anonymous statistics (no name, no tracking) to make the game better.', 'Car Wash Tycoon samlar anonym statistik (inget namn, ingen spårning) för att göra spelet bättre.']), r.ix, y, r.iw, { color: PAL.gr4, align: 'c' });
-    skriv(H.versionsrad?.() || '', V.W / 2, r.y + r.h - 18, { align: 'c', color: PAL.gr4 });
+    skriv((H.versionsrad && H.versionsrad()) || '', V.W / 2, r.y + r.h - 18, { align: 'c', color: PAL.gr4 });
   },
   sprak() {
-    const r = ram(232, 48 + Math.ceil(SPRAKLISTA.length / 2) * 22, T(['Language', 'Språk']));
-    const bw = Math.floor(r.iw / 2) - 2;
-    SPRAKLISTA.forEach(([k, n], i) => knapp('sp_' + k, r.ix + (i % 2) * (bw + 4), r.iy + Math.floor(i / 2) * 22, bw, 20, n, () => bytSprak(k), { farg: k === SPRAK ? 'gul' : 'papp' }));
+    const r = ark(226, 50 + Math.ceil(SPRAKLISTA.length / 2) * 22, T(['Language', 'Språk']));
+    const halv = (r.iw >> 1) - 2;
+    SPRAKLISTA.forEach(([k, namn], i) => {
+      const valt = k === SPRAK;
+      knapp('sp_' + k, r.ix + (i & 1) * (halv + 4), r.iy + (i >> 1) * 22, halv, 20, (valt ? '✓ ' : '') + namn, () => bytSprak(k), { farg: valt ? 'bla' : 'papp' });
+    });
   },
   fler() {
-    const r = ram(236, 300, T(['More games', 'Fler spel']), { bandFarg: PAL.bla3 });
-    const lista = H.flerLista?.() || [];
-    if (!lista.length) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, r.iy + 10, { align: 'c', color: PAL.gr4 }); return; }
-    const RR = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, lista.length * 26);
-    lista.forEach((a, i) => {
-      const y = r.iy + i * 26 + RR.dy;
-      rad(r.ix - 2, y, r.iw + 4, 24);
-      if (a.bild?.complete && a.bild.naturalWidth) g.drawImage(a.bild, r.ix, y + 2, 20, 20); else rect(r.ix, y + 2, 20, 20, PAL.gr3);
-      skriv(a.namn.length > 28 ? a.namn.slice(0, 27) + '…' : a.namn, r.ix + 26, y + 8, { color: ink });
-      zon('fler_' + i, r.ix - 2, y, r.iw + 4, 24, () => H.oppnaApp?.(a));
+    const r = ark(230, 304, T(['More games', 'Fler spel']));
+    const appar = (H.flerLista && H.flerLista()) || [];
+    if (!appar.length) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, r.iy + 10, { align: 'c', color: PAL.gr4 }); return; }
+    const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, appar.length * 26);
+    appar.forEach((a, i) => {
+      const y = r.iy + rr.dy + i * 26;
+      bricka(r.ix - 2, y, r.iw + 4, 24);
+      if (a.bild && a.bild.complete && a.bild.naturalWidth) g.drawImage(a.bild, r.ix + 2, y + 2, 20, 20); else rect(r.ix + 2, y + 2, 20, 20, PAL.gr3);
+      skriv(a.namn.length > 27 ? a.namn.slice(0, 26) + '…' : a.namn, r.ix + 28, y + 8, { color: ink });
+      zon('fler_' + i, r.ix - 2, y, r.iw + 4, 24, () => H.oppnaApp && H.oppnaApp(a));
     });
-    rullaSlut(RR);
+    rullaKlar(rr);
   },
 
-  // ===== erbjudanden, notiser och belöningar =====
+  // ett erbjudande på ett köp
   erbjudande(d) {
-    const k = d.k, p = KOP[k];
-    const r = ram(226, 212, T(['Special offer', 'Erbjudande']), { bandFarg: PAL.ora3 });
-    bild(kopIkon(k), V.W / 2 - 6, r.iy);
-    skriv(T(p.namn), V.W / 2, r.iy + 16, { align: 'c', color: ink });
-    let y = r.iy + 29;
+    const p = KOP[d.k];
+    const r = ark(220, 216, T(['Special offer', 'Erbjudande']));
+    rect(r.ix + r.iw / 2 - 11, r.iy - 2, 22, 18, PAL.gul0);
+    bild(kopIkon(d.k), V.W / 2 - 6, r.iy);
+    skriv(T(p.namn), V.W / 2, r.iy + 19, { align: 'c', color: ink });
+    let y = r.iy + 31;
     if (d.skal) y += stycke(d.skal, r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }) + 3;
     stycke(T(p.text), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    if (d.kvar) skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, r.y + r.h - 70, { align: 'c', color: PAL.ora3 });
-    knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(k), () => H.kop?.(k), { farg: 'gron', ljud: null });
-    knapp('erbj_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), () => stang(), { farg: 'papp' });
+    if (d.kvar) skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, r.y + r.h - 70, { align: 'c', color: PAL.rod2 });
+    knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k), { farg: 'gron', ljud: null });
+    knapp('erbj_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), stang, { farg: 'papp' });
   },
+  // spelets egen fråga före Apples notisfråga
   notis() {
-    const r = ram(224, 150, T(['Notifications?', 'Notiser?']), { stang: false });
+    const r = ark(218, 154, T(['Notifications?', 'Notiser?']), { stang: false });
     stycke(T(['Want a note when the till is full and today\'s special car is waiting? Friends can also cheer you on.', 'Vill du få veta när kassan är full och dagens specialbil väntar? Kompisar kan också heja på dig.']), r.ix, r.iy + 2, r.iw, { color: ink2, align: 'c' });
-    knapp('notis_ja', r.ix, r.y + r.h - 58, r.iw, 24, T(['Yes please', 'Ja tack']), () => { stang(); H.notisJa?.(); }, { farg: 'gron' });
-    knapp('notis_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), () => { stang(); H.notisNej?.(); }, { farg: 'papp' });
+    knapp('notis_ja', r.ix, r.y + r.h - 58, r.iw, 24, T(['Yes please', 'Ja tack']), () => { stang(); if (H.notisJa) H.notisJa(); }, { farg: 'gron' });
+    knapp('notis_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), () => { stang(); if (H.notisNej) H.notisNej(); }, { farg: 'papp' });
   },
   beloning(d, t) {
-    const ik = d.bild || GR.ikon(d.ikon || 'mynt');
-    const tx = d.text || '', rader = wrap(tx, 190).length;
-    const r = ram(214, 78 + ik.height + rader * LINE, d.titel || T(['Reward!', 'Belöning!']), { stang: false, bandFarg: PAL.gul3 });
-    bild(ik, V.W / 2 - Math.floor(ik.width / 2), r.iy + 2);
-    stycke(tx, r.ix, r.iy + ik.height + 8, r.iw, { color: ink, align: 'c' });
-    const F = [PAL.gul1, PAL.ora2, PAL.bla1, PAL.filt0];
-    for (let i = 0; i < 24; i++) { const a = ((t * 0.5 + i * 0.37) % 1), x = Math.round(V.W / 2 + Math.sin(i * 2.3) * (40 + a * 70)), y = Math.round(r.y + a * 90 - 20); rect(x, y, 2, 1, F[i % 4]); }
-    knapp('ok_bel', r.ix + 30, r.y + r.h - 30, r.iw - 60, 20, d.knapp || T(['Nice!', 'Toppen!']), () => { stang(); d.sedan?.(); }, { farg: 'gul' });
+    const ik = d.bild || GR.ikon(d.ikon || 'mynt'), txt = d.text || '';
+    const r = ark(206, 80 + ik.height + wrap(txt, 190).length * LINE, d.titel || T(['Reward!', 'Belöning!']), { stang: false });
+    bubblor(r, t);
+    bild(ik, V.W / 2 - (ik.width >> 1), r.iy + 2);
+    stycke(txt, r.ix, r.iy + ik.height + 8, r.iw, { color: ink, align: 'c' });
+    okKnapp('ok_bel', r, d.knapp || T(['Nice!', 'Toppen!']), () => { stang(); if (d.sedan) d.sedan(); });
   },
   info(d) {
-    const rader = wrap(d.text || '', 190).length;
-    const r = ram(214, 68 + rader * LINE, d.titel || '', { stang: false });
-    stycke(d.text || '', r.ix, r.iy + 2, r.iw, { color: ink, align: 'c' });
-    knapp('ok_info', r.ix + 30, r.y + r.h - 30, r.iw - 60, 20, d.knapp || 'OK', () => { stang(); d.sedan?.(); }, { farg: 'gul' });
+    const txt = d.text || '';
+    const r = ark(206, 70 + wrap(txt, 190).length * LINE, d.titel || '', { stang: false });
+    stycke(txt, r.ix, r.iy + 2, r.iw, { color: ink, align: 'c' });
+    okKnapp('ok_info', r, d.knapp || 'OK', () => { stang(); if (d.sedan) d.sedan(); });
   },
 };

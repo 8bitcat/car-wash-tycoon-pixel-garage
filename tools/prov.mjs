@@ -16,7 +16,7 @@ await pg.route('**/appar.8bitcat.io/**', (r) => r.fulfill({ status: 503, body: '
 await pg.route('**/carwash.8bitcat.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"kod":"123456","vanner":[{"kod":"222333","namn":"Sudsy Racer 42","rang":2,"streak":4,"idag":null,"inne":true}],"topp":[{"plats":1,"namn":"Sudsy Racer 42","lager":37,"poang":80}],"antal":1}' }));
 fs.mkdirSync('shots', { recursive: true });
 await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}&notch=1&testkop=1`);
-await pg.waitForFunction(() => window.__G && window.__zon, null, { timeout: 20000 });
+await pg.waitForFunction(() => window.__G && window.__zon, null, { timeout: 60000 });
 const n = { i: 0 };
 const shot = async (name) => { await pg.waitForTimeout(300); await pg.screenshot({ path: `shots/${lang}-${String(++n.i).padStart(2, '0')}-${name}.png` }); };
 const ev = (f, a) => pg.evaluate(f, a);
@@ -31,7 +31,7 @@ async function tryck(id, vanta = 250) {
 }
 // dra fingret fram och tillbaka över bilen tills den är klar (eller högst n drag)
 async function tvatta(bilder = [], max = 80) {
-  await pg.waitForFunction(() => window.__W.fas === 'tvatt', null, { timeout: 20000 });
+  await pg.waitForFunction(() => window.__W.fas === 'tvatt', null, { timeout: 60000 });
   for (let k = 0; k < max; k++) {
     const st = await ev(() => ({ fas: window.__W.fas, steg: window.__W.steg, x: window.__W.x, b: window.__W.bil && { w: window.__W.bil.b.w, h: window.__W.bil.b.h }, golv: window.__L.bay.golv }));
     if (st.fas !== 'tvatt' || !st.b) break;

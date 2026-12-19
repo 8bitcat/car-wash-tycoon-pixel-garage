@@ -1,134 +1,205 @@
-// Car Wash Tycoon – gemensam ritkod: skissen (material per pixel, skuggning efter siluetten och sel-out-kontur) och
-// ikonerna 12×12. Allt ritas i kod med window.ARK (kit.js), en bildpunkt överallt (Drömgården-stilen, pixelstil.md).
-const A = () => window.ARK;
-const H = (s) => (typeof s === 'number' ? s : parseInt(String(s).slice(1), 16));
-const R = (a) => a.map(H);
-const cache = new Map();
-export const minns = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
+// Car Wash Tycoon – gemensam ritkod. Två delar:
+//  1) Skiss: ett rutnät där varje bildpunkt får ett material. När skissen renderas tonas varje material efter
+//     formen (ljust uppe/vänster, skugga nere/höger, skugga där en bakre del möter en främre) och får sel-out-kontur.
+//     Bilarna (bilar.js) ritas så.
+//  2) Ikonerna 12 × 12, ritade som teckenrutnät där varje bokstav är en färg ur en gemensam palett.
+// Allt ritas i kod med window.ARK (kit.js), en bildpunkt överallt (Drömgården-stilen, pixelstil.md).
+const ark = () => window.ARK;
+const hex = (v) => (typeof v === 'number' ? v : parseInt(String(v).replace('#', ''), 16));
+const sparat = new Map();
+export function minns(nyckel, skapa) {
+  if (!sparat.has(nyckel)) sparat.set(nyckel, skapa());
+  return sparat.get(nyckel);
+}
 
-// ---------- skissen: material per pixel, skuggning efter siluetten, sedan sel-out ----------
-// M(ramp, {flat, z}) ger ett material. Ramp = [ljus, bas, skugga, mörk]. Platta material (ögon, mönster) får ramp[0].
-// Ljust på siluettens över- och vänsterkant, skugga på under- och högerkant, och skugga där en del som ligger
-// framför (högre z) möter en del bakom – så att huvud och ben lossnar från kroppen.
+// ---------- 1) skissen ----------
 export function Skiss(w, h) {
-  const mat = new Int16Array(w * h), mats = [null];
-  const S = {
-    w, h,
-    M(ramp, o = {}) { mats.push({ r: R(ramp), flat: !!o.flat, z: o.z ?? mats.length }); return mats.length - 1; },
-    z: (m) => mats[m].z,
-    px(x, y, m) { x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= w || y >= h) return; mat[y * w + x] = m; },
-    get(x, y) { return x < 0 || y < 0 || x >= w || y >= h ? 0 : mat[y * w + x]; },
-    rect(x, y, rw, rh, m) { for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) S.px(x + i, y + j, m); },
-    ell(cx, cy, rx, ry, m) {
-      for (let y = Math.floor(cy - ry - 1); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx - 1); x <= Math.ceil(cx + rx); x++) {
-        const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
-        if (dx * dx + dy * dy <= 1.0) S.px(x, y, m);
-      }
-    },
-    line(x0, y0, x1, y1, m, th = 1) {
-      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1, o = Math.floor((th - 1) / 2);
-      for (let i = 0; i <= n; i++) S.rect(Math.round(x0 + (x1 - x0) * i / n) - o, Math.round(y0 + (y1 - y0) * i / n) - o, th, th, m);
-    },
-    poly(pts, m) {
-      let y0 = Infinity, y1 = -Infinity;
-      for (const p of pts) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
-      for (let y = Math.floor(y0); y <= Math.ceil(y1); y++) {
-        const yc = y + 0.5, xs = [];
-        for (let i = 0; i < pts.length; i++) {
-          const a = pts[i], b = pts[(i + 1) % pts.length];
-          if ((a[1] <= yc && b[1] > yc) || (b[1] <= yc && a[1] > yc)) xs.push(a[0] + (yc - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
-        }
-        xs.sort((p, q) => p - q);
-        for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.round(xs[i]); x < Math.round(xs[i + 1]); x++) S.px(x, y, m);
-      }
-    },
-    // en tjock linje som smalnar av: pts = [[x, y, radie], …]
-    taper(pts, m) {
-      for (let i = 0; i + 1 < pts.length; i++) {
-        const [ax, ay, ar] = pts[i], [bx, by, br] = pts[i + 1], n = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay) * 2));
-        for (let k = 0; k <= n; k++) { const t = k / n, r = ar + (br - ar) * t; S.ell(ax + (bx - ax) * t, ay + (by - ay) * t, Math.max(0.6, r), Math.max(0.6, r), m); }
-      }
-    },
-    render(kontur = true) {
-      const P = A().Pix(w, h), fast = (x, y) => S.get(x, y) !== 0;
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const m = mat[y * w + x];
-        if (!m) continue;
-        const M = mats[m];
-        if (M.flat) { P.px(x, y, M.r[0]); continue; }
-        const up = fast(x, y - 1), lf = fast(x - 1, y), dn = fast(x, y + 1), rt = fast(x + 1, y);
-        let t = 1;
-        if (!dn || !rt) t = 2;
-        if (!dn && !rt && M.r.length > 3) t = 3;
-        if (!up || (!lf && dn)) t = 0;
-        if (t === 1) {
-          for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
-            const n = S.get(x + dx, y + dy);
-            if (n && n !== m && !mats[n].flat && mats[n].z > M.z) { t = 2; break; }
-          }
-        }
-        P.px(x, y, M.r[Math.min(t, M.r.length - 1)]);
-      }
-      if (kontur) P.kontur();
-      return P;
-    },
+  const rut = new Int16Array(w * h);
+  const material = [null];                 // index 0 = tomt
+  const inne = (x, y) => x >= 0 && y >= 0 && x < w && y < h;
+  const sk = { w, h };
+  // ramp = [ljus, bas, skugga, mörk]; flat = en ton (ögon, mönster); z = vilken del som ligger framför
+  sk.M = (ramp, o = {}) => { const nr = material.length; material.push({ toner: ramp.map(hex), flat: !!o.flat, z: o.z ?? nr }); return nr; };
+  sk.z = (nr) => material[nr].z;
+  sk.get = (x, y) => (inne(x, y) ? rut[y * w + x] : 0);
+  sk.px = (x, y, nr) => { const a = Math.floor(x), b = Math.floor(y); if (inne(a, b)) rut[b * w + a] = nr; };
+  sk.rect = (x, y, bb, hh, nr) => { for (let dy = 0; dy < hh; dy++) for (let dx = 0; dx < bb; dx++) sk.px(x + dx, y + dy, nr); };
+  sk.ell = (cx, cy, rx, ry, nr) => {
+    const ya = Math.floor(cy - ry - 1), yb = Math.ceil(cy + ry), xa = Math.floor(cx - rx - 1), xb = Math.ceil(cx + rx);
+    for (let y = ya; y <= yb; y++) {
+      const ny = (y + 0.5 - cy) / ry;
+      for (let x = xa; x <= xb; x++) { const nx = (x + 0.5 - cx) / rx; if (nx * nx + ny * ny <= 1) sk.px(x, y, nr); }
+    }
   };
-  return S;
+  sk.line = (x0, y0, x1, y1, nr, tjock = 1) => {
+    const steg = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1, forskj = Math.floor((tjock - 1) / 2);
+    for (let i = 0; i <= steg; i++) {
+      const f = i / steg;
+      sk.rect(Math.round(x0 + (x1 - x0) * f) - forskj, Math.round(y0 + (y1 - y0) * f) - forskj, tjock, tjock, nr);
+    }
+  };
+  // fylld polygon med jämn-udda-regeln, rad för rad genom pixlarnas mittpunkter
+  sk.poly = (hornen, nr) => {
+    const ys = hornen.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+      const mitt = y + 0.5, korsar = [];
+      hornen.forEach((a, i) => {
+        const b = hornen[(i + 1) % hornen.length];
+        const over = a[1] <= mitt && b[1] > mitt, under = b[1] <= mitt && a[1] > mitt;
+        if (over || under) korsar.push(a[0] + ((mitt - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
+      });
+      korsar.sort((p, q) => p - q);
+      for (let k = 0; k + 1 < korsar.length; k += 2) {
+        const fran = Math.round(korsar[k]), till = Math.round(korsar[k + 1]);
+        for (let x = fran; x < till; x++) sk.px(x, y, nr);
+      }
+    }
+  };
+  // ett avsmalnande drag: punkter [x, y, radie]
+  sk.taper = (punkter, nr) => {
+    for (let i = 1; i < punkter.length; i++) {
+      const [ax, ay, ar] = punkter[i - 1], [bx, by, br] = punkter[i];
+      const delar = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay) * 2));
+      for (let k = 0; k <= delar; k++) {
+        const f = k / delar, r = Math.max(0.6, ar + (br - ar) * f);
+        sk.ell(ax + (bx - ax) * f, ay + (by - ay) * f, r, r, nr);
+      }
+    }
+  };
+  // tonen för en bildpunkt: 0 ljus, 1 bas, 2 skugga, 3 mörk
+  const ton = (x, y, nr, mat) => {
+    const har = (dx, dy) => sk.get(x + dx, y + dy) !== 0;
+    const ovan = har(0, -1), vanster = har(-1, 0), nedan = har(0, 1), hoger = har(1, 0);
+    let t = !nedan || !hoger ? 2 : 1;
+    if (!nedan && !hoger && mat.toner.length > 3) t = 3;
+    if (!ovan || (!vanster && nedan)) t = 0;
+    if (t !== 1) return t;
+    // en del som ligger framför kastar skugga på den här
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+      const gr = sk.get(x + dx, y + dy);
+      if (gr && gr !== nr && !material[gr].flat && material[gr].z > mat.z) return 2;
+    }
+    return 1;
+  };
+  sk.render = (medKontur = true) => {
+    const ut = ark().Pix(w, h);
+    for (let i = 0; i < rut.length; i++) {
+      const nr = rut[i];
+      if (!nr) continue;
+      const x = i % w, y = (i / w) | 0, mat = material[nr];
+      ut.px(x, y, mat.flat ? mat.toner[0] : mat.toner[Math.min(ton(x, y, nr, mat), mat.toner.length - 1)]);
+    }
+    if (medKontur) ut.kontur();
+    return ut;
+  };
+  return sk;
 }
 
-// ---------- ikoner 12×12 ----------
-function stjarna(P, x, y, f1, f2) {   // 8×8 stjärna
-  const rader = ['...##...', '...##...', '########', '.######.', '..####..', '.##..##.', '##....##', '#......#'];
-  rader.forEach((r, j) => { for (let i = 0; i < 8; i++) if (r[i] === '#') P.px(x + i, y + j, H(j < 3 ? f1 : f2)); });
-}
-const IK = {
-  stjarna(P) { stjarna(P, 2, 2, '#fff0a0', '#f6d050'); P.px(4, 4, H('#fff8ec')); },
-  skum(P) { P.ellips(4, 7, 2.6, 2.6, H('#f0e4cc')); P.ellips(8, 5, 2.4, 2.4, H('#fff8ec')); P.ellips(8, 9, 1.6, 1.6, H('#d8c8ac')); P.px(7, 4, H('#ffffff')); P.px(3, 6, H('#ffffff')); P.ellips(3, 3, 1, 1, H('#b8e4f4')); },
-  borste(P) { P.rect(5, 1, 2, 5, H('#a46a3a')); P.px(5, 1, H('#e8b878')); P.rect(2, 6, 8, 2, H('#e8604c')); P.rect(2, 6, 8, 1, H('#ff9a84')); for (let i = 0; i < 4; i++) P.rect(2 + i * 2, 8, 1, 3, H('#f6d050')); },
-  skolj(P) { P.rect(1, 3, 5, 3, H('#5a90dc')); P.rect(1, 3, 5, 1, H('#9cc8f4')); P.rect(2, 6, 2, 4, H('#3d6cb8')); for (const [x, y] of [[7, 3], [9, 2], [8, 5], [10, 4], [9, 7], [11, 6]]) P.px(x, y, H('#6cc4e4')); P.px(7, 4, H('#b8e4f4')); },
-  flakt(P) { P.ellips(6, 6, 4.5, 4.5, H('#8a8278')); P.ellips(6, 6, 3.5, 3.5, H('#d8d0c0')); P.rect(5, 2, 2, 8, H('#b0a898')); P.rect(2, 5, 8, 2, H('#b0a898')); P.ellips(6, 6, 1, 1, H('#443e3c')); },
-  vax(P) { P.ellips(6, 7, 4, 3, H('#f6d050')); P.ellips(6, 6, 4, 2.5, H('#fff0a0')); P.rect(5, 2, 2, 3, H('#c8503e')); P.px(10, 2, H('#fff8ec')); P.px(9, 1, H('#fff8ec')); P.px(11, 1, H('#fff8ec')); P.px(10, 0, H('#fff8ec')); },
-  skylt(P) { P.rect(5, 7, 2, 4, H('#7c4a2a')); P.rect(1, 2, 10, 6, H('#e8604c')); P.rect(1, 2, 10, 1, H('#ff9a84')); P.rect(3, 4, 6, 2, H('#fff8ec')); },
-  kaffe(P) { P.rect(3, 4, 6, 6, H('#fff8ec')); P.rect(3, 4, 6, 1, H('#d8c8ac')); P.rect(4, 5, 4, 2, H('#7c4a2a')); P.rect(9, 5, 2, 3, H('#fff8ec')); P.px(4, 2, H('#d8d0c0')); P.px(6, 1, H('#d8d0c0')); P.px(6, 2, H('#d8d0c0')); },
-  tunnel(P) { P.rect(1, 3, 10, 8, H('#5a90dc')); P.rect(1, 3, 10, 1, H('#9cc8f4')); P.rect(3, 5, 6, 6, H('#284a88')); P.rect(4, 6, 1, 5, H('#e8604c')); P.rect(7, 6, 1, 5, H('#f6d050')); },
-  gata(P) { P.rect(1, 4, 10, 7, H('#c98e52')); P.rect(0, 2, 12, 3, H('#e8604c')); for (let i = 0; i < 12; i += 4) P.rect(i, 2, 2, 3, H('#fff8ec')); P.rect(3, 6, 6, 5, H('#443e3c')); },
-  personal(P) { P.ellips(6, 4, 2.5, 2.5, H('#f4c098')); P.rect(3, 1, 6, 2, H('#e8604c')); P.rect(8, 2, 3, 1, H('#c23e3a')); P.rect(3, 7, 6, 4, H('#5a90dc')); P.rect(4, 7, 1, 4, H('#3d6cb8')); P.rect(7, 7, 1, 4, H('#3d6cb8')); },
-  plats(P) { P.ellips(6, 4.5, 3.5, 3.5, H('#e8604c')); P.ellips(6, 4.5, 1.4, 1.4, H('#fff8ec')); for (let y = 7; y < 11; y++) P.rect(6 - (10 - y) / 2, y, (10 - y) + 1, 1, H('#c23e3a')); },
-  bok(P) { P.rect(2, 2, 8, 9, H('#3d6cb8')); P.rect(3, 2, 6, 8, H('#5a90dc')); P.rect(3, 2, 6, 1, H('#9cc8f4')); P.rect(4, 5, 4, 2, H('#f6d050')); P.px(4, 7, H('#2a1c1e')); P.px(7, 7, H('#2a1c1e')); P.rect(2, 10, 8, 1, H('#fff8ec')); },
-  uppgr(P) { P.rect(5, 4, 2, 7, H('#67a63e')); for (let i = 0; i < 4; i++) P.rect(2 + i, 5 - i, 8 - i * 2, 1, H('#86c04a')); P.px(6, 1, H('#a8d65a')); },
-  bil(P) { P.rect(1, 5, 10, 4, H('#e8604c')); P.rect(3, 2, 5, 3, H('#e8604c')); P.rect(4, 3, 3, 2, H('#b8e4f4')); P.rect(1, 5, 10, 1, H('#ff9a84')); P.ellips(3, 9, 1.5, 1.5, H('#443e3c')); P.ellips(9, 9, 1.5, 1.5, H('#443e3c')); },
-  klocka(P) { P.ellips(6, 6, 4.5, 4.5, H('#fff8ec')); P.ellips(6, 6, 4.5, 4.5, -1); P.ellips(6, 6, 4.5, 4.5, H('#d8c8ac')); P.ellips(6, 6, 3.6, 3.6, H('#fff8ec')); P.rect(6, 3, 1, 4, H('#2a1c1e')); P.rect(6, 6, 3, 1, H('#2a1c1e')); },
-  kassa2(P) { P.rect(1, 4, 10, 7, H('#a46a3a')); P.rect(1, 4, 10, 1, H('#c98e52')); P.ellips(6, 7, 2.5, 2.5, H('#f6d050')); P.px(5, 6, H('#fff0a0')); },
-  mynt(P) { P.ellips(6, 6, 4.5, 4.5, H('#a87020')); P.ellips(6, 6, 3.5, 3.5, H('#f6d050')); P.rect(6, 4, 1, 5, H('#d8a030')); P.px(4, 3, H('#fff0a0')); P.px(3, 4, H('#fff0a0')); },
-  rykte(P) { stjarna(P, 2, 2, '#fff0a0', '#d8a030'); P.px(5, 5, H('#fff8ec')); },
-  album(P) { P.rect(2, 2, 8, 9, H('#7c4a2a')); P.rect(3, 2, 6, 8, H('#c8503e')); P.rect(3, 2, 6, 1, H('#e8705a')); P.rect(5, 4, 3, 3, H('#f2b33d')); P.px(5, 4, H('#fff0a0')); P.rect(2, 10, 8, 1, H('#f6e6cf')); },
-  lager(P) { P.rect(2, 4, 8, 6, H('#c8a062')); P.rect(2, 4, 8, 1, H('#e2c27e')); P.rect(2, 2, 8, 2, H('#f2dca0')); P.rect(5, 2, 2, 8, H('#a07c48')); },
-  oppna(P) { P.rect(3, 2, 6, 9, H('#d9643a')); P.rect(3, 2, 2, 9, H('#f2934a')); P.rect(3, 2, 6, 1, H('#ffd08a')); P.rect(4, 5, 4, 3, H('#f6e6cf')); P.px(5, 6, H('#f2b33d')); },
-  duell(P) { P.rect(2, 3, 5, 7, H('#f6e6cf')); P.rect(3, 4, 3, 3, H('#d9643a')); P.rect(5, 2, 5, 7, H('#c8d4e8')); P.rect(6, 3, 3, 3, H('#3e92c8')); P.rect(5, 2, 5, 1, H('#fff8ec')); },
-  butik(P) { P.rect(2, 4, 8, 7, H('#d9643a')); P.rect(2, 4, 8, 1, H('#f2934a')); P.rect(4, 1, 1, 3, H('#7a4f6a')); P.rect(7, 1, 1, 3, H('#7a4f6a')); P.rect(4, 1, 4, 1, H('#7a4f6a')); P.px(5, 7, H('#f2b33d')); P.px(6, 7, H('#f2b33d')); },
-  install(P) { P.ellips(6, 6, 4, 4, H('#8a8278')); for (const [a, b] of [[6, 1], [6, 10], [1, 6], [10, 6], [2, 2], [9, 2], [2, 9], [9, 9]]) P.px(a, b, H('#8a8278')); P.ellips(6, 6, 3, 3, H('#b0a898')); P.ellips(6, 6, 1.2, 1.2, H('#443e3c')); P.px(4, 4, H('#d8d0c0')); },
-  gava(P) { P.rect(2, 5, 8, 6, H('#c23e3a')); P.rect(2, 4, 8, 2, H('#e8604c')); P.rect(5, 4, 2, 7, H('#f6d050')); P.px(4, 2, H('#f6d050')); P.px(3, 3, H('#f6d050')); P.px(7, 2, H('#f6d050')); P.px(8, 3, H('#f6d050')); },
-  vanner(P) { P.ellips(4, 4, 2, 2, H('#f4c098')); P.rect(2, 7, 5, 4, H('#5a90dc')); P.ellips(8, 5, 2, 2, H('#d8986e')); P.rect(6, 8, 5, 3, H('#6aa646')); },
-  fler(P) { for (const [x, y, f] of [[2, 2, '#e8604c'], [7, 2, '#5a90dc'], [2, 7, '#67a63e'], [7, 7, '#f6d050']]) { P.rect(x, y, 3, 3, H(f)); P.px(x, y, H('#fff8ec')); } },
-  las(P) { P.rect(4, 2, 4, 1, H('#8a8278')); P.rect(3, 3, 1, 3, H('#8a8278')); P.rect(8, 3, 1, 3, H('#8a8278')); P.rect(2, 5, 8, 6, H('#d8a030')); P.rect(2, 5, 8, 1, H('#f6d050')); P.rect(5, 7, 2, 2, H('#6e4a18')); },
-  bock(P) { P.linje(2, 6, 4, 8, H('#67a63e')); P.linje(4, 8, 9, 3, H('#67a63e')); P.linje(2, 7, 4, 9, H('#4c8a36')); P.linje(4, 9, 9, 4, H('#4c8a36')); },
-  dela(P) { P.ellips(3, 6, 1.5, 1.5, H('#5a90dc')); P.ellips(8, 3, 1.5, 1.5, H('#5a90dc')); P.ellips(8, 9, 1.5, 1.5, H('#5a90dc')); P.linje(3, 6, 8, 3, H('#3d6cb8')); P.linje(3, 6, 8, 9, H('#3d6cb8')); },
-  kalender(P) { P.rect(2, 3, 8, 8, H('#fff8ec')); P.rect(2, 3, 8, 2, H('#c23e3a')); P.px(4, 2, H('#7a4f6a')); P.px(7, 2, H('#7a4f6a')); for (const [a, b] of [[3, 6], [5, 6], [7, 6], [3, 8], [5, 8]]) P.px(a, b, H('#8a8278')); P.px(7, 8, H('#d9643a')); },
-  kassa(P) { P.rect(2, 5, 8, 6, H('#a46a3a')); P.rect(2, 5, 8, 1, H('#c98e52')); P.rect(3, 2, 5, 3, H('#d8d0c0')); P.rect(4, 3, 3, 1, H('#67a63e')); P.rect(3, 7, 6, 1, H('#f6d050')); },
-  topp(P) { P.rect(3, 2, 6, 4, H('#f6d050')); P.rect(3, 2, 2, 4, H('#fff0a0')); P.rect(4, 6, 4, 1, H('#d8a030')); P.rect(5, 7, 2, 2, H('#d8a030')); P.rect(3, 9, 6, 2, H('#a87020')); P.px(2, 3, H('#d8a030')); P.px(9, 3, H('#d8a030')); },
-  lek(P) { P.rect(4, 2, 6, 8, H('#7a4f6a')); P.rect(3, 3, 6, 8, H('#9a6a88')); P.rect(2, 4, 6, 7, H('#f6e6cf')); P.rect(3, 5, 4, 3, H('#d9643a')); P.rect(3, 9, 4, 1, H('#c8a468')); },
-  paus(P) { P.rect(3, 2, 2, 8, H('#f6e6cf')); P.rect(7, 2, 2, 8, H('#f6e6cf')); P.px(3, 2, H('#fff8ec')); P.px(7, 2, H('#fff8ec')); },
-  hjarta(P) { P.ellips(4, 4.5, 2.5, 2.5, H('#e8604c')); P.ellips(8, 4.5, 2.5, 2.5, H('#e8604c')); for (let y = 5; y < 10; y++) P.rect(2 + (y - 5), y, 9 - 2 * (y - 5), 1, H('#e8604c')); P.px(3, 3, H('#ff9a84')); },
-  pil(P) { P.rect(2, 5, 5, 2, H('#f6e6cf')); for (let i = 0; i < 4; i++) P.rect(6 + i, 2 + i, 1, 8 - 2 * i, H('#f6e6cf')); },
-  diamant(P) { P.rect(4, 2, 4, 1, H('#9ae0f0')); P.rect(3, 3, 6, 1, H('#5ab8e0')); P.rect(2, 4, 8, 2, H('#5ab8e0')); for (let y = 6; y < 10; y++) P.rect(3 + (y - 6), y, 6 - 2 * (y - 6), 1, H('#3a8ac8')); P.px(4, 3, H('#e0f8ff')); P.px(3, 4, H('#e0f8ff')); P.px(6, 6, H('#9ae0f0')); },
-  okand(P) { P.rect(4, 2, 4, 1, H('#f6e6cf')); P.rect(8, 3, 1, 2, H('#f6e6cf')); P.rect(6, 5, 2, 1, H('#f6e6cf')); P.rect(6, 6, 1, 2, H('#f6e6cf')); P.rect(6, 9, 1, 1, H('#f6e6cf')); P.px(3, 3, H('#f6e6cf')); },
+// ---------- 2) ikonerna ----------
+// En bokstav = en färg. Punkt = genomskinligt. Ljuset uppifrån vänster, konturen läggs på efteråt.
+const FARG = {
+  w: 0xfff8ec, c: 0xf0e4cc, C: 0xd8c8ac,
+  y: 0xfff0a0, Y: 0xf6d050, o: 0xd8a030, O: 0xa87020,
+  r: 0xff9a84, R: 0xe8604c, d: 0xc23e3a,
+  b: 0xc4ecf8, B: 0x7ccbe6, n: 0x4fb3d9, N: 0x2f80b0, m: 0x1e4c78,
+  g: 0x9ad67e, G: 0x62ac5e, h: 0x448a4c,
+  t: 0xe8b878, T: 0xa46a3a, u: 0x7c4a2a,
+  s: 0xd8d0c0, S: 0x8a8278, k: 0x443e3c,
+  p: 0xf4c098, P: 0xd8986e,
 };
+const RUT = {
+  mynt: [ // tvättpollett med spår
+    '....oooo....', '..ooyyyyoo..', '.oyyYYYYYoo.', '.oyYYYYYYYo.', 'oyYYOOOOYYoO', 'oYYYkkkkYYoO',
+    'oYYYOOOOYYoO', 'oYYYYYYYYYoO', '.oYYYYYYYoO.', '.ooYYYYYooO.', '..OOooooOO..', '....OOOO....'],
+  stjarna: [
+    '.....yy.....', '.....yy.....', '....yYYy....', 'yyyyYYYYyyyy', '.YYYYYYYYYo.', '..YYYwYYYo..',
+    '...YYYYYo...', '..YYYoYYYo..', '..YYo..oYo..', '.YYo....oYo.', '.Yo......oo.', '............'],
+  las: [
+    '....SSSS....', '...S....S...', '...S....S...', '...S....S...', '..yyyyyyyy..', '..yYYYYYYo..',
+    '..YYYkkYYo..', '..YYYkkYYo..', '..YYYYkYYo..', '..YYYYYYYo..', '..oooooooo..', '............'],
+  bock: [
+    '............', '..........gG', '.........gGh', '........gGh.', '.g.....gGh..', 'gGg...gGh...',
+    '.gGg.gGh....', '..gGgGh.....', '...gGh......', '....h.......', '............', '............'],
+  gava: [
+    '............', '..Yy....yY..', '.Y..Y..Y..Y.', '..YYoYYoYY..', 'BBBBBYYBBBBB', 'BnnnnYYnnnnN',
+    '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.NNNNooNNNN.', '............'],
+  uppgr: [ // dubbel uppåtpil
+    '.....gg.....', '....gGGh....', '...gGGGGh...', '..gGGhhGGh..', '.gGGh..hGGh.', '..gh.gg.hh..',
+    '....gGGh....', '...gGGGGh...', '..gGGhhGGh..', '.gGGh..hGGh.', '..hh....hh..', '............'],
+  personal: [ // keps och blått förkläde
+    '...RRRRR....', '..RRRRRRdd..', '..dddddd....', '...pppppp...', '...pkppkp...', '...pppppP...',
+    '....pPPP....', '..nBBBBBBn..', '.nBwnnnnwBn.', '.pnnnnnnnnp.', '..nnnnnnnn..', '..kk....kk..'],
+  plats: [ // ett garage med rulldörr
+    '....rrrr....', '..rrRRRRRR..', '.rRRRRRRRRd.', 'dddddddddddd', '.wccccccccC.', '.wSSSSSSSSC.',
+    '.wkkkkkkkkC.', '.wSSSSSSSSC.', '.wkkkkkkkkC.', '.wSSSSSSSSC.', '.CCCCCCCCCC.', '............'],
+  bok: [ // bilboken
+    '............', '.mNNNNNNNN..', '.mnBBBBBBn..', '.mnnnnnnnn..', '.mnnRRRnnn..', '.mnRRRRRnn..',
+    '.mnkRRRknn..', '.mnnnnnnnn..', '.mnnnnnnnn..', '.mnwwwwwwn..', '.mwwwwwwwww.', '............'],
+  skum: [
+    '.....bb.....', '....b..b....', '....b..b..w.', '.....bb..w.w', '..wwww....w.', '.wcwwwww....',
+    'wcwwwwwwww..', 'wccwwwwcwww.', '.wcccwccwwww', '..wCCCCCwwC.', '....CCC.CC..', '............'],
+  borste: [ // rullborste
+    '.....uu.....', '.....tu.....', '.....tu.....', '..RRRRRRRR..', '..rRRRRRRd..', '..BnBnBnBn..',
+    '..nBnBnBnB..', '..BnBnBnBn..', '..nBnBnBnB..', '..BnBnBnBn..', '..NNNNNNNN..', '............'],
+  skolj: [ // högtryckspistol
+    '............', '............', '.SSSSSSs....', '.SkkkkkS.b..', '.SSSSSSSbBb.', '..SS....B.b.',
+    '..SS..b..B..', '..uu...b..b.', '..uu....b...', '..uu..b..b..', '............', '............'],
+  flakt: [ // fläkt med fyra blad
+    '............', '.....BB.....', '....BBBn....', '.....Bn.....', '.BB..kk..BB.', 'BBBnkSSkBBBn',
+    'BnnnkSSknnnN', '.NN..kk..NN.', '.....Bn.....', '....BnnN....', '.....NN.....', '............'],
+  vax: [ // vaxburk som glänser
+    '............', '..........w.', '.........www', '..yyyyyy..w.', '.yYYYYYYo...', '.oooooooo...',
+    '.RrRRRRRd...', '.RwwwwwRd...', '.RRRRRRRd...', '.dddddddd...', '............', '............'],
+  skylt: [
+    '............', '.nnnnnnnnnn.', '.nBBBBBBBBN.', '.nBwwBwwBBN.', '.nBBBBBBBBN.', '.nBwwwwwBBN.',
+    '.NNNNNNNNNN.', '.....uu.....', '.....uu.....', '.....uu.....', '....uuuu....', '............'],
+  kaffe: [
+    '....s..s....', '.....s..s...', '....s..s....', '..wwwwwww...', '..wuuuuuwww.', '..wcccccw.w.',
+    '..wcccccwww.', '..wcccccw...', '...cccccC...', '.CCCCCCCCC..', '............', '............'],
+  tunnel: [ // tvättbågen med borstar
+    '............', '...rRRRRd...', '.rRRRRRRRRd.', '.RRdddddRRd.', '.RRBn..BnRd.', '.RRBn..BnRd.',
+    '.RRBn..BnRd.', '.RRBn..BnRd.', '.RR......Rd.', '.dd......dd.', '............', '............'],
+  gata: [ // en ny tvättgata under markis
+    'RwRwRwRwRwRw', 'dddddddddddd', '.k........k.', '.k.kkkkkk.k.', '.k.kkwwkk.k.', '.k.kkkkkk.k.',
+    '.k.kkwwkk.k.', '.k.kkkkkk.k.', '.k.kkwwkk.k.', '.S.SSSSSS.S.', '............', '............'],
+  dela: [
+    '.........BB.', '........BBBN', '.......nNNN.', '.....nn.....', '..BBn.......', '.BBBN.......',
+    '.BBBN.......', '..NNn.......', '.....nn.....', '.......nBBB.', '........BBBN', '.........NN.'],
+  topp: [ // pokal
+    '..yyyyyyyy..', 'YYyYYYYYYoYY', 'Y.yYYYYYYo.Y', 'Y.yYYYYYYo.Y', '.YyYYYYYYoY.', '..yYYYYYYo..',
+    '...oYYYYo...', '.....Yo.....', '.....Yo.....', '....YYoo....', '...uuuuuu...', '...TTTTTT...'],
+  fler: [ // handkontroll
+    '............', '............', '..sSSSSSSs..', '.sSSSSSSSSs.', 'sSkSSSSSRSSs', 'SkkkSSSRSRSS',
+    'SSkSSSSSRSSS', 'SSSSSkkSSSSS', 'SSS......SSS', '.S........S.', '............', '............'],
+  vanner: [
+    '..uuu.......', '.uppp..TTT..', '.pkpk.TPPP..', '.pppp.PkPk..', '..pp..PPPP..', '.nnnn..PP...',
+    'nnnnnnGGGG..', 'nnnnnGGGGGG.', 'nnnnnGGGGGG.', '.....GGGGGG.', '............', '............'],
+  install: [ // kugghjul
+    '.....SS.....', '..S.SSSS.S..', '..SSSSSSSS..', '.SSSsssSSSS.', 'SSSsk..ksSSS', '.SSs....sSS.',
+    '.SSs....sSS.', 'SSSsk..ksSSS', '.SSSsssSSSS.', '..SSSSSSSS..', '..S.SSSS.S..', '.....SS.....'],
+  bil: [
+    '............', '............', '...RRRRR....', '..RbbbbRR...', '..RbBbBbRR..', 'rRRRRRRRRRRd',
+    'RwRRRRRRRRRd', 'RRRRRRRRRRwd', 'dkkdddddkkdd', '.ksk....ksk.', '..k......k..', '............'],
+  klocka: [
+    '....cccc....', '..ccwwwwcc..', '.cwwwkwwwwC.', '.cwwwkwwwwC.', 'cwwwwkwwwwwC', 'cwwwwkkkwwwC',
+    'cwwwwwwwwwwC', '.cwwwwwwwwC.', '.cwwwwwwwwC.', '..CCwwwwCC..', '....CCCC....', '............'],
+  hjarta: [
+    '............', '.rRR...RRd..', 'rwRRR.RRRRd.', 'rRRRRRRRRRd.', 'rRRRRRRRRRd.', '.RRRRRRRRd..',
+    '..RRRRRRd...', '...RRRRd....', '....RRd.....', '.....d......', '............', '............'],
+  okand: [
+    '............', '...wwwww....', '..ww...ww...', '.......ww...', '......ww....', '.....ww.....',
+    '.....ww.....', '............', '.....ww.....', '.....ww.....', '............', '............'],
+};
+RUT.rykte = RUT.stjarna;
+RUT.butik = RUT.gava;
+
 export function ikon(namn) {
-  return minns('i' + namn, () => {
-    const P = A().Pix(12, 12);
-    (IK[namn] || IK.okand)(P);
-    P.kontur();
-    return P.canvas();
+  return minns('ikon:' + namn, () => {
+    const bild = ark().Pix(12, 12);
+    (RUT[namn] || RUT.okand).forEach((rad, y) => {
+      for (let x = 0; x < 12; x++) { const f = FARG[rad[x]]; if (f != null) bild.px(x, y, f); }
+    });
+    bild.kontur();
+    return bild.canvas();
   });
 }
-

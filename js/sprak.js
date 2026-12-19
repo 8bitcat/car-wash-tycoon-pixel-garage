@@ -1,59 +1,46 @@
-// Car Wash Tycoon – språken. Varje text i spelet skrivs som paret [engelska, svenska] och slås upp med T().
-// De andra tretton språken ligger i js/i18n/<kod>.js som en ordbok { "engelsk text": "översättning" }.
-// Saknas en översättning visas engelskan. {0}, {1} … byts mot argumenten.
-//   ?lang=fi   tvingar ett språk (prov och skärmbilder)
-// Bara språk med latinska bokstäver, eftersom pixeltypsnittet (font.js) ritar dem (BESLUT.md).
+// Car Wash Tycoon – språken. En text i spelet skrivs som paret [engelska, svenska] och slås upp med T(par, ...argument).
+// Övriga tretton språk är ordböcker i js/i18n/<kod>.js där nyckeln är den engelska texten. Saknas något visas
+// engelskan, och {0}, {1} … ersätts med argumenten. ?lang=<kod> i adressen väljer språk (prov och butiksbilder).
+// Pixeltypsnittet ritar bara latinska bokstäver, så alla språk är sådana.
 export const SPRAKLISTA = [
   ['en', 'English'], ['sv', 'Svenska'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'],
   ['it', 'Italiano'], ['pt', 'Português'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['nb', 'Norsk'],
   ['fi', 'Suomi'], ['pl', 'Polski'], ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'],
 ];
-const KODER = SPRAKLISTA.map(([k]) => k);
-const MINNE = 'carwash.sprak';
+const NYCKEL = 'carwash.sprak';
+const finns = (k) => SPRAKLISTA.some(([kod]) => kod === k);
+const ALIAS = { no: 'nb', nn: 'nb', in: 'id' };
+const forsok = (f) => { try { return f(); } catch { return null; } };
 
-function valj() {
-  const fraga = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch { return null; } })();
-  if (fraga && KODER.includes(fraga)) return fraga;
-  const sparat = (() => { try { return localStorage.getItem(MINNE); } catch { return null; } })();
-  if (sparat && KODER.includes(sparat)) return sparat;
-  const lista = (typeof navigator !== 'undefined' && (navigator.languages || [navigator.language])) || [];
-  for (const l of lista) {
-    let k = String(l || '').toLowerCase().slice(0, 2);
-    if (k === 'no' || k === 'nn') k = 'nb';
-    if (k === 'in') k = 'id';
-    if (KODER.includes(k)) return k;
-  }
-  return 'en';
+function startsprak() {
+  const iAdressen = forsok(() => new URLSearchParams(location.search).get('lang'));
+  if (finns(iAdressen)) return iAdressen;
+  const valt = forsok(() => localStorage.getItem(NYCKEL));
+  if (finns(valt)) return valt;
+  const enhet = typeof navigator === 'undefined' ? [] : navigator.languages || [navigator.language];
+  const kod = enhet.map((l) => String(l || '').toLowerCase().slice(0, 2)).map((k) => ALIAS[k] || k).find(finns);
+  return kod || 'en';
 }
-
-export const SPRAK = typeof window === 'undefined' ? 'en' : valj();
-let ordbok = {};
-if (SPRAK !== 'en' && SPRAK !== 'sv') {
-  try { ordbok = (await import(`./i18n/${SPRAK}.js`)).default || {}; } catch (e) { console.warn('språkfilen saknas', SPRAK, e?.message); }
-}
+export const SPRAK = typeof window === 'undefined' ? 'en' : startsprak();
+const ordbok = ['en', 'sv'].includes(SPRAK) ? {} : await import(`./i18n/${SPRAK}.js`).then((m) => m.default || {}, () => ({}));
 
 export function T(par, ...arg) {
-  let s;
-  if (Array.isArray(par)) s = SPRAK === 'sv' ? par[1] : SPRAK === 'en' ? par[0] : (ordbok[par[0]] ?? par[0]);
-  else s = String(par ?? '');
-  for (let i = 0; i < arg.length; i++) s = s.split('{' + i + '}').join(String(arg[i]));
-  return s;
+  let s = String(par ?? '');
+  if (Array.isArray(par)) s = { en: par[0], sv: par[1] }[SPRAK] ?? ordbok[par[0]] ?? par[0];
+  return arg.reduce((ut, v, i) => ut.replaceAll(`{${i}}`, String(v)), s);
 }
-export const sprakNamn = (k = SPRAK) => (SPRAKLISTA.find((x) => x[0] === k) || SPRAKLISTA[0])[1];
+export function sprakNamn(k = SPRAK) { const rad = SPRAKLISTA.find(([kod]) => kod === k); return rad ? rad[1] : 'English'; }
 export function bytSprak(k) {
-  if (!KODER.includes(k) || k === SPRAK) return;
-  try { localStorage.setItem(MINNE, k); } catch { /* spärrat */ }
-  try { const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); } catch { location.reload(); }
+  if (!finns(k) || k === SPRAK) return;
+  forsok(() => localStorage.setItem(NYCKEL, k));
+  const u = forsok(() => new URL(location.href));
+  if (!u) return location.reload();
+  u.searchParams.delete('lang');
+  location.replace(u.toString());
 }
-// tal med tusentalsavgränsare utan Intl (som pixeltypsnittet kan rita)
+// heltal med tusentalsavgränsare (komma på engelska, malajiska och indonesiska, annars mellanslag)
 export function tal(n) {
-  n = Math.floor(+n || 0);
-  const s = String(Math.abs(n)), sep = SPRAK === 'en' || SPRAK === 'ms' || SPRAK === 'id' ? ',' : ' ';
-  let ut = '';
-  for (let i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0) ut += sep; ut += s[i]; }
-  return (n < 0 ? '-' : '') + ut;
+  const v = Math.floor(+n || 0), sep = ['en', 'ms', 'id'].includes(SPRAK) ? ',' : ' ';
+  return (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 }
-export function tid(sek) {
-  sek = Math.max(0, Math.floor(sek));
-  return Math.floor(sek / 60) + ':' + String(sek % 60).padStart(2, '0');
-}
+export function tid(sek) { const s = Math.max(0, Math.floor(sek)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }

@@ -1,0 +1,27 @@
+# Car Wash Tycoon: Pixel Garage – överlämning
+
+Sessionen som äger spelet: «Car Wash Tycoon: Pixel Garage» (Claude Code i VS Code). Mål: TestFlight, sedan inskick
+(AFTER_APPROVAL) enligt `C:\Users\palss\.claude\rules\appstore.md`. Uppdraget: `D:\GamesProjects\kontrolltorn\app\data\start-1797683138338.txt`.
+
+## Läget 2026-12-19 14:40
+- **App Store Connect:** appen finns (Apple-id 6849529494, bundle `io.eightbitcat.carwashtycoonpixelgarage`, App ID 893T42Z55L).
+- **Spelet är spelbart** (`node tools/prov.mjs sv` → PROVET GODKÄNT). Det har skrubbmekaniken, kön, gatorna med personal,
+  fem platser, Bilboken, dagens mål, gåvan, specialbilen, köpen, guiden i 6 steg och 15 språk.
+- **Servern** `carwash.8bitcat.io` (Cloudflare Worker `carwash`) är driftsatt med APNS_KEY och TEST_NYCKEL. DNS:en
+  var ny 14:00, och den lokala Windows-cachen hade inte hunnit med vid servertestet. Kör `node server/test.mjs` igen.
+- **Ljudet:** `D:\GamesProjects\ai-ljud\cw_kedja.sh` står i GPU-kön (job-000303, gpu:81) och startades med `cw_start.cmd`.
+  Loggen ligger i `cw-ljud.log`. Färdiga filer hamnar i `audio/music` och `audio/sfx`. Syntljud finns som reserv.
+- **4.3(a)-kollen:** 47 % mot TCG Card Shop, gränsen är 30 %. Pågår nu: gränssnittet (skarm.js, rutor.js, font.js,
+  main.js-plumbing, guide, ljud, figurer, sprak) skrivs om i en egen stil.
+  `python D:/GamesProjects/mobilfabriken/ios-linux/likhetskoll.py car-wash-tycoon-pixel-garage tcg-card-shop-pack-opener ski-resort-tycoon-idle-slope pizzeria`
+
+## Kvar
+1. Likheten under 30 % (se ovan) och nya skärmbilder bredvid TCG:s och Ski Resorts.
+2. Ljudet in i spelet när kedjan är klar.
+3. Butiksbilder (`tools/storebilder.mjs`), granskningsvideo och granskningsbild för köpen.
+4. Bygget via BYGGKO (`ios-linux/bygg.sh carwash 1.0`). `inskickskoll.py` ska ge 0 fel.
+5. TestFlight: kör `app/tools/asc-testflight.mjs`. Carl ska stå som ACCEPTED/INSTALLED.
+6. ASC: `asc-app.mjs` (info, version, granskning, pris, bilder), `asc-iap.mjs allt`, App Privacy
+   (`apple-privacy.rb satt` + `privacy-statistik.rb lagg-till`), CHN avstängt.
+7. Inskick: `asc-app.mjs skicka` (AFTER_APPROVAL), köpen i samma inskick. Kolla APPLE-FEL.md och NAMNVAL.md först.
+8. sessioner.json, rapporter till tornet och App Store-läget, `klart.mjs`, fasfältet (`python fas.py <fas> "<text>"`).
