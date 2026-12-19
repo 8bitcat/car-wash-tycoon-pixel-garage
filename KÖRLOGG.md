@@ -19,3 +19,12 @@ Bevis per klar deluppgift (commit, testutdata, exitkod).
 - Bygge 1.0 (1): inskickskoll 0 fel, VALID 14:06, IN_BETA_TESTING i gruppen Intern. Carl INVITED → inbjudan skickad igen.
 - ASC: info, version (15 språk), granskning, pris (174 länder, ingen Kina), App Privacy och statistik publicerade, 6 köp skapade (saknar granskningsbild).
 - Pages: privacy.html och support.html svarar 200 (repo 8bitcat/car-wash-tycoon-pixel-garage).
+
+## 2026-12-19 kväll – ombyggnaden till biltvättsfabrik (Carls önskan)
+- Fabriken uppifrån: väg, kö vid rödljus, sex hallar i rad (tvätt, skölj, tork, puts, vax, insida), personal som skrubbar för hand, tre maskinnivåer per hall, områden runtom (skylt, kafé, personalrum, bana 2), fem platser. Commit 5dcb2f4.
+- Drömgårdens stil i HUD och rutor (trä, pergament, hörnprydnader), ny appikon (Tvätthallen uppifrån, 64 bp ×16). Commits 69a517b, f66316c.
+- Nya texter på 13 språk: `node tools/i18n.mjs koll` → 13 × ✓ (314 texter). Butikstexter på 15 språk omskrivna för fabriken.
+- Guiden (hjälp → bygg → anställ → maskin → mål) genomspelad i sv, de och fi med `tools/guideprov.mjs`: inga sidfel, guiden slutar (null). Rättat: mynten till maskinsteget och meddelanderutans bredd (ed8c5f1).
+- Likhetskoll mot alla mappar: högst 13 % (TCG Card Shop), 12 % Rollbrook och Burrowbright. Gräns 30 %.
+- Butiksbilder: 15 språk × (iPhone 6,9" + iPad 13"), 6 bilder var, plus granskningsbilden för köpen (`tools/storebilder.mjs alla`, inga sidfel).
+- Bygge 1.0 (2) står i byggkön (job-000324, bygg:250) och startar av sig själv.

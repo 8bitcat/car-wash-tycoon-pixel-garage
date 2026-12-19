@@ -12,3 +12,9 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
 - 2026-12-19: 1.0 skickas in med syntljudet. AI-ljudet (job-000303) släpps senare med självuppdatering när Carl godkänt det på ljudbibliotekssidan.
 - 2026-12-19: Butiksbilder: 1 skölj på Hamnen, 2 skum på lerig bil vid Rallybanan, 3 glansen, 4 Bilboken, 5 Platser, 6 Personal. iPhone 6,9" + iPad 13" på 15 språk (6,5" hoppas över, 6,9" räcker).
 - 2026-12-19: Inskicket pausat. Spelet byggs om till en biltvättsfabrik av en annan session (enligt Carls önskan via sessionen «Pixel car wash fabrik spel»).
+- 2026-12-19 kväll: Carl bad om en biltvättsfabrik i School Tycoon-stil. Gjort så: bilarna kör genom sex hallar i tur och ordning, varje hall höjer priset, den långsammaste hallen avgör takten. Hallarna byggs i ordning och öppnar dag 1–5. Upp till tre i personalen per hall och tre maskinnivåer (×1,8, ×2,9, ×4,6). Områden: reklamskylt, väntrum och kafé, personalrum, bana 2.
+- 2026-12-19 kväll: Köpen behåller pris och id. Innehållet följer fabriken: Startpaketet ger en extra tvättare och en högtrycksbåge (i stället för skumkanon), Extra tvättgata ger bana 2 på alla platser. Texterna i ASC uppdateras, priserna rörs inte.
+- 2026-12-19 kväll: Gyllene borsten (Bilbokens första sida) ger +20 % dricks; «bredare borste» togs bort eftersom fingerskrubbningen är borta.
+- 2026-12-19 kväll: Borta-tvätten ger 40 % av vad fabriken och kunderna klarar (var 70 % av fabriken), eftersom 3 timmar gav 27 000 mynt dag 3.
+- 2026-12-19 kväll: AI-ljudet följer med bygget först när `audio/GODKANT` finns. 1.0 (2) skickas med syntljudet.
+- 2026-12-19 kväll: Butiksbilder bara iPhone 6,9" och iPad 13" (6,5" behövs inte).

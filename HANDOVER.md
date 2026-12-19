@@ -36,3 +36,12 @@ Sessionen som äger spelet: «Car Wash Tycoon: Pixel Garage» (Claude Code i VS 
 Carl vill bygga om spelet från grunden till en biltvättsfabrik (sessionen «Pixel car wash fabrik spel» / kingensdator-wiggly-leaf tar över).
 Inskicket av 1.0 väntar. 1.0 (1) står kvar i TestFlight. Det halvfärdiga Drömgården-arbetet ligger i 76cd9a3 (WIP).
 AI-ljudet (job-000303) ligger i audio/ men är inte godkänt av Carl och följer med nästa bygge om mappen ligger kvar.
+
+## Läge 2026-12-19 ~17:40 (sessionen «Pixel car wash fabrik spel»)
+- Spelet är ombyggt till en biltvättsfabrik uppifrån i Drömgårdens stil (se KÖRLOGG och BESLUT, kväll).
+- Kod: `js/fabrik.js` (simulering: kö, rödljus, hallar, kassa), `js/karta.js` (kartan, hallar, gubbar, maskiner), `js/data.js` HALLAR/OMR,
+  `js/lager.js` fabrik-delen. Prov: `tools/guideprov.mjs <sprak>`, `tools/rutbilder.mjs <sprak>`, `tools/titta.mjs`.
+  `window.__sim(sek)` spolar fram fabriken (butiksbilderna använder den).
+- Bygge 1.0 (2) i byggkön (bygg:250). Efter VALID: `asc-testflight.mjs`, `asc-app.mjs bygge`, `koll`, `skicka` (AFTER_APPROVAL, köpen med).
+- ASC-texterna och bilderna förs upp med `asc-app.mjs info|version|granskning|bilder --om` och `asc-iap.mjs allt` + `bild`.
+- tools/prov.mjs och tools/sim.mjs hör till det gamla skrubbspelet och används inte längre.
