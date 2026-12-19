@@ -527,6 +527,7 @@ export function rita(t, dt, o = {}) {
       else if (F.ko.includes(b) && b.vantat > b.talamod * 0.6 && !b.special) bild(ikon('klocka'), r.sx + r.w / 2 - 6, r.sy - 14);
     } });
   }
+  liv(t, lista, synlig);
   lista.sort((a, b) => a.y - b.y);
   for (const d of lista) d.rita();
   ritaPartiklar(dt);
@@ -554,6 +555,34 @@ function lapp(sx, sy, s, list, hoger = false) {
   skriv(s, x + 5, y + 2, { color: PAL.ink });
   return w;
 }
+// ---------- liv runt fabriken: gäster vid kaféet och personal på rast vid personalrummet ----------
+function anga(sx, sy, t, fas) { const f = Math.floor(t * 3 + fas) % 3; px(sx + (f === 1 ? 1 : 0), sy - 2 - f, 'rgba(255,248,236,0.8)'); px(sx, sy - 5 - f, 'rgba(255,248,236,0.5)'); }
+function liv(t, lista, synlig) {
+  const kafe = omr('kafe'), rast = omr('rast');
+  // kaféet: fler gäster ju högre nivå, med ryggen mot oss vid disken; en vänder sig om och dricker
+  if (kafe && synlig(L.h0 - 4, L.h0 + 56)) {
+    for (let i = 0; i < Math.min(2, kafe); i++) {
+      const x = 12 + i * 16, y = L.h0 + 54, vand = Math.floor(t / 3 + i * 1.7) % 4 === 0;
+      lista.push({ y, rita: () => {
+        const [sx, sy] = tillSkarm(x, y - 26), hopp = vand ? 0 : Math.floor(t * 1.5 + i) % 2;
+        skugga(sx + 8, sy + 25, 5, 2);
+        bild(figur(utseende(31 + i * 7 + S.plats, 'kund'), vand ? 0 : 1, 0), sx, sy - hopp);
+        if (vand) { rect(sx + 10, sy + 15, 3, 3, PAL.vit); anga(sx + 11, sy + 14, t, i); }
+      } });
+    }
+  }
+  // personalrummet: någon tar en kaffe framför dörren och vinkar ibland
+  if (rast && synlig(L.h0 + 74, L.h0 + 124)) {
+    const x = K.W - 46 + 21, y = L.h0 + 74 + 46;
+    lista.push({ y, rita: () => {
+      const [sx, sy] = tillSkarm(x, y - 26), vinka = Math.floor(t / 2.5) % 5 === 0;
+      skugga(sx + 8, sy + 25, 5, 2);
+      bild(figur(utseende(77 + S.plats, 'personal'), 0, vinka ? Math.floor(t * 6) % 2 + 1 : 0), sx, sy);
+      rect(sx + 11, sy + 15, 3, 3, PAL.vit); anga(sx + 12, sy + 14, t, 0);
+    } });
+  }
+}
+
 // ---------- bygget av en hall: väggarna växer upp ur gruset bakom en byggställning, med damm och till sist glitter ----------
 const BYGG_S = 2.2;
 let BYGGE = null;

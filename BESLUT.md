@@ -37,3 +37,4 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
 - 2026-12-19 a2 Kön på gatan: kön står i gatans nedre fil med 5 bildpunkters lucka efter varje bils längd (förut fast 34, så bussar gick in i varandra), och bilar som kör förbi eller ger upp kör i den övre filen bakom kön i stället för rakt igenom den.
 - 2026-12-19 a6 Bygget: en ny hall växer upp ur byggplatsens grus på 2,2 s bakom en byggställning (planka och stolpar i trätoner), med damm vid kanten och glitter när den är klar. Kameran åker dit som förut.
 - 2026-12-19 a7 Nyanställd: den nya personalen kommer gående in från kartans vänsterkant till sin plats i hallen i stället för att dyka upp där.
+- 2026-12-19 a8 Liv runt fabriken: med Kafé står 1–2 gäster vid disken och vänder sig ibland om med en ångande kopp; med Personalrum tar en anställd kaffe framför dörren och vinkar ibland.
