@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Strofina, schiuma e cresci",
+  "promo": "Strofina con il dito le auto infangate finché brillano, apri nuove piste, assumi personale e trasforma un vecchio box nella più grande catena di autolavaggi della città.",
+  "description": "Benvenuto a Glimmersby! Zio Bengt ti ha dato le chiavi del suo vecchio e piccolo box di lavaggio lungo la strada di campagna. Pick-up infangati, auto da rally, furgoni dei gelati e perfino un camion dei pompieri arrivano e vogliono brillare. Strofinali con il dito finché sono puliti e trasforma il box nella più grande catena di autolavaggi della città.\n\nSTROFINA CON IL DITO\nOgni auto è coperta di vero fango in pixel. Spruzza la schiuma, strofina via lo sporco, risciacqua, asciuga con l'aria e lucida la cera finché scintilla. Più lavi pulito e in fretta, più stelle e mance ricevi.\n\nAPRI ALTRE PISTE\nI clienti fanno la coda sulla strada, e non aspettano per sempre. Apri nuove piste di lavaggio, assumi Majken, Zio Bengt e Sigge, il fan del rally, e laveranno le auto da soli, anche quando non ci sei.\n\nMIGLIORA L'ATTREZZATURA\nCannoni a schiuma, spazzole rotanti, idropulitrici, soffiatori e un robot della cera rendono ogni lavaggio più veloce. Costruisci una grande insegna, un angolo caffè e infine un vero tunnel di lavaggio.\n\nCINQUE LUOGHI IN CITTÀ\nI clienti contenti danno stelle, e le stelle aprono nuovi luoghi: la Piazza, il Porto, il Circuito rally e il Viale del lusso, ognuno con auto nuove e prezzi più alti. I tuoi vecchi autolavaggi continuano a guadagnare per te.\n\nCOLLEZIONA L'ALBUM AUTO\n15 auto originali, dall'Utilitaria alla Limousine. Ogni pagina completa dà un premio, e la prima dà la Spazzola d'oro. Ogni giorno passa un'auto speciale che paga il triplo.\n\nUN REGALO OGNI GIORNO\nUn regalo giornaliero con premi sempre più grandi durante la settimana, obiettivi giornalieri e una serie che perdona.\n\nGIOCA CON GLI AMICI\nScambiatevi un codice amico di sei cifre e guardate chi lava più auto questa settimana nella classifica settimanale. Niente account, niente chat.\n\nPixel art calda fatta a mano, allegra musica da officina e partite brevi che stanno in una pausa caffè.\n\nGratis, senza pubblicità, senza timer dell'energia e senza tracciamento. Tutto si guadagna con le monete lavando auto; gli acquisti accorciano solo la strada. Acquisti facoltativi: il Pacchetto iniziale, la Schiuma d'oro, la Pista extra, il Box deluxe, il pacchetto Re dell'autolavaggio e un Secchio di monete.\n\n15 lingue: inglese, svedese, tedesco, francese, spagnolo, italiano, portoghese, olandese, danese, norvegese, finlandese, polacco, turco, indonesiano e malese.",
+  "keywords": "autolavaggio,lavaggio,pulire,pulizia,idle,simulatore,gestione,auto,macchine,asmr,relax,gioco",
+  "whatsNew": "L'autolavaggio è aperto! Benvenuto a Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Pacchetto iniziale",
+   "5000 monete, Majken e cannone schiuma"
+  ],
+  "myntficka": [
+   "Secchio di monete",
+   "3000 monete per nuova attrezzatura"
+  ],
+  "lyxbox": [
+   "Box deluxe",
+   "Neon, pavimento a scacchi, musica rally"
+  ],
+  "extragata": [
+   "Pista extra",
+   "Una pista in più, con Kalle"
+  ],
+  "gyllene": [
+   "Schiuma d'oro",
+   "Monete doppie da ogni auto"
+  ],
+  "allt": [
+   "Re dell'autolavaggio",
+   "Schiuma d'oro, pista, box, 100.000"
+  ]
+ }
+}

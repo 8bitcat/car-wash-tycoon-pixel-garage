@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Hankaa, vaahdota ja kasva",
+  "promo": "Hankaa mutaiset autot sormella kiiltäviksi, avaa uusia pesukaistoja, palkkaa pesijöitä ja kasvata nuhjuisesta pesuhallista kaupungin suurin autopesulaketju.",
+  "description": "Tervetuloa Glimmersbyhin! Bengt-setä on antanut sinulle avaimet nuhjuiseen pikku pesuhalliinsa maantien varrella. Mutaiset lava-autot, ralliautot, jäätelöautot ja jopa paloauto kurvaavat sisään ja haluavat kiiltää. Hankaa ne puhtaiksi sormella ja kasvata hallista kaupungin suurin autopesulaketju.\n\nHANKAA SORMELLA\nJokainen auto on oikean pikselimudan peitossa. Suihkuta vaahtoa, hankaa lika pois, huuhtele, puhalla kuivaksi ja kiillota vaha säihkyväksi. Mitä puhtaammin ja nopeammin peset, sitä enemmän tähtiä ja juomarahaa saat.\n\nAVAA LISÄÄ KAISTOJA\nAsiakkaat jonottavat tiellä, eivätkä he odota ikuisesti. Avaa uusia pesukaistoja, palkkaa Majken, Bengt-setä ja rallifani Sigge, niin he pesevät autoja itse, vaikka olisit poissa.\n\nPARANNA VARUSTEITA\nVaahtotykit, pyörivät harjat, painepesurit, puhaltimet ja vaharobotti nopeuttavat jokaista pesua. Rakenna iso kyltti, kahvinurkka ja lopulta oikea pesutunneli.\n\nVIISI PAIKKAA KAUPUNGISSA\nTyytyväiset asiakkaat antavat tähtiä, ja tähdet avaavat uusia paikkoja: Tori, Satama, Rallirata ja Luksuskatu, joissa jokaisessa on uusia autoja ja isommat hinnat. Vanhat pesulasi tienaavat sinulle yhä rahaa.\n\nKERÄÄ AUTOKIRJA\n15 alkuperäistä autoa Pikkuautosta Limusiiniin. Jokainen täysi sivu antaa palkinnon, ja ensimmäinen antaa Kultaharjan. Joka päivä paikalle tulee erikoisauto, joka maksaa kolminkertaisesti.\n\nLAHJA JOKA PÄIVÄ\nPäivittäinen lahja, jonka palkinnot kasvavat viikon mittaan, päivän tavoitteet ja putki, joka antaa yhden väliin jääneen päivän anteeksi.\n\nPELAA KAVEREIDEN KANSSA\nVaihtakaa kuusinumeroiset kaverikoodit ja katsokaa viikon kärkilistalta, kuka pesee eniten autoja. Ei tilejä, ei chattia.\n\nLämmin, käsin tehty pikseligrafiikka, iloinen korjaamomusiikki ja lyhyet pelihetket, jotka mahtuvat kahvitaukoon.\n\nIlmainen pelata, ei mainoksia, ei energiaajastimia eikä seurantaa. Kaiken voi ansaita autoja pesemällä saaduilla kolikoilla; ostot vain lyhentävät matkaa. Vapaaehtoiset ostot: Aloituspaketti, Kultavaahto, Lisäkaista, Luksushalli, Pesulakuningas-paketti ja Kolikkoämpäri.\n\n15 kieltä: englanti, ruotsi, saksa, ranska, espanja, italia, portugali, hollanti, tanska, norja, suomi, puola, turkki, indonesia ja malaiji.",
+  "keywords": "autopesula,autonpesu,pesu,siivous,puhdistus,idle,simulaattori,yritys,manageri,autot,rentoutus,asmr",
+  "whatsNew": "Autopesula on auki! Tervetuloa Glimmersbyhin."
+ },
+ "iap": {
+  "startpaket": [
+   "Aloituspaketti",
+   "5000 kolikkoa, Majken ja vaahtotykki"
+  ],
+  "myntficka": [
+   "Kolikkoämpäri",
+   "3000 kolikkoa uusiin varusteisiin"
+  ],
+  "lyxbox": [
+   "Luksushalli",
+   "Neonvalot, ruutulattia, rallimusiikki"
+  ],
+  "extragata": [
+   "Lisäkaista",
+   "Yksi kaista lisää, mukana Kalle"
+  ],
+  "gyllene": [
+   "Kultavaahto",
+   "Tuplakolikot jokaisesta autosta"
+  ],
+  "allt": [
+   "Pesulakuningas",
+   "Kultavaahto, kaista, halli, 100 000"
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-// Car Wash Tycoon – German. Schlüssel = englischer Text, Wert = Übersetzung.
+// Car Wash Tycoon – German. Key = English text, value = translation.
 export default {
   "#9cc8f4": "#9cc8f4",
   "#fff8ec": "#fff8ec",

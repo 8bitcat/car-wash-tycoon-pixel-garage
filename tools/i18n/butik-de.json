@@ -6,5 +6,31 @@
   "description": "Willkommen in Glimmersby! Onkel Bengt hat dir die Schlüssel zu seiner kleinen, alten Waschbox an der Landstraße gegeben. Schlammige Pickups, Rallyeautos, Eiswagen und sogar ein Feuerwehrauto rollen an und wollen glänzen. Schrubb sie mit dem Finger sauber und mach aus der Waschbox die größte Waschanlagen-Kette der Stadt.\n\nSCHRUBBEN MIT DEM FINGER\nJedes Auto ist mit echtem Pixel-Schlamm bedeckt. Sprüh Schaum darüber, schrubb den Dreck weg, spül ab, föhn es trocken und polier das Wachs, bis es funkelt. Je sauberer und schneller du wäschst, desto mehr Sterne und Trinkgeld bekommst du.\n\nMEHR WASCHSTRASSEN\nDie Kunden stehen auf der Straße Schlange, und sie warten nicht ewig. Öffne neue Waschstraßen, stell Majken, Onkel Bengt und den Rallyefan Sigge ein, und sie waschen Autos ganz von selbst, auch wenn du nicht da bist.\n\nBESSERE AUSRÜSTUNG\nSchaumkanonen, rotierende Bürsten, Hochdruckreiniger, Gebläse und ein Wachsroboter machen jede Wäsche schneller. Bau ein großes Schild, eine Kaffee-Ecke und schließlich einen echten Waschtunnel.\n\nFÜNF ORTE IN DER STADT\nZufriedene Kunden geben Sterne, und Sterne öffnen neue Orte: den Marktplatz, den Hafen, die Rallyestrecke und die Luxusallee, jeweils mit neuen Autos und höheren Preisen. Deine alten Waschanlagen verdienen weiter Geld für dich.\n\nSAMMLE DAS AUTOBUCH\n15 eigene Autos, vom Kleinwagen bis zur Limousine. Jede volle Seite bringt eine Belohnung, und die erste bringt die Goldene Bürste. Jeden Tag kommt ein Sonderauto vorbei und zahlt den dreifachen Preis.\n\nJEDEN TAG EIN GESCHENK\nEin Tagesgeschenk mit größeren Belohnungen im Laufe der Woche, Tagesziele und eine nachsichtige Serie.\n\nSPIEL MIT FREUNDEN\nTauscht sechsstellige Freundescodes und seht in der Wochen-Bestenliste, wer diese Woche die meisten Autos wäscht. Keine Konten, kein Chat.\n\nWarme, handgemachte Pixelgrafik, fröhliche Werkstattmusik und kurze Runden, die in eine Kaffeepause passen.\n\nKostenlos spielbar, ohne Werbung, ohne Energie-Timer und ohne Tracking. Alles lässt sich mit Münzen vom Autowaschen verdienen; Käufe machen den Weg nur kürzer. Optionale Käufe: das Starterpaket, Goldschaum, die Extra-Waschstraße, die Luxusbox, das Paket Waschkönig und ein Münzeimer.\n\n15 Sprachen: Englisch, Schwedisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Dänisch, Norwegisch, Finnisch, Polnisch, Türkisch, Indonesisch und Malaiisch.",
   "keywords": "autowäsche,waschanlage,putzen,reinigen,sauber,idle,simulator,manager,autos,entspannen,asmr,spiel",
   "whatsNew": "Die Waschanlage hat geöffnet! Willkommen in Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Starterpaket",
+   "5000 Münzen, Majken und Schaumkanone"
+  ],
+  "myntficka": [
+   "Münzeimer",
+   "3000 Münzen für neue Ausrüstung"
+  ],
+  "lyxbox": [
+   "Luxusbox",
+   "Neon, Schachbrettboden, Rallymusik"
+  ],
+  "extragata": [
+   "Extra-Waschstraße",
+   "Eine Straße mehr, mit Kalle"
+  ],
+  "gyllene": [
+   "Goldschaum",
+   "Doppelte Münzen von jedem Auto"
+  ],
+  "allt": [
+   "Waschkönig",
+   "Goldschaum, Straße, Luxusbox, 100.000"
+  ]
  }
 }

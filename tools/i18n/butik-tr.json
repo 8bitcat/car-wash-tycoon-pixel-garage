@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Ov, köpürt, garajını büyüt",
+  "promo": "Çamurlu arabaları parmağınla ovup parlat, yeni yıkama hatları aç, personel al ve küçük, eski yıkama yerini kasabanın en büyük oto yıkama zincirine dönüştür.",
+  "description": "Glimmersby'ye hoş geldin! Bengt Amca, köy yolunun kenarındaki küçük ve eski yıkama yerinin anahtarlarını sana verdi. Çamurlu kamyonetler, ralli arabaları, dondurma arabaları, hatta bir itfaiye aracı gelip parlamak istiyor. Onları parmağınla ovup temizle ve bu yeri kasabanın en büyük oto yıkama zincirine dönüştür.\n\nPARMAĞINLA OV\nHer araba gerçek piksel çamurla kaplı. Üstüne köpük sık, kiri ov, durula, kurut ve parlayana kadar cilala. Ne kadar temiz ve hızlı yıkarsan o kadar çok yıldız ve bahşiş kazanırsın.\n\nYENİ HATLAR AÇ\nMüşteriler yolda sıraya girer ama sonsuza kadar beklemez. Yeni yıkama hatları aç; Majken'i, Bengt Amca'yı ve ralli tutkunu Sigge'yi işe al. Onlar sen yokken bile arabaları kendileri yıkar.\n\nEKİPMANI GELİŞTİR\nKöpük topları, dönen fırçalar, basınçlı yıkama makineleri, kurutma fanları ve bir cila robotu her yıkamayı hızlandırır. Büyük bir tabela, bir kahve köşesi ve sonunda gerçek bir yıkama tüneli kur.\n\nKASABADA BEŞ YER\nMutlu müşteriler yıldız verir, yıldızlar da yeni yerler açar: Kasaba Meydanı, Liman, Ralli Pisti ve Lüks Cadde. Her birinde yeni arabalar ve daha yüksek fiyatlar var. Eski oto yıkamaların senin için para kazanmaya devam eder.\n\nARABA KİTABI'NI TAMAMLA\nMinik Hatchback'ten Limuzin'e 15 özgün araba. Her dolu sayfa bir ödül verir, ilki de Altın Fırça'yı. Her gün özel bir araba gelir ve üç kat öder.\n\nHER GÜN BİR HEDİYE\nHafta boyunca büyüyen ödüllerle günlük hediye, günlük hedefler ve hoşgörülü bir seri.\n\nARKADAŞLARINLA OYNA\nAltı haneli arkadaş kodunu paylaş ve haftalık sıralamada bu hafta en çok arabayı kimin yıkadığını gör. Hesap yok, sohbet yok.\n\nSıcak, elde çizilmiş piksel grafikler, neşeli garaj müziği ve bir kahve molasına sığan kısa oyunlar.\n\nÜcretsiz oyna; reklam yok, enerji sayacı yok, takip yok. Her şey araba yıkayarak kazanılan parayla alınabilir; satın alımlar sadece yolu kısaltır. İsteğe bağlı satın alımlar: Başlangıç Paketi, Altın Köpük, Ekstra Yıkama Hattı, Lüks Garaj, Oto Yıkama Kralı paketi ve Para Kovası.\n\n15 dil: İngilizce, İsveççe, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Danca, Norveççe, Fince, Lehçe, Türkçe, Endonezce ve Malayca.",
+  "keywords": "oto yıkama,araba yıkama,temizlik,simülasyon,idle,işletme,patron,araba,rahatlatıcı,asmr,köpük",
+  "whatsNew": "Oto yıkama açıldı! Glimmersby'ye hoş geldin."
+ },
+ "iap": {
+  "startpaket": [
+   "Başlangıç Paketi",
+   "5000 para, Majken ve köpük topu"
+  ],
+  "myntficka": [
+   "Para Kovası",
+   "Yeni ekipman için 3000 para"
+  ],
+  "lyxbox": [
+   "Lüks Garaj",
+   "Neon, damalı zemin, ralli müziği"
+  ],
+  "extragata": [
+   "Ekstra Yıkama Hattı",
+   "Kalle ile bir hat daha"
+  ],
+  "gyllene": [
+   "Altın Köpük",
+   "Her arabadan iki kat para"
+  ],
+  "allt": [
+   "Oto Yıkama Kralı",
+   "Altın Köpük, hat, garaj, 100.000"
+  ]
+ }
+}

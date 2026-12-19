@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Gosok, buih & besarkan garaj",
+  "promo": "Gosok kereta berlumpur sampai berkilat dengan jarimu, buka lorong cuci baharu, upah pekerja dan jadikan tempat cuci yang usang rangkaian cuci kereta terbesar di bandar.",
+  "description": "Selamat datang ke Glimmersby! Pak Cik Bengt telah menyerahkan kunci tempat cuci kecilnya yang usang di tepi jalan kampung kepadamu. Pikap berlumpur, kereta rali, van aiskrim dan juga jentera bomba datang dan mahu berkilat. Gosok sampai bersih dengan jarimu dan besarkan tempat itu menjadi rangkaian cuci kereta terbesar di bandar.\n\nGOSOK DENGAN JARIMU\nSetiap kereta diselaputi lumpur piksel sebenar. Sembur buih, gosok kotoran, bilas, keringkan dan gilap wax sampai bersinar. Lebih bersih dan cepat kamu mencuci, lebih banyak bintang dan tip yang kamu dapat.\n\nBUKA LEBIH BANYAK LORONG\nPelanggan beratur di jalan, dan mereka tidak akan menunggu selama-lamanya. Buka lorong cuci baharu, upah Majken, Pak Cik Bengt dan peminat rali Sigge, dan mereka akan mencuci kereta sendiri, walaupun ketika kamu tiada.\n\nNAIK TARAF PERALATAN\nMeriam buih, berus berputar, semburan tekanan tinggi, pengering udara dan robot wax menjadikan setiap cucian lebih cepat. Bina papan tanda besar, sudut kopi dan akhirnya terowong cuci sebenar.\n\nLIMA TEMPAT DI BANDAR\nPelanggan gembira memberi bintang, dan bintang membuka tempat baharu: Dataran Bandar, Pelabuhan, Litar Rali dan Jalan Mewah, setiap satu dengan kereta baharu dan harga lebih tinggi. Cuci kereta lamamu terus menjana wang untukmu.\n\nKUMPUL BUKU KERETA\n15 kereta asli, dari Hatchback Kecil hingga Limosin. Setiap halaman penuh memberi ganjaran, dan yang pertama memberi Berus Emas. Sebuah kereta istimewa datang setiap hari dan membayar tiga kali ganda.\n\nHADIAH SETIAP HARI\nHadiah harian dengan ganjaran yang makin besar sepanjang minggu, matlamat harian dan rentetan hari yang pemaaf.\n\nMAIN BERSAMA RAKAN\nTukar kod rakan enam digit dan lihat siapa mencuci paling banyak kereta minggu ini dalam carta mingguan. Tiada akaun, tiada sembang.\n\nSeni piksel buatan tangan yang mesra, muzik garaj yang ceria dan sesi pendek yang sesuai untuk rehat kopi.\n\nPercuma untuk dimain, tanpa iklan, tanpa had tenaga dan tanpa penjejakan. Semuanya boleh diperoleh dengan syiling daripada mencuci kereta; pembelian hanya memendekkan perjalanan. Pembelian pilihan: Pek Permulaan, Buih Emas, Lorong Cuci Tambahan, Ruang Deluxe, pakej Raja Cuci Kereta dan Baldi Syiling.\n\n15 bahasa: Inggeris, Sweden, Jerman, Perancis, Sepanyol, Itali, Portugis, Belanda, Denmark, Norway, Finland, Poland, Turki, Indonesia dan Melayu.",
+  "keywords": "cuci kereta,basuh kereta,bersih,simulator,idle,bisnes,pengurus,kereta,santai,asmr,buih,kedai",
+  "whatsNew": "Cuci kereta sudah dibuka! Selamat datang ke Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Pek Permulaan",
+   "5000 syiling, Majken dan meriam buih"
+  ],
+  "myntficka": [
+   "Baldi Syiling",
+   "3000 syiling untuk peralatan baharu"
+  ],
+  "lyxbox": [
+   "Ruang Deluxe",
+   "Neon, lantai berpetak, muzik rali"
+  ],
+  "extragata": [
+   "Lorong Cuci Tambahan",
+   "Satu lorong lagi, bersama Kalle"
+  ],
+  "gyllene": [
+   "Buih Emas",
+   "Syiling berganda dari setiap kereta"
+  ],
+  "allt": [
+   "Raja Cuci Kereta",
+   "Buih Emas, lorong, ruang, 100,000"
+  ]
+ }
+}

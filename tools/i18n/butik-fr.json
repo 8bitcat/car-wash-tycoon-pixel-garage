@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Frotte, mousse et fais briller",
+  "promo": "Frotte les voitures boueuses du bout du doigt, ouvre de nouvelles pistes, embauche ton équipe et fais de ta vieille station la plus grande chaîne de lavage de la ville.",
+  "description": "Bienvenue à Glimmersby ! Oncle Bengt t'a confié les clés de son vieux petit box de lavage au bord de la route de campagne. Pick-up boueux, voitures de rallye, camions à glaces et même un camion de pompiers arrivent et veulent briller. Frotte-les du bout du doigt et fais de ce box la plus grande chaîne de lavage de la ville.\n\nFROTTE DU BOUT DU DOIGT\nChaque voiture est couverte de vraie boue en pixels. Pulvérise de la mousse, frotte la saleté, rince, sèche au souffleur et lustre la cire jusqu'à ce que ça brille. Plus tu laves proprement et vite, plus tu gagnes d'étoiles et de pourboires.\n\nOUVRE DE NOUVELLES PISTES\nLes clients font la queue sur la route, et ils n'attendent pas éternellement. Ouvre de nouvelles pistes de lavage, embauche Majken, Oncle Bengt et Sigge, le fan de rallye, et ils lavent les voitures tout seuls, même quand tu n'es pas là.\n\nAMÉLIORE TON MATÉRIEL\nCanons à mousse, brosses rotatives, nettoyeurs haute pression, souffleurs et un robot de cirage rendent chaque lavage plus rapide. Construis une grande enseigne, un coin café et enfin un vrai tunnel de lavage.\n\nCINQ LIEUX EN VILLE\nLes clients contents donnent des étoiles, et les étoiles ouvrent de nouveaux lieux : le Centre-ville, le Port, le Circuit de rallye et l'Avenue du luxe, chacun avec de nouvelles voitures et des prix plus élevés. Tes anciennes stations continuent de gagner de l'argent pour toi.\n\nCOLLECTIONNE L'ALBUM AUTO\n15 voitures originales, de la Petite citadine à la Limousine. Chaque page complète donne une récompense, et la première donne la Brosse dorée. Une voiture spéciale passe chaque jour et paie trois fois le prix.\n\nUN CADEAU CHAQUE JOUR\nUn cadeau quotidien avec des récompenses de plus en plus grandes au fil de la semaine, des objectifs du jour et une série indulgente.\n\nJOUE AVEC TES AMIS\nÉchangez un code ami à six chiffres et voyez qui lave le plus de voitures cette semaine dans le classement hebdomadaire. Pas de compte, pas de chat.\n\nUn pixel art chaleureux fait main, une musique de garage joyeuse et des parties courtes qui tiennent dans une pause café.\n\nGratuit, sans pub, sans minuteur d'énergie et sans pistage. Tout peut se gagner avec les pièces du lavage ; les achats raccourcissent juste le chemin. Achats facultatifs : le Pack de départ, la Mousse dorée, la Piste bonus, le Box de luxe, le lot Roi du lavage et un Seau de pièces.\n\n15 langues : anglais, suédois, allemand, français, espagnol, italien, portugais, néerlandais, danois, norvégien, finnois, polonais, turc, indonésien et malais.",
+  "keywords": "lavage,nettoyage,nettoyer,idle,simulation,gestion,voiture,auto,station,asmr,relaxant,jeu,propre",
+  "whatsNew": "La station de lavage est ouverte ! Bienvenue à Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Pack de départ",
+   "5000 pièces, Majken et canon à mousse"
+  ],
+  "myntficka": [
+   "Seau de pièces",
+   "3000 pièces pour l'équipement"
+  ],
+  "lyxbox": [
+   "Box de luxe",
+   "Néons, sol à damier, musique rallye"
+  ],
+  "extragata": [
+   "Piste bonus",
+   "Une piste de plus, avec Kalle"
+  ],
+  "gyllene": [
+   "Mousse dorée",
+   "Pièces doublées pour chaque voiture"
+  ],
+  "allt": [
+   "Roi du lavage",
+   "Mousse dorée, piste, box, 100 000"
+  ]
+ }
+}

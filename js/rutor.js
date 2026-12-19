@@ -122,11 +122,13 @@ const RUTA = {
   // ===== utrustningen =====
   uppgr() {
     const r = ram(Math.min(244, V.W - 8), V.H - V.top - V.bot - 34, T(['Equipment', 'Utrustning']));
-    const radH = 46, total = UTRORDNING.length * radH;
+    // radens höjd följer beskrivningen, så att långa språk (finska, tyska) får plats med tre rader
+    const hojd = (k) => Math.max(46, 27 + wrap(T(UTR[k].text), r.iw - 76).length * LINE);
+    const total = UTRORDNING.reduce((a, k) => a + hojd(k), 0);
     const RR = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, total);
     let y = r.iy + RR.dy;
     for (const k of UTRORDNING) {
-      const u = UTR[k], n = niva(k), max = utrMax(k), kost = utrKost(k);
+      const u = UTR[k], n = niva(k), max = utrMax(k), kost = utrKost(k), radH = hojd(k);
       rad(r.ix - 2, y, r.iw + 4, radH - 4, R.data?.markera === k);
       bild(GR.ikon(u.ikon), r.ix, y + 4);
       skriv(T(u.namn), r.ix + 16, y + 5, { color: ink });

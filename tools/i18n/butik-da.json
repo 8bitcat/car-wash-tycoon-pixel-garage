@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Skrub, skum og udvid din vask",
+  "promo": "Skrub mudrede biler skinnende rene med fingeren, åbn nye vaskebaner, ansæt personale, og gør en lurvet vaskehal til byens største bilvaskekæde.",
+  "description": "Velkommen til Glimmersby! Onkel Bengt har givet dig nøglerne til sin lurvede lille vaskehal ved landevejen. Mudrede pickupper, rallybiler, isbiler og endda en brandbil ruller ind og vil skinne. Skrub dem rene med fingeren, og gør vaskehallen til byens største bilvaskekæde.\n\nSKRUB MED FINGEREN\nHver bil er dækket af ægte pixelmudder. Sprøjt skum på, skrub snavset væk, skyl, blæs den tør, og polér voksen, til den funkler. Jo renere og hurtigere du vasker, jo flere stjerner og drikkepenge får du.\n\nÅBN FLERE BANER\nKunderne står i kø på vejen, og de venter ikke for evigt. Åbn nye vaskebaner, ansæt Majken, Onkel Bengt og rallyfanen Sigge, så vasker de biler selv, også mens du er væk.\n\nOPGRADÉR UDSTYRET\nSkumkanoner, roterende børster, højtryksrensere, blæsere og en voksrobot gør hver vask hurtigere. Byg et stort skilt, et kaffehjørne og til sidst en rigtig vasketunnel.\n\nFEM STEDER I BYEN\nGlade kunder giver stjerner, og stjerner åbner nye steder: Torvet, Havnen, Rallybanen og Luksusgaden, hver med nye biler og højere priser. Dine gamle bilvaske bliver ved med at tjene penge til dig.\n\nSAML BILBOGEN\n15 originale biler, fra den Lille hatchback til Limousinen. Hver fuld side giver en belønning, og den første giver den Gyldne børste. En specialbil kommer forbi hver dag og betaler tre gange så meget.\n\nEN GAVE HVER DAG\nEn daglig gave med større belønninger i løbet af ugen, daglige mål og en stime, der tilgiver en glemt dag.\n\nSPIL MED VENNER\nByt en sekscifret vennekode, og se på ugens topliste, hvem der vasker flest biler. Ingen konti, ingen chat.\n\nVarm, håndlavet pixelkunst, glad værkstedsmusik og korte spilsessioner, der passer til en kaffepause.\n\nGratis at spille, uden reklamer, uden energitimere og uden sporing. Alt kan tjenes med mønter fra bilvask; køb gør bare vejen kortere. Valgfrie køb: Startpakken, Gyldent skum, Ekstra vaskebane, Luksusboksen, pakken Bilvaskekonge og en Møntspand.\n\n15 sprog: engelsk, svensk, tysk, fransk, spansk, italiensk, portugisisk, hollandsk, dansk, norsk, finsk, polsk, tyrkisk, indonesisk og malajisk.",
+  "keywords": "bilvask,vaskehal,rengøring,rengør,idle,simulator,tilfredsstillende,forretning,manager,biler,asmr",
+  "whatsNew": "Bilvasken er åben! Velkommen til Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Startpakke",
+   "5000 mønter, Majken og skumkanon"
+  ],
+  "myntficka": [
+   "Møntspand",
+   "3000 mønter til nyt udstyr"
+  ],
+  "lyxbox": [
+   "Luksusboksen",
+   "Neon, ternet gulv og rallymusik"
+  ],
+  "extragata": [
+   "Ekstra vaskebane",
+   "En bane mere, med Kalle"
+  ],
+  "gyllene": [
+   "Gyldent skum",
+   "Dobbelt mønter fra hver bil"
+  ],
+  "allt": [
+   "Bilvaskekonge",
+   "Gyldent skum, bane, boks, 100 000"
+  ]
+ }
+}

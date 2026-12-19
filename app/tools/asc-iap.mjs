@@ -48,16 +48,15 @@ async function call1(method, p, body) {
 async function alla(p) { const out = []; let next = p; while (next) { const j = await call('GET', next); out.push(...(j.data || [])); next = j.links?.next || null; } return out; }
 const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; throw e; });
 
-// ---------- köpen (1.0, 2026-12-18; innehållet som i js/data.js KOP). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
+// ---------- köpen (1.0, 2026-12-19; innehållet som i js/data.js KOP). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
 const PFX = 'io.eightbitcat.carwashtycoonpixelgarage.';
 const PRODUKTER = [
-  { sku: PFX + 'startlada', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Box', '10,000 coins, display slot, album cover'], sv: ['Startlådan', '10 000 mynt, vitrinplats och albumomslag'] } },
-  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Pocket', '2,500 coins for the wholesaler'], sv: ['Myntficka', '2 500 mynt till grossisten'] } },
-  { sku: PFX + 'myntpase', typ: 'CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Coin Bag', '8,000 coins for the wholesaler'], sv: ['Myntpåse', '8 000 mynt till grossisten'] } },
-  { sku: PFX + 'glanshylla', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Golden Shelf', 'A golden shelf: 50% more customers'], sv: ['Glanshyllan', 'En guldhylla: 50 % fler kunder'] } },
-  { sku: PFX + 'samlarparm', typ: 'NON_CONSUMABLE', usd: 7.99, loc: { 'en-US': ['Collector Binder', 'Album hints, holo backs, 40,000 coins'], sv: ['Samlarpärmen', 'Albumtips, holokortryggar, 40 000 mynt'] } },
-  { sku: PFX + 'butiksagare', typ: 'NON_CONSUMABLE', usd: 11.99, loc: { 'en-US': ['Shop Owner', 'Double income, hall, shelf, 60,000'], sv: ['Butiksägaren', 'Dubbla intäkter, hall, hylla, 60 000'] } },
-  { sku: PFX + 'myntkista', typ: 'CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Coin Chest', '100,000 coins'], sv: ['Myntkistan', '100 000 mynt'] } },
+  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', '5,000 coins, Majken hired, foam cannon'], sv: ['Startpaket', '5 000 mynt, Majken anställd, skumkanon'] } },
+  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Bucket', '3,000 coins for new equipment'], sv: ['Myntspann', '3 000 mynt till ny utrustning'] } },
+  { sku: PFX + 'lyxbox', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Deluxe Bay', 'Neon signs, checkered floor, rally music'], sv: ['Lyxboxen', 'Neonskyltar, rutigt golv och rallymusik'] } },
+  { sku: PFX + 'extragata', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Extra Wash Lane', 'One more lane everywhere, with Kalle'], sv: ['Extra tvättgata', 'En gata till överallt, med Kalle'] } },
+  { sku: PFX + 'gyllene', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Golden Foam', 'Double coins from every car'], sv: ['Gyllene skum', 'Dubbla mynt från alla bilar'] } },
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['Car Wash King', 'Golden Foam, lane, Deluxe Bay, 100,000'], sv: ['Biltvättskung', 'Gyllene skum, gata, Lyxboxen, 100 000'] } },
 ];
 // 1.2: köpens namn och text på de övriga 13 språken ur tools/i18n/butik-<id>.json
 {

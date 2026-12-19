@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Szoruj auta i rozwijaj myjnię",
+  "promo": "Szoruj palcem błotne auta do połysku, otwieraj nowe stanowiska, zatrudniaj ekipę i zmień małą, zaniedbaną myjnię w największą sieć myjni w mieście.",
+  "description": "Witaj w Glimmersby! Wujek Bengt dał ci klucze do swojej małej, zaniedbanej myjni przy wiejskiej drodze. Błotne pikapy, auta rajdowe, wozy z lodami, a nawet wóz strażacki przyjeżdżają i chcą lśnić. Szoruj je palcem do czysta i zmień tę myjnię w największą sieć myjni w mieście.\n\nSZORUJ PALCEM\nKażde auto jest pokryte prawdziwym pikselowym błotem. Spryskaj je pianą, zeszoruj brud, spłucz, wysusz i poleruj wosk, aż zabłyśnie. Im czyściej i szybciej myjesz, tym więcej gwiazdek i napiwków dostajesz.\n\nOTWIERAJ KOLEJNE STANOWISKA\nKlienci czekają w kolejce na drodze, ale nie będą czekać w nieskończoność. Otwieraj nowe stanowiska, zatrudnij Majken, Wujka Bengta i fana rajdów Siggego, a będą myć auta sami, nawet gdy cię nie ma.\n\nULEPSZAJ SPRZĘT\nDziałka pianowe, obrotowe szczotki, myjki ciśnieniowe, suszarki i robot woskujący przyspieszają każde mycie. Postaw duży szyld, kącik kawowy, a w końcu prawdziwy tunel myjni.\n\nPIĘĆ MIEJSC W MIEŚCIE\nZadowoleni klienci dają gwiazdki, a gwiazdki otwierają nowe miejsca: Rynek, Port, Tor rajdowy i Aleję Luksusu, każde z nowymi autami i wyższymi cenami. Twoje stare myjnie dalej zarabiają dla ciebie.\n\nZBIERAJ KSIĘGĘ AUT\n15 oryginalnych aut, od małego hatchbacka po limuzynę. Każda pełna strona daje nagrodę, a pierwsza daje Złotą szczotkę. Codziennie przyjeżdża auto specjalne, które płaci trzy razy więcej.\n\nPREZENT CODZIENNIE\nCodzienny prezent z coraz większymi nagrodami w ciągu tygodnia, codzienne cele i wyrozumiała seria.\n\nGRAJ ZE ZNAJOMYMI\nWymień się sześciocyfrowym kodem znajomego i sprawdź w tygodniowym rankingu, kto umyje najwięcej aut. Bez kont, bez czatu.\n\nCiepła, ręcznie robiona grafika pikselowa, wesoła muzyka z warsztatu i krótkie sesje w sam raz na przerwę na kawę.\n\nGra za darmo, bez reklam, bez limitów energii i bez śledzenia. Wszystko można zdobyć monetami z mycia aut; zakupy tylko skracają drogę. Opcjonalne zakupy: Pakiet startowy, Złota piana, Dodatkowe stanowisko, Boks Deluxe, zestaw Król myjni i Wiadro monet.\n\n15 języków: angielski, szwedzki, niemiecki, francuski, hiszpański, włoski, portugalski, niderlandzki, duński, norweski, fiński, polski, turecki, indonezyjski i malajski.",
+  "keywords": "myjnia,samochodowa,mycie,aut,sprzątanie,symulator,idle,biznes,menedżer,relaks,asmr,samochody",
+  "whatsNew": "Myjnia jest otwarta! Witaj w Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Pakiet startowy",
+   "5000 monet, Majken i działko pianowe"
+  ],
+  "myntficka": [
+   "Wiadro monet",
+   "3000 monet na nowy sprzęt"
+  ],
+  "lyxbox": [
+   "Boks Deluxe",
+   "Neony, podłoga w kratę, muzyka rajdowa"
+  ],
+  "extragata": [
+   "Dodatkowe stanowisko",
+   "Jedno stanowisko więcej, z Kallem"
+  ],
+  "gyllene": [
+   "Złota piana",
+   "Podwójne monety z każdego auta"
+  ],
+  "allt": [
+   "Król myjni",
+   "Złota piana, stanowisko, boks, 100 000"
+  ]
+ }
+}

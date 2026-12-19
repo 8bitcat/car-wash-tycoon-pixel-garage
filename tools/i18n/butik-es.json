@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Frota, haz espuma y crece",
+  "promo": "Frota coches embarrados con el dedo hasta que brillen, abre nuevos carriles, contrata personal y convierte un viejo box en la mayor cadena de autolavados del pueblo.",
+  "description": "¡Bienvenido a Glimmersby! El tío Bengt te ha dado las llaves de su viejo y pequeño box de lavado junto a la carretera. Pick-ups embarradas, coches de rally, furgonetas de helados y hasta un camión de bomberos llegan con ganas de brillar. Frótalos con el dedo hasta dejarlos limpios y convierte el box en la mayor cadena de autolavados del pueblo.\n\nFROTA CON EL DEDO\nCada coche está cubierto de auténtico barro pixelado. Échale espuma, quita la suciedad frotando, aclara, sécalo con aire y pule la cera hasta que reluzca. Cuanto más limpio y rápido laves, más estrellas y propinas consigues.\n\nABRE MÁS CARRILES\nLos clientes hacen cola en la carretera, y no esperan para siempre. Abre nuevos carriles de lavado, contrata a Majken, al tío Bengt y a Sigge, el fan del rally, y lavarán coches por su cuenta, incluso cuando no estés.\n\nMEJORA EL EQUIPO\nCañones de espuma, cepillos giratorios, agua a presión, secadores de aire y un robot de cera hacen cada lavado más rápido. Construye un cartel grande, un rincón del café y, por fin, un auténtico túnel de lavado.\n\nCINCO LUGARES EN EL PUEBLO\nLos clientes contentos dan estrellas, y las estrellas abren nuevos lugares: la Plaza Mayor, el Puerto, el Circuito de rally y la Avenida de lujo, cada uno con coches nuevos y precios más altos. Tus antiguos autolavados siguen ganando dinero para ti.\n\nCOLECCIONA EL ÁLBUM DE COCHES\n15 coches originales, del Utilitario a la Limusina. Cada página completa da una recompensa, y la primera da el Cepillo dorado. Cada día llega un coche especial que paga el triple.\n\nUN REGALO CADA DÍA\nUn regalo diario con recompensas cada vez mayores durante la semana, objetivos diarios y una racha que perdona.\n\nJUEGA CON AMIGOS\nIntercambiad un código de amigo de seis cifras y mirad quién lava más coches esta semana en la clasificación semanal. Sin cuentas y sin chat.\n\nPixel art cálido hecho a mano, alegre música de taller y partidas cortas que caben en una pausa para el café.\n\nGratis, sin anuncios, sin temporizadores de energía y sin rastreo. Todo se puede ganar con monedas lavando coches; las compras solo acortan el camino. Compras opcionales: el Pack inicial, la Espuma dorada, el Carril extra, el Box de lujo, el lote Rey del lavado y un Cubo de monedas.\n\n15 idiomas: inglés, sueco, alemán, francés, español, italiano, portugués, neerlandés, danés, noruego, finés, polaco, turco, indonesio y malayo.",
+  "keywords": "lavado,autolavado,coches,limpiar,limpieza,idle,simulador,negocio,gestión,asmr,relajante,juego",
+  "whatsNew": "¡El autolavado está abierto! Bienvenido a Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Pack inicial",
+   "5000 monedas, Majken y cañón de espuma"
+  ],
+  "myntficka": [
+   "Cubo de monedas",
+   "3000 monedas para equipo nuevo"
+  ],
+  "lyxbox": [
+   "Box de lujo",
+   "Neón, suelo a cuadros, música rally"
+  ],
+  "extragata": [
+   "Carril extra",
+   "Un carril más, con Kalle"
+  ],
+  "gyllene": [
+   "Espuma dorada",
+   "Monedas dobles de cada coche"
+  ],
+  "allt": [
+   "Rey del lavado",
+   "Espuma dorada, carril, box, 100.000"
+  ]
+ }
+}

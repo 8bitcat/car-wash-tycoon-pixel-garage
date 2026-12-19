@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Car Wash Tycoon: Pixel Garage",
+  "subtitle": "Schrobben, schuimen, groeien",
+  "promo": "Schrob modderige auto's glanzend met je vinger, open nieuwe wasbanen, neem personeel aan en maak van een armoedige wasbox de grootste wasstraatketen van de stad.",
+  "description": "Welkom in Glimmersby! Oom Bengt heeft je de sleutels gegeven van zijn armoedige wasboxje aan de landweg. Modderige pick-ups, rallyauto's, ijscowagens en zelfs een brandweerwagen rijden binnen en willen glanzen. Schrob ze schoon met je vinger en maak van de box de grootste wasstraatketen van de stad.\n\nSCHROBBEN MET JE VINGER\nElke auto zit onder echte pixelmodder. Spuit er schuim over, schrob het vuil weg, spoel, blaas hem droog en poets de wax tot hij schittert. Hoe schoner en sneller je wast, hoe meer sterren en fooi je krijgt.\n\nOPEN MEER BANEN\nKlanten staan in de rij op de weg, en ze wachten niet eeuwig. Open nieuwe wasbanen, neem Majken, Oom Bengt en rallyfan Sigge aan, en zij wassen zelf auto's, zelfs als je er niet bent.\n\nBETERE UITRUSTING\nSchuimkanonnen, draaiborstels, hogedrukspuiten, luchtdrogers en een waxrobot maken elke wasbeurt sneller. Bouw een groot bord, een koffiehoek en uiteindelijk een echte wastunnel.\n\nVIJF PLEKKEN IN DE STAD\nBlije klanten geven sterren, en sterren openen nieuwe plekken: het Marktplein, de Haven, de Rallybaan en de Luxelaan, elk met nieuwe auto's en hogere prijzen. Je oude wasstraten blijven geld voor je verdienen.\n\nVERZAMEL HET AUTOBOEK\n15 originele auto's, van de Kleine hatchback tot de Limousine. Elke volle pagina geeft een beloning, en de eerste geeft de Gouden Borstel. Elke dag komt er een speciale auto langs die drie keer zoveel betaalt.\n\nELKE DAG EEN CADEAU\nEen dagcadeau met grotere beloningen in de loop van de week, dagelijkse doelen en een reeks die een gemiste dag vergeeft.\n\nSPEEL MET VRIENDEN\nWissel een vriendcode van zes cijfers uit en kijk op de wekelijkse toplijst wie de meeste auto's wast. Geen accounts, geen chat.\n\nWarme, met de hand gemaakte pixelart, vrolijke garagemuziek en korte speelsessies die in een koffiepauze passen.\n\nGratis te spelen, zonder reclame, zonder energietimers en zonder tracking. Alles is te verdienen met munten uit het wassen van auto's; aankopen maken de weg alleen korter. Optionele aankopen: het Startpakket, Gouden Schuim, de Extra Wasbaan, de Luxe Wasbox, de bundel Wasstraatkoning en een Muntenemmer.\n\n15 talen: Engels, Zweeds, Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Deens, Noors, Fins, Pools, Turks, Indonesisch en Maleis.",
+  "keywords": "wasstraat,autowassen,auto,schoonmaken,poetsen,idle,simulator,bedrijf,manager,ontspannen,asmr",
+  "whatsNew": "De wasstraat is open! Welkom in Glimmersby."
+ },
+ "iap": {
+  "startpaket": [
+   "Startpakket",
+   "5000 munten, Majken en schuimkanon"
+  ],
+  "myntficka": [
+   "Muntenemmer",
+   "3000 munten voor nieuwe spullen"
+  ],
+  "lyxbox": [
+   "Luxe Wasbox",
+   "Neon, geblokte vloer, rallymuziek"
+  ],
+  "extragata": [
+   "Extra Wasbaan",
+   "Een baan extra, met Kalle"
+  ],
+  "gyllene": [
+   "Gouden Schuim",
+   "Dubbele munten van elke auto"
+  ],
+  "allt": [
+   "Wasstraatkoning",
+   "Gouden Schuim, baan, wasbox, 100 000"
+  ]
+ }
+}
