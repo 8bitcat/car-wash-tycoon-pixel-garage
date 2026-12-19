@@ -512,15 +512,21 @@ function ritaKontrollbord(t, y) {
   rect(0, y, V.W, 1, PAL.sten2); rect(0, y + 1, V.W, 1, PAL.sten3);
   for (const sx of [3, V.W - 5]) { rect(sx, y + 4, 2, 2, PAL.sten2); px(sx, y + 4, PAL.sten0); }
   const butikW = 46, yta = V.W - 10 - butikW, cellW = Math.floor(yta / BORD.length);
+  // etiketterna får breda ut sig mot grannarna (Equipment, Ausrüstung …) och klipps bara om de ändå krockar
+  const namn = BORD.map((b) => T(b.namn)), bredd = namn.map((s) => textW(s));
+  const vanster = BORD.map((b, i) => 6 + i * cellW + cellW / 2 - bredd[i] / 2);
+  for (let i = 0; i < vanster.length; i++) vanster[i] = Math.max(vanster[i], i ? vanster[i - 1] + bredd[i - 1] + 3 : 2);
+  for (let i = vanster.length - 1; i >= 0; i--) vanster[i] = Math.min(vanster[i], (i < vanster.length - 1 ? vanster[i + 1] - 3 : V.W - butikW - 7) - bredd[i]);
   BORD.forEach((b, i) => {
     const cx = 6 + i * cellW + cellW / 2, id = 'nav_' + b.id;
     const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === id;
     rundKnapp(Math.round(cx - 12), y + 4, 24, PAL.gr1, PAL.gr3, nere);
     const ic = ikon(b.ikon);
     bild(ic, Math.round(cx - ic.width / 2), y + 9 + (nere ? 2 : 0));
-    let s = T(b.namn);
-    while (textW(s) > cellW - 2 && s.length > 3) s = s.slice(0, -1);
-    skriv(s, cx, y + 31, { align: 'c', color: PAL.sten0 });
+    let s = namn[i];
+    const fri = (i < BORD.length - 1 ? vanster[i + 1] - 3 : V.W - butikW - 7) - Math.max(2, vanster[i]);
+    while (textW(s) > fri && s.length > 3) s = s.slice(0, -2) + '.';
+    skriv(s, Math.round(Math.max(2, vanster[i])), y + 31, { color: PAL.sten0 });
     if (b.lampa()) prick(Math.round(cx + 9), y + 5);
     zon(id, Math.round(cx - cellW / 2), y + 2, cellW, 40, () => visa(b.ruta, b.ruta === 'bok' ? { sida: 0 } : {}));
   });
@@ -610,7 +616,7 @@ if (lager.nySpelare) mat('ny_spelare');
   if (S.dag.bilar >= lager.dagensMal()) setTimeout(dagenKlar, 600);
   setTimeout(visaErbjudande, 400);
 })();
-Object.assign(window, { __visa: visa, __stang: stang, __V: V, __L: L, __zon: skarm.zonAv, __guide: () => guide.guideSteg() });
+Object.assign(window, { __visa: visa, __stang: stang, __V: V, __L: L, __zon: skarm.zonAv, __guide: () => guide.guideSteg(), __tvattFramsteg: () => tvatt.framsteg() });
 
 // ---------- bildrutan ----------
 const TVATTSTEG = new Set(['skum', 'borste', 'resten']);
