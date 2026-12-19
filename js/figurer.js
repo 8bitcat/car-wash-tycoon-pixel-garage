@@ -37,7 +37,7 @@ export const FOLK = {
 const HUVUD = [5, 7, 9, 11, 11, 11, 11, 11, 9, 7];
 const ritade = new Map();
 export function figur(L, dir = 0, bildNr = 0) {
-  const nyckel = `${L.hud}.${L.har}.${L.harTyp}.${L.troja}.${L.byxor}.${L.keps ? 1 : 0}.${L.typ}.${L.overall ? 1 : 0}.${L.mustasch ? 1 : 0}|${dir}|${bildNr}`;
+  const nyckel = `${L.hud}.${L.har}.${L.harTyp}.${L.troja}.${L.byxor}.${L.keps ? 1 : 0}.${L.typ}.${L.overall ? 1 : 0}.${L.mustasch ? 1 : 0}.${L.hjalm ? 1 : 0}|${dir}|${bildNr}`;
   if (ritade.has(nyckel)) return ritade.get(nyckel);
   const P = window.ARK.Pix(BREDD, HOJD);
   const hy = HY[L.hud], lugg = LUGG[L.har], jacka = JACKA[L.troja] || JACKA[0], ben = BEN[L.byxor];
@@ -97,7 +97,11 @@ export function figur(L, dir = 0, bildNr = 0) {
     if (L.harTyp === 3) { P.rect(sida ? hx - 1 : hx - 1, top + 5, 2, 7, lugg[1]); if (!sida) P.rect(hx + 10, top + 5, 2, 7, lugg[2]); }
     if (L.harTyp === 0) P.rect(hx + 4, top - 1, 2, 1, lugg[1]);                         // en tofs
   }
-  if (L.keps) {
+  if (L.hjalm) {
+    // förmannens gula bygghjälm: en kupol med ljus kant och ett brätte runt om
+    P.rect(hx + 2, top - 2, 7, 1, 0xf6d050); P.rect(hx + 1, top - 1, 9, 3, 0xf6d050); P.rect(hx + 3, top - 2, 3, 1, 0xfff0a0); P.rect(hx + 2, top - 1, 2, 1, 0xfff0a0);
+    P.rect(hx, top + 2, 11, 1, 0xd8a030); if (!sida) P.rect(hx + 5, top - 2, 1, 4, 0xd8a030);
+  } else if (L.keps) {
     P.rect(hx + 1, top - 1, 9, 3, KEPS[1]); P.rect(hx + 2, top - 1, 6, 1, KEPS[0]);
     if (sida) P.rect(hx + 8, top + 2, 4, 1, KEPS[2]); else if (!bak) P.rect(hx + 1, top + 2, 9, 1, KEPS[2]);
   }

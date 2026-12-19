@@ -7,7 +7,7 @@ import { bilOvan } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
-import { S, lerdagNu, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, lerdagNu, forman, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 
@@ -426,6 +426,21 @@ function gubbar(rad, bilar, t, dt, lista) {
   });
 }
 
+// förmannen: står mellan banorna nedanför sin hall med gul hjälm och skrivplatta, och tittar på bana 1 och bana 2 i tur och ordning
+function formannen(rad, t, lista) {
+  const fm = forman(rad.id), x = 112, y = rad.y + K.HALL_H + 24;
+  const fas = Math.floor((t + rad.y * 0.07) / 2.6) % 3, dir = fas === 1 ? 2 : 0, spegel = fas === 2;
+  lista.push({ y, rita: () => {
+    const [sx, sy] = tillSkarm(x - 8, y - 26);
+    skugga(sx + 8, sy + 25, 6, 2);
+    bild(figur({ ...look(fm), hjalm: true }, fas === 2 ? 2 : dir, 0), sx, sy, spegel);
+    // skrivplattan i händerna: brun platta med ett papper, och pennan rör sig ibland
+    const px0 = dir === 0 && !spegel ? sx + 9 : spegel ? sx + 1 : sx + 11, py0 = sy + 13;
+    rect(px0, py0, 5, 6, PAL.kontur); rect(px0 + 1, py0 + 1, 3, 4, PAL.vit); rect(px0 + 1, py0, 3, 1, PAL.tra2);
+    if (Math.floor(t * 3) % 4 === 0) px(px0 + 2, py0 + 2 + (Math.floor(t * 6) % 2), PAL.ink);
+  } });
+}
+
 // ---------- maskinerna ----------
 const BAGE = { tvatt: ['#e8604c', '#c23e3a'], skolj: ['#5a90dc', '#3d6cb8'], tork: ['#f6d050', '#d8a030'], puts: ['#a874d0', '#7a4ca8'], vax: ['#f6a04a', '#d07428'], inne: ['#7cc05a', '#4f9a44'] };
 function maskiner(rad, bana, bil, t, lista) {
@@ -515,6 +530,7 @@ export function rita(t, dt, o = {}) {
       lista.push({ y: r.y - 2, rita: () => ritaLjus(K.BANA[b] + 16, r.y - 14, ljusRott(b, r.id)) });
     }
     gubbar(r, bilar, t, dt, lista);
+    if (forman(r.id)) formannen(r, t, lista);
   });
   // bilarna
   for (const b of F.bilar) {

@@ -5,7 +5,7 @@
 // - Frågan ställs efter första dagens mål: först spelets egen ruta (rutor.js «notis»), sedan Apples.
 // - Pushkoden går till servern via vanner.reg({ token }) – servern skickar «din kompis öppnade just Hamnen».
 import { T, SPRAK, tal } from './sprak.js';
-import { S, svitNu, kapacitet, folk as hallFolk, lerdag } from './lager.js';
+import { S, svitNu, kapacitet, folk as hallFolk, lerdag, bortaF } from './lager.js';
 import { BILAR, PLATSER, BORTA_MAX_H, BORTA_F } from './data.js';
 import { vanner } from './vanner.js';
 
@@ -39,7 +39,7 @@ export function plan(now = Date.now()) {
   const lag = hallFolk('tvatt');
   if (lag.length) {
     const f = PLATSER[S.plats].bilar.reduce((a, m) => a + BILAR[m].f, 0) / PLATSER[S.plats].bilar.length;
-    const bilar = Math.floor(Math.min(BORTA_MAX_H * 3600 * kapacitet(f), BORTA_MAX_H * 3600 / PLATSER[S.plats].takt) * BORTA_F);
+    const bilar = Math.floor(Math.min(BORTA_MAX_H * 3600 * kapacitet(f), BORTA_MAX_H * 3600 / PLATSER[S.plats].takt) * bortaF());
     const namn = lag[0];
     out.push({ id: IDS.kassa, prio: 0, t: now + BORTA_MAX_H * 3600e3, body: T(['The till is full! {0} and the team washed {1} cars for you.', 'Kassan är full! {0} och gänget har tvättat {1} bilar åt dig.'], namn.charAt(0).toUpperCase() + namn.slice(1), tal(bilar)) });
   }

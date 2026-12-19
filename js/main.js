@@ -236,6 +236,7 @@ rutor.handlingar({
     const r = fabrik.layout().rader.find((x) => x.id === id); if (r) karta.visaRad(r.y);
   },
   anstalld(id) { karta.nyAnstalld(id); ljud.spela('cheer'); mat('anstalld_' + id + '_' + lager.folk(id).length); meddela(T(['{0} is hired and gets to work!', '{0} är anställd och börjar jobba!'], lager.folk(id).at(-1)), PAL.gul0); },
+  forman(id) { ljud.spela('cheer'); mat('forman_' + id); meddela(T(['Foreman {0} takes charge of the {1}!', 'Förman {0} tar hand om {1}!'], lager.forman(id), T(lager.hallDef(id).namn)), PAL.gul0); },
   maskin(id) { ljud.spela('levelup'); mat(`maskin_${id}_${lager.maskin(id)}`); meddela(T(['{0} is in place. The hall is much faster now!', '{0} är på plats. Hallen går mycket fortare nu!'], T(lager.hallDef(id).maskiner[lager.maskin(id) - 1].namn)), PAL.gul0); },
   omrKopt(k) {
     ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
@@ -583,7 +584,7 @@ document.addEventListener('visibilitychange', () => {
   const borta = document.hidden;
   ljud.tyst(borta);
   if (borta) { S.borta = Date.now(); lager.spara(true); skickaVecka(); return; }
-  const res = lager.bortaTvatt();
+  const res = formanBorta(lager.bortaTvatt());
   if (!res || guide.guideAktiv() || res.sek <= 600 || !(res.summa || !res.folk)) return;
   visa('bort', { res });
   if (res.antal) mat('borta_tvatt');
@@ -603,7 +604,7 @@ if (lager.nySpelare) mat('ny_spelare');
 // första bilen, eller det personalen gjorde medan spelaren var borta, och välkommen tillbaka-gåvan
 (function forstaBilden() {
   if (guide.guideAktiv()) { fabrik.layout(); F.paus = true; F.ko = []; F.bilar = []; if (guide.guideSteg() === 'hjalp') forstaKund(); return; }
-  const res = lager.nySpelare ? null : lager.bortaTvatt();
+  const res = lager.nySpelare ? null : formanBorta(lager.bortaTvatt());
   if (res && (res.summa || res.sek > 3600)) { visa('bort', { res }); if (res.antal) mat('borta_tvatt'); }
   if (dagarBorta >= 3 && !lager.nySpelare) {
     const gava = Math.round({ 3: 400, 7: 800, 14: 1500 }[dagarBorta >= 14 ? 14 : dagarBorta >= 7 ? 7 : 3] * (1 + S.plats * 0.6));
@@ -617,7 +618,20 @@ if (lager.nySpelare) mat('ny_spelare');
 Object.assign(window, { __visa: visa, __stang: stang, __V: V, __zon: skarm.zonAv, __guide: () => guide.guideSteg(), __sim: (sek) => { for (let i = 0; i < sek * 30; i++) fabrik.uppdatera(1 / 30); } });
 
 // ---------- bildrutan ----------
-let sistaRuta = performance.now(), guideVisat = '';
+let sistaRuta = performance.now(), guideVisat = '', formanT = 0;
+function formanGjorde(k) {
+  const hall = T(lager.hallDef(k.id).namn);
+  mat('forman_kop_' + k.typ);
+  if (k.typ === 'folk') { karta.nyAnstalld(k.id); ljud.spela('pling'); meddela(T(['Foreman {0} hired {1} for the {2}.', 'Förman {0} anställde {1} till {2}.'], k.namn, lager.folk(k.id).at(-1), hall), PAL.gul0); }
+  else { ljud.spela('levelup'); meddela(T(['Foreman {0} bought a {1} for the {2}.', 'Förman {0} köpte {1} till {2}.'], k.namn, T(lager.hallDef(k.id).maskiner[lager.maskin(k.id) - 1].namn), hall), PAL.gul0); }
+}
+// medan spelaren var borta: förmännen handlar med det som kom in (högst 12 köp)
+function formanBorta(res) {
+  if (!res) return res;
+  let n = 0; while (n < 12 && lager.formanKop()) n++;
+  if (n) { res.formanKop = n; mat('forman_borta'); }
+  return res;
+}
 function ruta(nu) {
   const dt = Math.min(0.1, (nu - sistaRuta) / 1000), t = nu / 1000;
   sistaRuta = nu;
@@ -637,6 +651,9 @@ function ruta(nu) {
     if (behov && S.mynt < behov) S.mynt = behov;
   }
   if (!pausad) fabrik.uppdatera(dt);
+  // förmännen köper en sak var femte sekund när det finns mynt för det
+  formanT += pausad || steg ? 0 : dt;
+  if (formanT > 5) { formanT = 0; const k = lager.formanKop(); if (k) formanGjorde(k); }
   ritaAllt(t, pausad ? 0 : dt);
   rutor.ritaRuta(t);
   guide.ritaGuide({ var: 'spel', ruta: R.namn }, t);

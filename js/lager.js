@@ -173,6 +173,30 @@ export function kopMaskin(id) {
   S.mynt -= c; fab().h[id].m++; spara(true);
   return true;
 }
+// förmannen (rapporten s3): från dag 4 kan varje hall få en förman. Den anställer och köper maskiner i sin hall själv när
+// det finns minst dubbelt så mycket mynt som det kostar (så att spelaren alltid har kvar hälften), och medan spelaren är
+// borta tvättar hallarna med förman dubbelt så mycket.
+export const FORMAN_DAG = 4;
+export const forman = (id) => (fab().h[id] && fab().h[id].forman) || null;
+export const formanKost = (id) => (forman(id) ? null : Math.round(2500 * HALL_KOSTF[hallNr(id)] * platsF()));
+export function anstallForman(id) {
+  const c = formanKost(id);
+  if (!byggd(id) || c == null || S.dag.n < FORMAN_DAG || S.mynt < c) return false;
+  S.mynt -= c; fab().h[id].forman = nyttNamn(); spara(true);
+  return true;
+}
+// ett köp i taget: först i den långsammaste hallen som har förman
+export function formanKop() {
+  const lista = hallar().filter(forman).sort((a, b) => hallSek(b) - hallSek(a));
+  for (const id of lista) {
+    const fk = folkKost(id);
+    if (fk != null && S.mynt >= fk * 2 && anstall(id)) return { typ: 'folk', id, namn: forman(id), kost: fk };
+    const mk = maskinKost(id);
+    if (mk != null && S.mynt >= mk * 2 && kopMaskin(id)) return { typ: 'maskin', id, namn: forman(id), kost: mk };
+  }
+  return null;
+}
+export const bortaF = () => { const h = hallar(); return BORTA_F * (1 + (h.length ? h.filter(forman).length / h.length : 0)); };
 // områdena runt fabriken
 export const omr = (k) => fab().o[k] || 0;
 export const omrMax = (k) => OMR[k].kost.length;
@@ -255,7 +279,7 @@ export function bortaTvatt(nu = Date.now()) {
   if (sek < 60) return null;
   const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
   const kunder = sek / (PLATSER[S.plats].takt / kundFaktor());
-  const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * BORTA_F);     // personalen hinner mindre utan dig
+  const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * bortaF());     // personalen hinner mindre utan dig
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
   const kedja = Math.round(kedjaPerMin() * sek / 60);
   const summa = Math.round(antal * snitt) + kedja;

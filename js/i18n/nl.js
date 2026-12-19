@@ -349,4 +349,12 @@ export default {
   "Mud day": "Modderdag",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Vandaag regent het in Glimmersby. Alle auto's zijn modderig, er komen {0}% meer klanten en ze betalen allemaal 50% meer. Eén dag per week is modderdag.",
   "Mud day! It's raining and every car pays 50% more today.": "Modderdag! Het regent en vandaag betaalt elke auto 50% meer.",
+  "Foreman": "Ploegbaas",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} neemt hier zelf personeel aan en koopt machines, en laat altijd de helft van je munten over. Als je weg bent wordt er sneller gewassen.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "Een ploegbaas neemt in deze hal zelf personeel aan, koopt machines en verdubbelt hier het wassen terwijl je weg bent.",
+  "Hire a foreman · {0}": "Ploegbaas aannemen · {0}",
+  "Your foremen bought {0} things for the halls.": "Je ploegbazen kochten {0} dingen voor de hallen.",
+  "Foreman {0} takes charge of the {1}!": "Ploegbaas {0} neemt de {1} onder zijn hoede!",
+  "Foreman {0} hired {1} for the {2}.": "Ploegbaas {0} nam {1} aan voor de {2}.",
+  "Foreman {0} bought a {1} for the {2}.": "Ploegbaas {0} kocht {1} voor de {2}.",
 };

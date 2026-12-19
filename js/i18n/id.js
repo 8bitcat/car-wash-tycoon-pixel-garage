@@ -349,4 +349,12 @@ export default {
   "Mud day": "Hari lumpur",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Hari ini hujan di Glimmersby. Semua mobil berlumpur, pelanggan datang {0}% lebih banyak dan semuanya bayar 50% lebih. Satu hari dalam seminggu adalah hari lumpur.",
   "Mud day! It's raining and every car pays 50% more today.": "Hari lumpur! Sedang hujan dan hari ini setiap mobil bayar 50% lebih.",
+  "Foreman": "Mandor",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} merekrut staf dan membeli mesin di sini sendiri, selalu menyisakan separuh koinmu. Saat kamu pergi, cucian lebih cepat.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "Mandor merekrut staf dan membeli mesin di aula ini sendiri, dan menggandakan cucian di sini saat kamu pergi.",
+  "Hire a foreman · {0}": "Rekrut mandor · {0}",
+  "Your foremen bought {0} things for the halls.": "Mandormu membeli {0} barang untuk aula.",
+  "Foreman {0} takes charge of the {1}!": "Mandor {0} mengurus {1}!",
+  "Foreman {0} hired {1} for the {2}.": "Mandor {0} merekrut {1} untuk {2}.",
+  "Foreman {0} bought a {1} for the {2}.": "Mandor {0} membeli {1} untuk {2}.",
 };

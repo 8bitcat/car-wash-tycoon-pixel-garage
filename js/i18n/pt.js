@@ -349,4 +349,12 @@ export default {
   "Mud day": "Dia de lama",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Hoje chove em Glimmersby. Todos os carros estão enlameados, vêm {0}% mais clientes e todos pagam 50% a mais. Um dia por semana é dia de lama.",
   "Mud day! It's raining and every car pays 50% more today.": "Dia de lama! Está chovendo e hoje cada carro paga 50% a mais.",
+  "Foreman": "Encarregado",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} contrata pessoal e compra máquinas aqui sozinho, sempre deixando metade das suas moedas. Quando você está fora, a lavagem é mais rápida.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "Um encarregado contrata pessoal e compra máquinas neste galpão sozinho, e dobra a lavagem aqui enquanto você está fora.",
+  "Hire a foreman · {0}": "Contratar encarregado · {0}",
+  "Your foremen bought {0} things for the halls.": "Seus encarregados compraram {0} coisas para os galpões.",
+  "Foreman {0} takes charge of the {1}!": "O encarregado {0} assume: {1}!",
+  "Foreman {0} hired {1} for the {2}.": "O encarregado {0} contratou {1} para: {2}.",
+  "Foreman {0} bought a {1} for the {2}.": "O encarregado {0} comprou: {1} ({2}).",
 };

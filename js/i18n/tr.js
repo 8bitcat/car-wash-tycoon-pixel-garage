@@ -349,4 +349,12 @@ export default {
   "Mud day": "Çamur günü",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Bugün Glimmersby'de yağmur yağıyor. Tüm arabalar çamurlu, %{0} daha fazla müşteri geliyor ve hepsi %50 fazla ödüyor. Haftada bir gün çamur günü.",
   "Mud day! It's raining and every car pays 50% more today.": "Çamur günü! Yağmur yağıyor ve bugün her araba %50 fazla ödüyor.",
+  "Foreman": "Ustabaşı",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} burada kendisi eleman alır ve makine satın alır, paralarının yarısını hep bırakır. Sen yokken yıkama daha hızlı olur.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "Ustabaşı bu salona kendisi eleman alır, makine satın alır ve sen yokken buradaki yıkamayı ikiye katlar.",
+  "Hire a foreman · {0}": "Ustabaşı al · {0}",
+  "Your foremen bought {0} things for the halls.": "Ustabaşların salonlar için {0} şey aldı.",
+  "Foreman {0} takes charge of the {1}!": "Ustabaşı {0} artık {1} sorumlusu!",
+  "Foreman {0} hired {1} for the {2}.": "Ustabaşı {0}, {2} için {1} adlı kişiyi aldı.",
+  "Foreman {0} bought a {1} for the {2}.": "Ustabaşı {0}, {2} için {1} aldı.",
 };

@@ -3,7 +3,7 @@
 // glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
+import { S, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
@@ -258,6 +258,25 @@ const RUTA = {
     } else { skriv(T(['The best machine there is!', 'Den bästa maskinen som finns!']), r.ix + 4, y, { color: PAL.filt3 }); y += 12; }
     // en orange list till vänster markerar maskindelen
     rect(r.ix - 2, y0, 2, y - y0, PAL.ora2);
+    // förmannen (från dag 4): anställer och köper maskiner själv, och dubblar tvätten medan spelaren är borta
+    if (S.dag.n >= FORMAN_DAG) {
+      y += 6;
+      const fm = forman(id), y1 = y;
+      skriv(T(['Foreman', 'Förman']), r.ix + 4, y, { color: ink2 }); y += 11;
+      if (fm) {
+        const L = { ...(FOLK[fm.toLowerCase()] || utseende([...fm].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0), 'personal')), hjalm: true };
+        rect(r.ix + 4, y, 28, 32, PAL.kontur); rect(r.ix + 5, y + 1, 26, 30, PAL.vit);
+        bild(figur(L, 0, 0), r.ix + 10, y + 3);
+        const th = stycke(T(['{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.', '{0} anställer och köper maskiner här själv, och lämnar alltid hälften av dina mynt. Tvätten när du är borta går fortare.'], fm), r.ix + 38, y, r.iw - 42, { color: ink2 });
+        y += Math.max(34, th + 2);
+      } else {
+        const fk2 = formanKost(id);
+        y += stycke(T(['A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.', 'En förman anställer och köper maskiner i hallen själv, och dubblar tvätten här medan du är borta.']), r.ix + 4, y, r.iw - 8, { color: ink2 }) + 3;
+        knapp('forman', r.ix + 4, y, r.iw - 8, 22, T(['Hire a foreman · {0}', 'Anställ en förman · {0}'], tal(fk2)), () => (anstallForman(id) ? H.forman && H.forman(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk2 ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
+        y += 25; saknasRad(fk2);
+      }
+      rect(r.ix - 2, y1, 2, y - y1, PAL.bla1);
+    }
     d._h = y - r.y + 8;
   },
 
@@ -453,7 +472,8 @@ const RUTA = {
     if (res.antal) forst = T(['You were away for {0} h {1} min. Your staff washed {2} cars.', 'Du var borta i {0} h {1} min. Personalen tvättade {2} bilar.'], h, m, res.antal);
     else if (res.folk) forst = T(['You were away for {0} h {1} min.', 'Du var borta i {0} h {1} min.'], h, m);
     else forst = T(['You were away for {0} h {1} min.', 'Du var borta i {0} h {1} min.'], h, m);
-    const kedja = res.kedja ? T(['Your other car washes earned {0}.', 'Dina andra biltvättar tjänade {0}.'], tal(res.kedja)) : '';
+    let kedja = res.kedja ? T(['Your other car washes earned {0}.', 'Dina andra biltvättar tjänade {0}.'], tal(res.kedja)) : '';
+    if (res.formanKop) kedja = (kedja ? kedja + ' ' : '') + T(['Your foremen bought {0} things for the halls.', 'Förmännen köpte {0} saker till hallarna.'], res.formanKop);
     const textH = wrap(forst, 196).length * LINE + (kedja ? wrap(kedja, 196).length * LINE + 4 : 0);
     // från dag 3 och högst en gång om dagen: vad Gyllene skum (dubbla mynt) hade gett, med köpknapp under Ta emot
     if (d.skum == null) {

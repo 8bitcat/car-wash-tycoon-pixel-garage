@@ -349,4 +349,12 @@ export default {
   "Mud day": "Mutapäivä",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Glimmersbyssä sataa tänään. Kaikki autot ovat mutaisia, asiakkaita tulee {0} % enemmän ja kaikki maksavat 50 % enemmän. Yksi päivä viikossa on mutapäivä.",
   "Mud day! It's raining and every car pays 50% more today.": "Mutapäivä! Sataa, ja tänään jokainen auto maksaa 50 % enemmän.",
+  "Foreman": "Työnjohtaja",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} palkkaa väkeä ja ostaa koneita tänne itse ja jättää aina puolet kolikoistasi. Pesu on nopeampaa, kun olet poissa.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "Työnjohtaja palkkaa väkeä ja ostaa koneita tähän halliin itse ja tuplaa pesun täällä, kun olet poissa.",
+  "Hire a foreman · {0}": "Palkkaa työnjohtaja · {0}",
+  "Your foremen bought {0} things for the halls.": "Työnjohtajasi ostivat {0} asiaa halleihin.",
+  "Foreman {0} takes charge of the {1}!": "Työnjohtaja {0} ottaa vastuun: {1}!",
+  "Foreman {0} hired {1} for the {2}.": "Työnjohtaja {0} palkkasi {1}: {2}.",
+  "Foreman {0} bought a {1} for the {2}.": "Työnjohtaja {0} osti: {1} ({2}).",
 };

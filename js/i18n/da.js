@@ -349,4 +349,12 @@ export default {
   "Mud day": "Mudderdag",
   "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "I dag regner det i Glimmersby. Alle biler er mudrede, der kommer {0} % flere kunder, og alle betaler 50 % mere. Én dag om ugen er mudderdag.",
   "Mud day! It's raining and every car pays 50% more today.": "Mudderdag! Det regner, og i dag betaler hver bil 50 % mere.",
+  "Foreman": "Formand",
+  "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.": "{0} ansætter og køber maskiner her selv og lader altid halvdelen af dine mønter være. Vasken går hurtigere, når du er væk.",
+  "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.": "En formand ansætter og køber maskiner i hallen selv og fordobler vasken her, mens du er væk.",
+  "Hire a foreman · {0}": "Ansæt en formand · {0}",
+  "Your foremen bought {0} things for the halls.": "Dine formænd købte {0} ting til hallerne.",
+  "Foreman {0} takes charge of the {1}!": "Formand {0} tager sig af {1}!",
+  "Foreman {0} hired {1} for the {2}.": "Formand {0} ansatte {1} til {2}.",
+  "Foreman {0} bought a {1} for the {2}.": "Formand {0} købte {1} til {2}.",
 };
