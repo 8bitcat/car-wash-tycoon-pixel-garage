@@ -52,7 +52,7 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 const PFX = 'io.eightbitcat.carwashtycoonpixelgarage.';
 const PRODUKTER = [
   { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', '5,000 coins, a washer and a pressure arch'], sv: ['Startpaket', '5 000 mynt, en tvättare och en båge'] } },
-  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Bucket', '3,000 coins for new halls and machines'], sv: ['Myntspann', '3 000 mynt till hallar och maskiner'] } },
+  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Bucket', '10 min of factory income, at least 3,000'], sv: ['Myntspann', '10 min av fabrikens intäkt, minst 3 000'] } },
   { sku: PFX + 'lyxbox', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Deluxe Bay', 'Neon signs, checkered floor, rally music'], sv: ['Lyxboxen', 'Neonskyltar, rutigt golv och rallymusik'] } },
   { sku: PFX + 'extragata', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Extra Wash Lane', 'Lane 2 through every hall: twice the cars'], sv: ['Extra tvättgata', 'Bana 2 i alla hallar: dubbelt så många bilar'] } },
   { sku: PFX + 'gyllene', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Golden Foam', 'Double coins from every car'], sv: ['Gyllene skum', 'Dubbla mynt från alla bilar'] } },
