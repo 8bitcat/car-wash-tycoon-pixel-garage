@@ -82,45 +82,44 @@ export function skugga(cx, cy, rx, ry = Math.max(1, Math.round(rx * 0.4))) {
   g.globalAlpha = 0.3; g.drawImage(c, Math.round(cx - rx), Math.round(cy - ry)); g.globalAlpha = 1;
 }
 
-// ---------- rutornas plåt: pergament i Drömgården-stilen med biltvättens blå emaljlist överst ----------
-// 'papp' pergament med blå list och hörnbeslag · 'plo' mörk plåt · 'mork' halvgenomskinlig remsa för korta meddelanden
-function horn(x, y, w, h, f) {
-  // små vinkelbeslag i hörnen, 3 bildpunkter långa, med en ljus prick
-  for (const [hx, hy, sx, sy] of [[x, y, 1, 1], [x + w - 1, y, -1, 1], [x, y + h - 1, 1, -1], [x + w - 1, y + h - 1, -1, -1]]) {
-    rect(sx > 0 ? hx : hx - 2, hy, 3, 1, f); rect(hx, sy > 0 ? hy : hy - 2, 1, 3, f);
-    px(hx + sx, hy + sy, PAL.pap0);
-  }
-}
+// ---------- rutornas plåt: Drömgårdens pergament (brun kant, ljust papper, tunn inre ram med hörnprydnader) ----------
+// 'papp' pergament · 'plo' träskylt · 'mork' halvgenomskinlig remsa för korta meddelanden
+const KANT = '#6b4226';
 export function panel(x, y, w, h, typ = 'papp') {
   [x, y, w, h] = [x, y, w, h].map(Math.round);
   if (typ === 'mork') {
-    g.globalAlpha = 0.88; rund(x, y, w, h, 2, PAL.plo4); g.globalAlpha = 1;
-    rect(x + 2, y, w - 4, 1, PAL.bla3);
+    g.globalAlpha = 0.9; rund(x, y, w, h, 2, PAL.tra4); g.globalAlpha = 1;
+    rect(x + 2, y, w - 4, 1, PAL.tra2);
     return;
   }
-  const yta = typ === 'plo' ? [PAL.plo0, PAL.plo1, PAL.plo2, PAL.plo3] : [PAL.vit, PAL.pap0, PAL.pap2, PAL.pap3];
-  rund(x, y + 2, w, h, 3, PAL.skugga);                        // markskugga under plåten
-  rund(x, y, w, h, 3, PAL.kontur);
-  rund(x + 1, y + 1, w - 2, h - 2, 2, yta[2]);                 // läppen nertill
-  rund(x + 1, y + 1, w - 2, h - 4, 2, yta[1]);
-  rect(x + 3, y + 7, 1, h - 12, yta[0]);                       // ljus vänsterkant
-  rect(x + w - 3, y + 8, 1, h - 13, yta[2]);                   // skuggad högerkant
-  if (h > 30 && w > 30) horn(x + 4, y + 10, w - 8, h - 15, yta[3]);
-  // blå emaljlist överst: ljus överkant, mörk underkant
-  rect(x + 3, y + 1, w - 6, 5, PAL.bla3); rect(x + 2, y + 2, w - 4, 4, PAL.bla3);
-  rect(x + 3, y + 2, w - 6, 1, PAL.bla1); rect(x + 2, y + 5, w - 4, 1, PAL.bla4); rect(x + 2, y + 6, w - 4, 1, PAL.kontur);
+  const P = typ === 'plo' ? [PAL.tra0, PAL.tra1, PAL.tra2, PAL.tra3, PAL.tra4] : [PAL.pap0, PAL.pap1, PAL.pap2, PAL.pap3, PAL.pap4];
+  rund(x, y + 2, w, h, 3, PAL.skugga);                        // markskugga under skylten
+  rund(x, y, w, h, 2, typ === 'plo' ? PAL.kontur : KANT);
+  rund(x + 1, y + 1, w - 2, h - 2, 1, P[1]);
+  rect(x + 2, y + 1, w - 4, 1, P[0]);                          // ljus överkant
+  rect(x + 1, y + 2, 1, h - 4, P[0]); rect(x + w - 2, y + 2, 1, h - 4, P[2]);
+  rect(x + 2, y + h - 3, w - 4, 1, P[2]); rect(x + 2, y + h - 2, w - 4, 1, P[3]);
+  if (typ === 'plo') { for (let yy = y + 7; yy < y + h - 4; yy += 7) rect(x + 2, yy, w - 4, 1, P[2]); return; }
+  if (h < 30 || w < 30) return;
+  const c = P[3], i = 4;
+  rect(x + i + 3, y + i, w - 2 * i - 6, 1, c); rect(x + i + 3, y + h - 2 - i, w - 2 * i - 6, 1, c);
+  rect(x + i, y + i + 3, 1, h - 2 * i - 7, c); rect(x + w - 1 - i, y + i + 3, 1, h - 2 * i - 7, c);
+  for (const [cx, cy, sx, sy] of [[x + i, y + i, 1, 1], [x + w - 1 - i, y + i, -1, 1], [x + i, y + h - 2 - i, 1, -1], [x + w - 1 - i, y + h - 2 - i, -1, -1]]) {
+    px(cx, cy, P[4]); px(cx + sx, cy, P[4]); px(cx, cy + sy, P[4]); px(cx + sx, cy + sy, P[4]);
+    px(cx + 3 * sx, cy + 2 * sy, c); px(cx + 2 * sx, cy + 3 * sy, c);
+  }
 }
-// rubriken: en gul registreringsskylt med svart kant och två skruvar
-export function band(cx, y, s, f = PAL.gul1) {
-  const w = textW(s) + 26, x = Math.round(cx - w / 2), h = 15;
-  rund(x, y + 1, w, h, 2, 'rgba(30,26,20,0.4)');
+// rubriken: en träskylt med grädde text (Drömgårdens «Vattenkanna»-skylt). Annan färg f ger en målad skylt.
+export function band(cx, y, s, f) {
+  const w = textW(s) + 20, x = Math.round(cx - w / 2), h = 15;
+  const tra = !f || f === PAL.gul1;
+  rund(x, y + 2, w, h, 2, PAL.skugga);
   rund(x, y, w, h, 2, PAL.kontur);
-  rund(x + 1, y + 1, w - 2, h - 2, 1, f === PAL.gul1 ? PAL.gul1 : f);
-  rect(x + 2, y + 2, w - 4, 1, 'rgba(255,248,236,0.45)');
-  for (const sx of [x + 4, x + w - 6]) { rect(sx, y + 6, 2, 2, PAL.sten2); px(sx, y + 6, PAL.vit); }
-  rect(x + 2, y + h - 3, w - 4, 1, 'rgba(30,26,20,0.26)');
-  const ljus = f === PAL.gul1 || f === PAL.gul0;
-  text(g, s, cx, y + 4, { align: 'c', color: ljus ? PAL.kontur : PAL.vit, shadow: ljus ? null : PAL.kontur });
+  rund(x + 1, y + 1, w - 2, h - 2, 1, tra ? PAL.tra3 : f);
+  rect(x + 2, y + 1, w - 4, 1, tra ? PAL.tra2 : 'rgba(255,248,236,0.4)');
+  rect(x + 2, y + h - 3, w - 4, 1, tra ? PAL.tra4 : 'rgba(30,26,20,0.26)');
+  for (const sx of [x + 3, x + w - 5]) { px(sx, y + 7, PAL.tra4); px(sx, y + 6, PAL.tra1); }
+  text(g, s, cx, y + 4, { align: 'c', color: PAL.vit, shadow: PAL.tra4 });
 }
 
 // ---------- tangenterna ----------

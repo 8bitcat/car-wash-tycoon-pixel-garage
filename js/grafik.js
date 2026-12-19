@@ -190,6 +190,23 @@ const RUT = {
     '............', '...wwwww....', '..ww...ww...', '.......ww...', '......ww....', '.....ww.....',
     '.....ww.....', '............', '.....ww.....', '.....ww.....', '............', '............'],
 };
+Object.assign(RUT, {
+  glans: [ // glittrande stjärnor
+    '.....y......', '.....y......', '....yYy.....', '.yyYYwYYyy..', '....yYy.....', '.....y...y..',
+    '.....y..yYy.', '........yYy.', '..y....yYwYy', '.yYy.....y..', '..y......y..', '............'],
+  dammsugare: [
+    '........SS..', '.......S..S.', '......S...S.', '.....S....S.', '....S.....S.', '.RRRS.....S.',
+    'RrRRRd....S.', 'RRwRRd...SSS', 'RRRRRd..kkkk', '.dddd...kkkk', '.k..k.......', '............'],
+  hall: [ // en hall med rullport
+    '............', 'ccccccccccc.', 'wwwwwwwwwwC.', 'wnnnnnnnnnC.', 'wwwwwwwwwwC.', 'wSkkkkkkSwC.',
+    'wSSSSSSSSwC.', 'wSkkkkkkSwC.', 'wSSSSSSSSwC.', 'wSkkkkkkSwC.', 'CCCCCCCCCCC.', '............'],
+  bygg: [ // hammare
+    '............', '.SSSSS......', 'SsssssSS....', 'SSSSSSS.....', '..SSS.......', '...tu.......',
+    '....tu......', '.....tu.....', '......tu....', '.......tu...', '........tu..', '.........u..'],
+  omrade: [ // en liten kiosk med markis
+    '............', 'RwRwRwRwRwRw', 'dddddddddddd', '.wwwwwwwwwC.', '.wbbbbbwwwC.', '.wbBBBbwuuC.',
+    '.wbbbbbwuuC.', '.wwwwwwwuuC.', '.wwwwwwwuuC.', '.CCCCCCCCCC.', '............', '............'],
+});
 RUT.rykte = RUT.stjarna;
 RUT.butik = RUT.gava;
 

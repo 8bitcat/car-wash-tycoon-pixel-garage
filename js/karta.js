@@ -1,0 +1,558 @@
+// Car Wash Tycoon – fabriken uppifrån i Drömgården-stilen: gräset, gatorna, hallarna med väggar och golv, rödljusen,
+// bilarna med lera, skum, vatten och glans, gubbarna som skrubbar för hand och maskinerna som tar över.
+// En bildpunkt överallt, ljuset uppifrån vänster, sel-out-kontur på allt som står på marken, varma färger.
+// Det som står still ritas en gång till en egen bild (cache); bilar, gubbar, maskiner, ljus och partiklar varje bildruta.
+import { g, V, PAL, rect, px, bild, skriv, textW, zon, pek, stapel, skugga } from './skarm.js';
+import { bilOvan } from './bilar.js';
+import { figur, utseende, FOLK } from './figurer.js';
+import { ikon } from './grafik.js';
+import { BILAR, HALLAR, OMR } from './data.js';
+import { S, ager, banor, folk, maskin, omr, hallKost, hallDag, nastaHall } from './lager.js';
+import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
+import { T, tal } from './sprak.js';
+
+const A = () => window.ARK;
+const cache = new Map();
+const duk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
+const minns = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
+export function rensaCache() { cache.clear(); statisk.nyckel = ''; }
+const H2 = (s) => parseInt(s.slice(1), 16);
+
+// ---------- kameran ----------
+export const KAM = { y: 0, y0: null, top: 0, bot: 0, ox: 0, mal: null };
+// fönstret på skärmen där kartan syns
+export function vy(top, bot) { KAM.top = top; KAM.bot = bot; KAM.ox = Math.floor((V.W - K.W) / 2); }
+const maxKam = () => Math.max(0, L.H - (KAM.bot - KAM.top));
+export const tillSkarm = (x, y) => [KAM.ox + x, KAM.top + y - Math.round(KAM.y)];
+export function visaRad(y) { KAM.mal = Math.max(0, Math.min(maxKam(), y - (KAM.bot - KAM.top) * 0.35)); }
+function styrKamera(dt, las) {
+  const inne = pek.y0 >= KAM.top && pek.y0 < KAM.bot;
+  if (!las && pek.ner && pek.drag && inne) {
+    if (KAM.y0 == null) KAM.y0 = KAM.y;
+    KAM.y = KAM.y0 + (pek.y0 - pek.y); KAM.mal = null; pek.rullar = true;
+  } else if (!pek.ner) KAM.y0 = null;
+  if (KAM.mal != null) { KAM.y += (KAM.mal - KAM.y) * Math.min(1, dt * 6); if (Math.abs(KAM.mal - KAM.y) < 0.5) KAM.mal = null; }
+  KAM.y = Math.max(0, Math.min(maxKam(), KAM.y));
+}
+
+// ---------- marken ----------
+// gräset: fyra varianter av en 16 × 16-ruta (strån, tuvor, klöver, småsten), slumpade per ruta som i Drömgården
+const GRAS = [0xa8d65a, 0x86c04a, 0x67a63e, 0x4c8a36, 0x386c2e];
+const add = (c, dr, dg, db) => { const k = (v) => Math.max(0, Math.min(255, v | 0)); return (k(((c >> 16) & 255) + dr) << 16) | (k(((c >> 8) & 255) + dg) << 8) | k((c & 255) + db); };
+function grasRuta(P, ox, oy, v, bas = GRAS[1]) {
+  const hash = A().hash, mix = A().mix, set = (x, y, c) => { if (x >= 0 && y >= 0 && x < 16 && y < 16) P.px(ox + x, oy + y, c); };
+  const GL = add(bas, 8, 10, 6), GD = add(bas, -9, -10, -5), GM = mix(bas, GRAS[2], 0.5), GT = GRAS[0], GS = GRAS[2], GY = mix(bas, 0xf6d050, 0.28), GC = add(bas, -10, -4, 8);
+  P.rect(ox, oy, 16, 16, bas);
+  const h = (i, j, k) => hash(i + v * 31, j + v * 17, k);
+  for (let i = 0; i < 3; i++) {
+    const cx = 2 + ((h(i, 1, 41) * 12) | 0), cy = 2 + ((h(i, 2, 43) * 12) | 0), c = i === 0 ? GY : i === 1 ? GC : mix(bas, GRAS[2], 0.22);
+    for (let y = -1; y <= 1; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) * 1.6 < 2.2 + h(cx + x, cy + y, 45) * 0.9) set(cx + x, cy + y, c);
+  }
+  for (let cy = 0; cy < 4; cy++) for (let cx = 0; cx < 4; cx++) {
+    const x = cx * 4 + ((h(cx, cy, 1) * 4) | 0), y = cy * 4 + ((h(cx, cy, 2) * 4) | 0);
+    switch ((h(cx, cy, 3) * 8) | 0) {
+      case 0: set(x, y, GL); set(x, y + 1, GM); break;
+      case 1: set(x - 1, y, GL); set(x + 1, y, GT); set(x, y + 1, GM); break;
+      case 3: set(x, y - 1, GT); set(x, y, GL); set(x, y + 1, GS); break;
+      case 4: set(x, y, GD); set(x + 1, y, GD); break;
+      case 5: set(x, y, GT); break;
+      default: set(x, y, GD); set(x, y - 1, GL);
+    }
+  }
+  const ex = 3 + ((h(9, 1, 55) * 10) | 0), ey = 3 + ((h(9, 2, 57) * 10) | 0);
+  if (v === 1) { set(ex, ey, GS); set(ex + 1, ey, GT); set(ex - 1, ey, GS); set(ex, ey - 1, GS); set(ex, ey + 1, GRAS[3]); }
+  if (v === 2) { set(ex, ey, 0xfff8ec); set(ex + 1, ey + 1, GS); }
+  if (v === 3) { set(ex, ey, 0xfff0a0); set(ex, ey + 1, GS); }
+}
+// platsens mark: gräs på landet, stenlagt i stan, gräs vid hamnen, sand vid rallybanan och ljust gräs på Lyxgatan
+const MARKBAS = [GRAS[1], 0xc8c0b0, GRAS[1], 0xe2c27e, 0x94cc58];
+function markRuta(P, ox, oy, typ, rx, ry) {
+  const hash = A().hash, v = (hash(rx, ry, 7) * 4) | 0;
+  if (typ === 1) {        // gatsten
+    P.rect(ox, oy, 16, 16, 0xc8c0b0);
+    for (let y = 0; y < 16; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < 16; x += 4) { P.rect(ox + x, oy + y, 3, 3, hash(rx * 4 + x, ry * 4 + y, 3) < 0.5 ? 0xd8d0c0 : 0xc0b8a8); P.px(ox + x, oy + y, 0xe4dccc); }
+    return;
+  }
+  if (typ === 3) {        // sand
+    P.rect(ox, oy, 16, 16, 0xe2c27e);
+    for (let i = 0; i < 6; i++) { const x = (hash(rx, ry, i) * 15) | 0, y = (hash(ry, rx, i + 9) * 15) | 0; P.px(ox + x, oy + y, i % 2 ? 0xf2dca0 : 0xc8a062); }
+    return;
+  }
+  grasRuta(P, ox, oy, v, MARKBAS[typ]);
+}
+// asfalt med glesa ljusa korn, en trottoar och vägmarkering
+const ASF = [0x8a8278, 0x6e6862, 0x5e5852, 0x4e4844];
+function asfalt(P, x, y, w, h, fro = 0) {
+  const hash = A().hash;
+  P.rect(x, y, w, h, ASF[1]);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const r = hash(x + i, y + j, 11 + fro); if (r < 0.035) P.px(x + i, y + j, ASF[0]); else if (r > 0.97) P.px(x + i, y + j, ASF[2]); }
+}
+function trottoar(P, x, y, w, h) {
+  P.rect(x, y, w, h, 0xd8d0c0);
+  for (let i = x; i < x + w; i += 8) P.rect(i, y, 1, h, 0xb0a898);
+  P.rect(x, y + h - 1, w, 1, 0xb0a898);
+}
+
+// ---------- träd, buskar och lyktstolpar (sprites med sel-out) ----------
+function trad(v) {
+  return minns('trad' + v, () => {
+    const P = A().Pix(24, 30), G = GRAS;
+    P.skugga(12, 27, 9, 3, 0.3);
+    P.rect(10, 18, 4, 9, 0x7c4a2a); P.rect(10, 18, 1, 9, 0xa46a3a);
+    const kr = [[12, 11, 10, 9], [7, 14, 5, 4], [17, 14, 5, 4]];
+    for (const [cx, cy, rx, ry] of kr) P.ellips(cx, cy, rx, ry, G[3]);
+    for (const [cx, cy, rx, ry] of kr) P.ellips(cx - 1, cy - 1, rx - 1, ry - 1, G[2]);
+    P.ellips(10, 8, 5, 4, G[1]); P.ellips(9, 7, 2, 2, G[0]);
+    if (v === 1) for (const [x, y] of [[8, 12], [15, 9], [13, 15], [6, 15]]) { P.px(x, y, 0xe8604c); P.px(x, y - 1, 0xff9a84); }
+    P.kontur();
+    return P.canvas();
+  });
+}
+function buske() {
+  return minns('buske', () => {
+    const P = A().Pix(16, 12);
+    P.skugga(8, 10, 7, 2, 0.3);
+    P.ellips(8, 6, 7, 4, GRAS[3]); P.ellips(7, 5, 5, 3, GRAS[2]); P.ellips(6, 4, 2, 1, GRAS[1]);
+    P.px(4, 6, 0xfff0a0); P.px(11, 5, 0xff9a84);
+    P.kontur();
+    return P.canvas();
+  });
+}
+function lykta() {
+  return minns('lykta', () => {
+    const P = A().Pix(8, 26);
+    P.skugga(4, 24, 3, 1, 0.3);
+    P.rect(3, 6, 2, 18, 0x645e58); P.px(3, 6, 0x8a8278);
+    P.rect(1, 2, 6, 5, 0x443e3c); P.rect(2, 3, 4, 3, 0xfff0a0); P.px(2, 3, 0xfff8ec);
+    P.kontur();
+    return P.canvas();
+  });
+}
+
+// ---------- hallen (det som står still) ----------
+const HX0 = 48, HX1 = 176, VAGG = 12;
+const ACCENT = { tvatt: ['#7ccbe6', '#4fb3d9', '#2f80b0'], skolj: ['#a8e4f0', '#6cc4e4', '#3e9ad0'], tork: ['#fff0a0', '#f6d050', '#d8a030'],
+  puts: ['#e0b8f0', '#a874d0', '#7a4ca8'], vax: ['#ffc890', '#f6a04a', '#d07428'], inne: ['#b8e08a', '#7cc05a', '#4f9a44'] };
+function hallBild(id, bana2, lyx) {
+  return minns(`hall_${id}_${bana2}_${lyx}`, () => {
+    const W = HX1 - HX0, Hh = K.HALL_H, P = A().Pix(W, Hh), hash = A().hash, ac = ACCENT[id].map(H2);
+    const vit = [0xfff8ec, 0xf0e4cc, 0xd8c8ac, 0xb8a88c];
+    // golvet: kakel med fogar (lyx: rutigt svartvitt), en mörkare bana med gula hjulskenor och golvbrunn
+    const gy0 = VAGG, gy1 = Hh - 4;
+    for (let y = gy0; y < gy1; y++) for (let x = 4; x < W - 4; x++) {
+      const tx = (x - 4) >> 3, ty = (y - gy0) >> 3, fog = (x - 4) % 8 === 0 || (y - gy0) % 8 === 0;
+      let c = lyx ? ((tx + ty) % 2 ? 0x3e384a : 0xf0e4cc) : ((tx + ty) % 2 ? 0xd8dcd4 : 0xccd4d0);
+      if (fog) c = lyx ? 0x5a5268 : 0xb4bcb8;
+      if (!fog && hash(x, y, 4) < 0.04) c = add(c, 10, 10, 10);
+      P.px(x, y, c);
+    }
+    for (const b of bana2 ? [0, 1] : [0]) {
+      const lx = K.BANA[b] - HX0;
+      P.rect(lx - 13, gy0, 26, gy1 - gy0, lyx ? 0x5a5268 : 0xa8aca4);
+      for (let y = gy0; y < gy1; y++) if ((y + 1) % 6 === 0) P.rect(lx - 13, y, 26, 1, lyx ? 0x4e4658 : 0x9a9e96);
+      P.rect(lx - 12, gy0, 2, gy1 - gy0, 0xf6d050); P.rect(lx + 10, gy0, 2, gy1 - gy0, 0xf6d050);
+      P.rect(lx - 12, gy0, 1, gy1 - gy0, 0xfff0a0); P.rect(lx + 10, gy0, 1, gy1 - gy0, 0xfff0a0);
+      const by = gy0 + ((gy1 - gy0) >> 1) - 2;
+      P.rect(lx - 5, by, 10, 5, 0x443e3c); for (let i = 0; i < 5; i++) P.rect(lx - 4 + i * 2, by + 1, 1, 3, 0x8a8278);
+      // våta fläckar
+      for (let i = 0; i < 5; i++) { const x = lx - 9 + ((hash(i, b, 21) * 18) | 0), y = gy0 + 4 + ((hash(b, i, 23) * (gy1 - gy0 - 8)) | 0); P.px(x, y, 0xa8e4f0); P.px(x + 1, y, 0xd8f2ff); }
+    }
+    if (!bana2) {
+      // utan bana 2: förråd på högra sidan (hyllor, hinkar och däck)
+      const sx = K.BANA[1] - HX0 - 18;
+      P.rect(sx, gy0, 40, 8, 0xa46a3a); P.rect(sx, gy0, 40, 1, 0xc98e52); P.rect(sx, gy0 + 7, 40, 1, 0x7c4a2a);
+      for (let i = 0; i < 4; i++) { P.rect(sx + 3 + i * 9, gy0 + 2, 6, 4, [0x5a90dc, 0xe8604c, 0xf6d050, 0x7cc05a][i]); P.px(sx + 3 + i * 9, gy0 + 2, 0xfff8ec); }
+      for (let i = 0; i < 3; i++) { P.ellips(sx + 8 + i * 12, gy1 - 8, 4, 4, 0x443e3c); P.ellips(sx + 8 + i * 12, gy1 - 8, 1, 1, 0x8a8278); }
+      P.rect(sx + 30, gy0 + 16, 7, 6, 0x5a90dc); P.rect(sx + 30, gy0 + 16, 7, 1, 0xb8d8ff); P.rect(sx + 31, gy0 + 14, 5, 1, 0x645e58);
+    }
+    // bakväggen: överkant (ljus) och framsida i vitt med en färgad list, dörrar vid banorna
+    P.rect(0, 0, W, 3, vit[1]); P.rect(0, 0, W, 1, vit[0]);
+    P.rect(0, 3, W, VAGG - 3, vit[0]);
+    P.rect(0, 5, W, 2, ac[1]); P.rect(0, 5, W, 1, ac[0]); P.rect(0, VAGG - 1, W, 1, vit[2]);
+    if (lyx) { P.rect(0, 8, W, 1, 0xff5cc0); for (let x = 2; x < W; x += 6) P.px(x, 8, 0xffc0e8); }
+    for (const b of [0, 1]) {
+      const lx = K.BANA[b] - HX0, oppen = b === 0 || bana2;
+      if (oppen) {
+        // öppning: rullporten är uppe, en gul-svart kant under balken
+        P.rect(lx - 14, 3, 28, VAGG - 3, 0x645e58);
+        P.rect(lx - 14, 3, 28, 2, vit[2]);
+        for (let x = 0; x < 28; x++) P.px(lx - 14 + x, 5, (x >> 1) % 2 ? 0x2a1c1e : 0xf6d050);
+        P.rect(lx - 14, 6, 28, VAGG - 6, 0x8a8278); P.rect(lx - 14, VAGG - 1, 28, 1, 0xa8aca4);
+      } else {
+        // stängd rullport (bana 2 är inte öppnad)
+        P.rect(lx - 14, 3, 28, VAGG - 3, 0xb0a898);
+        for (let y = 4; y < VAGG; y += 2) P.rect(lx - 14, y, 28, 1, 0x8a8278);
+        P.rect(lx - 2, VAGG - 3, 4, 1, 0x645e58);
+      }
+    }
+    // sidoväggarna och den låga framväggen
+    for (const x of [0, W - 4]) { P.rect(x, 0, 4, Hh, vit[1]); P.rect(x, 0, 1, Hh, vit[0]); P.rect(x + 3, VAGG, 1, Hh - VAGG, vit[2]); }
+    P.rect(0, Hh - 4, W, 2, vit[1]); P.rect(0, Hh - 4, W, 1, vit[0]); P.rect(0, Hh - 2, W, 2, vit[2]);
+    for (const b of bana2 ? [0, 1] : [0]) { const lx = K.BANA[b] - HX0; P.rect(lx - 14, Hh - 4, 28, 4, 0xa8aca4); }
+    // väggprydnader: en slangvinda och en hink i hörnet
+    P.rect(6, VAGG + 1, 6, 6, 0x3d6cb8); P.ellips(9, VAGG + 4, 2, 2, 0x5a90dc); P.px(8, VAGG + 3, 0xb8d8ff);
+    P.rect(7, Hh - 12, 6, 6, 0xe8604c); P.rect(7, Hh - 12, 6, 1, 0xff9a84); P.rect(8, Hh - 13, 4, 1, 0x645e58);
+    P.kontur();
+    return P.canvas();
+  });
+}
+// byggplatsen för nästa hall: grus, staket och en skylt
+function byggplats(id) {
+  return minns('bygg_' + id, () => {
+    const W = HX1 - HX0, Hh = K.HALL_H, P = A().Pix(W, Hh), hash = A().hash;
+    for (let y = 2; y < Hh - 2; y++) for (let x = 2; x < W - 2; x++) { const r = hash(x, y, 31); P.px(x, y, r < 0.1 ? 0xb98450 : r > 0.93 ? 0xe2c27e : 0xd8a868); }
+    // högar med sand och plankor
+    P.ellips(26, 22, 10, 6, 0xe2c27e); P.ellips(24, 20, 6, 3, 0xf2dca0);
+    P.rect(W - 46, Hh - 22, 30, 4, 0xc98e52); P.rect(W - 46, Hh - 22, 30, 1, 0xe8b878); P.rect(W - 44, Hh - 18, 30, 4, 0xa46a3a);
+    // staket runt om (öppning vid banan)
+    const lx = K.BANA[0] - HX0;
+    for (let x = 0; x < W; x++) {
+      if (x > lx - 16 && x < lx + 16) continue;
+      for (const y of [1, Hh - 6]) { P.px(x, y + 2, 0xc98e52); P.px(x, y + 3, 0xa46a3a); if (x % 8 === 0) { P.rect(x, y, 2, 6, 0xa46a3a); P.px(x, y, 0xe8b878); } }
+    }
+    for (let y = 1; y < Hh - 1; y++) for (const x of [0, W - 2]) { P.px(x, y, 0xa46a3a); if (y % 8 === 0) P.rect(x, y, 2, 2, 0xe8b878); }
+    P.kontur();
+    return P.canvas();
+  });
+}
+// kassan: en liten kiosk med markis och en kassörska i fönstret
+function kiosk() {
+  return minns('kiosk', () => {
+    const P = A().Pix(30, 34);
+    P.skugga(15, 31, 13, 3, 0.3);
+    P.rect(2, 10, 26, 20, 0xfff8ec); P.rect(2, 10, 1, 20, 0xfff8ec); P.rect(27, 10, 1, 20, 0xd8c8ac);
+    P.rect(6, 14, 18, 9, 0x6cc4e4); P.rect(6, 14, 18, 1, 0xa8e4f0); P.rect(6, 22, 18, 2, 0xa46a3a);
+    P.rect(0, 2, 30, 8, 0xe8604c); for (let x = 0; x < 30; x += 6) P.rect(x, 2, 3, 8, 0xfff8ec);
+    P.rect(0, 9, 30, 1, 0xc23e3a); P.rect(0, 2, 30, 1, 0xff9a84);
+    P.rect(4, 26, 22, 4, 0xd8c8ac);
+    P.kontur();
+    const c = P.canvas(), x = c.getContext('2d');
+    x.drawImage(figur(utseende(7, 'kund'), 0, 0), 7, 7, 16, 16, 7, 9, 16, 16);
+    return c;
+  });
+}
+// områdena: kaféet, reklamskylten och personalrummet
+function omrBild(k, niva) {
+  return minns(`omr_${k}_${niva}`, () => {
+    const P = A().Pix(44, 44);
+    if (!niva) {        // tom tomt med en «till salu»-skylt
+      for (let x = 2; x < 42; x += 4) { P.rect(x, 38, 2, 4, 0xa46a3a); P.px(x, 38, 0xe8b878); }
+      P.rect(2, 39, 40, 1, 0xc98e52);
+      P.rect(20, 18, 2, 20, 0x7c4a2a); P.rect(12, 10, 18, 11, 0xc98e52); P.rect(12, 10, 18, 1, 0xe8b878); P.rect(12, 20, 18, 1, 0x7c4a2a);
+      P.rect(19, 13, 4, 1, 0xfff8ec); P.rect(20, 12, 2, 3, 0xfff8ec);
+      P.kontur(); return P.canvas();
+    }
+    P.skugga(22, 41, 20, 3, 0.3);
+    if (k === 'skylt') {
+      P.rect(8, 22, 3, 19, 0x7c4a2a); P.rect(33, 22, 3, 19, 0x7c4a2a);
+      P.rect(2, 4, 40, 20, 0x3d6cb8); P.rect(3, 5, 38, 18, 0x5a90dc); P.rect(3, 5, 38, 1, 0xb8d8ff);
+      P.ellips(14, 14, 5, 5, 0xfff8ec); P.ellips(13, 13, 2, 2, 0xb8d8ff);
+      P.rect(22, 9, 16, 3, 0xfff0a0); P.rect(22, 14, 12, 2, 0xfff8ec); P.rect(22, 18, 14, 2, 0xfff8ec);
+      for (let i = 0; i < Math.min(niva, 4); i++) P.px(5 + i * 3, 21, 0xf6d050);
+    } else if (k === 'kafe') {
+      P.rect(4, 16, 36, 24, 0xe8b878); P.rect(4, 16, 36, 1, 0xfff4dc);
+      for (let y = 18; y < 40; y += 3) P.rect(4, y, 36, 1, 0xc98e52);
+      P.rect(2, 6, 40, 10, 0x7cc05a); for (let x = 2; x < 42; x += 8) P.rect(x, 6, 4, 10, 0xfff8ec);
+      P.rect(2, 15, 40, 1, 0x4f9a44);
+      P.rect(9, 22, 12, 9, 0x6cc4e4); P.rect(9, 22, 12, 1, 0xa8e4f0); P.rect(26, 24, 8, 16, 0x7c4a2a); P.px(32, 32, 0xf6d050);
+      P.ellips(12, 38, 3, 2, 0xfff8ec);
+    } else {            // personalrummet: ett litet hus med tegeltak
+      P.rect(5, 18, 34, 22, 0xfff4dc); P.rect(38, 18, 1, 22, 0xd8c8ac);
+      for (let i = 0; i < 9; i++) P.rect(3 + i, 18 - i, 38 - i * 2, 1, i % 3 === 0 ? 0xa03a32 : 0xc8503e);
+      P.rect(3, 18, 38, 1, 0x762a2a);
+      P.rect(10, 24, 10, 8, 0x6cc4e4); P.rect(10, 24, 10, 1, 0xa8e4f0); P.rect(15, 24, 1, 8, 0xfff8ec);
+      P.rect(25, 26, 8, 14, 0xa46a3a); P.px(31, 33, 0xf6d050);
+      P.rect(30, 6, 4, 6, 0xa03a32);
+    }
+    P.kontur();
+    return P.canvas();
+  });
+}
+
+// ---------- hela kartan som står still ----------
+const statisk = { c: null, nyckel: '' };
+function ritaStatisk() {
+  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
+  if (statisk.nyckel === nyckel) return statisk.c;
+  statisk.nyckel = nyckel;
+  const W = K.W, Hm = L.H, P = A().Pix(W, Hm), typ = S.plats, b2 = banor() > 1, lyx = ager('lyxbox');
+  for (let y = 0; y < Hm; y += 16) for (let x = 0; x < W; x += 16) markRuta(P, x, y, typ, x >> 4, y >> 4);
+  if (typ === 2) { for (let y = 0; y < Hm; y++) for (let x = 0; x < 30; x++) { const v = A().hash(x, y, 5); P.px(x, y, x > 26 ? 0xf2dca0 : v < 0.04 ? 0xa8e4f0 : 0x3e9ad0); } }
+  // gatan överst och utfarten längst ner
+  trottoar(P, 0, 0, W, 6); asfalt(P, 0, 6, W, 28); trottoar(P, 0, 34, W, 6);
+  for (let x = 4; x < W; x += 16) P.rect(x, 19, 8, 2, 0xfff8ec);
+  trottoar(P, 0, L.utfart - 6, W, 6); asfalt(P, 0, L.utfart, W, 28, 3); trottoar(P, 0, L.utfart + 28, W, 6);
+  for (let x = 4; x < W; x += 16) P.rect(x, L.utfart + 13, 8, 2, 0xfff8ec);
+  // infarten och ytan framför Tvätthallen
+  asfalt(P, K.BANA[0] - 16, 34, 32, L.h0 - 34, 5);
+  if (b2) asfalt(P, K.BANA[0] - 16, L.h0 - 52, K.BANA[1] - K.BANA[0] + 32, 52, 6);
+  for (let y = 40; y < L.h0 - 8; y += 10) P.rect(K.BANA[0] - 1, y, 2, 5, 0xfff8ec);
+  // gårdarna mellan hallarna och banorna
+  L.rader.forEach((r, i) => {
+    const y = r.y + K.HALL_H, h = K.BLOCK - K.HALL_H;
+    P.rect(HX0 - 4, y, HX1 - HX0 + 8, h, 0xd8d0c0);
+    for (let yy = y; yy < y + h; yy += 8) for (let xx = HX0 - 4 + ((yy >> 3) % 2) * 4; xx < HX1 + 4; xx += 8) { P.rect(xx, yy, 7, 7, 0xd0c8b8); P.px(xx, yy, 0xe4dccc); }
+    for (const b of b2 ? [0, 1] : [0]) {
+      asfalt(P, K.BANA[b] - 16, y, 32, h, 7 + i);
+      P.rect(K.BANA[b] - 14, y + h - 3, 28, 2, 0xfff8ec);           // stopplinjen före nästa hall
+    }
+    if (!r.byggd) return;
+  });
+  // kassans yta
+  P.rect(HX0 - 4, L.kassa, HX1 - HX0 + 8, K.KASSA_H - 6, 0xd8d0c0);
+  for (const b of b2 ? [0, 1] : [0]) asfalt(P, K.BANA[b] - 16, L.kassa, 32, K.KASSA_H, 9);
+  for (const b of b2 ? [0, 1] : [0]) asfalt(P, K.BANA[b] - 16, L.h0 - 12, 32, 12, 10);
+  // hallarna och byggplatsen
+  const c = P.canvas(), x = c.getContext('2d');
+  x.imageSmoothingEnabled = false;
+  for (const r of L.rader) x.drawImage(r.byggd ? hallBild(r.id, b2, lyx) : byggplats(r.id), HX0, r.y);
+  x.drawImage(kiosk(), K.BANA[0] - 16 - 31, L.kassa + 8);
+  // träd, buskar och lyktor längs kanterna (sidan där det finns plats)
+  const hash = A().hash;
+  for (let y = 44; y < Hm - 50; y += 30) {
+    const v = hash(y, 3, 1);
+    if (y > L.h0 - 30 && y < L.h0 + 40) continue;
+    if (typ !== 2) x.drawImage(v < 0.6 ? trad(v < 0.2 ? 1 : 0) : buske(), 6 + ((hash(y, 1, 2) * 12) | 0), y);
+    x.drawImage(v < 0.5 ? trad(0) : buske(), W - 30 + ((hash(y, 2, 2) * 6) | 0), y + 10);
+  }
+  for (const yy of [44, L.utfart - 30]) x.drawImage(lykta(), K.BANA[0] + 20, yy);
+  // områdena
+  const omrPlats = { skylt: [2, 42], kafe: [2, L.h0 - 4], rast: [W - 46, L.h0 + 74] };
+  for (const [k, [ox, oy]] of Object.entries(omrPlats)) x.drawImage(omrBild(k, omr(k)), ox, oy);
+  statisk.c = c;
+  return c;
+}
+export const OMR_PLATS = () => ({ skylt: [2, 42], kafe: [2, L.h0 - 4], rast: [K.W - 46, L.h0 + 74] });
+
+// ---------- lera, skum, vatten och glans på bilen ----------
+// en mask per bil och nivå (0–6): leran är fläckar i jordtoner, skummet vita bubblor, vattnet blå glimtar
+function overlag(modell, rikt, typ, niva) {
+  return minns(`ol${modell}${rikt}${typ}${niva}`, () => {
+    const b = bilOvan(modell, rikt), P = A().Pix(b.w, b.h), hash = A().hash, t = niva / 6;
+    for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) {
+      const m = b.mask[y * b.w + x];
+      if (m !== 1 && m !== 2) continue;
+      if (typ === 'lera') {
+        // stora fläckar (4 × 4-block med mjuka kanter), mest nertill där hjulen stänker
+        const r = hash(x >> 2, y >> 2, 3) * 0.75 + hash(x >> 1, y >> 1, 4) * 0.25 - (y / b.h) * 0.3 + 0.1;
+        if (r < t * 0.8) {
+          const kant = hash((x - 1) >> 2, y >> 2, 3) * 0.75 + hash((x - 1) >> 1, y >> 1, 4) * 0.25 - (y / b.h) * 0.3 + 0.1 >= t * 0.8;
+          P.px(x, y, kant ? 0xb98450 : hash(x >> 2, y >> 2, 5) < 0.4 ? 0x74482c : 0x96643c);
+        }
+      } else if (typ === 'vat') {
+        if (hash(x, y, 8) < t * 0.07) P.px(x, y, 0xa8e4f0);
+      }
+    }
+    if (typ === 'skum') {
+      const n = Math.round(t * 14);
+      for (let i = 0; i < n; i++) {
+        const cx = 2 + hash(i, modell, 9) * (b.w - 4), cy = 2 + hash(modell, i, 10) * (b.h - 4), r = 1 + ((hash(i, i, 11) * 2.5) | 0);
+        P.ellips(Math.round(cx), Math.round(cy), r, r, 0xfff8ec); P.px(Math.round(cx) - 1, Math.round(cy) - 1, 0xffffff);
+        if (r > 1) P.px(Math.round(cx) + 1, Math.round(cy) + r, 0xd8c8ac);
+      }
+      // klipp skummet till bilens form
+      for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) if (!b.mask[y * b.w + x]) P.d[y * b.w + x] = -1;
+    }
+    return P.canvas();
+  });
+}
+const steg6 = (v) => Math.max(0, Math.min(6, Math.round(v * 6)));
+function ritaBil(b, t) {
+  const sp = bilOvan(b.modell, b.rikt), [sx, sy] = tillSkarm(Math.round(b.x - sp.w / 2), Math.round(b.y - sp.h / 2));
+  skugga(sx + sp.w / 2, sy + sp.h - 2, Math.round(sp.w / 2) + 1, 3);
+  bild(sp.c, sx, sy);
+  if (b.lera > 0.02) bild(overlag(b.modell, b.rikt, 'lera', steg6(b.lera / 0.8)), sx, sy);
+  if (b.skum > 0.05) bild(overlag(b.modell, b.rikt, 'skum', steg6(b.skum)), sx, sy);
+  if (b.vat > 0.05) bild(overlag(b.modell, b.rikt, 'vat', steg6(b.vat)), sx, sy);
+  if (b.glans > 0.3) {
+    // glittret: små kors som blinkar
+    for (let i = 0; i < 3; i++) {
+      const a = (t * 1.6 + i * 0.37 + b.id * 0.13) % 1;
+      if (a > 0.5) continue;
+      const gx = sx + 3 + ((i * 7 + b.id * 5) % (sp.w - 6)), gy = sy + 3 + ((i * 13 + b.id * 3) % (sp.h - 8)), s = a < 0.25 ? 1 : 2;
+      rect(gx - s, gy, s * 2 + 1, 1, PAL.vit); rect(gx, gy - s, 1, s * 2 + 1, PAL.vit);
+    }
+  }
+  return { sx, sy, w: sp.w, h: sp.h };
+}
+
+// ---------- gubbarna ----------
+const ARB = new Map();          // nyckel hall:bana:k → { x, y, t }
+const VERKTYG = {
+  tvatt: (x, y, t) => { rect(x, y, 4, 3, PAL.gul1); px(x, y, PAL.gul0); },
+  skolj: (x, y) => { rect(x, y, 4, 2, '#3d6cb8'); px(x + 4, y, '#b8d8ff'); },
+  tork: (x, y, t) => { rect(x, y, 5, 4, PAL.vit); rect(x, y + 3, 5, 1, PAL.vit2); },
+  puts: (x, y) => { rect(x, y, 4, 3, PAL.rod1); px(x, y, PAL.rod0); },
+  vax: (x, y) => { rect(x, y, 4, 4, PAL.ora1); rect(x, y, 4, 1, PAL.gul0); },
+  inne: (x, y) => { rect(x - 2, y + 2, 5, 4, PAL.rod2); px(x - 2, y + 2, PAL.rod0); rect(x + 2, y, 1, 3, PAL.sten3); },
+};
+const PARTIKEL = { tvatt: 'bubbla', skolj: 'droppe', tork: 'luft', puts: 'glitter', vax: 'glitter', inne: 'damm' };
+function look(namn) { const k = namn.toLowerCase(); if (FOLK[k]) return FOLK[k]; let h = 0; for (const c of namn) h = (h * 31 + c.charCodeAt(0)) | 0; return utseende(h, 'personal'); }
+function gubbar(rad, bana, bil, t, dt, lista) {
+  const namn = folk(rad.id), bx = K.BANA[bana];
+  namn.forEach((n, k) => {
+    const nyckel = `${rad.id}:${bana}:${k}`;
+    let a = ARB.get(nyckel);
+    if (!a) { a = { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; ARB.set(nyckel, a); }
+    let mx, my, dir = 0, spegel = false;
+    const jobb = bil && bil.fas === 'jobb';
+    if (jobb) {
+      const sp = bilOvan(bil.modell, 'ner'), halv = sp.h / 2, sv = Math.sin(t * 0.9 + k * 2.1);
+      if (k === 0) { mx = bx - 17; my = bil.y + sv * (halv - 8) + 8; dir = 2; }
+      else if (k === 1) { mx = bx + 17; my = bil.y - sv * (halv - 8) + 8; dir = 2; spegel = true; }
+      else { mx = bx + Math.sin(t * 1.3) * 5; my = bil.y - halv + 1; dir = 0; }
+    } else {
+      mx = bx + (k === 1 ? 20 : -20); my = rad.y + 30 + (k === 2 ? 24 : 0);
+    }
+    const dx = mx - a.x, dy = my - a.y, d = Math.hypot(dx, dy), fart = 34 * dt;
+    const gar = d > 1.5;
+    if (gar) { a.x += dx / d * Math.min(d, fart); a.y += dy / d * Math.min(d, fart); if (!jobb) { dir = Math.abs(dx) > Math.abs(dy) ? 2 : dy > 0 ? 0 : 1; spegel = dx < 0; } }
+    const bildNr = gar ? 1 + (Math.floor(t * 8) % 2) : jobb ? Math.floor(t * 4) % 2 : 0;
+    lista.push({ y: a.y, rita: () => {
+      const [sx, sy] = tillSkarm(Math.round(a.x - 8), Math.round(a.y - 26));
+      skugga(sx + 8, sy + 25, 6, 2);
+      bild(figur(look(n), dir, bildNr), sx, sy, spegel);
+      if (jobb) {
+        const hx = spegel ? sx - 1 : dir === 2 ? sx + 13 : sx + 6, hy = sy + 15 + (Math.floor(t * 6) % 2);
+        (VERKTYG[rad.id] || VERKTYG.tvatt)(hx, hy, t);
+        if (Math.random() < dt * 5) partikel(PARTIKEL[rad.id], a.x + (spegel ? -8 : dir === 2 ? 8 : 0), a.y - 12);
+      }
+    } });
+  });
+}
+
+// ---------- maskinerna ----------
+const BAGE = { tvatt: ['#e8604c', '#c23e3a'], skolj: ['#5a90dc', '#3d6cb8'], tork: ['#f6d050', '#d8a030'], puts: ['#a874d0', '#7a4ca8'], vax: ['#f6a04a', '#d07428'], inne: ['#7cc05a', '#4f9a44'] };
+function maskiner(rad, bana, bil, t, lista) {
+  const niva = maskin(rad.id);
+  if (!niva) return;
+  const bx = K.BANA[bana], jobb = bil && bil.fas === 'jobb', [f0, f1] = BAGE[rad.id];
+  const sp = bil ? bilOvan(bil.modell, 'ner') : null;
+  const gy = jobb ? Math.round(bil.y - sp.h / 2 + 4 + (sp.h - 8) * (0.5 + 0.5 * Math.sin(t * 1.6))) : rad.y + 18;
+  lista.push({ y: 9999, rita: () => {
+    // nivå 3: plastgardiner i dörrarna (tunneln)
+    if (niva >= 3) for (const yy of [rad.y + 6, rad.y + K.HALL_H - 6]) {
+      const [x0, y0] = tillSkarm(bx - 13, yy);
+      for (let i = 0; i < 13; i++) rect(x0 + i * 2, y0, 2, 6 + ((i + Math.floor(t * 3)) % 2), [PAL.rod1, PAL.bla2, PAL.gul1][i % 3]);
+    }
+    // rullborstar längs sidorna (nivå 2 och 3)
+    if (niva >= 2) for (const s of [-1, 1]) {
+      const [cx, cy] = tillSkarm(bx + s * 16, gy + 4);
+      rect(cx - 4, cy - 4, 9, 9, PAL.kontur); rect(cx - 3, cy - 3, 7, 7, f0);
+      const v = Math.floor(t * (jobb ? 14 : 2)) % 4;
+      for (let i = 0; i < 4; i++) { const ax = [0, 2, 0, -2][(i + v) % 4], ay = [-2, 0, 2, 0][(i + v) % 4]; px(cx + ax, cy + ay, i % 2 ? PAL.vit : f1); }
+      px(cx, cy, PAL.kontur);
+    }
+    // bågen: två stolpar och en balk som åker längs bilen
+    const [x0, y0] = tillSkarm(bx - 18, gy);
+    rect(x0, y0 - 2, 4, 8, PAL.kontur); rect(x0 + 32, y0 - 2, 4, 8, PAL.kontur);
+    rect(x0 + 1, y0 - 1, 2, 6, PAL.sten1); rect(x0 + 33, y0 - 1, 2, 6, PAL.sten1);
+    rect(x0, y0 - 4, 36, 7, PAL.kontur); rect(x0 + 1, y0 - 3, 34, 2, PAL.sten0); rect(x0 + 1, y0 - 1, 34, 3, f0); rect(x0 + 1, y0 + 1, 34, 1, f1);
+    for (let i = 0; i < 5; i++) px(x0 + 5 + i * 6, y0 + 3, jobb && (Math.floor(t * 10) + i) % 2 ? PAL.gul0 : PAL.sten2);
+    if (niva >= 3) { px(x0 + 2, y0 - 3, Math.floor(t * 4) % 2 ? PAL.gul0 : PAL.ora1); px(x0 + 33, y0 - 3, Math.floor(t * 4) % 2 ? PAL.ora1 : PAL.gul0); }
+    if (jobb && Math.random() < 0.5) partikel(PARTIKEL[rad.id], bx - 12 + Math.random() * 24, gy + 4);
+  } });
+}
+
+// ---------- rödljusen ----------
+function ritaLjus(x, y, rott) {
+  const [sx, sy] = tillSkarm(x, y);
+  skugga(sx + 3, sy + 16, 3, 1);
+  rect(sx + 2, sy + 9, 2, 8, PAL.sten3);
+  rect(sx, sy - 4, 6, 14, PAL.kontur); rect(sx + 1, sy - 3, 4, 12, '#443e3c');
+  rect(sx + 1, sy - 2, 4, 3, rott ? PAL.rod1 : '#5a3a3a'); if (rott) px(sx + 1, sy - 2, PAL.rod0);
+  rect(sx + 1, sy + 2, 4, 2, '#5a5040');
+  rect(sx + 1, sy + 5, 4, 3, rott ? '#3a4a3a' : '#62c86a'); if (!rott) px(sx + 1, sy + 5, '#c8ffb0');
+}
+
+// ---------- partiklarna ----------
+const PART = [];
+export function partikel(typ, x, y, n = 1) {
+  for (let i = 0; i < n; i++) PART.push({ typ, x: x + (Math.random() - 0.5) * 4, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 16, vy: -8 - Math.random() * 12, t: 0, d: 0.6 + Math.random() * 0.5 });
+  if (PART.length > 220) PART.splice(0, PART.length - 220);
+}
+function ritaPartiklar(dt) {
+  for (let i = PART.length - 1; i >= 0; i--) {
+    const p = PART[i];
+    p.t += dt; if (p.t > p.d) { PART.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; if (p.typ === 'droppe') p.vy += 60 * dt;
+    const [sx, sy] = tillSkarm(Math.round(p.x), Math.round(p.y));
+    if (p.typ === 'bubbla') { const s = p.t < p.d * 0.6 ? 1 : 0; rect(sx - s, sy, 2 * s + 1, 1, PAL.vit); rect(sx, sy - s, 1, 2 * s + 1, PAL.vit); px(sx, sy, '#c4ecf8'); }
+    else if (p.typ === 'droppe') { px(sx, sy, '#6cc4e4'); px(sx, sy - 1, '#a8e4f0'); }
+    else if (p.typ === 'luft') rect(sx - 2, sy, 4, 1, 'rgba(255,248,236,0.8)');
+    else if (p.typ === 'glitter') { const s = (p.t * 8 | 0) % 2 + 1; rect(sx - s, sy, s * 2 + 1, 1, PAL.gul0); rect(sx, sy - s, 1, s * 2 + 1, PAL.vit); }
+    else if (p.typ === 'damm') px(sx, sy, PAL.gr3);
+    else if (p.typ === 'mynt') { bild(ikon('mynt'), sx - 6, sy - 6); }
+  }
+}
+
+// ---------- ritningen ----------
+let H = {};
+export const kartHandelser = (h) => { H = h; };
+export function rita(t, dt, o = {}) {
+  layout();
+  styrKamera(dt, o.las);
+  g.save(); g.beginPath(); g.rect(0, KAM.top, V.W, KAM.bot - KAM.top); g.clip();
+  rect(0, KAM.top, V.W, KAM.bot - KAM.top, '#' + MARKBAS[S.plats].toString(16).padStart(6, '0'));
+  const st = ritaStatisk(), [ox, oy] = tillSkarm(0, 0);
+  g.drawImage(st, ox, oy);
+  const synlig = (y0, y1) => y1 >= Math.round(KAM.y) - 20 && y0 <= Math.round(KAM.y) + (KAM.bot - KAM.top) + 20;
+  const lista = [];
+  // hallarna: gubbar, maskiner och ljus
+  L.rader.forEach((r) => {
+    if (!r.byggd || !synlig(r.y - 40, r.y + K.HALL_H + 20)) return;
+    for (let b = 0; b < banor(); b++) {
+      const bana = F.banor[b], s = bana && bana.st.find((x) => x.typ === 'hall' && x.hall === r.id);
+      const bil = s && s.bil && !s.bil.vag.length ? s.bil : null;
+      gubbar(r, b, bil, t, dt, lista);
+      maskiner(r, b, bil, t, lista);
+      lista.push({ y: r.y - 2, rita: () => ritaLjus(K.BANA[b] + 16, r.y - 14, ljusRott(b, r.id)) });
+    }
+  });
+  // bilarna
+  for (const b of F.bilar) {
+    if (!synlig(b.y - 30, b.y + 30)) continue;
+    lista.push({ y: b.y + 14, bil: b, rita: () => {
+      const r = ritaBil(b, t);
+      if (b.fas === 'jobb') stapel(r.sx + 2, r.sy - 5, r.w - 4, 3, b.arbete, PAL.filt1, PAL.kontur);
+      if (b.arg) { rect(r.sx + r.w / 2 - 3, r.sy - 12, 7, 9, PAL.kontur); rect(r.sx + r.w / 2 - 2, r.sy - 11, 5, 7, PAL.vit); rect(r.sx + r.w / 2, r.sy - 10, 1, 3, PAL.rod2); px(r.sx + r.w / 2, r.sy - 6, PAL.rod2); }
+      else if (b.special && b.fas !== 'ut') bild(ikon('stjarna'), r.sx + r.w / 2 - 6, r.sy - 14);
+      else if (F.ko.includes(b) && b.vantat > b.talamod * 0.6 && !b.special) bild(ikon('klocka'), r.sx + r.w / 2 - 6, r.sy - 14);
+    } });
+  }
+  lista.sort((a, b) => a.y - b.y);
+  for (const d of lista) d.rita();
+  ritaPartiklar(dt);
+  // texterna på byggplatsen: vad hallen heter och kostar
+  for (const r of L.rader) {
+    if (r.byggd || !synlig(r.y, r.y + K.HALL_H)) continue;
+    const h = HALLAR.find((x) => x.id === r.id), [sx, sy] = tillSkarm(K.BANA[1] - 14, r.y + 20);
+    const lasT = S.dag.n < hallDag(r.id);
+    rect(sx - 26, sy - 4, 66, 30, PAL.kontur); rect(sx - 25, sy - 3, 64, 28, PAL.pap1); rect(sx - 25, sy - 3, 64, 1, PAL.vit); rect(sx - 25, sy + 23, 64, 1, PAL.pap3);
+    bild(ikon(h.ikon), sx - 22, sy);
+    skriv(T(h.namn), sx - 8, sy + 2, { color: PAL.ink });
+    bild(ikon(lasT ? 'las' : 'mynt'), sx - 22, sy + 12);
+    skriv(lasT ? T(['Day {0}', 'Dag {0}'], hallDag(r.id)) : tal(hallKost(r.id)), sx - 8, sy + 14, { color: lasT ? PAL.ink2 : S.mynt >= hallKost(r.id) ? PAL.filt3 : PAL.rod2 });
+  }
+  g.restore();
+  zoner(o);
+}
+// tryckytorna på kartan (inom fönstret): bilen i en hall = hjälp till, resten av hallen = hallens ruta
+function zoner(o) {
+  const inne = (y, h) => y + h > KAM.top && y < KAM.bot;
+  const klipp = (id, x, y, w, h, f) => { const y0 = Math.max(KAM.top, y), y1 = Math.min(KAM.bot, y + h); if (y1 - y0 > 4) zon(id, x, y0, w, y1 - y0, f, { nyp: 1 }); };
+  for (const [k, [x, y]] of Object.entries(OMR_PLATS())) { const [sx, sy] = tillSkarm(x, y); if (inne(sy, 44)) klipp('omr_' + k, sx, sy, 44, 44, () => H.omrade && H.omrade(k)); }
+  for (const r of L.rader) {
+    const [sx, sy] = tillSkarm(HX0, r.y);
+    if (!inne(sy, K.HALL_H)) continue;
+    if (!r.byggd) { klipp('bygg_' + r.id, sx, sy, HX1 - HX0, K.HALL_H, () => H.hall && H.hall(r.id)); continue; }
+    klipp('hall_' + r.id, sx, sy, HX1 - HX0, K.HALL_H, () => H.hall && H.hall(r.id));
+    for (let b = 0; b < banor(); b++) {
+      const bana = F.banor[b], s = bana && bana.st.find((x) => x.typ === 'hall' && x.hall === r.id);
+      const bil = s && s.bil && s.bil.fas === 'jobb' ? s.bil : null;
+      if (!bil) continue;
+      const sp = bilOvan(bil.modell, 'ner'), [bx, by] = tillSkarm(K.BANA[b] - 15, bil.y - sp.h / 2 - 4);
+      klipp(`hjalp_${r.id}_${b}`, bx, by, 30, sp.h + 8, () => { if (hjalp(bil)) { H.hjalp && H.hjalp(bil, r.id); for (let i = 0; i < 4; i++) partikel(PARTIKEL[r.id] || 'bubbla', K.BANA[b] - 8 + Math.random() * 16, bil.y - 6 + Math.random() * 12); } });
+    }
+  }
+}

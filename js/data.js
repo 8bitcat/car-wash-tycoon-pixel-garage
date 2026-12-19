@@ -1,15 +1,19 @@
-// Car Wash Tycoon – siffrorna: platserna, bilarna, beställningarna, utrustningen, gatorna, personalen, dagens mål,
-// dagens gåva och köpen. Allt som går att balansera ligger här (tools/sim.mjs räknar på det).
+// Car Wash Tycoon – siffrorna: platserna, bilarna, hallarna med personal och maskiner, områdena runt fabriken,
+// dagens mål, dagens gåva och köpen. Allt som går att balansera ligger här (tools/sim.mjs räknar på det).
+//
+// Spelet: biltvätten är en fabrik sedd uppifrån. Bilarna kommer på gatan, väntar vid rödljuset och kör sedan genom
+// hallarna i tur och ordning: tvätt, skölj, tork, puts, vax och interiör. I början tvättar och putsar gubbarna för
+// hand; maskinerna (högtrycksbåge, borstar, tunnel …) gör det mycket snabbare. Varje byggd hall höjer priset för en bil.
 
 // ---------- platserna (Glimmersby) ----------
-// pris = grundpris för en tvätt, stj = stjärnor som krävs på förra platsen, kost = mynt för att flytta in,
-// bilar = bilmodellerna som kommer dit, takt = sekunder mellan två kunder i grunden
+// pris = vad en bil betalar för Tvätthallen (de andra hallarna lägger till sin del), stj = stjärnor som krävs på förra
+// platsen, kost = mynt för att öppna fabriken där, bilar = modellerna som kommer dit, takt = sekunder mellan kunderna
 export const PLATSER = [
-  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 8.5, himmel: 0 },
-  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 40, kost: 2500, bilar: [3, 4, 5], takt: 7.5, himmel: 1 },
-  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 120, kost: 12000, bilar: [6, 7, 4], takt: 7, himmel: 2 },
-  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 280, kost: 45000, bilar: [8, 9, 1], takt: 6.5, himmel: 3 },
-  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 560, kost: 150000, bilar: [10, 11, 3], takt: 6, himmel: 4 },
+  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 9, mark: 0 },
+  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 60, kost: 6000, bilar: [3, 4, 5], takt: 8, mark: 1 },
+  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 160, kost: 30000, bilar: [6, 7, 4], takt: 7.5, mark: 2 },
+  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 340, kost: 110000, bilar: [8, 9, 1], takt: 7, mark: 3 },
+  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 640, kost: 350000, bilar: [10, 11, 3], takt: 6.5, mark: 4 },
 ];
 
 // ---------- bilmodellerna (Bilboken) ----------
@@ -39,53 +43,81 @@ export const SIDOR = [
   { namn: ['Harbour, rally and luxury', 'Hamn, rally och lyx'], bilar: [6, 7, 8, 9, 10, 11], pris: { typ: 'mynt', mynt: 40000 } },
   { namn: ['Special cars', 'Specialbilar'], bilar: [12, 13, 14], pris: { typ: 'mynt', mynt: 25000 } },
 ];
-
-// ---------- beställningarna ----------
-export const BESTALL = {
-  tvatt: { namn: ['Wash', 'Tvätt'], f: 1, steg: ['skum', 'borste', 'skolj', 'flakt'] },
-  vax: { namn: ['Wash + Wax', 'Tvätt + Vax'], f: 1.6, steg: ['skum', 'borste', 'skolj', 'flakt', 'vax'] },
-};
-export const VERKTYG = {
-  skum: { namn: ['Foam', 'Skum'] }, borste: { namn: ['Brush', 'Borste'] }, skolj: { namn: ['Rinse', 'Skölj'] },
-  flakt: { namn: ['Dry', 'Fläkt'] }, vax: { namn: ['Wax', 'Vax'] },
-};
-// sekunder för fem stjärnor (för en bil med f = 1), och dricks per stjärna över två
-export const PAR = { tvatt: 15, vax: 20 };
-export const DRICKS_PER_STJARNA = 0.12;
 export const SPECIAL_F = 3;
 
-// ---------- utrustningen (nivåer) ----------
-export const UTR = {
-  skum: { namn: ['Foam cannon', 'Skumkanon'], text: ['A wider foam spray. Staff lanes wash faster.', 'Bredare skumstråle. Gatorna med personal tvättar snabbare.'], kost: [120, 600, 2000, 6500, 18000], ikon: 'skum' },
-  borste: { namn: ['Rotating brushes', 'Roterande borstar'], text: ['Scrub off more mud with each swipe.', 'Skrubba bort mer lera i varje drag.'], kost: [250, 900, 3000, 9000, 26000], ikon: 'borste' },
-  skolj: { namn: ['Pressure washer', 'Högtryck'], text: ['Rinse off the foam faster.', 'Skölj bort skummet snabbare.'], kost: [200, 750, 2500, 7500, 22000], ikon: 'skolj' },
-  flakt: { namn: ['Air dryer', 'Fläkt'], text: ['Blow the car dry in no time.', 'Blås bilen torr på nolltid.'], kost: [180, 700, 2200, 7000, 20000], ikon: 'flakt' },
-  vax: { namn: ['Wax robot', 'Vaxrobot'], text: ['Wider polish, and staff lanes wax every car (+30%).', 'Bredare polering, och gatorna med personal vaxar varje bil (+30 %).'], kost: [500, 2000, 7000, 20000, 50000], ikon: 'vax' },
-  skylt: { namn: ['Big sign', 'Reklamskylt'], text: ['+15% more customers per level.', '+15 % fler kunder per nivå.'], kost: [300, 1500, 6000, 20000], ikon: 'skylt' },
-  kaffe: { namn: ['Coffee corner', 'Kaffehörna'], text: ['Customers wait 25% longer per level.', 'Kunderna väntar 25 % längre per nivå.'], kost: [400, 2500, 10000], ikon: 'kaffe' },
-  tunnel: { namn: ['Wash tunnel', 'Tvättunnel'], text: ['Send your car through the tunnel with one tap, and staff lanes wash 35% faster.', 'Skicka din bil genom tunneln med ett tryck, och gatorna med personal tvättar 35 % snabbare.'], kost: [30000], ikon: 'tunnel' },
-};
-export const UTRORDNING = ['skum', 'borste', 'skolj', 'flakt', 'vax', 'skylt', 'kaffe', 'tunnel'];
-
-// ---------- tvättgatorna och personalen ----------
-// gata 1 är din egen. Gatorna 2–4 köps med mynt. Köpet Extra tvättgata ger en gata till med Kalle.
-export const GATOR = [
-  { kost: 0 }, { kost: 1200, dag: 1 }, { kost: 9000, dag: 3 }, { kost: 40000, dag: 6 },
+// ---------- hallarna (i den ordning bilarna kör genom dem) ----------
+// andel = hallens del av priset (Tvätthallen = 1), sek = sekunder för en bil (f = 1) med en gubbe för hand,
+// kost/dag = vad hallen kostar och vilken dag den går att bygga, folk = vad hennes personal kallas,
+// maskiner = tre nivåer; f = hur många gånger snabbare hallen blir med maskinen
+export const HALLAR = [
+  { id: 'tvatt', namn: ['Wash Hall', 'Tvätthallen'], andel: 1.0, sek: 13, kost: 0, dag: 1, folk: 'tvattare', ikon: 'skum',
+    text: ['Foam and scrub off the mud.', 'Skum och skrubba bort leran.'],
+    maskiner: [
+      { namn: ['Pressure arch', 'Högtrycksbåge'], kost: 450, f: 1.8 },
+      { namn: ['Rotating brushes', 'Roterande borstar'], kost: 3500, f: 2.9 },
+      { namn: ['Brush tunnel', 'Borsttunnel'], kost: 24000, f: 4.6 }] },
+  { id: 'skolj', namn: ['Rinse Hall', 'Sköljhallen'], andel: 0.45, sek: 8, kost: 700, dag: 1, folk: 'tvattare', ikon: 'skolj',
+    text: ['Rinse away the foam. Cars pay more.', 'Skölj bort skummet. Bilarna betalar mer.'],
+    maskiner: [
+      { namn: ['Rinse arch', 'Sköljbåge'], kost: 900, f: 1.8 },
+      { namn: ['Side jets', 'Sidomunstycken'], kost: 5500, f: 2.9 },
+      { namn: ['Rain wall', 'Regnvägg'], kost: 32000, f: 4.6 }] },
+  { id: 'tork', namn: ['Dry Hall', 'Torkhallen'], andel: 0.5, sek: 10, kost: 2400, dag: 2, folk: 'tvattare', ikon: 'flakt',
+    text: ['Towels first, big blowers later.', 'Handdukar först, stora fläktar sedan.'],
+    maskiner: [
+      { namn: ['Blowers', 'Fläktar'], kost: 2200, f: 1.8 },
+      { namn: ['Dryer arch', 'Torkbåge'], kost: 12000, f: 2.9 },
+      { namn: ['Hot air tunnel', 'Varmluftstunnel'], kost: 60000, f: 4.6 }] },
+  { id: 'puts', namn: ['Polish Shop', 'Putshallen'], andel: 0.8, sek: 15, kost: 7500, dag: 3, folk: 'putsare', ikon: 'vax',
+    text: ['Polishers make every car shine.', 'Putsarna får varje bil att glänsa.'],
+    maskiner: [
+      { namn: ['Polishing machine', 'Polermaskin'], kost: 6000, f: 1.8 },
+      { namn: ['Polishing arms', 'Polerarmar'], kost: 30000, f: 2.9 },
+      { namn: ['Polishing robot', 'Polerrobot'], kost: 140000, f: 4.6 }] },
+  { id: 'vax', namn: ['Wax Hall', 'Vaxhallen'], andel: 0.8, sek: 13, kost: 20000, dag: 4, folk: 'putsare', ikon: 'glans',
+    text: ['A coat of wax. Customers love it.', 'Ett lager vax. Kunderna älskar det.'],
+    maskiner: [
+      { namn: ['Wax sprayer', 'Vaxspruta'], kost: 15000, f: 1.8 },
+      { namn: ['Wax arch', 'Vaxbåge'], kost: 70000, f: 2.9 },
+      { namn: ['Ceramic robot', 'Keramikrobot'], kost: 300000, f: 4.6 }] },
+  { id: 'inne', namn: ['Interior', 'Interiören'], andel: 1.0, sek: 17, kost: 55000, dag: 5, folk: 'stadare', ikon: 'dammsugare',
+    text: ['Vacuum and wipe inside the car.', 'Dammsug och torka inuti bilen.'],
+    maskiner: [
+      { namn: ['Big vacuum', 'Industridammsugare'], kost: 40000, f: 1.8 },
+      { namn: ['Steam cleaner', 'Ångtvätt'], kost: 180000, f: 2.9 },
+      { namn: ['Cleaning robot', 'Städrobot'], kost: 700000, f: 4.6 }] },
 ];
-export const PERSONAL = {
-  majken: { namn: 'Majken', text: ['Fast and cheerful, always in her red cap.', 'Snabb och glad, alltid i röd keps.'], kost: 500 },
-  bengt: { namn: 'Bengt', text: ['Uncle Bengt in his blue overalls. Slow but thorough.', 'Farbror Bengt i blå overall. Långsam men noggrann.'], kost: 3500 },
-  sigge: { namn: 'Sigge', text: ['A rally fan who washes like a pit crew.', 'Rallyfantast som tvättar som ett depåteam.'], kost: 15000 },
-  kalle: { namn: 'Kalle', text: ['Comes with the Extra Wash Lane.', 'Följer med Extra tvättgata.'], kost: 0, kop: 'extragata' },
+export const HALLID = HALLAR.map((h) => h.id);
+// personalen i en hall: 1 gubbe följer med hallen, högst 3. Pris för gubbe nr 2 och 3 (gånger hallens faktor nedan)
+export const FOLK_MAX = 3;
+export const FOLK_KOST = [0, 160, 900];
+export const FOLK_F = [0, 1, 1.75, 2.35];        // hur snabbt n gubbar jobbar tillsammans
+export const HALL_KOSTF = [1, 1.6, 3, 7, 18, 45]; // hallens personal blir dyrare längre in i fabriken
+export const ROLL = {
+  tvattare: ['washer', 'tvättare'],
+  putsare: ['polisher', 'putsare'],
+  stadare: ['cleaner', 'städare'],
 };
-export const PERSONALORDNING = ['majken', 'bengt', 'sigge', 'kalle'];
-export const TRANING = [800, 3000, 10000, 30000];      // nästa nivå för en anställd (nivå 1 → 5)
-export const AUTO_SEK = 22;          // sekunder per bil på en gata med personal (f = 1, ingen utrustning)
-export const AUTO_BETALT = 0.75;     // en bil från en gata med personal betalar så här mycket av grundpriset
-export const KO_MAX = 6;             // så många bilar får plats i kön
-export const TALAMOD = 50;           // sekunder en kund väntar i kön
-export const BORTA_MAX_H = 8;        // gatorna tjänar högst så här länge medan spelaren är borta
+// namnen på de anställda (var och en får ett eget utseende)
+export const NAMN = ['Majken', 'Bengt', 'Sigge', 'Kalle', 'Ines', 'Omar', 'Lova', 'Pelle', 'Saga', 'Ali', 'Greta', 'Nils',
+  'Tove', 'Arvid', 'Maja', 'Elis', 'Ebbe', 'Juno', 'Vera', 'Otto'];
+
+// ---------- områdena runt fabriken ----------
+export const OMR = {
+  kafe: { namn: ['Waiting room', 'Väntrum och kafé'], text: ['Customers wait 30% longer per level.', 'Kunderna väntar 30 % längre per nivå.'], kost: [350, 2500, 14000], ikon: 'kaffe' },
+  skylt: { namn: ['Big sign', 'Reklamskylt'], text: ['+20% more customers per level.', '+20 % fler kunder per nivå.'], kost: [300, 1800, 9000, 40000], ikon: 'skylt' },
+  rast: { namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
+  bana: { namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
+};
+export const OMRORDNING = ['skylt', 'kafe', 'rast', 'bana'];
+
+export const KO_MAX = 6;             // så många bilar får vänta (infarten och gatan)
+export const TALAMOD = 45;           // sekunder en kund väntar i kön
+export const BORTA_MAX_H = 8;        // fabriken tjänar högst så här länge medan spelaren är borta
+export const BORTA_F = 0.7;          // utan spelaren går det lite långsammare
 export const KEDJA_PER_MIN = 1.5;    // en tidigare plats tjänar grundpris × detta per minut (kedjan)
+export const HJALP = 0.12;           // ett tryck på bilen i en hall: så stor del av jobbet gör spelaren själv
+export const DRICKS_PER_STJARNA = 0.08;
 
 // ---------- dagens mål ----------
 export const dagMal = (n) => Math.min(60, 4 + n * 3);
@@ -99,10 +131,10 @@ export const GAVOR = [
 
 // ---------- köpen i App Store (usd = reservpris när App Store inte svarar) ----------
 export const KOP = {
-  startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, Majken hired right away and a red foam cannon.', '5 000 mynt, Majken anställd direkt och en röd skumkanon.'], usd: '$1.99', mynt: 5000 },
-  myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['3,000 coins for new equipment.', '3 000 mynt till ny utrustning.'], usd: '$0.99', forbruk: true, mynt: 3000 },
-  lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, a checkered floor and rally music in your wash bay.', 'Neonskyltar, rutigt golv och rallymusik i tvättboxen.'], usd: '$2.99' },
-  extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['One more lane at every place, with Kalle who washes on his own.', 'En gata till på varje plats, med Kalle som tvättar själv.'], usd: '$3.99', popular: true },
+  startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, an extra washer and a pressure arch in the Wash Hall.', '5 000 mynt, en extra tvättare och en högtrycksbåge i Tvätthallen.'], usd: '$1.99', mynt: 5000 },
+  myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['3,000 coins for new halls and machines.', '3 000 mynt till nya hallar och maskiner.'], usd: '$0.99', forbruk: true, mynt: 3000 },
+  lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, checkered floors and rally music in every hall.', 'Neonskyltar, rutiga golv och rallymusik i alla hallar.'], usd: '$2.99' },
+  extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['Lane 2 through every hall at every place: twice as many cars.', 'Bana 2 genom alla hallar på alla platser: dubbelt så många bilar.'], usd: '$3.99', popular: true },
   gyllene: { namn: ['Golden Foam', 'Gyllene skum'], text: ['Double coins from every car, forever.', 'Dubbla mynt från alla bilar, för alltid.'], usd: '$4.99' },
   allt: { namn: ['Car Wash King', 'Biltvättskung'], text: ['Golden Foam, the Extra Wash Lane, the Deluxe Bay and 100,000 coins.', 'Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt.'], usd: '$24.99', mynt: 100000, basta: true },
 };

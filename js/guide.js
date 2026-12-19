@@ -1,7 +1,8 @@
 // Car Wash Tycoon – guiden (grundregel 1c). Farbror Bengt lär dig biltvätten: hans ansikte och en pratbubbla pekar på
 // det du ska göra, resten av skärmen tonas ner och fyra blinkande hörn ramar in knappen. Ett steg som pekar på en knapp
-// går vidare först när du trycker på just den; tvättstegen går vidare när du har gjort dem. Bara steget som förklarar
-// dagens mål har «Nästa». Guiden kan hoppas över och startas igen från Menyn (Så spelar man). Sex steg.
+// går vidare först när du trycker på just den; första steget (hjälp till med bilen) går vidare när bilen har betalat.
+// Bara steget som förklarar dagens mål har «Nästa». Guiden kan hoppas över och startas igen från Menyn (Så spelar man).
+// Fem steg: hjälp till i Tvätthallen, bygg Sköljhallen, anställ en tvättare, köp en högtrycksbåge, dagens mål.
 import { g, V, PAL, rect, px, stycke, knapp, nyaZonerMed, baraZon, wrap, LINE, bild } from './skarm.js';
 import { S, spara } from './lager.js';
 import { T } from './sprak.js';
@@ -9,11 +10,10 @@ import { figur, FOLK } from './figurer.js';
 
 // varje steg har delar: { var: 'spel' eller arkets namn, zon: id-prefix att trycka på, till: händelse i stället för tryck }
 const STEG = [
-  { id: 'skum', delar: [{ var: 'spel', zon: ['bay'], till: 'skum' }], text: ['Your first customer wants a Wash + Wax! Drag your finger over the car to spray foam.', 'Din första kund vill ha Tvätt + Vax! Dra fingret över bilen för att spruta skum.'] },
-  { id: 'borste', delar: [{ var: 'spel', zon: ['bay'], till: 'borste' }], text: ['Now scrub off the mud. Drag back and forth until it is gone.', 'Skrubba nu bort leran. Dra fram och tillbaka tills den är borta.'] },
-  { id: 'resten', delar: [{ var: 'spel', zon: ['bay'], till: 'bil_klar' }], text: ['Rinse, dry and wax. The tool changes by itself, just keep dragging!', 'Skölj, torka och vaxa. Verktyget byts av sig självt, fortsätt bara att dra!'] },
-  { id: 'uppgr', delar: [{ var: 'spel', zon: ['nav_uppgr'] }, { var: 'uppgr', zon: ['utr_skum'] }], text: ['Coins buy better equipment. Tap Equipment and buy a Foam cannon.', 'För mynten köper du bättre utrustning. Tryck på Utrustning och köp en Skumkanon.'] },
-  { id: 'gata', delar: [{ var: 'spel', zon: ['gata_ny'] }, { var: 'personal', zon: ['ny_gata'] }, { var: 'personal', zon: ['anst_majken'] }], text: ['Open lane 2 and hire Majken. She washes cars on her own, even while you are away!', 'Öppna gata 2 och anställ Majken. Hon tvättar bilar själv, även när du är borta!'] },
+  { id: 'hjalp', delar: [{ var: 'spel', zon: ['hjalp_tvatt'], till: 'bil_klar' }], text: ['Cars wait at the red light and drive in when the hall is free. Tap the car in the Wash Hall to help Majken scrub!', 'Bilarna väntar vid rödljuset och kör in när hallen är ledig. Tryck på bilen i Tvätthallen och hjälp Majken att skrubba!'] },
+  { id: 'bygg', delar: [{ var: 'spel', zon: ['bygg_skolj'] }, { var: 'hall', zon: ['bygg_knapp'] }], text: ['Nice! Build a Rinse Hall below. Every hall makes the cars pay more.', 'Snyggt! Bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer.'] },
+  { id: 'folk', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['anst'] }], text: ['Tap the Wash Hall and hire one more washer. Two scrub faster than one!', 'Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!'] },
+  { id: 'maskin', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['maskin'] }], text: ['Machines are much faster than hands. Buy a Pressure arch!', 'Maskiner är mycket snabbare än händer. Köp en Högtrycksbåge!'] },
   { id: 'mal', delar: [{ var: 'spel', zon: ['dag_mal'], nasta: true }], text: ['Reach today\'s goal to finish the day. Stars from happy customers open the next place: Town Square!', 'Nå dagens mål för att klara dagen. Stjärnor från nöjda kunder öppnar nästa plats: Centrum!'] },
 ];
 
@@ -59,7 +59,7 @@ export function ritaGuide(ctx, t) {
   if (!guideAktiv()) return;
   const st = gaende(), har = ctx.ruta || ctx.var;
   // stängde spelaren ett ark mitt i steget? Gå tillbaka till delen som hör till det som syns
-  if (delen().var !== har) { const i = st.delar.findIndex((d) => d.var === har); if (i >= 0 && i < delNr()) S.guide.del = i; }
+  if (delen().var !== har) { const i = st.delar.findIndex((d) => d.var === har); if (i >= 0) S.guide.del = i; }
   const d = delen();
   if (d.var !== har) return;
   const ytor = d.zon ? d.zon.flatMap((pre) => nyaZonerMed(pre)) : [];
@@ -76,7 +76,7 @@ export function ritaGuide(ctx, t) {
   // pratbubblan med farbror Bengt, ovanför eller under knappen
   const text = T(st.text), bw = Math.min(V.W - 12, 228), textB = bw - 40;
   const bh = Math.max(34, wrap(text, textB).length * LINE + 24);
-  const under = (y0 + y1) / 2 < V.H / 2;
+  const under = V.H - V.bot - y1 >= y0 - V.top;            // på den sida där det finns mest plats
   let by = under ? y1 + 10 : y0 - bh - 10;
   by = Math.max(V.top + 4, Math.min(V.H - V.bot - bh - 4, by));
   if (by < y1 && by + bh > y0) by = under ? Math.min(V.H - V.bot - bh - 4, y1 + 6) : Math.max(V.top + 4, y0 - bh - 6);
@@ -95,7 +95,7 @@ export function ritaGuide(ctx, t) {
   if (by < y0) { const yy = by + bh + 2 + hopp; rect(dx - 2, yy, 5, 2, PAL.bla2); rect(dx - 1, yy + 2, 3, 1, PAL.bla2); px(dx, yy + 3, PAL.bla2); px(dx - 1, yy, PAL.bla0); }
   else { const yy = by - 4 - hopp; px(dx, yy - 1, PAL.bla2); rect(dx - 1, yy, 3, 1, PAL.bla2); rect(dx - 2, yy + 1, 5, 2, PAL.bla2); }
 
-  baraZon(d.till ? [] : ytor, null);
+  baraZon(ytor, null);
   if (d.nasta) knapp('guide_nasta', bx + 32, by + bh - 7, 58, 14, T(['Next', 'Nästa']), () => {}, { farg: 'gron', nyp: 6 });
   knapp('guide_hoppa', bx + bw - 64, by + bh - 7, 58, 14, T(['Skip guide', 'Hoppa över']), hoppaOver, { farg: 'papp', nyp: 6 });
 }

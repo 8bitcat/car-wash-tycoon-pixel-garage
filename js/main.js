@@ -1,16 +1,17 @@
-// Car Wash Tycoon: Pixel Garage – spelets nav. Här möts tvättboxen, kön, gatorna, arken, ljudet och appen.
-// Du har tagit över farbror Bengts sjaskiga tvättbox vid landsvägen i Glimmersby och ska göra den till stadens
-// största biltvättkedja. Skärmen uppifrån: myntautomaten (meny, mynt-LCD, stjärnor), dagens mål som en vägskylt,
-// scenen med boxen, gatorna och vägen, och längst ner kontrollbordet med fyra runda knappar och butiksautomaten.
+// Car Wash Tycoon: Pixel Garage – spelets nav. Här möts fabriken, kartan, arken, ljudet och appen.
+// Du har tagit över farbror Bengts lilla biltvätt vid landsvägen i Glimmersby och bygger den till en hel fabrik:
+// bilarna väntar vid rödljuset, kör genom hallarna (tvätt, skölj, tork, puts, vax, interiör) och betalar i kassan.
+// Skärmen uppifrån: myntautomaten (meny, mynt, stjärnor), dagens mål som en vägskylt, fabriken sedd uppifrån
+// (dra för att se mer) och längst ner kontrollbordet med fyra runda knappar och butiksautomaten.
 import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP as APPNAMN } from './config.js';
 import * as skarm from './skarm.js';
 import { ikon } from './grafik.js';
 import * as lager from './lager.js';
 import * as D from './data.js';
-import { L, layout, ritaScen, rensaCache } from './scen.js';
-import * as tvatt from './tvatt.js';
-import { GA, garageHandelser, uppdateraGarage, taFranKo, laggIKo, forstaKund, koLangd } from './garage.js';
-import { figur, utseende } from './figurer.js';
+import * as fabrik from './fabrik.js';
+import { F, forstaKund, koLangd } from './fabrik.js';
+import * as karta from './karta.js';
+import { KAM, rensaCache } from './karta.js';
 import * as rutor from './rutor.js';
 import * as ljud from './ljud.js';
 import * as guide from './guide.js';
@@ -24,7 +25,6 @@ import { T, tal } from './sprak.js';
 
 const { g, V, PAL, rect, px, bild, panel, skriv, textW, knapp, zon, stapel, prick } = skarm;
 const { S } = lager;
-const { W } = tvatt;
 const { visa, stang, oppen, R } = rutor;
 
 uppd.startaAppuppdatering();      // måste ske inom 15 s, annars rullar Capgo tillbaka till förra versionen
@@ -54,44 +54,58 @@ const spel = {
   mynt: { flyger: [], iLuften: 0, visat: null, studs: 0 }, meddelande: null, kompisar: [], topplista: null, flerSpel: [],
   versionsrad: '', siffror: [], kundSurT: 0, kvitto: null, dagVisad: false,
 };
-Object.assign(window, { __G: spel, __S: S, __R: R, __W: W, __GA: GA });
+Object.assign(window, { __G: spel, __S: S, __R: R, __F: F, __K: KAM, __FL: fabrik.L });
+// ny plats eller ny bana: bilarna börjar om
+function nollaFabrik() { rensaCache(); F.bilar = []; F.ko = []; F.banor = []; fabrik.L.nyckel = ''; KAM.y = 0; }
 function oppnaLank(url) {
   const webblasare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
   try { if (webblasare && webblasare.open) return webblasare.open({ url }); } catch { /* faller tillbaka */ }
   window.open(url, '_blank');
 }
 function meddela(s, farg = PAL.vit, extra = {}) { spel.meddelande = Object.assign({ s, farg, t: performance.now(), d: 2.6 }, extra); }
+// siffror som stiger från en plats på kartan (x, y i kartans bildpunkter)
 function siffra(x, y, s, farg = PAL.gul1) { spel.siffror.push({ x, y, s, farg, t: 0 }); }
 function spelaMusik() { ljud.musik(lager.ager('lyxbox') ? 'lyx' : 'garage'); }
 
-// ---------- betalningen för en bil ----------
-function betalning(bilen, egen) {
-  const modell = D.BILAR[bilen.modell], bestallning = D.BESTALL[bilen.bestall];
-  const grund = D.PLATSER[S.plats].pris * modell.f * bestallning.f * (bilen.special ? D.SPECIAL_F : 1);
-  const stj = egen ? tvatt.stjarnor(bilen) : 3;
-  const dricks = egen ? grund * Math.max(0, stj - 2) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) : 0;
-  const f = lager.myntFaktor();
-  return { stj, dricks: Math.round(dricks * f), summa: Math.round((grund + dricks) * f) };
-}
-tvatt.tvattHandelser({
-  ljud: (n) => ljud.spela(n),
-  steg: (steget) => { guide.guideHandelse(steget); if (!S.tvattade) mat('steg_' + steget); },
-  inne() {},
-  tom() {},
-  klar(bilen) {
-    const p = betalning(bilen, true);
-    lager.geMynt(p.summa); lager.geStj(p.stj);
+// ---------- betalningen i kassan ----------
+// stjärnorna kommer av hur länge kunden fick vänta i kön; snabb service ger dricks
+function stjarnor(b) { return b.vantat < 8 ? 5 : b.vantat < 18 ? 4 : b.vantat < 30 ? 3 : 2; }
+fabrik.fabrikHandelser({
+  betalt(b) {
+    const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special);
+    const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1));
+    const summa = Math.round(pris) + dricks;
+    lager.geMynt(summa); lager.geStj(stj);
     S.tvattade += 1; lager.spara();
     ljud.spela('kassa');
-    const mx = L.bay.x + L.bay.w / 2, my = L.bay.y + 20;
-    siffra(mx, my, '+' + tal(p.summa));
-    if (p.dricks) siffra(mx, my + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(p.dricks)), PAL.filt0);
-    spel.kvitto = { n: p.stj, t: performance.now() };
-    flygMynt(mx, my, p.summa);
+    const kx = b.x, ky = fabrik.L.kassa + 6;
+    siffra(kx, ky, '+' + tal(summa));
+    if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
+    spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky - 16 };
+    const [sx, sy] = karta.tillSkarm(kx, ky);
+    if (sy > KAM.top && sy < KAM.bot) flygMynt(sx, sy, summa); else spel.mynt.iLuften += 0;
     if (S.tvattade === 1) { mat('forsta_vinst'); mat('forsta_bil'); }
     if (S.tvattade === 3) mat('tre_bilar');
     guide.guideHandelse('bil_klar');
-    efterBil(bilen);
+    efterBil(b);
+  },
+  gick() {
+    ljud.spela('horn'); mat('kund_gick');
+    const nu = performance.now();
+    if (nu - spel.kundSurT > 15000 && !oppen()) { spel.kundSurT = nu; meddela(T(['A customer got tired of waiting and drove off!', 'En kund tröttnade på att vänta och åkte iväg!']), PAL.ora0); }
+  },
+  full() {
+    if (S.erbj.gata || lager.ager('extragata') || lager.banor() > 1 || guide.guideAktiv() || S.tvattade < 8) return;
+    S.erbj.gata = true; lager.spara();
+    setTimeout(() => erbjud('extragata', { skal: T(['The queue is full and customers are leaving! Lane 2 washes twice as many cars.', 'Kön är full och kunderna åker iväg! Bana 2 tvättar dubbelt så många bilar.']) }), 200);
+  },
+});
+karta.kartHandelser({
+  hall: (id) => visa('hall', { id }),
+  omrade: (k) => visa('omraden', { markera: k }),
+  hjalp(b, hall) {
+    ljud.spela({ tvatt: 'borste', skolj: 'skolj', tork: 'flakt', puts: 'vax', vax: 'vax', inne: 'flakt' }[hall] || 'borste');
+    if (!S.sett.hjalp) { S.sett.hjalp = true; lager.spara(); mat('forsta_hjalp'); }
   },
 });
 // efter varje tvättad bil (egen eller personalens): specialbilen, Bilboken och dagens mål
@@ -133,32 +147,7 @@ function dagenKlar() {
   });
 }
 
-// ---------- kön och personalens gator ----------
-garageHandelser({
-  autoKlar(bilen, summa, i) {
-    lager.geMynt(summa); lager.geStj(1);
-    S.auto += 1; S.tvattade += 1; lager.spara();
-    const antal = Math.max(2, Math.min(5, GA.gator.length + (lager.gataKost() != null ? 1 : 0)));
-    const bredd = Math.floor((L.w - 8) / antal), gx = 4 + i * bredd + bredd / 2, gy = L.gator + 10;
-    siffra(gx, gy, '+' + tal(summa)); flygMynt(gx, gy, summa);
-    ljud.spela('coins');
-    if (S.auto === 1) mat('forsta_auto');
-    efterBil(bilen);
-  },
-  gick() {
-    ljud.spela('horn'); mat('kund_gick');
-    const nu = performance.now();
-    if (nu - spel.kundSurT > 15000 && !oppen()) { spel.kundSurT = nu; meddela(T(['A customer got tired of waiting and drove off!', 'En kund tröttnade på att vänta och åkte iväg!']), PAL.ora0); }
-  },
-  full() {
-    if (S.erbj.gata || lager.ager('extragata') || guide.guideAktiv() || S.tvattade < 5) return;
-    S.erbj.gata = true; lager.spara();
-    setTimeout(() => erbjud('extragata', { skal: T(['The queue is full and customers are leaving! One more lane washes them right away.', 'Kön är full och kunderna åker iväg! En gata till tvättar dem direkt.']) }), 200);
-  },
-  ny() {},
-});
-
-// ---------- erbjudandena (Startpaketet i 72 timmar, Extra tvättgata vid full kö, Gyllene skum vid tunneln) ----------
+// ---------- erbjudandena (Startpaketet i 72 timmar, Extra tvättgata vid full kö, Gyllene skum vid bana 2) ----------
 const START_TIMMAR = 72;
 function startpaketKvar() { return S.erbj.start ? Math.max(0, S.erbj.start + START_TIMMAR * 36e5 - Date.now()) : 0; }
 function erbjud(k, data = {}) {
@@ -212,11 +201,23 @@ rutor.handlingar({
     }
     // guiden ger mynten till sitt första köp, så att ingen fastnar i steget
     const steg = guide.guideSteg();
-    if (namn === 'uppgr' && steg === 'uppgr') S.mynt = Math.max(S.mynt, lager.utrKost('skum'));
-    if (namn === 'personal' && steg === 'gata') S.mynt = Math.max(S.mynt, (lager.gataKost() || 0) + 500);
+    if (namn === 'hall' && steg === 'bygg') S.mynt = Math.max(S.mynt, lager.hallKost('skolj'));
+    if (namn === 'hall' && steg === 'folk') S.mynt = Math.max(S.mynt, lager.folkKost('tvatt') || 0);
+    if (namn === 'hall' && steg === 'maskin') S.mynt = Math.max(S.mynt, lager.maskinKost('tvatt') || 0);
   },
-  stangd(namn) { if (['butik', 'uppgr', 'personal', 'platser', 'bok', 'dagklar'].includes(namn)) setTimeout(visaErbjudande, 50); },
-  kopt(k) { ljud.spela('build'); mat(`utr_${k}_${lager.niva(k)}`); meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.UTR[k].namn), lager.niva(k)), PAL.gul0); },
+  stangd(namn) { if (['butik', 'hall', 'hallar', 'omraden', 'platser', 'bok', 'dagklar'].includes(namn)) setTimeout(visaErbjudande, 50); },
+  byggt(id) {
+    ljud.spela('build'); mat('hall_' + id); rensaCache();
+    meddela(T(['The {0} is built! Cars pay more now.', '{0} är byggd! Bilarna betalar mer nu.'], T(lager.hallDef(id).namn)), PAL.gul0);
+    const r = fabrik.layout().rader.find((x) => x.id === id); if (r) karta.visaRad(r.y);
+  },
+  anstalld(id) { ljud.spela('cheer'); mat('anstalld_' + id + '_' + lager.folk(id).length); meddela(T(['{0} is hired and gets to work!', '{0} är anställd och börjar jobba!'], lager.folk(id).at(-1)), PAL.gul0); },
+  maskin(id) { ljud.spela('levelup'); mat(`maskin_${id}_${lager.maskin(id)}`); meddela(T(['{0} is in place. The hall is much faster now!', '{0} är på plats. Hallen går mycket fortare nu!'], T(lager.hallDef(id).maskiner[lager.maskin(id) - 1].namn)), PAL.gul0); },
+  omrKopt(k) {
+    ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
+    meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.OMR[k].namn), lager.omr(k)), PAL.gul0);
+    if (k === 'bana') { F.banor = []; fabrik.L.nyckel = ''; }
+  },
   saknas(text) {
     ljud.spela('warn');
     if (text) return meddela(text, PAL.ora0);
@@ -224,24 +225,21 @@ rutor.handlingar({
     meddela(T(['Not enough coins yet.', 'Inte tillräckligt med mynt än.']), PAL.ora0, { d: 4, kop: 'myntficka' });
     mat('mynt_saknas');
   },
-  tunnelLas() {
+  banaLas() {
     if (S.erbj.gyllene || lager.ager('gyllene')) return;
     S.erbj.gyllene = true; lager.spara();
-    setTimeout(() => { if (R.namn === 'uppgr') stang(); erbjud('gyllene', { skal: T(['Double coins from every car gets you to the tunnel much faster.', 'Dubbla mynt från varje bil tar dig till tunneln mycket snabbare.']) }); }, 900);
+    setTimeout(() => { if (R.namn === 'omraden') stang(); erbjud('gyllene', { skal: T(['Double coins from every car gets you to Lane 2 much faster.', 'Dubbla mynt från varje bil tar dig till Bana 2 mycket snabbare.']) }); }, 900);
   },
-  nyGata() { ljud.spela('build'); mat('gata_' + S.gator); meddela(T(['Lane {0} is open! Hire someone to run it.', 'Gata {0} är öppen! Anställ någon som sköter den.'], S.gator), PAL.gul0); },
-  anstalld(n) { ljud.spela('cheer'); mat('anstalld_' + n); meddela(T(['{0} is hired and starts washing!', '{0} är anställd och börjar tvätta!'], stor(n)), PAL.gul0); },
-  tranad(n) { ljud.spela('levelup'); mat('tranad_' + n); meddela(T(['{0} got faster!', '{0} blev snabbare!'], stor(n)), PAL.gul0); },
   flyttat(i) {
     ljud.spela('levelup'); mat('plats_' + i); rensaCache();
-    GA.ko = []; spel.dagVisad = false;
+    nollaFabrik(); spel.dagVisad = false;
     visa('beloning', {
       titel: T(['Welcome to {0}!', 'Välkommen till {0}!'], T(D.PLATSER[i].namn)), ikon: 'plats',
       text: T(['New cars, bigger prices: {0} coins per wash. Your old car wash keeps earning money for you.', 'Nya bilar och högre priser: {0} mynt per tvätt. Din gamla biltvätt fortsätter att tjäna pengar åt dig.'], tal(D.PLATSER[i].pris)),
       sedan: () => { gladStund('plats', lager.speldagar()); skickaVecka(); },
     });
   },
-  plats(i) { rensaCache(); GA.ko = []; mat('byt_plats_' + i); meddela(T(D.PLATSER[i].namn), PAL.gul0); },
+  plats(i) { nollaFabrik(); mat('byt_plats_' + i); meddela(T(D.PLATSER[i].namn), PAL.gul0); },
   toast: (s) => meddela(s, PAL.gul0),
   startKvar: startpaketKvar,
   gava() {
@@ -290,8 +288,8 @@ rutor.handlingar({
 });
 guide.guideHandlingar({
   st8: mat,
-  klar() { GA.paus = false; GA.nasta = 1; meddela(T(['Your car wash is open. Good luck!', 'Din biltvätt är öppen. Lycka till!']), PAL.gul0); },
-  hoppad() { GA.paus = false; GA.nasta = 1; },
+  klar() { F.paus = false; F.nasta = 1; meddela(T(['Your car wash is open. Good luck!', 'Din biltvätt är öppen. Lycka till!']), PAL.gul0); },
+  hoppad() { F.paus = false; F.nasta = 1; },
 });
 // veckans tvättade bilar till kompisservern (högst var 20:e sekund)
 let senastSkickad = 0;
@@ -324,85 +322,43 @@ async function laddaFlerSpel() {
 // ---------- skärmen ----------
 const AUTOMAT_H = 28, SKYLT_H = 22, BORD_H = 44;
 const BORD = [
-  { id: 'uppgr', ikon: 'uppgr', namn: ['Equipment', 'Utrustning'], ruta: 'uppgr', lampa: () => kanKopaUtrustning() },
-  { id: 'personal', ikon: 'personal', namn: ['Staff', 'Personal'], ruta: 'personal', lampa: () => kanPersonal() },
+  { id: 'hallar', ikon: 'hall', namn: ['Halls', 'Hallar'], ruta: 'hallar', lampa: () => kanHallar() },
+  { id: 'omraden', ikon: 'omrade', namn: ['Around', 'Runtom'], ruta: 'omraden', lampa: () => kanOmrade() },
   { id: 'platser', ikon: 'plats', namn: ['Places', 'Platser'], ruta: 'platser', lampa: () => kanFlyttaNu() },
   { id: 'bok', ikon: 'bok', namn: ['Car Book', 'Bilboken'], ruta: 'bok', lampa: () => false },
 ];
-function ritaAllt(t) {
-  const sy = V.top + AUTOMAT_H + SKYLT_H, bordY = V.H - V.bot - BORD_H, hojd = Math.max(250, bordY - sy);
-  if (L.sy !== sy || L.w !== V.W || L.h !== hojd) layout(sy, V.W, hojd);
+function ritaAllt(t, dt) {
+  const sy = V.top + AUTOMAT_H + SKYLT_H, bordY = V.H - V.bot - BORD_H;
   rect(0, 0, V.W, V.H, PAL.plo4);
-  ritaScen(t, {
-    bay(box, tt) { tvatt.rita(box, tt); ritaBestallning(box); tvatt.ritaHand(box, tt); },
-    gata: () => visa('personal'),
-    nyGata: () => visa('personal'),
-  });
-  ritaVerktygsrad(t);
-  ritaSiffror();
+  karta.vy(sy, bordY);
+  karta.rita(t, dt, { las: oppen() || (guide.guideAktiv() && guide.guideSteg() !== 'mal' && false) });
+  ritaSiffror(dt);
   ritaKvitto();
   ritaAutomat(t);
   ritaVagskylt(t);
   ritaKontrollbord(t, bordY);
   ritaFlygandeMynt(t);
 }
-function ritaSiffror() {
+function ritaSiffror(dt) {
+  g.save(); g.beginPath(); g.rect(0, KAM.top, V.W, KAM.bot - KAM.top); g.clip();
   spel.siffror = spel.siffror.filter((f) => {
-    f.t += 1 / 60;
-    skriv(f.s, Math.round(f.x), Math.round(f.y - f.t * 16), { align: 'c', color: f.farg, shadow: PAL.kontur });
+    f.t += dt;
+    const [sx, sy] = karta.tillSkarm(f.x, f.y);
+    skriv(f.s, Math.round(sx), Math.round(sy - f.t * 16), { align: 'c', color: f.farg, shadow: PAL.kontur });
     return f.t < 1.4;
   });
+  g.restore();
 }
-// kundens stjärnor stiger upp ur boxen när bilen kör ut
+// kundens stjärnor stiger upp vid kassan när bilen kör ut
 function ritaKvitto() {
   const k = spel.kvitto;
   if (!k) return;
   const a = (performance.now() - k.t) / 1600;
   if (a >= 1) { spel.kvitto = null; return; }
-  const x0 = Math.round(V.W / 2 - k.n * 6), y0 = L.bay.y + 34 - Math.round(a * 6);
+  const [sx, sy] = karta.tillSkarm(k.x, k.y);
+  if (sy < KAM.top || sy > KAM.bot - 12) return;
+  const x0 = Math.round(sx - k.n * 6), y0 = sy - Math.round(a * 8);
   for (let i = 0; i < k.n; i++) if (a * 6 > i * 0.4) bild(ikon('stjarna'), x0 + i * 12, y0);
-}
-// beställningen: en liten lapp uppe till vänster i boxen med kundens ansikte
-function ritaBestallning(box) {
-  const B = W.bil;
-  if (!B || W.fas === 'tom') return;
-  const s = T(D.BESTALL[B.bestall].namn), w = textW(s) + 24, x = box.x + 3, y = box.y + 3;
-  rect(x, y, w, 14, PAL.kontur);
-  rect(x + 1, y + 1, w - 2, 12, B.special ? PAL.gul0 : PAL.vit);
-  rect(x + 1, y + 12, w - 2, 1, PAL.gr2);
-  g.save(); g.beginPath(); g.rect(x + 2, y + 1, 14, 12); g.clip();
-  bild(figur(utseende(B.modell * 7 + 3, 'kund'), 0, 0), x + 1, y + 1);
-  g.restore();
-  skriv(s, x + 19, y + 4, { color: PAL.ink });
-  if (!B.special) return;
-  const sw = textW('x3') + 18, sx = x + w + 2;
-  rect(sx, y, sw, 14, PAL.kontur); rect(sx + 1, y + 1, sw - 2, 12, PAL.ora2);
-  bild(ikon('stjarna'), sx + 1, y + 1); skriv('x3', sx + 14, y + 4, { color: PAL.vit });
-}
-// raden under boxen: tvättstegen som lampor på en ramp, och tunnelknappen
-function ritaVerktygsrad(t) {
-  const y = L.verktyg, w = V.W, B = W.bil;
-  rect(0, y, w, 24, PAL.sten4); rect(0, y, w, 1, PAL.sten2); rect(0, y + 23, w, 1, PAL.kontur);
-  if (!B || W.fas === 'tom' || W.fas === 'in') {
-    skriv(koLangd() ? T(['Next car is coming…', 'Nästa bil kör in …']) : T(['Waiting for the next car…', 'Väntar på nästa bil …']), w / 2, y + 8, { align: 'c', color: PAL.sten1 });
-    return;
-  }
-  const tunnel = lager.niva('tunnel') > 0 && W.fas === 'tvatt', bredd = tunnel ? w - 54 : w - 8, cell = Math.floor(bredd / B.steg.length);
-  B.steg.forEach((namn, i) => {
-    const cx = 4 + i * cell, aktiv = W.fas === 'tvatt' && i === W.steg, klart = W.fas !== 'tvatt' || i < W.steg;
-    rect(cx, y + 3, cell - 2, 18, PAL.kontur);
-    rect(cx + 1, y + 4, cell - 4, 16, aktiv ? PAL.bla3 : klart ? PAL.filt3 : PAL.sten3);
-    rect(cx + 1, y + 4, cell - 4, 1, aktiv ? PAL.bla1 : klart ? PAL.filt1 : PAL.sten2);
-    if (aktiv) {
-      rect(cx + 1, y + 18, Math.round((cell - 4) * Math.min(1, tvatt.framsteg())), 2, PAL.gul1);
-      if (Math.floor(t * 3) % 2) { px(cx + 2, y + 5, PAL.gul0); px(cx + cell - 5, y + 5, PAL.gul0); }
-    }
-    bild(ikon(namn), cx + 2, y + 6);
-    const etikett = T(D.VERKTYG[namn].namn);
-    if (textW(etikett) + 16 <= cell - 4) skriv(etikett, cx + 15, y + 8, { color: PAL.vit, shadow: PAL.kontur });
-    if (klart) bild(ikon('bock'), cx + cell - 14, y + 6);
-  });
-  if (tunnel) knapp('tunnel', w - 49, y + 3, 45, 18, T(['Tunnel', 'Tunnel']), () => tvatt.startaTunnel(), { farg: 'ora', nyp: 2 });
 }
 
 // ---------- mynten flyger till LCD:n, som väntar in dem och räknar upp ----------
@@ -433,84 +389,70 @@ function saldoAttVisa() {
 
 // ---------- myntautomaten överst: menyknapp, mynt-LCD och stjärnmätare ----------
 function ritaAutomat(t) {
-  const y = V.top, h = AUTOMAT_H;
-  rect(0, 0, V.W, y + h, PAL.sten4);
-  rect(0, y + h - 2, V.W, 1, PAL.sten3); rect(0, y + h - 1, V.W, 1, PAL.kontur);
-  for (let x = 6; x < V.W; x += 24) px(x, y + h - 4, PAL.sten3);
-  // rund röd menyknapp till vänster med tre streck
-  const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === 'hud_install';
-  rundKnapp(4, y + 3, 22, PAL.rod1, PAL.rod3, nere);
-  for (let i = 0; i < 3; i++) rect(10, y + 9 + i * 4 + (nere ? 1 : 0), 10, 2, PAL.vit);
+  const y = V.top, h = AUTOMAT_H + SKYLT_H;
+  tra(0, 0, V.W, y + h);
+  rect(0, y + h - 1, V.W, 1, PAL.kontur);
+  // menyknappen: en liten pergamentskylt med tre bruna streck
+  const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === 'hud_install', dy = nere ? 1 : 0;
+  panel(4, y + 4 + dy, 22, 21);
+  for (let i = 0; i < 3; i++) rect(9, y + 9 + dy + i * 4, 12, 2, PAL.tra3);
   zon('hud_install', 2, y + 1, 28, 26, () => visa('install'));
-  // LCD:n med mynten i mitten
+  // mynten på en pergamentskylt
   const studs = t - spel.mynt.studs < 0.15, lw = 86, lx = Math.round(V.W / 2 - lw / 2) - 6;
-  rect(lx, y + 4, lw, 20, PAL.kontur);
-  rect(lx + 1, y + 5, lw - 2, 18, studs ? '#2f5a3a' : '#1f3a2a');
-  rect(lx + 1, y + 5, lw - 2, 1, '#3c6a48');
-  bild(ikon('mynt'), lx + 4, y + 8);
-  skriv(tal(saldoAttVisa()), lx + lw - 5, y + 10, { align: 'r', color: studs ? '#e8ffd0' : '#9ae68a' });
+  panel(lx, y + 4, lw, 21);
+  if (studs) rect(lx + 2, y + 6, lw - 4, 15, PAL.gul0);
+  bild(ikon('mynt'), lx + 5, y + 8);
+  skriv(tal(saldoAttVisa()), lx + lw - 7, y + 10, { align: 'r', color: PAL.ink });
   zon('hud_mynt', lx, y + 2, lw, 24, () => visa('butik'));
   // stjärnorna mot nästa plats
-  const nasta = lager.nastaPlats(), stj = S.stj[S.plats], sx = lx + lw + 6, sw = V.W - sx - 4;
-  bild(ikon('stjarna'), sx, y + 4);
-  skriv(nasta ? `${tal(Math.min(stj, nasta.stj))}/${tal(nasta.stj)}` : tal(stj), sx + 14, y + 6, { color: PAL.gul0, shadow: PAL.kontur });
-  stapel(sx, y + 18, sw, 5, nasta ? stj / nasta.stj : 1, PAL.gul2, PAL.kontur);
+  const nasta = lager.nastaPlats(), stj = S.stj[S.plats], sx = lx + lw + 4, sw = V.W - sx - 4;
+  panel(sx, y + 4, sw, 21);
+  bild(ikon('stjarna'), sx + 3, y + 5);
+  skriv(nasta ? `${tal(Math.min(stj, nasta.stj))}/${tal(nasta.stj)}` : tal(stj), sx + 18, y + 7, { color: PAL.ink });
+  stapel(sx + 4, y + 18, sw - 8, 4, nasta ? stj / nasta.stj : 1, PAL.gul2, PAL.pap3);
   if (nasta && stj >= nasta.stj) prick(V.W - 6, y + 5);
   zon('hud_stj', sx - 2, y + 2, sw + 4, 24, () => visa('platser'));
 }
-// en rund knapp (cirkel i bildpunkter, ljus överkant och mörk fot)
-const cirklar = {};
-function cirkel(d) {
-  if (cirklar[d]) return cirklar[d];
-  const r = d / 2, rader = [];
-  for (let y = 0; y < d; y++) { const dy = y + 0.5 - r, halv = Math.floor(Math.sqrt(Math.max(0, r * r - dy * dy)) + 0.15); rader.push([Math.round(r - halv), halv * 2]); }
-  return (cirklar[d] = rader);
-}
-function rundKnapp(x, y, d, yta, fot, nere) {
-  const rader = cirkel(d), dy = nere ? 2 : 0;
-  rader.forEach(([ox, bw], i) => { rect(x + ox, y + i + 2, bw, 1, PAL.kontur); });
-  rader.forEach(([ox, bw], i) => { rect(x + ox, y + i + dy, bw, 1, PAL.kontur); });
-  cirkel(d - 2).forEach(([ox, bw], i) => { rect(x + 1 + ox, y + 1 + i + dy, bw, 1, i > d - 7 ? fot : yta); });
-  rect(x + Math.round(d / 2) - 3, y + 2 + dy, 4, 1, 'rgba(255,248,236,0.55)');
+// trä: plankor med mörka fogar och en ljus kant överst på varje planka
+function tra(x, y, w, h) {
+  rect(x, y, w, h, PAL.tra3);
+  for (let yy = y + 1; yy < y + h; yy += 8) { rect(x, yy, w, 1, PAL.tra2); rect(x, yy + 7, w, 1, PAL.tra4); }
+  for (let yy = y + 1, n = 0; yy < y + h; yy += 8, n++) for (let xx = x + 20 + ((n * 71) % 97); xx < x + w; xx += 97) { rect(xx, yy + 1, 1, 6, PAL.tra4); px(xx + 1, yy + 1, PAL.tra2); }
 }
 
-// ---------- vägskylten med dagens mål, och runda märken för gåvan, specialbilen och kompisarna ----------
+// ---------- dagens mål på pergament, och små skyltar för gåvan, specialbilen och kompisarna ----------
 function ritaVagskylt(t) {
   const y = V.top + AUTOMAT_H, h = SKYLT_H;
-  rect(0, y, V.W, h, PAL.plo3);
   const markenAntal = specialenVantar() ? 3 : 2, mw = 22, skyltW = V.W - 8 - markenAntal * (mw + 3);
   const mal = lager.dagensMal(), del = Math.min(1, S.dag.bilar / mal);
-  rect(4, y + 2, skyltW, h - 4, PAL.kontur);
-  rect(5, y + 3, skyltW - 2, h - 6, PAL.bla3);
-  rect(6, y + 4, skyltW - 4, h - 8, PAL.vit);
-  rect(7, y + 5, skyltW - 6, h - 10, PAL.bla3);
-  rect(7, y + 5, Math.round((skyltW - 6) * del), h - 10, PAL.bla2);
-  skriv(T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 8, { align: 'c', color: PAL.vit, shadow: PAL.kontur });
-  zon('dag_mal', 4, y + 2, skyltW, h - 4, () => visa('info', { titel: T(['Today\'s goal', 'Dagens mål']), text: T(['Wash {0} cars to finish day {1}. Each day gives coins and stars, and stars open the next place.', 'Tvätta {0} bilar för att klara dag {1}. Varje dag ger mynt och stjärnor, och stjärnor öppnar nästa plats.'], mal, S.dag.n) }));
+  panel(4, y, skyltW, h - 3);
+  skriv(T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 3, { align: 'c', color: PAL.ink });
+  stapel(9, y + 12, skyltW - 10, 4, del, PAL.filt1, PAL.pap3);
+  zon('dag_mal', 4, y, skyltW, h - 2, () => visa('info', { titel: T(['Today\'s goal', 'Dagens mål']), text: T(['Wash {0} cars to finish day {1}. Each day gives coins and stars, and stars open the next place.', 'Tvätta {0} bilar för att klara dag {1}. Varje dag ger mynt och stjärnor, och stjärnor öppnar nästa plats.'], mal, S.dag.n) }));
   let x = 4 + skyltW + 3;
-  const marke = (id, ik, yta, fot, gor, lampa) => {
+  const marke = (id, ik, farg, gor, lampa) => {
     const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === id;
-    rundKnapp(x, y + 1, mw - 2, yta, fot, nere);
-    bild(ikon(ik), x + 4, y + 4 + (nere ? 2 : 0));
-    zon(id, x - 1, y, mw, h, gor);
-    if (lampa) prick(x + mw - 5, y + 3);
+    skarm.platta(x, y - 1, mw, h - 1, farg, nere);
+    bild(ikon(ik), x + 5, y + 2 + (nere ? 2 : 0));
+    zon(id, x - 1, y - 1, mw + 2, h, gor);
+    if (lampa) prick(x + mw - 3, y + 1);
     x += mw + 3;
   };
-  marke('tb_gava', 'gava', lager.gavaKlar() ? PAL.gul1 : PAL.gr2, lager.gavaKlar() ? PAL.gul3 : PAL.gr4, () => visa('gava'), lager.gavaKlar());
+  marke('tb_gava', 'gava', lager.gavaKlar() ? 'gul' : 'papp', () => visa('gava'), lager.gavaKlar());
   if (specialenVantar()) {
     const sp = lager.specialIdag();
-    marke('tb_special', 'stjarna', PAL.ora1, PAL.ora3, () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
+    marke('tb_special', 'stjarna', 'ora', () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
   }
-  marke('tb_vanner', 'vanner', PAL.bla1, PAL.bla3, () => visa('vanner'));
+  marke('tb_vanner', 'vanner', 'gron', () => visa('vanner'));
 }
 function specialenVantar() { return !lager.specialIdag().klar; }
 
-// ---------- kontrollbordet längst ner: fyra runda knappar på en stålplåt och butiksautomaten ----------
+// ---------- verktygslådan längst ner: träram med fyra fack och butiken som en orange skylt ----------
 function ritaKontrollbord(t, y) {
   const h = V.H - y;
-  rect(0, y, V.W, h, PAL.sten4);
-  rect(0, y, V.W, 1, PAL.sten2); rect(0, y + 1, V.W, 1, PAL.sten3);
-  for (const sx of [3, V.W - 5]) { rect(sx, y + 4, 2, 2, PAL.sten2); px(sx, y + 4, PAL.sten0); }
+  rect(0, y, V.W, 1, PAL.kontur);
+  tra(0, y + 1, V.W, h - 1);
+  rect(0, y + 1, V.W, 1, PAL.tra1);
   const butikW = 46, yta = V.W - 10 - butikW, cellW = Math.floor(yta / BORD.length);
   // etiketterna får breda ut sig mot grannarna (Equipment, Ausrüstung …) och klipps bara om de ändå krockar
   const namn = BORD.map((b) => T(b.namn)), bredd = namn.map((s) => textW(s));
@@ -520,42 +462,43 @@ function ritaKontrollbord(t, y) {
   BORD.forEach((b, i) => {
     const cx = 6 + i * cellW + cellW / 2, id = 'nav_' + b.id;
     const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === id;
-    rundKnapp(Math.round(cx - 12), y + 4, 24, PAL.gr1, PAL.gr3, nere);
+    // facket: ljust trä med mörk kant, som Drömgårdens verktygsrad
+    const fw = Math.min(30, cellW - 4), fx = Math.round(cx - fw / 2), fy = y + 4;
+    rect(fx, fy, fw, 24, PAL.kontur);
+    rect(fx + 1, fy + 1, fw - 2, 22, nere ? PAL.pap1 : PAL.tra1);
+    rect(fx + 1, fy + 1, fw - 2, 1, nere ? PAL.pap0 : PAL.tra0);
+    rect(fx + 1, fy + 22, fw - 2, 1, nere ? PAL.pap3 : PAL.tra2);
+    if (nere) { rect(fx, fy, fw, 1, PAL.gul1); rect(fx, fy + 23, fw, 1, PAL.gul1); rect(fx, fy, 1, 24, PAL.gul1); rect(fx + fw - 1, fy, 1, 24, PAL.gul1); }
     const ic = ikon(b.ikon);
-    bild(ic, Math.round(cx - ic.width / 2), y + 9 + (nere ? 2 : 0));
+    bild(ic, Math.round(cx - ic.width / 2), fy + 6);
     let s = namn[i];
     const fri = (i < BORD.length - 1 ? vanster[i + 1] - 3 : V.W - butikW - 7) - Math.max(2, vanster[i]);
     while (textW(s) > fri && s.length > 3) s = s.slice(0, -2) + '.';
-    skriv(s, Math.round(Math.max(2, vanster[i])), y + 31, { color: PAL.sten0 });
-    if (b.lampa()) prick(Math.round(cx + 9), y + 5);
+    skriv(s, Math.round(Math.max(2, vanster[i])), y + 31, { color: PAL.vit, shadow: PAL.tra4 });
+    if (b.lampa()) prick(fx + fw - 3, fy + 1);
     zon(id, Math.round(cx - cellW / 2), y + 2, cellW, 40, () => visa(b.ruta, b.ruta === 'bok' ? { sida: 0 } : {}));
   });
-  // butiksautomaten: röd låda med myntspringa och skylt
+  // butiken: en orange skylt med rubrik, mynt och gåva
   const bx = V.W - butikW - 4, nereB = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === 'nav_butik', by = y + 4 + (nereB ? 2 : 0);
-  rect(bx, y + 6, butikW, 36, PAL.kontur);
-  rect(bx, by, butikW, 36, PAL.kontur);
-  rect(bx + 1, by + 1, butikW - 2, 34, PAL.rod2);
-  rect(bx + 1, by + 1, butikW - 2, 1, PAL.rod0);
-  rect(bx + 3, by + 3, butikW - 6, 12, PAL.gul1);
-  skriv(T(['Shop', 'Butik']), bx + butikW / 2, by + 6, { align: 'c', color: PAL.kontur });
-  rect(bx + butikW / 2 - 1, by + 18, 2, 8, PAL.kontur); rect(bx + butikW / 2 - 3, by + 17, 6, 1, PAL.rod3);
-  bild(ikon('mynt'), bx + butikW / 2 - 17, by + 17);
-  bild(ikon('gava'), bx + butikW / 2 + 5, by + 17);
+  skarm.platta(bx, y + 4, butikW, 37, 'ora', nereB);
+  for (const [hx, hy] of [[bx + 3, by + 3], [bx + butikW - 5, by + 3]]) { px(hx, hy, PAL.ora4); px(hx + 1, hy, PAL.ora0); }
+  skriv(T(['Shop', 'Butik']), bx + butikW / 2, by + 5, { align: 'c', color: PAL.vit, shadow: PAL.ora4 });
+  bild(ikon('mynt'), bx + butikW / 2 - 14, by + 17);
+  bild(ikon('gava'), bx + butikW / 2 + 2, by + 17);
   zon('nav_butik', bx - 2, y + 2, butikW + 4, 40, () => visa('butik'));
   const kvar = startpaketKvar();
   if (kvar && !lager.ager('startpaket')) {
     const s = rutor.timmar(kvar).replace(/ \d+ min$/, ''), lw = textW(s) + 5;
-    rect(bx + butikW - lw, y - 2, lw, 9, PAL.kontur); rect(bx + butikW - lw + 1, y - 1, lw - 2, 7, PAL.ora2);
+    rect(bx + butikW - lw, y - 2, lw, 9, PAL.kontur); rect(bx + butikW - lw + 1, y - 1, lw - 2, 7, PAL.rod2);
     skriv(s, bx + butikW - lw / 2, y - 1, { align: 'c', color: PAL.vit });
   }
 }
-function kanKopaUtrustning() { return ['skum', 'borste', 'skolj', 'flakt', 'vax'].some((k) => { const c = lager.utrKost(k); return c != null && S.mynt >= c; }); }
-function kanPersonal() {
-  const gk = lager.gataKost();
-  if (gk != null && S.dag.n >= lager.gataDag() && S.mynt >= gk) return true;
-  const gator = S.gator - 1 + (lager.ager('extragata') ? 1 : 0);
-  return gator > lager.anstallda().length && S.mynt >= 500;
+function kanHallar() {
+  const n = lager.nastaHall();
+  if (n && S.dag.n >= lager.hallDag(n) && S.mynt >= lager.hallKost(n)) return true;
+  return lager.hallar().some((id) => { const a = lager.folkKost(id), b = lager.maskinKost(id); return (a != null && S.mynt >= a) || (b != null && S.mynt >= b); });
 }
+function kanOmrade() { return D.OMRORDNING.some((k) => { const c = lager.omrKost(k); return c != null && S.mynt >= c && !(k === 'bana' && lager.ager('extragata')); }); }
 function kanFlyttaNu() { const n = lager.nastaPlats(); return !!n && S.stj[S.plats] >= n.stj && S.mynt >= n.kost; }
 
 // ---------- korta meddelanden: en remsa ovanför kontrollbordet ----------
@@ -592,7 +535,7 @@ document.addEventListener('visibilitychange', () => {
 });
 butik.startShop((k) => k && kopKlart(k));
 notiser.startNotify((djup) => {
-  if (djup === 'kassa') visa('personal');
+  if (djup === 'kassa') visa('hallar');
   else if (lager.gavaKlar()) visa('gava');
 });
 function lasVersion() {
@@ -604,7 +547,7 @@ uppd.vidAppinfo(lasVersion); lasVersion();
 if (lager.nySpelare) mat('ny_spelare');
 // första bilen, eller det personalen gjorde medan spelaren var borta, och välkommen tillbaka-gåvan
 (function forstaBilden() {
-  if (guide.guideAktiv()) { GA.paus = true; laggIKo(forstaKund()); return; }
+  if (guide.guideAktiv()) { fabrik.layout(); F.paus = true; F.ko = []; F.bilar = []; if (guide.guideSteg() === 'hjalp') forstaKund(); return; }
   const res = lager.nySpelare ? null : lager.bortaTvatt();
   if (res && (res.summa || res.sek > 3600)) { visa('bort', { res }); if (res.antal) mat('borta_tvatt'); }
   if (dagarBorta >= 3 && !lager.nySpelare) {
@@ -616,23 +559,25 @@ if (lager.nySpelare) mat('ny_spelare');
   if (S.dag.bilar >= lager.dagensMal()) setTimeout(dagenKlar, 600);
   setTimeout(visaErbjudande, 400);
 })();
-Object.assign(window, { __visa: visa, __stang: stang, __V: V, __L: L, __zon: skarm.zonAv, __guide: () => guide.guideSteg(), __tvattFramsteg: () => tvatt.framsteg() });
+Object.assign(window, { __visa: visa, __stang: stang, __V: V, __zon: skarm.zonAv, __guide: () => guide.guideSteg() });
 
 // ---------- bildrutan ----------
-const TVATTSTEG = new Set(['skum', 'borste', 'resten']);
-let sistaRuta = performance.now();
+let sistaRuta = performance.now(), guideVisat = '';
 function ruta(nu) {
   const dt = Math.min(0.1, (nu - sistaRuta) / 1000), t = nu / 1000;
   sistaRuta = nu;
-  const pausad = oppen(), steg = guide.guideSteg(), iTvatten = !steg || TVATTSTEG.has(steg);
-  if (steg === 'mal') GA.paus = false;
-  else if (steg && !TVATTSTEG.has(steg)) GA.paus = true;
-  if (!pausad) {
-    uppdateraGarage(dt, { guide: !!steg && TVATTSTEG.has(steg), specialIBox: !!(W.bil && W.bil.special) });
-    if (L.bay && tvatt.tom() && koLangd()) { const kund = taFranKo(); if (kund) tvatt.nyBil(kund, L.bay.w - 6); }
+  const pausad = oppen(), steg = guide.guideSteg();
+  F.paus = !!steg && steg !== 'mal';
+  // guiden visar kameran var nästa sak finns
+  if (steg && steg !== guideVisat && !pausad) {
+    guideVisat = steg;
+    const L2 = fabrik.layout();
+    if (steg === 'bygg' && L2.rader[1]) karta.visaRad(L2.rader[1].y + 20);
+    if (steg === 'folk' || steg === 'maskin' || steg === 'hjalp') karta.visaRad(L2.rader[0].y);
+    if (steg === 'mal') KAM.mal = 0;
   }
-  if (L.bay) tvatt.uppdatera(pausad ? 0 : dt, L.bay, !pausad && iTvatten);
-  ritaAllt(t);
+  if (!pausad) fabrik.uppdatera(dt);
+  ritaAllt(t, pausad ? 0 : dt);
   rutor.ritaRuta(t);
   guide.ritaGuide({ var: 'spel', ruta: R.namn }, t);
   ritaMeddelande(nu);
