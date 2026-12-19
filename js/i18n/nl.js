@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "Je mist nog {0} munten",
   "Wish granted! This car pays double.": "Wens vervuld! Deze auto betaalt dubbel.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Een klant met een tekstballon wil extra zorg in de {0}. Tik daar op de auto en hij betaalt dubbel!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Het regent in Glimmersby! Alle auto's zijn vandaag modderig, er komen er meer en ze betalen 50% meer.",
+  "Mud day": "Modderdag",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Vandaag regent het in Glimmersby. Alle auto's zijn modderig, er komen {0}% meer klanten en ze betalen allemaal 50% meer. Eén dag per week is modderdag.",
+  "Mud day! It's raining and every car pays 50% more today.": "Modderdag! Het regent en vandaag betaalt elke auto 50% meer.",
 };

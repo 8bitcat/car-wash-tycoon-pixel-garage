@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "Faltam {0} moedas",
   "Wish granted! This car pays double.": "Desejo atendido! Este carro paga em dobro.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Um cliente com balão quer um cuidado extra em {0}. Toque no carro lá e ele paga em dobro!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Está chovendo em Glimmersby! Hoje todos os carros estão enlameados, vêm mais e pagam 50% a mais.",
+  "Mud day": "Dia de lama",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Hoje chove em Glimmersby. Todos os carros estão enlameados, vêm {0}% mais clientes e todos pagam 50% a mais. Um dia por semana é dia de lama.",
+  "Mud day! It's raining and every car pays 50% more today.": "Dia de lama! Está chovendo e hoje cada carro paga 50% a mais.",
 };

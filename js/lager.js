@@ -60,6 +60,15 @@ export function markeraDag() {
   spara();
 }
 export const speldagar = () => S.dagar.length;
+// lerdagen: en dag i veckan regnar det (vilken dag följer veckan), alla bilar är leriga, det kommer fler och de betalar 50 % mer.
+// Från dag 3, så att guiden och de första dagarna är som vanligt.
+export const LERDAG_PRIS = 1.5, LERDAG_KUNDER = 1.3;
+export function lerdag(ms = Date.now()) {
+  const d = new Date(ms), v = veckaNu(d);
+  let h = 7; for (const c of v) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return (d.getDay() + 6) % 7 === Math.abs(h) % 7;
+}
+export const lerdagNu = () => S.dag.n >= 3 && lerdag();
 export function veckaNu(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return idag(x.getTime()); }
 
 // ---------- svit: dagar i rad med dagens gåva. En missad dag förlåts (men bara en i taget). ----------
@@ -176,7 +185,7 @@ export function kopOmr(k) {
 }
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
-export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor();
+export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1);
 export const talamod = () => TALAMOD * (1 + omr('kafe') * 0.3);
 // sekunder för en bil (storlek f) i hallen
 export function hallSek(id, f = 1) {
@@ -187,7 +196,7 @@ export function hallSek(id, f = 1) {
 // vad en bil betalar (utan dricks): Tvätthallen ger grundpriset och varje byggd hall lägger till sin andel
 export const andel = () => hallar().reduce((a, id) => a + hallDef(id).andel, 0);
 export function bilPris(modell, special = false) {
-  return PLATSER[S.plats].pris * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor();
+  return PLATSER[S.plats].pris * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1);
 }
 // flaskhalsen: hallen som tar längst tid
 export function flaskhals(f = 1) { return hallar().reduce((b, id) => (!b || hallSek(id, f) > hallSek(b, f) ? id : b), null); }

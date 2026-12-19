@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "Kurang {0} syiling",
   "Wish granted! This car pays double.": "Hajat dipenuhi! Kereta ini bayar dua kali ganda.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Pelanggan dengan belon kata mahu jagaan lebih di {0}. Ketik kereta di sana dan ia bayar dua kali ganda!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Hujan di Glimmersby! Semua kereta berlumpur hari ini, lebih banyak yang datang dan mereka bayar 50% lebih.",
+  "Mud day": "Hari lumpur",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Hari ini hujan di Glimmersby. Semua kereta berlumpur, pelanggan datang {0}% lebih ramai dan semuanya bayar 50% lebih. Satu hari seminggu ialah hari lumpur.",
+  "Mud day! It's raining and every car pays 50% more today.": "Hari lumpur! Sedang hujan dan hari ini setiap kereta bayar 50% lebih.",
 };

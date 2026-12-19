@@ -365,6 +365,7 @@ function ritaAllt(t, dt) {
   rect(0, 0, V.W, V.H, PAL.plo4);
   karta.vy(sy, bordY);
   karta.rita(t, dt, { las: oppen() || (guide.guideAktiv() && guide.guideSteg() !== 'mal' && false) });
+  kollaLerdag();
   ritaSiffror(dt);
   ritaKvitto();
   ritaAutomat(t);
@@ -459,7 +460,7 @@ function ritaVagskylt(t) {
   const y = V.top + AUTOMAT_H, h = SKYLT_H;
   const etik = { tb_gava: T(['Gift', 'Gåva']), tb_vanner: T(['Friends', 'Vänner']) };
   const bredd = (id) => Math.max(22, etik[id] ? textW(etik[id]) + 6 : 22);
-  const ids = ['tb_gava', ...(specialenVantar() ? ['tb_special'] : []), 'tb_vanner'];
+  const ids = ['tb_gava', ...(specialenVantar() ? ['tb_special'] : []), ...(lager.lerdagNu() ? ['tb_regn'] : []), 'tb_vanner'];
   const skyltW = V.W - 8 - ids.reduce((a, id) => a + bredd(id) + 3, 0);
   const mal = lager.dagensMal(), del = Math.min(1, S.dag.bilar / mal);
   panel(4, y, skyltW, h - 3);
@@ -484,7 +485,18 @@ function ritaVagskylt(t) {
     const sp = lager.specialIdag();
     marke('tb_special', 'bil', 'ora', () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
   }
+  if (lager.lerdagNu()) marke('tb_regn', 'regn', 'bla', () => { mat('lerdag_info'); visa('info', { titel: T(['Mud day', 'Lerdag']), text: lerdagText() }); });
   marke('tb_vanner', 'vanner', 'gron', () => visa('vanner'));
+}
+const lerdagText = () => T(['It\'s raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.', 'Det regnar i Glimmersby i dag. Alla bilar är leriga, det kommer {0} % fler kunder och alla betalar 50 % mer. En dag i veckan är lerdag.'], Math.round((lager.LERDAG_KUNDER - 1) * 100));
+// första gången spelet öppnas på en lerdag: en lapp som säger vad som gäller
+let lerdagSedd = '';
+function kollaLerdag() {
+  if (!lager.lerdagNu() || guide.guideAktiv() || oppen() || lerdagSedd === lager.idag()) return;
+  lerdagSedd = lager.idag();
+  if (S.sett.lerdag === lerdagSedd) return;
+  S.sett.lerdag = lerdagSedd; lager.spara(); mat('lerdag_visad');
+  meddela(T(['Mud day! It\'s raining and every car pays 50% more today.', 'Lerdag! Det regnar och alla bilar betalar 50 % mer i dag.']), PAL.bla1, { d: 6 });
 }
 function specialenVantar() { return !lager.specialIdag().klar; }
 

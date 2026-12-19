@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "Sinulta puuttuu {0} kolikkoa",
   "Wish granted! This car pays double.": "Toive täytetty! Auto maksaa tuplasti.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Puhekuplallinen asiakas haluaa erityishoitoa: {0}. Napauta autoa siellä, niin se maksaa tuplasti!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Glimmersbyssä sataa! Kaikki autot ovat tänään mutaisia, niitä tulee enemmän ja ne maksavat 50 % enemmän.",
+  "Mud day": "Mutapäivä",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Glimmersbyssä sataa tänään. Kaikki autot ovat mutaisia, asiakkaita tulee {0} % enemmän ja kaikki maksavat 50 % enemmän. Yksi päivä viikossa on mutapäivä.",
+  "Mud day! It's raining and every car pays 50% more today.": "Mutapäivä! Sataa, ja tänään jokainen auto maksaa 50 % enemmän.",
 };

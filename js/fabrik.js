@@ -4,7 +4,7 @@
 // framför nästa hall om den är upptagen, betalar i kassan och kör ut på gatan längst ner.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
 import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP } from './data.js';
-import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag } from './lager.js';
+import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu } from './lager.js';
 
 export const K = {
   W: 224, VAG: 40, KO_STEG: 46, HALL_H: 68, BLOCK: 112, KASSA_H: 56,
@@ -58,7 +58,7 @@ function nyBil(special = false) {
   if (special) modell = specialIdag().modell;
   const m = BILAR[modell];
   return { id: ++nr, modell, special, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
-    lera: m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
+    lera: lerdagNu() ? Math.max(m.lera, 0.8) : m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
 }
 // guiden: en bestämd första bil (den leriga pickupen) som inte tröttnar
 export function forstaKund() { const b = nyBil(); b.modell = 0; b.lera = BILAR[0].lera; b.talamod = 1e9; F.ko.push(b); F.bilar.push(b); return b; }

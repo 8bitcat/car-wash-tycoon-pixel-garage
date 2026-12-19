@@ -186,6 +186,9 @@ const RUT = {
   hjarta: [
     '............', '.rRR...RRd..', 'rwRRR.RRRRd.', 'rRRRRRRRRRd.', 'rRRRRRRRRRd.', '.RRRRRRRRd..',
     '..RRRRRRd...', '...RRRRd....', '....RRd.....', '.....d......', '............', '............'],
+  regn: [ // ett regnmoln med droppar
+    '............', '....ccc.....', '..ccwwwcc...', '.cwwwwwwwcc.', 'cwwwwwwwwwwC', 'cwwwwwwwwwwC',
+    '.CCCCCCCCCC.', '............', '..n...n...n.', '.n...n...n..', '...n...n....', '..n...n.....'],
   okand: [
     '............', '...wwwww....', '..ww...ww...', '.......ww...', '......ww....', '.....ww.....',
     '.....ww.....', '............', '.....ww.....', '.....ww.....', '............', '............'],

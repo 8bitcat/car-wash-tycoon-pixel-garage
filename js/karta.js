@@ -7,7 +7,7 @@ import { bilOvan } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
-import { S, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, lerdagNu, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 
@@ -544,6 +544,7 @@ export function rita(t, dt, o = {}) {
     skriv(lasT ? T(['Day {0}', 'Dag {0}'], hallDag(r.id)) : tal(hallKost(r.id)), sx - 8, sy + 14, { color: lasT ? PAL.ink2 : S.mynt >= hallKost(r.id) ? PAL.filt3 : PAL.rod2 });
   }
   ritaBygge(synlig);
+  if (lerdagNu()) ritaRegn(t);
   ritaFest();
   lappar(synlig);
   ritaKassaremsa(t);
@@ -594,6 +595,19 @@ function liv(t, lista, synlig) {
   }
 }
 
+// ---------- lerdagen: grå himmel och snedregn över fabriken ----------
+// droppen är 1 × 3 bildpunkter i två blå toner och faller snett åt vänster; där den landar blir det ett litet plask
+function ritaRegn(t) {
+  const hash = A().hash, h = KAM.bot - KAM.top;
+  g.save(); g.globalAlpha = 0.14; rect(0, KAM.top, V.W, h, PAL.kontur); g.restore();
+  for (let i = 0; i < 70; i++) {
+    const fart = 140 + hash(i, 4, 31) * 60, fas = hash(i, 5, 31), tt = ((t * fart / h) + fas) % 1;
+    const y = Math.round(KAM.top + tt * h), x = Math.round(((hash(i, 6, 31) * V.W) - tt * h * 0.25 + V.W) % V.W);
+    const f = i % 3 ? PAL.bla1 : PAL.vit;
+    rect(x, y, 1, 3, f); px(x + 1, y - 1, f);
+    if (tt > 0.94) { px(x - 1, y + 3, PAL.bla1); px(x + 2, y + 3, PAL.bla1); }
+  }
+}
 // ---------- dagen klar: konfetti regnar över fabriken i 1,8 s innan arket kommer ----------
 const FEST_S = 1.8, FEST_F = ['rod1', 'gul0', 'bla1', 'filt1', 'ora1', 'vit'];
 let FEST = null;

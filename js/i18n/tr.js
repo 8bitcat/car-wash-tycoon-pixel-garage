@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "{0} jeton eksik",
   "Wish granted! This car pays double.": "Dilek yerine geldi! Bu araba iki kat ödüyor.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Konuşma balonlu müşteri {0} içinde ekstra özen istiyor. Oradaki arabaya dokun, iki kat ödesin!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Glimmersby'de yağmur yağıyor! Bugün tüm arabalar çamurlu, daha çok geliyor ve %50 fazla ödüyorlar.",
+  "Mud day": "Çamur günü",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "Bugün Glimmersby'de yağmur yağıyor. Tüm arabalar çamurlu, %{0} daha fazla müşteri geliyor ve hepsi %50 fazla ödüyor. Haftada bir gün çamur günü.",
+  "Mud day! It's raining and every car pays 50% more today.": "Çamur günü! Yağmur yağıyor ve bugün her araba %50 fazla ödüyor.",
 };

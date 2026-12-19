@@ -345,4 +345,8 @@ export default {
   "You need {0} more coins": "Du mangler {0} mynter",
   "Wish granted! This car pays double.": "Ønsket oppfylt! Bilen betaler dobbelt.",
   "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "En kunde med snakkeboble vil ha ekstra omsorg i {0}. Trykk på bilen der, så betaler den dobbelt!",
+  "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.": "Det regner i Glimmersby! Alle biler er gjørmete i dag, det kommer flere og de betaler 50 % mer.",
+  "Mud day": "Gjørmedag",
+  "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.": "I dag regner det i Glimmersby. Alle biler er gjørmete, det kommer {0} % flere kunder og alle betaler 50 % mer. Én dag i uka er gjørmedag.",
+  "Mud day! It's raining and every car pays 50% more today.": "Gjørmedag! Det regner og i dag betaler hver bil 50 % mer.",
 };
