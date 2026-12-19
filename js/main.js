@@ -84,6 +84,8 @@ fabrik.fabrikHandelser({
     spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky + (dricks ? 22 : 11) };   // stjärnorna på en egen rad under beloppet
     const [sx, sy] = karta.tillSkarm(kx, ky);
     karta.kassaBetalt(summa, stj);
+    // första bilen efter guiden: kameran åker ner till kassan så att spelaren ser betalningen
+    if (spel.visaKassa) { spel.visaKassa = false; karta.visaRad(fabrik.L.kassa + 10); }
     const fran = sy > KAM.top && sy < KAM.bot ? [sx, sy] : karta.kassaremsaPunkt();
     if (fran) flygMynt(fran[0], fran[1], summa);
     if (S.tvattade === 1) { mat('forsta_vinst'); mat('forsta_bil'); }
@@ -294,7 +296,7 @@ guide.guideHandlingar({
   st8: mat,
   // guiden slutar med en startgåva från Bengt och dagens gåva, så att spelaren har något att köpa direkt
   klar() {
-    F.paus = false; F.nasta = 1;
+    F.paus = false; F.nasta = 1; spel.visaKassa = true;
     S.mynt += STARTGAVA; lager.spara(true); mat('guide_startgava');
     visa('beloning', { titel: T(['From Bengt', 'Från Bengt']), ikon: 'mynt', text: T(['Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.', 'Din biltvätt är öppen! Här är {0} mynt att börja med. Öppna Gåvan varje dag för fler.'], tal(STARTGAVA)) });
     flygMynt(V.W / 2, V.H / 2, STARTGAVA);
@@ -495,7 +497,7 @@ function ritaKontrollbord(t, y) {
     while (textW(s) > fri && s.length > 3) s = s.slice(0, -2) + '.';
     skriv(s, Math.round(Math.max(2, vanster[i])), y + 31, { color: PAL.vit, shadow: PAL.tra4 });
     if (b.lampa()) prick(fx + fw - 3, fy + 1);
-    zon(id, Math.round(cx - cellW / 2), y + 2, cellW, 40, () => visa(b.ruta, b.ruta === 'bok' ? { sida: 0 } : {}));
+    zon(id, Math.round(cx - cellW / 2), y + 2, cellW, 40, () => visa(b.ruta, b.ruta === 'bok' ? { sida: 0 } : b.ruta === 'omraden' ? { markera: forstaOmrade() } : {}));
   });
   // butiken: en orange skylt med rubrik, mynt och gåva
   const bx = V.W - butikW - 4, nereB = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === 'nav_butik', by = y + 4 + (nereB ? 2 : 0);
@@ -517,6 +519,8 @@ function kanHallar() {
   if (n && S.dag.n >= lager.hallDag(n) && S.mynt >= lager.hallKost(n)) return true;
   return lager.hallar().some((id) => { const a = lager.folkKost(id), b = lager.maskinKost(id); return (a != null && S.mynt >= a) || (b != null && S.mynt >= b); });
 }
+// området som Runtom-lampan pekar på: det första spelaren har råd med (oftast skylten)
+function forstaOmrade() { return D.OMRORDNING.find((k) => { const c = lager.omrKost(k); return c != null && S.mynt >= c && !(k === 'bana' && lager.ager('extragata')); }) || null; }
 function kanOmrade() { return D.OMRORDNING.some((k) => { const c = lager.omrKost(k); return c != null && S.mynt >= c && !(k === 'bana' && lager.ager('extragata')); }); }
 function kanFlyttaNu() { const n = lager.nastaPlats(); return !!n && S.stj[S.plats] >= n.stj && S.mynt >= n.kost; }
 
