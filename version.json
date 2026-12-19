@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "title": "",
-  "zip": "",
-  "sha256": ""
+  "version": "1.0.1",
+  "title": "Hallrutan förklarar flaskhalsen, bana 2 får bilar, butiken i rätt ordning, bilarna svänger och fabriken firar när dagen är klar",
+  "zip": "app-paket/carwash-1.0.1.zip",
+  "sha256": "fb0be098c1882c4d33a50276336dbb89d3a9b321baa078db487a51bcc892e41d"
 }
