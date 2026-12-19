@@ -19,6 +19,7 @@ function ny() {
     guld: {},                                // guldbilarna: 'plats:modell' → antal
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
     franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
+    rusning: 0,                              // när rusningen senast startade (ms), rapporten s8
     pokaler: [], pottKoll: '',              // veckopottens pokaler [{ vecka, plats }] och senast kollade vecka (rapporten s7)
     borste: false,                           // den gyllene borsten (första sidan)
     special: { dag: '', klar: false, modell: -1 },
@@ -233,7 +234,17 @@ export function kopOmr(k) {
 }
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
-export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1);
+export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1) * (rusningKvar() > 0 ? 2 : 1);
+// rusning (rapporten s8): ett tryck på kassan ger 60 sekunder med dubbelt så många kunder, en gång i timmen
+export const RUSNING_S = 60, RUSNING_PAUS = 3600e3, RUSNING_FRAN = 10;
+export const rusningKvar = (nu = Date.now()) => Math.max(0, (S.rusning || 0) + RUSNING_S * 1000 - nu) / 1000;
+export const rusningOm = (nu = Date.now()) => Math.max(0, (S.rusning || 0) + RUSNING_PAUS - nu) / 1000;      // sekunder till nästa
+export const rusningOppen = () => S.tvattade >= RUSNING_FRAN;
+export function startaRusning() {
+  if (!rusningOppen() || rusningOm() > 0) return false;
+  S.rusning = Date.now(); spara(true);
+  return true;
+}
 export const talamod = () => TALAMOD * (1 + omr('kafe') * 0.3);
 // ---------- personalens egenskaper (rapporten s4) ----------
 // varje anställd har en egenskap ur namnet och går upp i nivå (1–5) av bilarna den tvättar. Bonusen växer med nivån:

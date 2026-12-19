@@ -114,7 +114,17 @@ fabrik.fabrikHandelser({
     setTimeout(() => erbjud('extragata', { skal: T(['The queue is full and customers are leaving! Lane 2 washes twice as many cars.', 'Kön är full och kunderna åker iväg! Bana 2 tvättar dubbelt så många bilar.']) }), 200);
   },
 });
+// rusningen: ett tryck på kassan när den är redo, annars en lapp om hur länge det är kvar
+function rusningTryck() {
+  if (lager.startaRusning()) {
+    F.nasta = Math.min(F.nasta || 0, 0.4);
+    mat('rusning_start'); ljud.spela('horn'); setTimeout(() => ljud.spela('horn', { ton: 1.25 }), 300);
+    meddela(T(['Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!', 'Rusning! Dubbelt så många kunder i 60 sekunder. Tryck på bilarna och hjälp till!']), PAL.ora1, { d: 4 });
+  } else if (lager.rusningKvar() > 0) meddela(T(['The rush is on! Help in the halls.', 'Rusningen pågår! Hjälp till i hallarna.']), PAL.ora1);
+  else meddela(T(['The next rush is ready in {0} minutes.', 'Nästa rusning är redo om {0} minuter.'], Math.ceil(lager.rusningOm() / 60)), PAL.gul0);
+}
 karta.kartHandelser({
+  rusning: () => rusningTryck(),
   hall: (id) => visa('hall', { id }),
   omrade: (k) => visa('omraden', { markera: k }),
   // första kunden med önskemål: en lapp som förklarar

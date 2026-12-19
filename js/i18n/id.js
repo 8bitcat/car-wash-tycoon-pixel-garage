@@ -401,4 +401,10 @@ export default {
   "You have {0}.": "Kamu punya {0}.",
   "The Golden Brush Trophy!": "Piala Sikat Emas!",
   "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Kamu finis di posisi {0} pada daftar minggu lalu dengan {1} mobil. Pialanya kini berdiri di dekat pabrikmu!",
+  "Rush!": "Jam sibuk!",
+  "{0} min": "{0} mnt",
+  "RUSH HOUR · double customers · {0} s": "JAM SIBUK · pelanggan ganda · {0} dtk",
+  "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Jam sibuk! Pelanggan dua kali lipat selama 60 detik. Ketuk mobil untuk membantu!",
+  "The rush is on! Help in the halls.": "Jam sibuk sedang berlangsung! Bantu di aula.",
+  "The next rush is ready in {0} minutes.": "Jam sibuk berikutnya siap dalam {0} menit.",
 };

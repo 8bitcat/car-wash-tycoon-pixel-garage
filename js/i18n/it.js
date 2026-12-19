@@ -401,4 +401,10 @@ export default {
   "You have {0}.": "Ne hai {0}.",
   "The Golden Brush Trophy!": "Il Trofeo Spazzola d'oro!",
   "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Hai chiuso al posto {0} nella classifica della settimana scorsa con {1} auto. Il trofeo ora è accanto alla fabbrica!",
+  "Rush!": "Ora di punta!",
+  "{0} min": "{0} min",
+  "RUSH HOUR · double customers · {0} s": "ORA DI PUNTA · clienti doppi · {0} s",
+  "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Ora di punta! Il doppio dei clienti per 60 secondi. Tocca le auto per aiutare!",
+  "The rush is on! Help in the halls.": "L'ora di punta è in corso! Aiuta nei capannoni.",
+  "The next rush is ready in {0} minutes.": "La prossima ora di punta è pronta tra {0} minuti.",
 };

@@ -401,4 +401,10 @@ export default {
   "You have {0}.": "Du har {0}.",
   "The Golden Brush Trophy!": "Gullbørste-pokalen!",
   "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Du endte på plass {0} på forrige ukes toppliste med {1} biler. Pokalen står nå ved fabrikken!",
+  "Rush!": "Rush!",
+  "{0} min": "{0} min",
+  "RUSH HOUR · double customers · {0} s": "RUSH · doble kunder · {0} s",
+  "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Rush! Dobbelt så mange kunder i 60 sekunder. Trykk på bilene og hjelp til!",
+  "The rush is on! Help in the halls.": "Rushen pågår! Hjelp til i hallene.",
+  "The next rush is ready in {0} minutes.": "Neste rush er klar om {0} minutter.",
 };

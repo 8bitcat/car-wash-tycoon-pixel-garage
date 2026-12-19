@@ -401,4 +401,10 @@ export default {
   "You have {0}.": "Sende {0} tane var.",
   "The Golden Brush Trophy!": "Altın Fırça Kupası!",
   "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Geçen haftanın listesinde {1} arabayla {0}. sırada bitirdin. Kupa artık fabrikanın yanında!",
+  "Rush!": "Yoğunluk!",
+  "{0} min": "{0} dk",
+  "RUSH HOUR · double customers · {0} s": "YOĞUNLUK · iki kat müşteri · {0} sn",
+  "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Yoğunluk! 60 saniye boyunca iki kat müşteri. Yardım için arabalara dokun!",
+  "The rush is on! Help in the halls.": "Yoğunluk sürüyor! Salonlarda yardım et.",
+  "The next rush is ready in {0} minutes.": "Sonraki yoğunluk {0} dakika sonra hazır.",
 };

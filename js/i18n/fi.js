@@ -401,4 +401,10 @@ export default {
   "You have {0}.": "Sinulla on {0}.",
   "The Golden Brush Trophy!": "Kultaharja-pokaali!",
   "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Sijoituit viime viikon listalla sijalle {0} {1} autolla. Pokaali seisoo nyt tehtaasi vieressä!",
+  "Rush!": "Ruuhka!",
+  "{0} min": "{0} min",
+  "RUSH HOUR · double customers · {0} s": "RUUHKA · tuplat asiakkaat · {0} s",
+  "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!": "Ruuhka! Tuplasti asiakkaita 60 sekunnin ajan. Auta napauttamalla autoja!",
+  "The rush is on! Help in the halls.": "Ruuhka on käynnissä! Auta halleissa.",
+  "The next rush is ready in {0} minutes.": "Seuraava ruuhka on valmis {0} minuutin päästä.",
 };

@@ -7,7 +7,7 @@ import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
-import { S, lerdagNu, forman, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 
@@ -569,6 +569,7 @@ export function rita(t, dt, o = {}) {
   if (lerdagNu()) ritaRegn(t);
   ritaFest();
   lappar(synlig);
+  ritaRusning(t);
   ritaKassaremsa(t);
   g.restore();
   zoner(o);
@@ -825,13 +826,16 @@ function ritaKassaremsa(t) {
   const [, ky] = tillSkarm(0, L.kassa + 10), ner = ky >= KAM.bot - 6, h = 13, y = ner ? KAM.bot - h : KAM.top;
   const nu = performance.now() / 1000, blink = nu - KASSA.t < 0.7;
   const s = KASSA.summa ? `${T(['Cash desk', 'Kassan'])} · +${tal(KASSA.summa)}` : T(['Cash desk', 'Kassan']);
-  const w = textW(s) + 22 + (KASSA.stj ? 20 : 0), x = Math.round((V.W - w) / 2);
+  // rusningen är redo: en orange lapp till höger om remsan, så att den syns var kameran än är
+  const rus = rusningOppen() && rusningOm() <= 0 ? T(['Rush!', 'Rusning!']) : '', rw = rus ? textW(rus) + 8 : 0;
+  const w = textW(s) + 22 + (KASSA.stj ? 20 : 0), x = Math.round((V.W - w - (rw ? rw + 2 : 0)) / 2);
+  if (rus) { const rx = x + w + 2, hopp = Math.round(Math.abs(Math.sin(t * 4)) * (ner ? -1 : 1)); rect(rx, y + hopp, rw, h, PAL.kontur); rect(rx + 1, (ner ? y + 1 : y) + hopp, rw - 2, h - 1, PAL.ora2); skriv(rus, rx + 4, y + 3 + hopp, { color: PAL.vit }); }
   rect(x, y, w, h, PAL.kontur); rect(x + 1, ner ? y + 1 : y, w - 2, h - 1, blink ? PAL.gul0 : PAL.pap0);
   // pilen ner (eller upp)
   for (let i = 0; i < 4; i++) rect(x + 5 + i, y + (ner ? 4 + i : 8 - i), 7 - i * 2, 1, PAL.tra3);
   skriv(s, x + 15, y + 3, { color: PAL.ink });
   if (KASSA.stj) { bild(ikon('stjarna'), x + w - 21, y); skriv(String(KASSA.stj), x + w - 7, y + 3, { color: PAL.ink }); }
-  remsa.id = 'kassa_remsa'; remsa.x = x; remsa.y = y; remsa.w = w; remsa.h = h;
+  remsa.id = 'kassa_remsa'; remsa.x = x; remsa.y = y; remsa.w = w + (rw ? rw + 2 : 0); remsa.h = h;
 }
 const remsa = { id: null };
 export function kassaremsaPunkt() { return remsa.id ? [remsa.x + remsa.w / 2, remsa.y + 6] : null; }
@@ -854,4 +858,25 @@ function zoner(o) {
     }
   }
   if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.kassa + 10), { nyp: 1 });
+  // kassans kiosk: ett tryck startar rusningen
+  if (rusningOppen()) { const [kx, ky] = tillSkarm(K.BANA[0] - 16 - 33, L.kassa - 6); if (inne(ky, 50)) klipp('rusning', kx, ky, 36, 50, () => H.rusning && H.rusning()); }
+}
+// ---------- rusningen (rapporten s8): en skylt över kassan och en röd banderoll överst medan den pågår ----------
+function ritaRusning(t) {
+  if (!rusningOppen()) return;
+  const kvar = rusningKvar(), om = rusningOm(), [kx, ky] = tillSkarm(K.BANA[0] - 16 - 31 + 15, L.kassa + 2);
+  let s, farg;
+  if (kvar > 0) { s = `${Math.floor(kvar / 60)}:${String(Math.ceil(kvar) % 60).padStart(2, '0')}`; farg = PAL.rod2; }
+  else if (om <= 0) { s = T(['Rush!', 'Rusning!']); farg = PAL.ora2; }
+  else { s = T(['{0} min', '{0} min'], Math.ceil(om / 60)); farg = PAL.gr4; }
+  const w = textW(s) + 8, hopp = om <= 0 && kvar <= 0 ? Math.round(Math.abs(Math.sin(t * 4)) * -2) : 0, x = Math.round(kx - w / 2), y = ky - 4 + hopp;
+  rect(x, y, w, 11, PAL.kontur); rect(x + 1, y + 1, w - 2, 9, farg); rect(x + 1, y + 1, w - 2, 1, kvar > 0 ? PAL.rod1 : om <= 0 ? PAL.ora1 : PAL.gr3);
+  skriv(s, x + 4, y + 2, { color: PAL.vit });
+  rect(kx, y + 11, 1, 3, PAL.kontur);
+  // banderollen överst: syns var kameran än är
+  if (kvar > 0) {
+    const b = T(['RUSH HOUR · double customers · {0} s', 'RUSNING · dubbla kunder · {0} s'], Math.ceil(kvar)), bw = textW(b) + 12, bx = Math.round(V.W / 2 - bw / 2), by = KAM.top + 3;
+    rect(bx, by, bw, 13, PAL.kontur); rect(bx + 1, by + 1, bw - 2, 11, Math.floor(t * 3) % 2 ? PAL.rod2 : PAL.rod1); rect(bx + 1, by + 1, bw - 2, 1, PAL.rod0 || PAL.rod1);
+    skriv(b, bx + 6, by + 3, { color: PAL.vit });
+  }
 }
