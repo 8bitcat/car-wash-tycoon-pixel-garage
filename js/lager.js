@@ -19,6 +19,7 @@ function ny() {
     guld: {},                                // guldbilarna: 'plats:modell' → antal
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
     franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
+    pokaler: [], pottKoll: '',              // veckopottens pokaler [{ vecka, plats }] och senast kollade vecka (rapporten s7)
     borste: false,                           // den gyllene borsten (första sidan)
     special: { dag: '', klar: false, modell: -1 },
     tvattade: 0, auto: 0, intakt: 0, gick: 0, vecka: { v: '', n: 0 },
@@ -72,6 +73,7 @@ export function lerdag(ms = Date.now()) {
   return (d.getDay() + 6) % 7 === Math.abs(h) % 7;
 }
 export const lerdagNu = () => S.dag.n >= 3 && lerdag();
+export const forraVeckan = () => veckaNu(new Date(Date.now() - 7 * 864e5));
 export function veckaNu(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return idag(x.getTime()); }
 
 // ---------- svit: dagar i rad med dagens gåva. En missad dag förlåts (men bara en i taget). ----------

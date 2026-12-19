@@ -397,4 +397,8 @@ export default {
   "Sell the chain": "Myy ketju",
   "A new start!": "Uusi alku!",
   "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!": "Myit ketjun ja sait {0} kiiltomerkkiä. Kaikki kolikkosi ovat nyt +{1} % arvokkaampia. Rakenna se uudelleen, nopeammin tällä kertaa!",
+  "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.": "Viikon palkinto: kolme parasta viikon lopussa voittavat Kultaharja-pokaalin tehtaalleen.",
+  "You have {0}.": "Sinulla on {0}.",
+  "The Golden Brush Trophy!": "Kultaharja-pokaali!",
+  "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Sijoituit viime viikon listalla sijalle {0} {1} autolla. Pokaali seisoo nyt tehtaasi vieressä!",
 };

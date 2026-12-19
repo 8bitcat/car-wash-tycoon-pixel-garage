@@ -664,7 +664,11 @@ const RUTA = {
     const r = ark(230, 294, T(['Weekly top list', 'Veckans topplista']));
     const lista = H.topp && H.topp();
     let y = r.iy;
-    y += stycke(T(['Most cars washed this week.', 'Flest tvättade bilar den här veckan.']), r.ix + 4, y, r.iw - 8, { color: ink2, align: 'c' }) + 4;
+    y += stycke(T(['Most cars washed this week.', 'Flest tvättade bilar den här veckan.']), r.ix + 4, y, r.iw - 8, { color: ink2, align: 'c' }) + 2;
+    // veckopotten: topp 3 när veckan är slut får Guldborste-pokalen
+    bild(GR.ikon('topp'), r.ix, y);
+    const potH = stycke(T(['Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.', 'Veckans pris: de tre bästa när veckan är slut får Guldborste-pokalen till fabriken.']) + (S.pokaler.length ? ' ' + T(['You have {0}.', 'Du har {0}.'], S.pokaler.length) : ''), r.ix + 15, y, r.iw - 15, { color: PAL.gul4 });
+    y += Math.max(14, potH) + 4;
     if (!lista) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.gr4 }); return; }
     const rader = (lista.topp || []).slice(0, 10);
     for (const e of rader) {

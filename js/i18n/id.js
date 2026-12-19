@@ -397,4 +397,8 @@ export default {
   "Sell the chain": "Jual jaringan",
   "A new start!": "Awal yang baru!",
   "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!": "Kamu menjual jaringan dan dapat {0} Lencana Kilau. Semua koinmu kini bernilai +{1}%. Bangun lagi, kali ini lebih cepat!",
+  "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.": "Hadiah mingguan: 3 teratas saat minggu berakhir memenangkan Piala Sikat Emas untuk pabrik mereka.",
+  "You have {0}.": "Kamu punya {0}.",
+  "The Golden Brush Trophy!": "Piala Sikat Emas!",
+  "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Kamu finis di posisi {0} pada daftar minggu lalu dengan {1} mobil. Pialanya kini berdiri di dekat pabrikmu!",
 };

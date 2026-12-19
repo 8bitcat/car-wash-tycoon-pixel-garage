@@ -235,7 +235,7 @@ rutor.handlingar({
     else if (namn === 'fler') laddaFlerSpel();
     else if (namn === 'vanner') kompisar.lista(lager.idag()).then((svar) => { spel.kompisar = (svar && svar.vanner) || []; }).catch(() => {});
     else if (namn === 'topp') {
-      spel.topplista = null; skickaVecka();
+      spel.topplista = null; skickaVecka(); kollaPott();
       kompisar.topp(lager.idag()).then((t) => { spel.topplista = t || { topp: [], cachad: true }; }).catch(() => { spel.topplista = { topp: [], cachad: true }; });
     }
     // guiden ger mynten till sitt första köp, så att ingen fastnar i steget
@@ -353,6 +353,23 @@ guide.guideHandlingar({
 });
 // veckans tvättade bilar till kompisservern (högst var 20:e sekund)
 let senastSkickad = 0;
+// veckopotten (rapporten s7): när en ny vecka har börjat frågar spelet servern om förra veckans topp 3. Var spelaren
+// bland de tre får fabriken Guldborste-pokalen (en per vinst).
+let pottFragad = '';
+function kollaPott() {
+  const forra = lager.forraVeckan();
+  if (S.pottKoll === forra || pottFragad === forra || guide.guideAktiv()) return;
+  pottFragad = forra;
+  kompisar.pott(forra).then((j) => {
+    if (!j || !j.slut) { pottFragad = ''; return; }
+    S.pottKoll = forra;
+    if (j.min && j.min.plats <= 3) {
+      S.pokaler.push({ vecka: forra, plats: j.min.plats }); mat('pokal_' + j.min.plats);
+      visa('beloning', { titel: T(['The Golden Brush Trophy!', 'Guldborste-pokalen!']), ikon: 'topp', text: T(['You finished in place {0} on last week\'s top list with {1} cars. The trophy now stands by your factory!', 'Du kom på plats {0} på förra veckans topplista med {1} bilar. Pokalen står nu vid fabriken!'], j.min.plats, tal(j.min.lager)), sedan: () => karta.visaDekor('pokal') });
+    }
+    lager.spara();
+  }).catch(() => { pottFragad = ''; });
+}
 function skickaVecka() {
   if (Date.now() - senastSkickad < 2e4) return;
   senastSkickad = Date.now();
@@ -644,6 +661,7 @@ if (lager.nySpelare) mat('ny_spelare');
   if (lager.gavaKlar() && !lager.nySpelare) visa('gava');
   if (S.dag.bilar >= lager.dagensMal()) setTimeout(dagenKlar, 600);
   setTimeout(visaErbjudande, 400);
+  setTimeout(kollaPott, 4000);
 })();
 Object.assign(window, { __visa: visa, __stang: stang, __V: V, __zon: skarm.zonAv, __guide: () => guide.guideSteg(), __sim: (sek) => { for (let i = 0; i < sek * 30; i++) fabrik.uppdatera(1 / 30); } });
 

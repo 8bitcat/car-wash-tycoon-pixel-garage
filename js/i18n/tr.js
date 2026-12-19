@@ -397,4 +397,8 @@ export default {
   "Sell the chain": "Zinciri sat",
   "A new start!": "Yeni bir başlangıç!",
   "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!": "Zinciri sattın ve {0} Parlaklık Rozeti aldın. Tüm paraların artık +%{1} değerinde. Yeniden kur, bu sefer daha hızlı!",
+  "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.": "Haftanın ödülü: hafta bitince ilk 3, fabrikası için Altın Fırça Kupası'nı kazanır.",
+  "You have {0}.": "Sende {0} tane var.",
+  "The Golden Brush Trophy!": "Altın Fırça Kupası!",
+  "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Geçen haftanın listesinde {1} arabayla {0}. sırada bitirdin. Kupa artık fabrikanın yanında!",
 };

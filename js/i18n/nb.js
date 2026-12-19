@@ -397,4 +397,8 @@ export default {
   "Sell the chain": "Selg kjeden",
   "A new start!": "En ny start!",
   "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!": "Du solgte kjeden og fikk {0} glansmerker. Alle myntene dine er nå verdt +{1} %. Bygg den opp igjen, raskere denne gangen!",
+  "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.": "Ukens premie: topp 3 når uka er slutt vinner Gullbørste-pokalen til fabrikken.",
+  "You have {0}.": "Du har {0}.",
+  "The Golden Brush Trophy!": "Gullbørste-pokalen!",
+  "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Du endte på plass {0} på forrige ukes toppliste med {1} biler. Pokalen står nå ved fabrikken!",
 };

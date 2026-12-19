@@ -217,6 +217,11 @@ export default {
         if (!ID_RE.test(id)) return svar({ ok: false, fel: 'id', topp: [] }, 400);
         return svar(await hub.topp(id, dagOk(dag, nu) ? veckaAv(dag) : veckaAv(new Date(nu).toISOString().slice(0, 10)), nu));
       }
+      if (sok === '/pott') {
+        const id = url.searchParams.get('id') || '', vecka = url.searchParams.get('vecka') || '';
+        if (!ID_RE.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(vecka)) return svar({ ok: false, fel: 'id', topp: [] }, 400);
+        return svar(await hub.pott(id, veckaAv(vecka), nu));
+      }
       if (sok === '/test/asn') return svar({ ok: true, rader: await hub.asnLista() });
       return svar({ ok: false, fel: 'okänd adress' }, 404);
     }
@@ -330,6 +335,8 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS spelare_sedd ON spelare (sedd);
       CREATE INDEX IF NOT EXISTS spelare_token ON spelare (token);
       CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));
+      CREATE TABLE IF NOT EXISTS veckopoang (vecka TEXT NOT NULL, id TEXT NOT NULL, kod TEXT NOT NULL, namn TEXT NOT NULL, lager INTEGER NOT NULL, poang INTEGER NOT NULL, PRIMARY KEY (vecka, id));
+      CREATE INDEX IF NOT EXISTS veckopoang_lista ON veckopoang (vecka, lager, poang);
       CREATE TABLE IF NOT EXISTS kop (uuid TEXT PRIMARY KEY, t INTEGER NOT NULL, typ TEXT, sub TEXT, miljo TEXT, produkt TEXT,
         trans TEXT, orig TEXT, pris REAL, valuta TEXT, land TEXT);
       CREATE TABLE IF NOT EXISTS byten (bid INTEGER PRIMARY KEY AUTOINCREMENT, fran TEXT NOT NULL, till TEXT NOT NULL, ge INTEGER NOT NULL,
@@ -348,6 +355,8 @@ export class Hub extends DurableObject {
   // kom tillbaka-push via larm (kontot har inga lediga cron-triggers): startas av första POST, sedan var 20:e minut
   async vakt() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + MIN); return true; }
   async alarm() {
+    // veckopoängen sparas i tio veckor
+    try { const d = new Date(Date.now() - 70 * DAG).toISOString().slice(0, 10); this.sql.exec('DELETE FROM veckopoang WHERE vecka < ?', veckaAv(d)); } catch { /* nästa larm */ }
     try { await tillbaka(this.env, Date.now()); }
     finally { await this.ctx.storage.setAlarm(Date.now() + 20 * MIN); }
   }
@@ -420,12 +429,15 @@ export class Hub extends DurableObject {
     const jag = this.jag(id, nu);
     if (!jag) return { ok: false, fel: 'id' };
     this.sql.exec('UPDATE spelare SET streak = COALESCE(?, streak), rang = COALESCE(?, rang) WHERE id = ?', p.streak, p.rang, id);
-    if (jag.dag && p.dag <= jag.dag) return { ok: true, namn: jag.namn, push: [] };
-    this.sql.exec('UPDATE spelare SET dag = ?, stjarnor = ?, tips = ?, ledtradar = ?, dag_t = ? WHERE id = ?', p.dag, p.stjarnor, p.tips, p.ledtradar, nu, id);
-    // veckans flest tvättade bilar (sedan totalt tvättade bilar)
+    // veckans flest tvättade bilar (sedan totalt tvättade bilar): vid varje rapport, inte bara dagens första,
+    // och sparat per vecka så att förra veckans topp 3 (veckopotten) går att räkna fram efteråt
     const v = veckaAv(p.dag);
     if (jag.vecka !== v || p.stjarnor > (jag.vlager || 0) || (p.stjarnor === jag.vlager && p.tips > (jag.vpoang || 0)))
       this.sql.exec('UPDATE spelare SET vecka = ?, vlager = ?, vpoang = ? WHERE id = ?', v, p.stjarnor, p.tips, id);
+    this.sql.exec(`INSERT INTO veckopoang (vecka, id, kod, namn, lager, poang) VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT (vecka, id) DO UPDATE SET lager = MAX(lager, excluded.lager), poang = MAX(poang, excluded.poang), namn = excluded.namn`, v, id, jag.kod, jag.namn, p.stjarnor, p.tips);
+    if (jag.dag && p.dag <= jag.dag) return { ok: true, namn: jag.namn, push: [] };
+    this.sql.exec('UPDATE spelare SET dag = ?, stjarnor = ?, tips = ?, ledtradar = ?, dag_t = ? WHERE id = ?', p.dag, p.stjarnor, p.tips, p.ledtradar, nu, id);
     const push = [];
     for (const f of this.rader(`SELECT s.id, s.kod, s.token, s.sprak, s.tz, s.dag, s.vpush FROM vanner v JOIN spelare s ON s.kod = v.b
       WHERE v.a = ? AND s.token IS NOT NULL`, jag.kod)) {
@@ -437,6 +449,16 @@ export class Hub extends DurableObject {
       push.push({ kod: f.kod, token: f.token, sprak: f.sprak });
     }
     return { ok: true, namn: jag.namn, push };
+  }
+  // veckopotten: topp 3 för en vecka som är slut, och min egen plats (null om jag inte var med)
+  pott(id, vecka, nu) {
+    const jag = this.jag(id, nu);
+    const topp = this.rader('SELECT id, namn, lager FROM veckopoang WHERE vecka = ? AND lager > 0 ORDER BY lager DESC, poang DESC LIMIT 3', vecka)
+      .map((r, i) => ({ plats: i + 1, namn: r.namn, lager: r.lager, jag: r.id === id }));
+    let min = null;
+    const mig = jag && this.rad('SELECT lager, poang FROM veckopoang WHERE vecka = ? AND id = ?', vecka, id);
+    if (mig && mig.lager > 0) min = { plats: this.rad('SELECT COUNT(*) AS n FROM veckopoang WHERE vecka = ? AND (lager > ? OR (lager = ? AND poang > ?))', vecka, mig.lager, mig.lager, mig.poang).n + 1, lager: mig.lager };
+    return { ok: true, vecka, slut: vecka < veckaAv(new Date(nu).toISOString().slice(0, 10)), topp, min };
   }
   // veckotopplistan: de 20 bästa den här veckan + min egen plats
   topp(id, vecka, nu) {

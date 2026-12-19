@@ -618,7 +618,7 @@ function liv(t, lista, synlig) {
 }
 
 // ---------- dekorationerna från Bilbokens guldsidor (rapporten s5): på gräsmattan till höger om infarten ----------
-const DEKOR_PLATS = { blommor: [124, 124], flagga: [184, 62], fontan: [150, 96], staty: [126, 78], guldbil: [176, 128] };
+const DEKOR_PLATS = { pokal: [152, 66], blommor: [124, 124], flagga: [184, 62], fontan: [150, 96], staty: [126, 78], guldbil: [176, 128] };
 let DEKOR_NY = null;
 export function visaDekor(dk) { DEKOR_NY = { dk, t0: performance.now() / 1000 }; KAM.mal = 0; }
 function blommor() {
@@ -689,14 +689,30 @@ function guldbil() {
     return cv;
   });
 }
+// veckopottens Guldborste-pokal: en guldbägare med en rullborste, på en sockel med antalet vinster
+function pokal() {
+  return minns('dek_pokal', () => {
+    const P = A().Pix(16, 26);
+    P.skugga(8, 24, 7, 1, 0.3);
+    P.rect(2, 19, 12, 5, 0x7c4a2a); P.rect(2, 19, 12, 1, 0xa46a3a); P.rect(4, 21, 8, 1, 0xf6d050);
+    P.rect(6, 15, 4, 4, 0xd8a030); P.rect(5, 17, 6, 2, 0xf6d050);
+    P.rect(3, 8, 10, 7, 0xf6d050); P.rect(4, 14, 8, 1, 0xd8a030); P.rect(3, 8, 2, 6, 0xfff0a0); P.rect(11, 9, 2, 5, 0xd8a030);
+    P.rect(1, 9, 2, 4, 0xd8a030); P.rect(13, 9, 2, 4, 0xd8a030); P.px(1, 9, 0xf6d050); P.px(14, 9, 0xf6d050);
+    // borsten som sticker upp ur bägaren: skaft och röda borst
+    P.rect(9, 2, 2, 7, 0xa46a3a); P.rect(6, 0, 8, 3, 0xe8604c); P.rect(6, 0, 8, 1, 0xff9a84); P.px(7, 3, 0xc23e3a); P.px(12, 3, 0xc23e3a);
+    P.kontur();
+    return P.canvas();
+  });
+}
 function dekorer(t, lista, synlig) {
   for (const dk of Object.keys(DEKOR_PLATS)) {
-    if (!S.dekor || !S.dekor[dk]) continue;
+    if (dk === 'pokal' ? !(S.pokaler && S.pokaler.length) : !S.dekor || !S.dekor[dk]) continue;
     const [x, y] = DEKOR_PLATS[dk];
     if (!synlig(y - 40, y + 10)) continue;
     lista.push({ y, rita: () => {
       let c;
-      if (dk === 'blommor') c = blommor();
+      if (dk === 'pokal') c = pokal();
+      else if (dk === 'blommor') c = blommor();
       else if (dk === 'flagga') c = flaggStang();
       else if (dk === 'fontan') c = fontanBas();
       else if (dk === 'staty') c = staty();
@@ -704,6 +720,8 @@ function dekorer(t, lista, synlig) {
       const [sx, sy] = tillSkarm(Math.round(x - c.width / 2), y - c.height);
       bild(c, sx, sy);
       if (dk === 'flagga') bild(flagga(Math.floor(t * 3) % 2), sx + 4, sy + 1);
+      if (dk === 'pokal' && S.pokaler.length > 1) { const s2 = '×' + S.pokaler.length; rect(sx + 16, sy + 17, textW(s2) + 4, 9, PAL.kontur); rect(sx + 17, sy + 18, textW(s2) + 2, 7, PAL.pap0); skriv(s2, sx + 18, sy + 19, { color: PAL.ink }); }
+      if (dk === 'pokal' && (t * 0.7) % 1 < 0.25) { const gx = sx + 5 + Math.round(((t * 0.7) % 1) / 0.25 * 6), gy = sy + 10; rect(gx - 1, gy, 3, 1, PAL.vit); rect(gx, gy - 1, 1, 3, PAL.vit); }
       if (dk === 'fontan') {
         // vattnet: droppar i en båge åt båda håll från pipen
         for (let i = 0; i < 8; i++) {

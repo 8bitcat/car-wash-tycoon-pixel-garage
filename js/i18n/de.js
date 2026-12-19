@@ -397,4 +397,8 @@ export default {
   "Sell the chain": "Kette verkaufen",
   "A new start!": "Ein Neuanfang!",
   "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!": "Du hast die Kette verkauft und {0} Glanzabzeichen bekommen. Alle deine Münzen sind jetzt +{1} % wert. Bau sie wieder auf, diesmal schneller!",
+  "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.": "Wochenpreis: Die Top 3 am Wochenende gewinnen den Goldbürsten-Pokal für ihre Fabrik.",
+  "You have {0}.": "Du hast {0}.",
+  "The Golden Brush Trophy!": "Der Goldbürsten-Pokal!",
+  "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!": "Du bist mit {1} Autos auf Platz {0} der Bestenliste der letzten Woche gelandet. Der Pokal steht jetzt bei deiner Fabrik!",
 };

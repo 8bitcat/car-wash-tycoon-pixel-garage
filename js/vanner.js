@@ -166,6 +166,12 @@ export const vanner = {
     return c ? { ...c, cachad: true } : null;
   },
 
+  // veckopotten (rapporten s7): förra veckans topp 3 och min plats, { vecka, slut, topp, min } | null
+  async pott(vecka) {
+    const j = /^\d{4}-\d{2}-\d{2}$/.test(vecka || '') ? await anrop('GET', `/pott?id=${encodeURIComponent(this.id())}&vecka=${vecka}`) : null;
+    return j && j.ok ? j : null;
+  },
+
   // byten av dubbletter (rapporten s3). Allt svarar null vid nätfel och kastar aldrig.
   async dubb(kort) { const j = await anrop('POST', '/dubb', { id: this.id(), kort }); return j && j.ok ? j : null; },
   async byt(kod, ge, vill) { const j = await anrop('POST', '/byte', { id: this.id(), kod: siffror(kod), ge, vill }); return j || { ok: false, fel: 'nat' }; },

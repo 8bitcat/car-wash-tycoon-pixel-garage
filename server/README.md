@@ -18,6 +18,7 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://carwash.8bitc
 | `POST /van/bort` | `{ id, kod }` | `{ ok }` |
 | `GET /vanner?id=&dag=` | | `{ kod, vanner:[…] }` |
 | `POST /dag` | `{ id, dag, stjarnor, tips, ledtradar, streak, rang }` | `{ ok }` |
+| `GET /pott?id=&vecka=` | | `{ ok, vecka, slut, topp:[{ plats, namn, lager, jag }] (topp 3), min:{ plats, lager } \| null }` – veckopotten (rapporten s7), ur tabellen `veckopoang` (sparas i tio veckor) |
 | `POST /bort` | `{ id }` | `{ ok }` – tar bort allt om installationen |
 | `GET /v/<kod>` | | landningssida (mörkblå) med «Open Car Wash Tycoon» → `carwash://v/<kod>` + App Store-länk |
 | `GET /` | | 200, en rad text |
