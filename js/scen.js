@@ -48,19 +48,19 @@ function bakgrund(plats, w, h) {
   } else if (plats === 1) {  // Centrum: hus i rad med tegeltak och fönster
     const F = [A.PAL.tak[1], 0xf2dca0, 0x8cb0c0, 0xe2c27e, A.PAL.rod[1], 0xb0a898];
     let xx = -4, i = 0;
-    while (xx < w) { const hw = 26 + (i * 7) % 10, hh = 14 + (i * 5) % 8, f = F[i % F.length]; P.rect(xx, mark - hh, hw, hh, f); P.rect(xx, mark - hh, hw, 1, A.mix(f, 0xffffff, 0.3)); P.rect(xx - 1, mark - hh - 3, hw + 2, 3, A.PAL.tak[3]); for (let fx = xx + 3; fx < xx + hw - 4; fx += 7) { P.rect(fx, mark - hh + 4, 3, 4, 0xa8e4f0); P.px(fx, mark - hh + 4, 0xfff8ec); } xx += hw + 2; i++; }
+    while (xx < w) { const hw = 26 + (i * 7) % 10, hh = 14 + (i * 5) % 8, f = F[i % F.length]; P.rect(xx, mark - hh, hw, hh, f); P.rect(xx, mark - hh, hw, 1, A.mix(f, 0xfff8ec, 0.3)); P.rect(xx - 1, mark - hh - 3, hw + 2, 3, A.PAL.tak[3]); for (let fx = xx + 3; fx < xx + hw - 4; fx += 7) { P.rect(fx, mark - hh + 4, 3, 4, 0xa8e4f0); P.px(fx, mark - hh + 4, 0xfff8ec); } xx += hw + 2; i++; }
   } else if (plats === 2) {  // Hamnen: hav, kran och containrar
     P.rect(0, mark - 9, w, 9, A.PAL.vatten[2]); for (let xx = 0; xx < w; xx += 5) P.px(xx + (xx % 3), mark - 7, A.PAL.vatten[0]);
     const kx = 30; P.rect(kx, mark - 26, 2, 26, 0xd8a030); P.rect(kx - 6, mark - 26, 36, 2, 0xf6d050); P.linje(kx + 2, mark - 24, kx + 14, mark - 26, 0xd8a030); P.rect(kx + 24, mark - 24, 1, 8, 0x443e3c);
     const CF = [A.PAL.rod[2], A.PAL.bla[2], 0x4f9a44, 0xd07428];
-    for (let i = 0; i < 4; i++) { const cx = w - 70 + i * 16, cy = mark - 8 - (i % 2) * 7; P.rect(cx, cy, 15, 7, CF[i]); P.rect(cx, cy, 15, 1, A.mix(CF[i], 0xffffff, 0.35)); for (let j = 2; j < 15; j += 3) P.rect(cx + j, cy + 1, 1, 6, A.mix(CF[i], 0, 0.25)); }
+    for (let i = 0; i < 4; i++) { const cx = w - 70 + i * 16, cy = mark - 8 - (i % 2) * 7; P.rect(cx, cy, 15, 7, CF[i]); P.rect(cx, cy, 15, 1, A.mix(CF[i], 0xfff8ec, 0.35)); for (let j = 2; j < 15; j += 3) P.rect(cx + j, cy + 1, 1, 6, A.mix(CF[i], 0x2a1c1e, 0.25)); }
   } else if (plats === 3) {  // Rallybanan: läktare, flaggor och däckstaplar
     P.rect(0, mark - 14, w, 14, A.PAL.sten[2]); for (let r = 0; r < 3; r++) P.rect(0, mark - 14 + r * 5, w, 1, A.PAL.sten[1]);
     for (let xx = 2; xx < w; xx += 5) P.px(xx, mark - 11 + (xx % 3) * 4, [0xe8604c, 0xf6d050, 0x5a90dc, 0xfff8ec][xx % 4]);
     for (let xx = 8; xx < w; xx += 40) { P.rect(xx, mark - 24, 1, 10, 0x443e3c); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) P.px(xx + 1 + i, mark - 24 + j, (i + j) % 2 ? 0x2a1c1e : 0xfff8ec); }
   } else {                   // Lyxgatan: villor och palmer i solnedgång
     P.rect(0, mark - 4, w, 4, A.PAL.gras[2]);
-    for (let i = 0; i < 3; i++) { const vx = 10 + i * 70, vh = 16; P.rect(vx, mark - vh, 44, vh, 0xfff8ec); P.rect(vx, mark - vh, 44, 1, 0xffffff); P.rect(vx - 2, mark - vh - 2, 48, 2, 0xd8c8ac); for (let fx = vx + 4; fx < vx + 40; fx += 9) P.rect(fx, mark - vh + 4, 5, 6, 0x78b8e0); }
+    for (let i = 0; i < 3; i++) { const vx = 10 + i * 70, vh = 16; P.rect(vx, mark - vh, 44, vh, 0xfff8ec); P.rect(vx, mark - vh, 44, 1, 0xfff8ec); P.rect(vx - 2, mark - vh - 2, 48, 2, 0xd8c8ac); for (let fx = vx + 4; fx < vx + 40; fx += 9) P.rect(fx, mark - vh + 4, 5, 6, 0x78b8e0); }
     for (let i = 0; i < 4; i++) { const px2 = 44 + i * 52; P.rect(px2, mark - 22, 2, 22, A.PAL.tra[2]); for (const [dx, dy] of [[-6, 1], [6, 1], [-4, -2], [4, -2], [0, -3]]) P.linje(px2 + 1, mark - 22, px2 + 1 + dx, mark - 22 + dy + 3, A.PAL.gras[3]); }
   }
   P.rect(0, mark, w, h - mark, A.PAL.sten[2]); P.rect(0, mark, w, 1, A.PAL.sten[1]);
@@ -99,7 +99,7 @@ function boxen(w, bayY, bayH, lyx) {
   P.rect(inX + 4, inY + 8, 3, 18, A.PAL.sten[3]); P.ellips(inX + 9, inY + 26, 4, 3, 0x3d6cb8); P.ellips(inX + 9, inY + 26, 2, 1, 0x2a1c1e);
   P.rect(inX + inW - 10, inY + 8, 2, 14, A.PAL.tra[2]); P.rect(inX + inW - 13, inY + 22, 8, 3, 0xe8604c); for (let i = 0; i < 4; i++) P.rect(inX + inW - 13 + i * 2, inY + 25, 1, 3, 0xf6d050);
   // markisen: röda och gräddvita ränder med vågig kant
-  for (let xx = 0; xx < w; xx++) { const rod = Math.floor(xx / 8) % 2 === 0; P.rect(xx, 0, 1, 13, rod ? 0xe85d4a : 0xfff8ec); P.px(xx, 0, rod ? 0xff9a84 : 0xffffff); P.px(xx, 12, rod ? 0xc23e3a : 0xd8c8ac); const v = (xx % 8); if (v === 0 || v === 7) P.px(xx, 13, rod ? 0xc23e3a : 0xd8c8ac); else P.rect(xx, 13, 1, 2, rod ? 0xe85d4a : 0xfff8ec); }
+  for (let xx = 0; xx < w; xx++) { const rod = Math.floor(xx / 8) % 2 === 0; P.rect(xx, 0, 1, 13, rod ? 0xe85d4a : 0xfff8ec); P.px(xx, 0, rod ? 0xff9a84 : 0xfff8ec); P.px(xx, 12, rod ? 0xc23e3a : 0xd8c8ac); const v = (xx % 8); if (v === 0 || v === 7) P.px(xx, 13, rod ? 0xc23e3a : 0xd8c8ac); else P.rect(xx, 13, 1, 2, rod ? 0xe85d4a : 0xfff8ec); }
   P.kontur(0, 0, w, 16);
   x.drawImage(P.canvas(), 0, 0);
   cache.set(k, c);

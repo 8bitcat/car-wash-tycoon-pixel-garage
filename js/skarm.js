@@ -17,6 +17,7 @@ const RAMPER = {
   sten: ['#d8d0c0', '#b0a898', '#8a8278', '#645e58', '#443e3c'],
   bla: ['#c4ecf8', '#7ccbe6', '#4fb3d9', '#2f80b0', '#1e4c78'],         // emalj och vatten
   rod: ['#ff9a84', '#e8604c', '#c23e3a', '#8c2636'],
+  pap: ['#fff4dc', '#f2e0b8', '#e0c890', '#c8a468', '#9c7a48'],     // pergament (Drömgårdens rutor)
 };
 export const PAL = { kontur: '#2a1c1e', ink: '#3a2622', ink2: '#6e5248', ink3: '#9a8478', vit: '#fff8ec', vit1: '#f0e4cc', vit2: '#d8c8ac', skugga: 'rgba(30,26,20,0.30)' };
 for (const [namn, ramp] of Object.entries(RAMPER)) ramp.forEach((f, i) => { PAL[namn + i] = f; });
@@ -81,8 +82,15 @@ export function skugga(cx, cy, rx, ry = Math.max(1, Math.round(rx * 0.4))) {
   g.globalAlpha = 0.3; g.drawImage(c, Math.round(cx - rx), Math.round(cy - ry)); g.globalAlpha = 1;
 }
 
-// ---------- prisskylten (rutornas plåt) ----------
-// 'papp' vit plåt med blå list · 'plo' mörk plåt · 'mork' halvgenomskinlig remsa för korta meddelanden
+// ---------- rutornas plåt: pergament i Drömgården-stilen med biltvättens blå emaljlist överst ----------
+// 'papp' pergament med blå list och hörnbeslag · 'plo' mörk plåt · 'mork' halvgenomskinlig remsa för korta meddelanden
+function horn(x, y, w, h, f) {
+  // små vinkelbeslag i hörnen, 3 bildpunkter långa, med en ljus prick
+  for (const [hx, hy, sx, sy] of [[x, y, 1, 1], [x + w - 1, y, -1, 1], [x, y + h - 1, 1, -1], [x + w - 1, y + h - 1, -1, -1]]) {
+    rect(sx > 0 ? hx : hx - 2, hy, 3, 1, f); rect(hx, sy > 0 ? hy : hy - 2, 1, 3, f);
+    px(hx + sx, hy + sy, PAL.pap0);
+  }
+}
 export function panel(x, y, w, h, typ = 'papp') {
   [x, y, w, h] = [x, y, w, h].map(Math.round);
   if (typ === 'mork') {
@@ -90,15 +98,17 @@ export function panel(x, y, w, h, typ = 'papp') {
     rect(x + 2, y, w - 4, 1, PAL.bla3);
     return;
   }
-  const yta = typ === 'plo' ? RAMPER.plo : [PAL.vit, PAL.gr1, PAL.gr2];
-  rund(x, y + 1, w, h, 3, 'rgba(30,26,20,0.35)');           // skugga under plåten
+  const yta = typ === 'plo' ? [PAL.plo0, PAL.plo1, PAL.plo2, PAL.plo3] : [PAL.vit, PAL.pap0, PAL.pap2, PAL.pap3];
+  rund(x, y + 2, w, h, 3, PAL.skugga);                        // markskugga under plåten
   rund(x, y, w, h, 3, PAL.kontur);
-  rund(x + 1, y + 1, w - 2, h - 2, 2, yta[2]);
-  rund(x + 1, y + 1, w - 2, h - 4, 2, yta[0]);
-  rect(x + 3, y + h - 4, w - 6, 1, yta[1]);
-  // blå list överst med en ljus kant
+  rund(x + 1, y + 1, w - 2, h - 2, 2, yta[2]);                 // läppen nertill
+  rund(x + 1, y + 1, w - 2, h - 4, 2, yta[1]);
+  rect(x + 3, y + 7, 1, h - 12, yta[0]);                       // ljus vänsterkant
+  rect(x + w - 3, y + 8, 1, h - 13, yta[2]);                   // skuggad högerkant
+  if (h > 30 && w > 30) horn(x + 4, y + 10, w - 8, h - 15, yta[3]);
+  // blå emaljlist överst: ljus överkant, mörk underkant
   rect(x + 3, y + 1, w - 6, 5, PAL.bla3); rect(x + 2, y + 2, w - 4, 4, PAL.bla3);
-  rect(x + 3, y + 2, w - 6, 1, PAL.bla1); rect(x + 2, y + 6, w - 4, 1, PAL.kontur);
+  rect(x + 3, y + 2, w - 6, 1, PAL.bla1); rect(x + 2, y + 5, w - 4, 1, PAL.bla4); rect(x + 2, y + 6, w - 4, 1, PAL.kontur);
 }
 // rubriken: en gul registreringsskylt med svart kant och två skruvar
 export function band(cx, y, s, f = PAL.gul1) {
@@ -106,10 +116,9 @@ export function band(cx, y, s, f = PAL.gul1) {
   rund(x, y + 1, w, h, 2, 'rgba(30,26,20,0.4)');
   rund(x, y, w, h, 2, PAL.kontur);
   rund(x + 1, y + 1, w - 2, h - 2, 1, f === PAL.gul1 ? PAL.gul1 : f);
-  rect(x + 2, y + 2, w - 4, 1, 'rgba(255,255,255,0.45)');
-  rect(x + 3, y + 3, w - 6, h - 6, 'rgba(0,0,0,0.0)');
+  rect(x + 2, y + 2, w - 4, 1, 'rgba(255,248,236,0.45)');
   for (const sx of [x + 4, x + w - 6]) { rect(sx, y + 6, 2, 2, PAL.sten2); px(sx, y + 6, PAL.vit); }
-  rect(x + 2, y + h - 3, w - 4, 1, 'rgba(0,0,0,0.18)');
+  rect(x + 2, y + h - 3, w - 4, 1, 'rgba(30,26,20,0.26)');
   const ljus = f === PAL.gul1 || f === PAL.gul0;
   text(g, s, cx, y + 4, { align: 'c', color: ljus ? PAL.kontur : PAL.vit, shadow: ljus ? null : PAL.kontur });
 }
@@ -135,7 +144,7 @@ export function platta(x, y, w, h, farg = 'gul', nere = false) {
 export function knappRita(x, y, w, h, s, o = {}) {
   const farg = o.av ? 'gra' : o.farg || 'gul', tf = tangentFarg(farg)[3];
   const ty = platta(x, y, w, h, farg, !!o.nere), mitt = ty + Math.round((h - 3 - 7) / 2) - 1;
-  const skugg = o.av ? null : 'rgba(0,0,0,0.22)';
+  const skugg = o.av ? null : 'rgba(30,26,20,0.26)';
   if (!o.ikon) { if (s) text(g, s, x + w / 2, mitt, { align: 'c', color: o.av ? PAL.sten3 : tf, shadow: skugg }); return; }
   const tw = s ? textW(s) + 3 : 0, ix = Math.round(x + (w - o.ikon.width - tw) / 2);
   g.drawImage(o.ikon, ix, Math.round(ty + (h - 3 - o.ikon.height) / 2));
@@ -146,7 +155,7 @@ export function stapel(x, y, w, h, del, f = PAL.gul2, bak = PAL.plo4) {
   rect(x, y, w, h, PAL.kontur);
   rect(x + 1, y + 1, w - 2, h - 2, bak);
   const fyll = Math.round((w - 2) * Math.min(1, Math.max(0, del)));
-  if (fyll > 0) { rect(x + 1, y + 1, fyll, h - 2, f); rect(x + 1, y + 1, fyll, 1, 'rgba(255,255,255,0.35)'); }
+  if (fyll > 0) { rect(x + 1, y + 1, fyll, h - 2, f); rect(x + 1, y + 1, fyll, 1, 'rgba(255,248,236,0.35)'); }
 }
 // en liten varningslampa: något väntar
 export function prick(x, y) {

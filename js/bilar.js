@@ -16,7 +16,7 @@ export const RAMP = {
 };
 const GLAS = ['#e0f6ff', '#a8dcf4', '#6cb4dc', '#4a86b4'], MORKT_GLAS = ['#8a8aa8', '#5a5878', '#3e3c58', '#2a2840'];
 const DACK = ['#5e5658', '#443e3c', '#2e2a2a', '#1e1a1a'], FALG = ['#e8e4dc', '#b0a898', '#8a8278'];
-const KROM = ['#ffffff', '#d8d0c0', '#a8a090', '#7a7268'];
+const KROM = ['#fff8ec', '#d8d0c0', '#a8a090', '#7a7268'];
 
 // formerna: hR = höjd/längd, kropp = polygoner i andelar (x 0 bak → 1 fram, y 0 tak → 1 mark), glas, hjul [x, r]
 const FORM = {

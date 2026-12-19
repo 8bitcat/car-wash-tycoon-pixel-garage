@@ -54,7 +54,7 @@ function pensel(cx, cy, r, verktyg) {
     if (!m || m === 4) continue;
     if (verktyg === 'skum') { if (!B.skum[i]) { B.skum[i] = 1; B.nSkum++; andrat++; } }
     else if (verktyg === 'borste') { if (B.lera[i]) { B.lera[i] = 0; B.nLera--; andrat++; if (andrat % 9 === 0) partikel(x, y, 'lera'); } }
-    else if (verktyg === 'skolj') { if (B.skum[i]) { B.skum[i] = 0; B.nSkum--; andrat++; if (hash(x, y, 99) < 0.14 && !B.vatten[i]) { B.vatten[i] = 1; B.nVatten++; B.nVatten0++; } } }
+    else if (verktyg === 'skolj') { if (B.skum[i]) { B.skum[i] = 0; B.nSkum--; andrat++; if (y % 4 === 1 && (x + (y >> 2) * 2) % 5 === 0 && !B.vatten[i]) { B.vatten[i] = 1; B.nVatten++; B.nVatten0++; } } }
     else if (verktyg === 'flakt') { if (B.vatten[i]) { B.vatten[i] = 0; B.nVatten--; andrat++; } }
     else if (verktyg === 'vax') { if (!B.vax[i]) { B.vax[i] = 1; B.nVax++; andrat++; } }
   }
@@ -108,7 +108,7 @@ function partikel(x, y, typ) {
   if (typ === 'lera') p.push({ x, y, vx: (r() - 0.5) * 30, vy: -10 - r() * 20, liv: 0.6, typ, f: r() < 0.5 ? '#8a5a34' : '#6e4428' });
   else if (typ === 'bubbla') p.push({ x, y, vx: (r() - 0.5) * 18, vy: -8 - r() * 16, liv: 0.7, typ, f: PAL.vit });
   else if (typ === 'droppe') p.push({ x, y, vx: 20 + r() * 30, vy: -4 + r() * 10, liv: 0.45, typ, f: r() < 0.5 ? '#6cc4e4' : '#b8e4f4' });
-  else if (typ === 'luft') p.push({ x, y, vx: 50 + r() * 30, vy: (r() - 0.5) * 12, liv: 0.35, typ, f: '#f0f8ff' });
+  else if (typ === 'luft') p.push({ x, y, vx: 50 + r() * 30, vy: (r() - 0.5) * 12, liv: 0.35, typ, f: PAL.vit });
   else if (typ === 'glitter') p.push({ x, y, vx: 0, vy: -6, liv: 0.8 + r() * 0.8, typ, f: PAL.vit });
   else if (typ === 'vaxglim') p.push({ x, y, vx: 0, vy: 0, liv: 0.35, typ, f: '#fff0a0' });
 }
@@ -174,24 +174,46 @@ export function startaTunnel() { if (W.fas === 'tvatt' && !W.tunnel) { W.tunnel 
 
 // ---------- ritning ----------
 function ritaOm() { if (W.bil) W.bil.ov = null; }
+// Lagren ovanpå bilen ritas som material i Drömgården-stilen (inget brus): varje lager är en yta med ljus kant
+// uppe/vänster och skuggkant nere/höger mot det som inte är samma lager, och några fasta detaljer på ett glest rutnät
+// (bubblor i skummet, mörkare fläckar i leran, droppar med ljus topp).
+const SKUM = [[255, 248, 236], [240, 228, 204], [216, 200, 172], [184, 166, 138]];
+const LERA = [[185, 132, 80], [150, 100, 60], [116, 72, 44], [82, 48, 30]];
+const DROPPE = [[168, 228, 240], [62, 154, 208]];
 function lagret() {
   const B = W.bil;
   if (B.ov) return B.ov;
-  const w = B.b.w, h = B.b.h;
+  const w = B.b.w, h = B.b.h, mask = B.b.mask;
   const c = B.ovC || (B.ovC = Object.assign(document.createElement('canvas'), { width: w, height: h }));
   const x = c.getContext('2d'), im = x.createImageData(w, h), d = im.data;
-  const satt = (i, r, gg, b, a = 255) => { d[i * 4] = r; d[i * 4 + 1] = gg; d[i * 4 + 2] = b; d[i * 4 + 3] = a; };
+  const satt = (i, f, a = 255) => { d[i * 4] = f[0]; d[i * 4 + 1] = f[1]; d[i * 4 + 2] = f[2]; d[i * 4 + 3] = a; };
+  const har = (lager, xx, yy) => xx >= 0 && yy >= 0 && xx < w && yy < h && lager[yy * w + xx] > 0;
+  // kanten: 0 ljus (öppet uppåt/vänster), 2 skugga (öppet nedåt/höger), 1 inne
+  const kant = (lager, xx, yy) => (!har(lager, xx, yy - 1) || !har(lager, xx - 1, yy) ? 0 : !har(lager, xx, yy + 1) || !har(lager, xx + 1, yy) ? 2 : 1);
   const vaxar = steget() === 'vax';
   for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
     const i = y * w + xx;
     if (B.skum[i]) {
-      const hh = hash(xx >> 1, y >> 1, 5), k = ((xx + y * 2) % 5 === 0) || hh < 0.22;
-      if (k) satt(i, 255, 248, 236); else if (hh > 0.82) satt(i, 216, 200, 172); else satt(i, 240, 228, 204);
+      let t = kant(B.skum, xx, y);
+      if (t === 1) {
+        // bubblor: en ring med radien 2 på ett förskjutet rutnät, ljus uppe till vänster och skugga nere till höger
+        const rad = Math.floor(y / 6), kol = Math.floor((xx + (rad % 2) * 3) / 6);
+        const bx = kol * 6 - (rad % 2) * 3 + 3, byy = rad * 6 + 3, dx = xx - bx, dy = y - byy, r2 = dx * dx + dy * dy;
+        if (hash(kol, rad, 5) < 0.55 && r2 >= 2 && r2 <= 4) t = dx + dy < 0 ? 0 : 2;
+        else if (hash(kol, rad, 5) < 0.55 && dx === -1 && dy === -1) t = 0;
+      }
+      satt(i, SKUM[t]);
       continue;
     }
-    if (B.lera[i]) { const hh = hash(xx, y, 3); if (B.lera[i] === 2) satt(i, 110, 68, 40); else if (hh < 0.15) satt(i, 168, 120, 74); else satt(i, 138, 90, 52); continue; }
-    if (B.vatten[i]) { satt(i, hash(xx, y, 8) < 0.4 ? 255 : 184, hash(xx, y, 8) < 0.4 ? 248 : 228, hash(xx, y, 8) < 0.4 ? 236 : 244); continue; }
-    if (vaxar && !B.vax[i] && B.b.mask[i] && B.b.mask[i] !== 4) satt(i, 120, 110, 100, 46);
+    if (B.lera[i]) {
+      let t = kant(B.lera, xx, y);
+      if (t === 1 && hash(xx >> 2, y >> 2, 3) < 0.28) t = 2;                       // mörkare fläckar i klumpar om 4×4
+      if (t === 2 && !har(B.lera, xx, y + 1) && hash(xx, 0, 4) < 0.25 && har(B.lera, xx, y - 1)) t = 3;   // en droppkant
+      satt(i, LERA[t]);
+      continue;
+    }
+    if (B.vatten[i]) { satt(i, DROPPE[0]); if (y + 1 < h && mask[i + w] && mask[i + w] !== 4) satt(i + w, DROPPE[1]); continue; }
+    if (vaxar && !B.vax[i] && mask[i] && mask[i] !== 4) satt(i, [120, 110, 100], 46);
   }
   x.putImageData(im, 0, 0);
   B.ov = c;
@@ -210,14 +232,14 @@ export function rita(box, t) {
     // glansen: ett ljust svep över bilen när den är klar
     if (W.fas === 'glans' || W.fas === 'ut') {
       const sx = Math.round(((W.fas === 'glans' ? W.t : 1.3) / 1.0) * (B.b.w + 30)) - 15;
-      for (let y = 0; y < B.b.h; y++) for (let k = 0; k < 4; k++) { const xx = sx + k - Math.floor(y / 2), i = y * B.b.w + xx; if (xx >= 0 && xx < B.b.w && B.b.mask[i] === 2) px(W.x + xx, by + y, '#ffffff'); else if (xx >= 0 && xx < B.b.w && B.b.mask[i] === 1 && k < 2) px(W.x + xx, by + y, 'rgba(255,255,255,0.55)'); }
+      for (let y = 0; y < B.b.h; y++) for (let k = 0; k < 4; k++) { const xx = sx + k - Math.floor(y / 2), i = y * B.b.w + xx; if (xx >= 0 && xx < B.b.w && B.b.mask[i] === 2) px(W.x + xx, by + y, PAL.vit); else if (xx >= 0 && xx < B.b.w && B.b.mask[i] === 1 && k < 2) px(W.x + xx, by + y, 'rgba(255,248,236,0.55)'); }
     }
     for (const p of W.partiklar) {
       const x = Math.round(W.x + p.x), y = Math.round(by + p.y);
       if (p.typ === 'glitter') { const s = Math.floor(t * 8 + p.x) % 2 ? 2 : 1; rect(x - s, y, s * 2 + 1, 1, p.f); rect(x, y - s, 1, s * 2 + 1, p.f); }
-      else if (p.typ === 'bubbla') { rect(x, y, 2, 2, p.f); px(x, y, '#ffffff'); }
+      else if (p.typ === 'bubbla') { rect(x, y, 2, 2, p.f); px(x, y, PAL.vit); }
       else if (p.typ === 'droppe') rect(x, y, 2, 1, p.f);
-      else if (p.typ === 'luft') { rect(x, y, 3, 1, 'rgba(240,248,255,0.7)'); }
+      else if (p.typ === 'luft') { rect(x, y, 3, 1, 'rgba(255,248,236,0.7)'); }
       else if (p.typ === 'vaxglim') { px(x, y, p.f); px(x + 1, y + 1, PAL.vit); }
       else rect(x, y, 1, 1, p.f);
     }

@@ -471,7 +471,7 @@ function rundKnapp(x, y, d, yta, fot, nere) {
   rader.forEach(([ox, bw], i) => { rect(x + ox, y + i + 2, bw, 1, PAL.kontur); });
   rader.forEach(([ox, bw], i) => { rect(x + ox, y + i + dy, bw, 1, PAL.kontur); });
   cirkel(d - 2).forEach(([ox, bw], i) => { rect(x + 1 + ox, y + 1 + i + dy, bw, 1, i > d - 7 ? fot : yta); });
-  rect(x + Math.round(d / 2) - 3, y + 2 + dy, 4, 1, 'rgba(255,255,255,0.55)');
+  rect(x + Math.round(d / 2) - 3, y + 2 + dy, 4, 1, 'rgba(255,248,236,0.55)');
 }
 
 // ---------- vägskylten med dagens mål, och runda märken för gåvan, specialbilen och kompisarna ----------
