@@ -1,70 +1,70 @@
-# TCG Card Shop: Pack Opener – den svenska App Store-sidan (sv)
+# Car Wash Tycoon: Pixel Garage – den svenska App Store-sidan (sv)
 
 Läses av `node app/tools/asc-app.mjs` (kodblocken under varje fet rubrik). Huvudspråket är engelska i `app/appstore-en.md`.
 
 **Name** (högst 30)
 ```
-TCG Card Shop: Pack Opener
+Car Wash Tycoon: Pixel Garage
 ```
 
 **Subtitle** (högst 30)
 ```
-Öppna paket, samla, duellera
+Skrubba, skumma och bygg ut
 ```
 
 **Promotional Text** (högst 170)
 ```
-Driv din egen kortbutik vid hamnen. Riv upp paket, jaga de glänsande korten, sälj till samlare och vinn fredagens duellkväll med din bästa lek.
+Skrubba leriga bilar blanka med fingret, öppna nya tvättgator, anställ personal och bygg ut en sjaskig tvättbox till stadens största biltvättkedja.
 ```
 
 **Description** (högst 4 000)
 ```
-Välkommen till Wickport Cards, en mysig liten kortbutik vid hamnen, och den är din. Fyll hyllorna med paket av Glimmerbeasts, kortspelet som hela stan pratar om, och gör butiken till det bästa stället att samla och duellera på.
+Välkommen till Glimmersby! Farbror Bengt har gett dig nycklarna till sin sjaskiga lilla tvättbox vid landsvägen. Leriga pickuper, rallybilar, glassbilar och till och med en brandbil rullar in och vill bli skinande rena. Skrubba dem rena med fingret och bygg ut boxen till stadens största biltvättkedja.
 
-RIV UPP PAKET
-Tryck på ett paket för att riva upp det och vänd korten ett i taget. Varje paket har fem kort, och det sista kan glänsa. Blir det Sällsynt, Glans eller Legendariskt? Oddsen står alltid på paketet.
+SKRUBBA MED FINGRET
+Varje bil är täckt av riktig pixellera. Spruta skum över den, skrubba bort smutsen, skölj, blås den torr och polera vaxet tills den glittrar. Ju renare och snabbare du tvättar, desto fler stjärnor och mer dricks.
 
-DRIV BUTIKEN
-Beställ lådor hos grossisten, ställ en serie på varje hylla och sätt priset. Kunderna kommer in, tittar och betalar i kassan, och butiken säljer vidare medan du är borta. Bygg fler hyllor, affischer, lampor, ett andra spelbord och till sist en turneringshall.
+ÖPPNA FLER GATOR
+Kunderna köar på vägen, och de väntar inte hur länge som helst. Öppna nya tvättgator, anställ Majken, farbror Bengt och rallyfantasten Sigge, så tvättar de bilar själva, även när du är borta.
 
-SÄLJ TILL SAMLARE
-Ställ dina bästa kort i vitrinen. Samlare kommer in och lägger bud. Ta de 300 mynten, eller behåll det glänsande kortet till albumet och leken? Du bestämmer.
+UPPGRADERA UTRUSTNINGEN
+Skumkanoner, roterande borstar, högtryck, fläktar och en vaxrobot gör varje tvätt snabbare. Bygg en reklamskylt, en kaffehörna och till sist en riktig tvättunnel.
 
-DUELLERA I TRE BANOR
-Bygg en lek med åtta kort och utmana stamkunderna vid spelbordet. Lägg kort i tre banor under tre snabba rundor, använd de fem elementen (Eld, Mossa, Storm, Tidvatten och Skugga) och vinn två banor för att vinna duellen. En ny utmanare kommer varje dag, och varje fredagskväll har butiken duellkväll: vinn tre i rad och få en hel låda paket.
+FEM PLATSER I STAN
+Nöjda kunder ger stjärnor, och stjärnor öppnar nya platser: Centrum, Hamnen, Rallybanan och Lyxgatan, med nya bilar och högre priser. Dina gamla biltvättar fortsätter att tjäna pengar åt dig.
 
-FYLL ALBUMET
-75 egna varelser i fem serier, från den lilla Ember Newt till den legendariska Inferno Drake. Varje full albumsida ger en belöning från samlarklubben.
+SAMLA BILBOKEN
+15 egna bilar, från den lilla halvkombin till limousinen. Varje full sida ger en belöning, och den första ger Gyllene borsten. Varje dag kommer en specialbil som betalar tre gånger så mycket.
 
-ETT GRATISPAKET VARJE DAG
-Ett nytt gratispaket väntar på disken varje dag, med större gåvor under veckan och en förlåtande svit.
+EN GÅVA VARJE DAG
+Dagens gåva med större belöningar genom veckan, dagens mål och en förlåtande svit.
 
 SPELA MED KOMPISAR
-Byt en sexsiffrig kompiskod och se vem som vinner flest dueller den här veckan på topplistan. Inga konton och ingen chatt.
+Byt en sexsiffrig kompiskod och se vem som tvättar flest bilar den här veckan på veckans topplista. Inga konton, ingen chatt.
 
-Varm handgjord pixelgrafik, mysig butiksmusik och korta pass som passar en kaffepaus.
+Varm handgjord pixelgrafik, glad garagemusik och korta pass som passar en kaffepaus.
 
-Gratis att spela, utan reklam, utan energitimer och utan spårning. Paket köps bara med mynt som du tjänar i butiken, och alla kort går att få genom att spela. Valfria köp: Startlådan, Glanshyllan, Samlarpärmen, Butiksägaren och myntpaket.
+Gratis att spela, utan reklam, utan energitimer och utan spårning. Allt går att tjäna ihop med mynt från bilarna; köpen gör bara vägen kortare. Valfria köp: Startpaketet, Gyllene skum, Extra tvättgata, Lyxboxen, paketet Biltvättskung och ett Myntspann.
 
 15 språk: engelska, svenska, tyska, franska, spanska, italienska, portugisiska, nederländska, danska, norska, finska, polska, turkiska, indonesiska och malajiska.
 ```
 
 **Keywords** (högst 100, komma utan mellanslag)
 ```
-samlarkort,kortspel,paket,samla,kortbutik,butik,duell,booster,glans,holo,tycoon,simulator,album
+biltvätt,tvätta bil,bilar,städa,rengöring,idle,simulator,företag,tycoon,avslappnande,garage
 ```
 
 **What's New**
 ```
-Butiken har öppnat! Välkommen till Wickport Cards.
+Biltvätten är öppen! Välkommen till Glimmersby.
 ```
 
 **Support URL**
 ```
-https://8bitcat.github.io/tcg-card-shop-pack-opener/support.html
+https://8bitcat.github.io/car-wash-tycoon-pixel-garage/support.html
 ```
 
 **Marketing URL**
 ```
-https://8bitcat.github.io/tcg-card-shop-pack-opener/
+https://8bitcat.github.io/car-wash-tycoon-pixel-garage/
 ```

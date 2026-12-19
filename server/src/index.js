@@ -1,4 +1,4 @@
-// TCG Card Shop – servern (Cloudflare Worker + en SQLite-Durable Object + en cron, gratisnivån).
+// Car Wash Tycoon – servern (Cloudflare Worker + en SQLite-Durable Object + en cron, gratisnivån).
 // Kompisar via sexsiffrig kod, dagens resultat, kompispush och kom tillbaka-push. Inget konto, ingen inloggning.
 // Hela kontraktet står i README.md. Kort:
 //   POST /reg       {id, namn, sprak, tz, token?, rang?, streak?}            → {kod}
@@ -18,8 +18,8 @@
 // Hemligheter: APNS_KEY (Apples .p8), TEST_NYCKEL. Variabler: TEAM_ID, APNS_KEY_ID, TOPIC.
 import { DurableObject } from 'cloudflare:workers';
 
-const APPSTORE = 'https://apps.apple.com/app/id6849284116';
-const TILLATNA = new Set(['capacitor://localhost', 'https://tcgcardshop.8bitcat.io']);
+const APPSTORE = 'https://apps.apple.com/app/id6849529494';
+const TILLATNA = new Set(['capacitor://localhost', 'https://carwash.8bitcat.io']);
 const LOKALT = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/; // utveckling i webbläsaren
 function cors(req) {
   const o = req.headers.get('origin') || '';
@@ -37,43 +37,43 @@ const MAX_VANNER = 30, INNE = 5 * MIN;
 const TB1 = 3 * DAG, TB2 = 7 * DAG, TB3 = 14 * DAG, GLOM = 180 * DAG;
 const PER_VARV = 40; // gratisnivån: högst 50 utgående anrop per körning
 
-const TITEL = 'TCG Card Shop';
+const TITEL = 'Car Wash Tycoon';
 const SPRAK = new Set(['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms']);
 const TEXT = {
   van: {
-    en: (n, t) => `${n} has won ${t} duels this week. Can you beat that?`,
-    sv: (n, t) => `${n} har vunnit ${t} dueller den här veckan. Kan du slå det?`,
-    de: (n, t) => `${n} hat diese Woche ${t} Duelle gewonnen. Schaffst du mehr?`,
-    fr: (n, t) => `${n} a gagné ${t} duels cette semaine. Tu fais mieux ?`,
-    es: (n, t) => `${n} ha ganado ${t} duelos esta semana. ¿Puedes superarlo?`,
-    it: (n, t) => `${n} ha vinto ${t} duelli questa settimana. Riesci a fare di meglio?`,
-    pt: (n, t) => `${n} venceu ${t} duelos nesta semana. Você consegue superar?`,
-    nl: (n, t) => `${n} heeft deze week ${t} duels gewonnen. Kun jij dat verslaan?`,
-    da: (n, t) => `${n} har vundet ${t} dueller i denne uge. Kan du slå det?`,
-    nb: (n, t) => `${n} har vunnet ${t} dueller denne uken. Klarer du å slå det?`,
-    fi: (n, t) => `${n} on voittanut tällä viikolla ${t} duellia. Pystytkö parempaan?`,
-    pl: (n, t) => `${n}: ${t} wygranych pojedynków w tym tygodniu. Pobijesz to?`,
-    tr: (n, t) => `${n} bu hafta ${t} düello kazandı. Geçebilir misin?`,
-    id: (n, t) => `${n} sudah menang ${t} duel minggu ini. Bisa kalahkan?`,
-    ms: (n, t) => `${n} telah menang ${t} duel minggu ini. Boleh kamu atasi?`,
+    en: (n, t) => `${n} has washed ${t} cars this week. Can you beat that?`,
+    sv: (n, t) => `${n} har tvättat ${t} bilar den här veckan. Kan du slå det?`,
+    de: (n, t) => `${n} hat diese Woche ${t} Autos gewaschen. Schaffst du mehr?`,
+    fr: (n, t) => `${n} a lavé ${t} voitures cette semaine. Tu fais mieux ?`,
+    es: (n, t) => `${n} ha lavado ${t} coches esta semana. ¿Puedes superarlo?`,
+    it: (n, t) => `${n} ha lavato ${t} auto questa settimana. Riesci a fare di meglio?`,
+    pt: (n, t) => `${n} lavou ${t} carros nesta semana. Você consegue superar?`,
+    nl: (n, t) => `${n} heeft deze week ${t} auto's gewassen. Kun jij dat verslaan?`,
+    da: (n, t) => `${n} har vasket ${t} biler i denne uge. Kan du slå det?`,
+    nb: (n, t) => `${n} har vasket ${t} biler denne uken. Klarer du å slå det?`,
+    fi: (n, t) => `${n} on pessyt tällä viikolla ${t} autoa. Pystytkö parempaan?`,
+    pl: (n, t) => `${n}: ${t} umytych aut w tym tygodniu. Pobijesz to?`,
+    tr: (n, t) => `${n} bu hafta ${t} araba yıkadı. Geçebilir misin?`,
+    id: (n, t) => `${n} sudah mencuci ${t} mobil minggu ini. Bisa kalahkan?`,
+    ms: (n, t) => `${n} telah mencuci ${t} kereta minggu ini. Boleh kamu atasi?`,
   },
   // «vi saknar dig» (grundregel 15): steg 1 efter 3 dagar, 2 efter 7, 3 efter 14. Spelet ger en välkommen-tillbaka-gåva.
   tillbaka: {
-    en: () => 'Your regulars miss you, and a welcome-back gift is waiting in the shop!',
-    sv: () => 'Dina stamkunder saknar dig, och en välkommen tillbaka-gåva väntar i butiken!',
-    de: () => 'Deine Stammkunden vermissen dich, und im Laden wartet ein Willkommensgeschenk!',
-    fr: () => 'Tu manques à tes habitués, et un cadeau de retour t\'attend à la boutique !',
-    es: () => 'Tus habituales te echan de menos, ¡y te espera un regalo de bienvenida en la tienda!',
-    it: () => 'I tuoi abituali sentono la tua mancanza e un regalo di bentornato ti aspetta nel negozio!',
-    pt: () => 'Seus fregueses sentem sua falta, e um presente de volta está esperando na loja!',
-    nl: () => 'Je vaste klanten missen je, en er wacht een welkom-terug-cadeau in de winkel!',
-    da: () => 'Dine stamkunder savner dig, og en velkommen-tilbage-gave venter i butikken!',
-    nb: () => 'Stamkundene dine savner deg, og en velkommen-tilbake-gave venter i butikken!',
-    fi: () => 'Kanta-asiakkaasi kaipaavat sinua, ja tervetuliaislahja odottaa kaupassa!',
-    pl: () => 'Twoi bywalcy tęsknią, a w sklepie czeka prezent na powrót!',
-    tr: () => 'Müdavimlerin seni özledi, dükkanda bir dönüş hediyesi bekliyor!',
-    id: () => 'Pelanggan setiamu rindu, dan hadiah selamat datang kembali menunggu di toko!',
-    ms: () => 'Pelanggan tetap kamu rindu, dan hadiah selamat kembali menanti di kedai!',
+    en: () => 'The muddy cars are lining up, and a welcome-back gift is waiting at your car wash!',
+    sv: () => 'De leriga bilarna står i kö, och en välkommen tillbaka-gåva väntar på din biltvätt!',
+    de: () => 'Die schlammigen Autos stehen Schlange, und in deiner Waschanlage wartet ein Willkommensgeschenk!',
+    fr: () => 'Les voitures boueuses font la queue, et un cadeau de retour t\'attend à ta station de lavage !',
+    es: () => 'Los coches embarrados hacen cola, ¡y te espera un regalo de bienvenida en tu lavadero!',
+    it: () => 'Le auto infangate sono in fila e un regalo di bentornato ti aspetta al tuo autolavaggio!',
+    pt: () => 'Os carros enlameados estão na fila, e um presente de volta espera no seu lava-rápido!',
+    nl: () => 'De modderige auto\'s staan in de rij, en er wacht een welkom-terug-cadeau bij je wasstraat!',
+    da: () => 'De mudrede biler står i kø, og en velkommen-tilbage-gave venter i din bilvask!',
+    nb: () => 'De gjørmete bilene står i kø, og en velkommen-tilbake-gave venter i bilvasken din!',
+    fi: () => 'Mutaiset autot jonottavat, ja tervetuliaislahja odottaa autopesulassasi!',
+    pl: () => 'Zabłocone auta czekają w kolejce, a w twojej myjni czeka prezent na powrót!',
+    tr: () => 'Çamurlu arabalar sırada, oto yıkamanda bir dönüş hediyesi bekliyor!',
+    id: () => 'Mobil-mobil berlumpur sudah antre, dan hadiah selamat datang kembali menunggu di cucian mobilmu!',
+    ms: () => 'Kereta berlumpur sedang beratur, dan hadiah selamat kembali menanti di cucian kereta kamu!',
   },
 };
 const text = (typ, sprak, ...a) => (TEXT[typ][sprak] || TEXT[typ].en)(...a);
@@ -180,15 +180,15 @@ async function tillbaka(env, nu) {
 
 function landning(kod) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-itunes-app" content="app-id=6849284116"><meta name="robots" content="noindex"><title>TCG Card Shop</title>
-<style>html,body{height:100%;margin:0}body{background:#1b1420;color:#f6ecd8;font:17px/1.5 Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center}
+<meta name="apple-itunes-app" content="app-id=6849529494"><meta name="robots" content="noindex"><title>Car Wash Tycoon</title>
+<style>html,body{height:100%;margin:0}body{background:#2a1c1e;color:#fff8ec;font:17px/1.5 Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center}
 main{padding:32px 24px;max-width:360px}h1{font-size:28px;margin:0 0 8px;letter-spacing:.5px}p{margin:0 0 20px;color:#d9c7a8}
-.kod{font:700 34px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;color:#f2a03d;margin:0 0 28px}
-a.knapp{display:block;background:#f2a03d;color:#2a2233;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:12px;margin:0 0 18px}
+.kod{font:700 34px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;color:#4fb3d9;margin:0 0 28px}
+a.knapp{display:block;background:#4fb3d9;color:#2a2233;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:12px;margin:0 0 18px}
 a.lank{color:#e8c48a;font-size:15px}</style></head><body><main>
-<h1>TCG Card Shop</h1><p>A friend wants you to dig with them under the meadow of TCG Card Shop.</p>
+<h1>Car Wash Tycoon</h1><p>A friend wants you to dig with them under the meadow of Car Wash Tycoon.</p>
 <div class="kod">${kod}</div>
-<a class="knapp" href="tcgcardshop://v/${kod}">Open TCG Card Shop</a>
+<a class="knapp" href="carwash://v/${kod}">Open Car Wash Tycoon</a>
 <a class="lank" href="${APPSTORE}">Don't have the game? Get it on the App Store</a>
 </main></body></html>`;
 }
@@ -201,7 +201,7 @@ export default {
     const hub = hubOf(env), nu = Date.now();
 
     if (req.method === 'GET' || req.method === 'HEAD') {
-      if (sok === '/') return new Response('TCG Card Shop – the shop is open.\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...C } });
+      if (sok === '/') return new Response('Car Wash Tycoon – the car wash is open.\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...C } });
       if (sok.startsWith('/v/')) {
         const kod = sok.slice(3);
         if (!KOD_RE.test(kod)) return new Response('Not found\n', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -282,7 +282,7 @@ export default {
       const dag = String(d.dag || '');
       if (!dagOk(dag, nu)) return svar({ ok: false, fel: 'dag' });
       const p = {
-        dag, stjarnor: heltal(d.stjarnor, 0, 99), tips: heltal(d.tips, 0, 99999), ledtradar: heltal(d.ledtradar, 0, 99999),
+        dag, stjarnor: heltal(d.stjarnor, 0, 99999), tips: heltal(d.tips, 0, 99999), ledtradar: heltal(d.ledtradar, 0, 99999),
         streak: d.streak == null ? null : heltal(d.streak, 0, 99999), rang: d.rang == null ? null : rangRen(d.rang),
       };
       const r = await hub.dag(id, p, nu);
@@ -422,7 +422,7 @@ export class Hub extends DurableObject {
     this.sql.exec('UPDATE spelare SET streak = COALESCE(?, streak), rang = COALESCE(?, rang) WHERE id = ?', p.streak, p.rang, id);
     if (jag.dag && p.dag <= jag.dag) return { ok: true, namn: jag.namn, push: [] };
     this.sql.exec('UPDATE spelare SET dag = ?, stjarnor = ?, tips = ?, ledtradar = ?, dag_t = ? WHERE id = ?', p.dag, p.stjarnor, p.tips, p.ledtradar, nu, id);
-    // veckans flest vunna dueller (sedan antal kort i albumet)
+    // veckans flest tvättade bilar (sedan totalt tvättade bilar)
     const v = veckaAv(p.dag);
     if (jag.vecka !== v || p.stjarnor > (jag.vlager || 0) || (p.stjarnor === jag.vlager && p.tips > (jag.vpoang || 0)))
       this.sql.exec('UPDATE spelare SET vecka = ?, vlager = ?, vpoang = ? WHERE id = ?', v, p.stjarnor, p.tips, id);

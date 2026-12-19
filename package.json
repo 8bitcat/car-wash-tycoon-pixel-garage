@@ -1,9 +1,9 @@
 {
-  "name": "tcg-card-shop-pack-opener",
+  "name": "car-wash-tycoon-pixel-garage",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tinker Lane (io.eightbitcat.tcgcardshoppackopener)",
+  "description": "Car Wash Tycoon (io.eightbitcat.carwashtycoonpixelgarage)",
   "scripts": {
     "serve": "node tools/serve.mjs",
     "test": "node tools/prov.mjs"

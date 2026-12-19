@@ -1,487 +1,335 @@
 [
  {
-  "en": "Low",
-  "sv": "Lågt"
+  "en": "#9cc8f4",
+  "sv": "#5a90dc"
  },
  {
-  "en": "Fair",
-  "sv": "Lagom"
+  "en": "#fff8ec",
+  "sv": "#f0e4cc"
  },
  {
-  "en": "High",
-  "sv": "Högt"
+  "en": "Country Road",
+  "sv": "Landsvägen"
  },
  {
-  "en": "Shop sign",
-  "sv": "Skylt i fönstret"
+  "en": "Town Square",
+  "sv": "Centrum"
  },
  {
-  "en": "+15% customers.",
-  "sv": "+15 % kunder."
+  "en": "Harbour",
+  "sv": "Hamnen"
  },
  {
-  "en": "Second shelf",
-  "sv": "Hylla 2"
+  "en": "Rally Track",
+  "sv": "Rallybanan"
  },
  {
-  "en": "Sell two series at once.",
-  "sv": "Sälj två serier samtidigt."
+  "en": "Luxury Lane",
+  "sv": "Lyxgatan"
  },
  {
-  "en": "Shop assistant",
-  "sv": "Butiksbiträde"
+  "en": "Muddy Pickup",
+  "sv": "Lerig pickup"
  },
  {
-  "en": "Orders a box when the shelves run out, even while you are away.",
-  "sv": "Beställer en låda när hyllorna tar slut, även när du är borta."
+  "en": "Family Wagon",
+  "sv": "Familjekombi"
  },
  {
-  "en": "Display slot 3",
-  "sv": "Vitrinplats 3"
+  "en": "Tiny Hatch",
+  "sv": "Liten halvkombi"
  },
  {
-  "en": "One more card for collectors.",
-  "sv": "Ett kort till för samlarna."
+  "en": "Town Taxi",
+  "sv": "Stadstaxi"
  },
  {
-  "en": "Posters and plants",
-  "sv": "Affischer och växter"
+  "en": "Minibus",
+  "sv": "Minibuss"
  },
  {
-  "en": "+20% customers.",
-  "sv": "+20 % kunder."
+  "en": "Bakery Van",
+  "sv": "Bagarbil"
  },
  {
-  "en": "Second game table",
-  "sv": "Spelbord 2"
+  "en": "Harbour Truck",
+  "sv": "Hamnlastbil"
  },
  {
-  "en": "+10% customers and more duelists.",
-  "sv": "+10 % kunder och fler duellanter."
+  "en": "Fish Van",
+  "sv": "Fiskbil"
  },
  {
-  "en": "Warm lamps",
-  "sv": "Varma lampor"
+  "en": "Rally Car",
+  "sv": "Rallybil"
  },
  {
-  "en": "Third shelf",
-  "sv": "Hylla 3"
+  "en": "Dune Buggy",
+  "sv": "Sandbuggy"
  },
  {
-  "en": "Sell three series at once.",
-  "sv": "Sälj tre serier samtidigt."
+  "en": "Limousine",
+  "sv": "Limousin"
  },
  {
-  "en": "Display slot 4",
-  "sv": "Vitrinplats 4"
+  "en": "Sports Car",
+  "sv": "Sportbil"
  },
  {
-  "en": "Tournament hall",
-  "sv": "Turneringshall"
+  "en": "Ice Cream Van",
+  "sv": "Glassbil"
  },
  {
-  "en": "+25% customers and double Duel Night prizes.",
-  "sv": "+25 % kunder och dubbla priser på duellkvällen."
+  "en": "Vintage Car",
+  "sv": "Veteranbil"
  },
  {
-  "en": "Daily challenger",
-  "sv": "Dagens utmanare"
+  "en": "Fire Engine",
+  "sv": "Brandbil"
  },
  {
-  "en": "Starter Box",
-  "sv": "Startlådan"
+  "en": "Country and town",
+  "sv": "Landet och stan"
  },
  {
-  "en": "10,000 coins, an extra display slot and a shiny album cover.",
-  "sv": "10 000 mynt, en extra vitrinplats och ett glansomslag till albumet."
+  "en": "Harbour, rally and luxury",
+  "sv": "Hamn, rally och lyx"
  },
  {
-  "en": "Coin Pocket",
-  "sv": "Myntficka"
+  "en": "Special cars",
+  "sv": "Specialbilar"
  },
  {
-  "en": "2,500 coins for the wholesaler.",
-  "sv": "2 500 mynt till grossisten."
+  "en": "Wash",
+  "sv": "Tvätt"
  },
  {
-  "en": "Coin Bag",
-  "sv": "Myntpåse"
+  "en": "Wash + Wax",
+  "sv": "Tvätt + Vax"
  },
  {
-  "en": "8,000 coins for the wholesaler.",
-  "sv": "8 000 mynt till grossisten."
+  "en": "Foam",
+  "sv": "Skum"
  },
  {
-  "en": "Golden Shelf",
-  "sv": "Glanshyllan"
+  "en": "Brush",
+  "sv": "Borste"
  },
  {
-  "en": "A golden shelf that brings 50% more customers, and a gold stand in the display case.",
-  "sv": "En guldhylla som ger 50 % fler kunder, och ett guldställ i vitrinen."
+  "en": "Rinse",
+  "sv": "Skölj"
  },
  {
-  "en": "Collector Binder",
-  "sv": "Samlarpärmen"
+  "en": "Dry",
+  "sv": "Fläkt"
  },
  {
-  "en": "The album shows how rare each missing card is, holo card backs and 40,000 coins.",
-  "sv": "Albumet visar hur sällsynt varje saknat kort är, holografiska kortryggar och 40 000 mynt."
+  "en": "Wax",
+  "sv": "Vax"
  },
  {
-  "en": "Shop Owner",
-  "sv": "Butiksägaren"
+  "en": "Foam cannon",
+  "sv": "Skumkanon"
  },
  {
-  "en": "The Golden Shelf, double income forever, the tournament hall now and 60,000 coins.",
-  "sv": "Glanshyllan, dubbla intäkter för alltid, turneringshallen direkt och 60 000 mynt."
+  "en": "A wider foam spray. Staff lanes wash faster.",
+  "sv": "Bredare skumstråle. Gatorna med personal tvättar snabbare."
  },
  {
-  "en": "Coin Chest",
-  "sv": "Myntkistan"
+  "en": "Rotating brushes",
+  "sv": "Roterande borstar"
  },
  {
-  "en": "100,000 coins. Build the whole shop at once.",
-  "sv": "100 000 mynt. Bygg ut hela butiken på en gång."
+  "en": "Scrub off more mud with each swipe.",
+  "sv": "Skrubba bort mer lera i varje drag."
  },
  {
-  "en": "No bonus",
-  "sv": "Ingen bonus"
+  "en": "Pressure washer",
+  "sv": "Högtryck"
  },
  {
-  "en": "Cost 1: +1",
-  "sv": "Kostnad 1: +1"
+  "en": "Rinse off the foam faster.",
+  "sv": "Skölj bort skummet snabbare."
  },
  {
-  "en": "One card each",
-  "sv": "Ett kort var"
+  "en": "Air dryer",
+  "sv": "Fläkt"
  },
  {
-  "en": "jag",
-  "sv": "mot"
+  "en": "Blow the car dry in no time.",
+  "sv": "Blås bilen torr på nolltid."
  },
  {
-  "en": "Round {0}/{1}",
-  "sv": "Runda {0}/{1}"
+  "en": "Wax robot",
+  "sv": "Vaxrobot"
  },
  {
-  "en": "Energy",
-  "sv": "Energi"
+  "en": "Wider polish, and staff lanes wax every car (+30%).",
+  "sv": "Bredare polering, och gatorna med personal vaxar varje bil (+30 %)."
  },
  {
-  "en": "Cost {0}, power {1}",
-  "sv": "Kostnad {0}, kraft {1}"
+  "en": "Big sign",
+  "sv": "Reklamskylt"
  },
  {
-  "en": "Finish",
-  "sv": "Avsluta"
+  "en": "+15% more customers per level.",
+  "sv": "+15 % fler kunder per nivå."
  },
  {
-  "en": "Done",
-  "sv": "Klar"
+  "en": "Coffee corner",
+  "sv": "Kaffehörna"
  },
  {
-  "en": "Now tap a lane. The most power in a lane wins it.",
-  "sv": "Tryck nu på en bana. Mest kraft i banan vinner den."
+  "en": "Customers wait 25% longer per level.",
+  "sv": "Kunderna väntar 25 % längre per nivå."
  },
  {
-  "en": "Tap this card. It costs 1 energy, and you have 1.",
-  "sv": "Tryck på det här kortet. Det kostar 1 energi, och du har 1."
+  "en": "Wash tunnel",
+  "sv": "Tvättunnel"
  },
  {
-  "en": "Round 2: you have 2 energy. Tap a card to play.",
-  "sv": "Runda 2: du har 2 energi. Tryck på ett kort att lägga."
+  "en": "Send your car through the tunnel with one tap, and staff lanes wash 35% faster.",
+  "sv": "Skicka din bil genom tunneln med ett tryck, och gatorna med personal tvättar 35 % snabbare."
  },
  {
-  "en": "Last round: 3 energy. Win two of the three lanes!",
-  "sv": "Sista rundan: 3 energi. Vinn två av de tre banorna!"
+  "en": "Fast and cheerful, always in her red cap.",
+  "sv": "Snabb och glad, alltid i röd keps."
  },
  {
-  "en": "Tap Finish. Win two lanes to win the duel!",
-  "sv": "Tryck på Avsluta. Vinn två banor så vinner du duellen!"
+  "en": "Uncle Bengt in his blue overalls. Slow but thorough.",
+  "sv": "Farbror Bengt i blå overall. Långsam men noggrann."
  },
  {
-  "en": "Tap Done. You both reveal your cards at the same time.",
-  "sv": "Tryck på Klar. Ni visar era kort samtidigt."
+  "en": "A rally fan who washes like a pit crew.",
+  "sv": "Rallyfantast som tvättar som ett depåteam."
  },
  {
-  "en": "Welcome to your own card shop in Wickport! A free pack of Glimmerbeasts is waiting on the counter. Tap it.",
-  "sv": "Välkommen till din egen kortbutik i Wickport! Ett gratispaket Glimmerbeasts väntar på disken. Tryck på det."
+  "en": "Comes with the Extra Wash Lane.",
+  "sv": "Följer med Extra tvättgata."
  },
  {
-  "en": "paket",
-  "sv": "hog"
+  "en": "Starter Pack",
+  "sv": "Startpaket"
  },
  {
-  "en": "Tap the pack to tear it open, then tap to flip the cards one by one. The last card is the special one!",
-  "sv": "Tryck på paketet för att riva upp det och tryck sedan för att vända korten ett i taget. Det sista kortet är det speciella!"
+  "en": "5,000 coins, Majken hired right away and a red foam cannon.",
+  "sv": "5 000 mynt, Majken anställd direkt och en röd skumkanon."
  },
  {
-  "en": "Customers buy packs from your shelves. Tap Order and buy a box of the Ember Series.",
-  "sv": "Kunderna köper paket från dina hyllor. Tryck på Beställ och köp en låda av Glödserien."
+  "en": "Coin Bucket",
+  "sv": "Myntspann"
  },
  {
-  "en": "Tap your shelf and pick a price. Fair sells fastest, High earns more per pack.",
-  "sv": "Tryck på hyllan och välj ett pris. Lagom säljer snabbast, Högt ger mer per paket."
+  "en": "3,000 coins for new equipment.",
+  "sv": "3 000 mynt till ny utrustning."
  },
  {
-  "en": "Put your best card in the display case. Collectors come in and pay extra for it!",
-  "sv": "Ställ ditt bästa kort i vitrinen. Samlare kommer in och betalar extra för det!"
+  "en": "Deluxe Bay",
+  "sv": "Lyxboxen"
  },
  {
-  "en": "Regulars wait at the game table. Tap Duel to challenge one and win packs and coins!",
-  "sv": "Stamkunder väntar vid spelbordet. Tryck på Duell för att utmana en och vinna paket och mynt!"
+  "en": "Neon signs, a checkered floor and rally music in your wash bay.",
+  "sv": "Neonskyltar, rutigt golv och rallymusik i tvättboxen."
+ },
+ {
+  "en": "Extra Wash Lane",
+  "sv": "Extra tvättgata"
+ },
+ {
+  "en": "One more lane at every place, with Kalle who washes on his own.",
+  "sv": "En gata till på varje plats, med Kalle som tvättar själv."
+ },
+ {
+  "en": "Golden Foam",
+  "sv": "Gyllene skum"
+ },
+ {
+  "en": "Double coins from every car, forever.",
+  "sv": "Dubbla mynt från alla bilar, för alltid."
+ },
+ {
+  "en": "Car Wash King",
+  "sv": "Biltvättskung"
+ },
+ {
+  "en": "Golden Foam, the Extra Wash Lane, the Deluxe Bay and 100,000 coins.",
+  "sv": "Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt."
+ },
+ {
+  "en": "Your first customer wants a Wash + Wax! Drag your finger over the car to spray foam.",
+  "sv": "Din första kund vill ha Tvätt + Vax! Dra fingret över bilen för att spruta skum."
+ },
+ {
+  "en": "Now scrub off the mud. Drag back and forth until it is gone.",
+  "sv": "Skrubba nu bort leran. Dra fram och tillbaka tills den är borta."
+ },
+ {
+  "en": "Rinse, dry and wax. The tool changes by itself, just keep dragging!",
+  "sv": "Skölj, torka och vaxa. Verktyget byts av sig självt, fortsätt bara att dra!"
+ },
+ {
+  "en": "Coins buy better equipment. Tap Equipment and buy a Foam cannon.",
+  "sv": "För mynten köper du bättre utrustning. Tryck på Utrustning och köp en Skumkanon."
+ },
+ {
+  "en": "Open lane 2 and hire Majken. She washes cars on her own, even while you are away!",
+  "sv": "Öppna gata 2 och anställ Majken. Hon tvättar bilar själv, även när du är borta!"
+ },
+ {
+  "en": "Reach today's goal to finish the day. Stars from happy customers open the next place: Town Square!",
+  "sv": "Nå dagens mål för att klara dagen. Stjärnor från nöjda kunder öppnar nästa plats: Centrum!"
+ },
+ {
+  "en": "Next",
+  "sv": "Nästa"
  },
  {
   "en": "Skip guide",
   "sv": "Hoppa över"
  },
  {
-  "en": "Frost Glimmer",
-  "sv": "Frostglans"
+  "en": "Tip +{0}",
+  "sv": "Dricks +{0}"
  },
  {
-  "en": "Bloom Glimmer",
-  "sv": "Blomsterglans"
+  "en": "Today's special car!",
+  "sv": "Dagens specialbil!"
  },
  {
-  "en": "Sun Glimmer",
-  "sv": "Solglans"
+  "en": "The {0} paid three times the price. Come back tomorrow for a new one!",
+  "sv": "{0} betalade tre gånger så mycket. I morgon kommer en ny!"
  },
  {
-  "en": "Harvest Glimmer",
-  "sv": "Skördeglans"
+  "en": "New in the Car Book!",
+  "sv": "Ny i Bilboken!"
  },
  {
-  "en": "Fire",
-  "sv": "Eld"
+  "en": "{0}: {1} of {2} cars collected.",
+  "sv": "{0}: {1} av {2} bilar samlade."
  },
  {
-  "en": "Ember Series",
-  "sv": "Glödserien"
+  "en": "Car Book page complete!",
+  "sv": "En sida i Bilboken är full!"
  },
  {
-  "en": "Moss",
-  "sv": "Mossa"
+  "en": "You earned the Golden Brush: +20% tips and a wider brush, forever.",
+  "sv": "Du fick Gyllene borsten: +20 % dricks och en bredare borste, för alltid."
  },
  {
-  "en": "Moss Series",
-  "sv": "Mosserien"
+  "en": "{0} coins from the Car Book club!",
+  "sv": "{0} mynt från Bilboksklubben!"
  },
  {
-  "en": "Storm",
-  "sv": "Storm"
+  "en": "A customer got tired of waiting and drove off!",
+  "sv": "En kund tröttnade på att vänta och åkte iväg!"
  },
  {
-  "en": "Storm Series",
-  "sv": "Stormserien"
+  "en": "The queue is full and customers are leaving! One more lane washes them right away.",
+  "sv": "Kön är full och kunderna åker iväg! En gata till tvättar dem direkt."
  },
  {
-  "en": "Tide",
-  "sv": "Tidvatten"
- },
- {
-  "en": "Tide Series",
-  "sv": "Tidvattenserien"
- },
- {
-  "en": "Shadow",
-  "sv": "Skugga"
- },
- {
-  "en": "Shadow Series",
-  "sv": "Skuggserien"
- },
- {
-  "en": "Lone hunter",
-  "sv": "Ensam jägare"
- },
- {
-  "en": "+2 if it is alone on your side of the lane.",
-  "sv": "+2 om det är ensamt på din sida av banan."
- },
- {
-  "en": "Sturdy",
-  "sv": "Stadig"
- },
- {
-  "en": "A strong body. No special trick.",
-  "sv": "En stark kropp. Inget extra knep."
- },
- {
-  "en": "Wise friend",
-  "sv": "Vis vän"
- },
- {
-  "en": "+1 to your other card in the same lane.",
-  "sv": "+1 till ditt andra kort i samma bana."
- },
- {
-  "en": "Deep current",
-  "sv": "Djup ström"
- },
- {
-  "en": "+2 in the middle lane.",
-  "sv": "+2 i mittenbanan."
- },
- {
-  "en": "Trickster",
-  "sv": "Skojare"
- },
- {
-  "en": "-1 to the strongest enemy card in the lane.",
-  "sv": "-1 på det starkaste motståndarkortet i banan."
- },
- {
-  "en": "Common",
-  "sv": "Vanlig"
- },
- {
-  "en": "Uncommon",
-  "sv": "Ovanlig"
- },
- {
-  "en": "Rare",
-  "sv": "Sällsynt"
- },
- {
-  "en": "Shiny",
-  "sv": "Glans"
- },
- {
-  "en": "Legendary",
-  "sv": "Legendarisk"
- },
- {
-  "en": "The wholesaler now sells the {0}! New cards, new customers.",
-  "sv": "Grossisten säljer nu {0}! Nya kort och nya kunder."
- },
- {
-  "en": "New: {0}!",
-  "sv": "Nytt: {0}!"
- },
- {
-  "en": "Word is spreading in Wickport. More customers find your shop.",
-  "sv": "Ryktet sprids i Wickport. Fler kunder hittar din butik."
- },
- {
-  "en": "Reputation {0}!",
-  "sv": "Rykte {0}!"
- },
- {
-  "en": "{0} accepted your trade! You got {1}.",
-  "sv": "{0} tackade ja till bytet! Du fick {1}."
- },
- {
-  "en": "Album page complete!",
-  "sv": "Albumsidan är komplett!"
- },
- {
-  "en": "All 15 cards of the {0}! The collectors' club pays you {1} coins.",
-  "sv": "Alla 15 kort i {0}! Samlarklubben betalar dig {1} mynt."
- },
- {
-  "en": "Your assistant ordered a box of the {0}.",
-  "sv": "Biträdet beställde en låda av {0}."
- },
- {
-  "en": "The shelves are empty. Tap Order to buy a box!",
-  "sv": "Hyllorna är tomma. Tryck på Beställ och köp en låda!"
- },
- {
-  "en": "A customer wanted the {0}, but the shelf is empty!",
-  "sv": "En kund ville ha {0}, men hyllan är tom!"
- },
- {
-  "en": "A collector wants to buy a card. Tap the bubble!",
-  "sv": "En samlare vill köpa ett kort. Tryck på bubblan!"
- },
- {
-  "en": "Win: a pack + {0}",
-  "sv": "Vinst: ett paket + {0}"
- },
- {
-  "en": "Win: {0} coins",
-  "sv": "Vinst: {0} mynt"
- },
- {
-  "en": "Plays {0}, tougher than the regulars",
-  "sv": "Spelar {0}, tuffare än stamkunderna"
- },
- {
-  "en": "{0} d {1} h",
-  "sv": "{0} d {1} h"
- },
- {
-  "en": "You need at least 3 cards. Open a pack!",
-  "sv": "Du behöver minst 3 kort. Öppna ett paket!"
- },
- {
-  "en": "{0} shakes your hand. \"Good game! Again tomorrow?\"",
-  "sv": "{0} skakar din hand. «Bra spelat! Igen i morgon?»"
- },
- {
-  "en": "Next regular",
-  "sv": "Nästa stamkund"
- },
- {
-  "en": "You beat today's challenger!",
-  "sv": "Du slog dagens utmanare!"
- },
- {
-  "en": "Duel Night champion! The whole shop cheers.",
-  "sv": "Duellkvällens mästare! Hela butiken jublar."
- },
- {
-  "en": "Next duel",
-  "sv": "Nästa duell"
- },
- {
-  "en": "{0} of 3 won. Keep going!",
-  "sv": "{0} av 3 vunna. Fortsätt!"
- },
- {
-  "en": "The streak is over. Try Duel Night again!",
-  "sv": "Sviten bröts. Försök igen på duellkvällen!"
- },
- {
-  "en": "Start over",
-  "sv": "Börja om"
- },
- {
-  "en": "A draw! Nobody wins this time.",
-  "sv": "Oavgjort! Ingen vinner den här gången."
- },
- {
-  "en": "Build a stronger deck from your best cards and try again.",
-  "sv": "Bygg en starkare lek av dina bästa kort och försök igen."
- },
- {
-  "en": "Rematch",
-  "sv": "Revansch"
- },
- {
-  "en": "Packs",
-  "sv": "Paket"
- },
- {
-  "en": "Coins",
-  "sv": "Mynt"
- },
- {
-  "en": "Reputation",
-  "sv": "Rykte"
- },
- {
-  "en": "A welcome gift for new shop owners, only for 72 hours.",
-  "sv": "En välkomstgåva till nya butiksägare, bara i 72 timmar."
- },
- {
-  "en": "Your shop is getting popular!",
-  "sv": "Din butik börjar bli populär!"
- },
- {
-  "en": "Two thirds of the album! The binder shows where the rest are.",
-  "sv": "Två tredjedelar av albumet! Pärmen visar var resten finns."
+  "en": "A one-time offer for new car wash owners!",
+  "sv": "Ett engångserbjudande för nya biltvättsägare!"
  },
  {
   "en": "In the app",
@@ -504,48 +352,52 @@
   "sv": "Tack!"
  },
  {
-  "en": "{0} is yours. Enjoy the shop!",
-  "sv": "{0} är din. Lycka till med butiken!"
+  "en": "{0} is yours. Enjoy your car wash!",
+  "sv": "{0} är din. Lycka till med biltvätten!"
  },
  {
-  "en": "A free Glimmer pack!",
-  "sv": "Ett gratis glanspaket!"
- },
- {
-  "en": "Task done: a Glimmer pack!",
-  "sv": "Uppdraget klart: ett glanspaket!"
+  "en": "{0} level {1}!",
+  "sv": "{0} nivå {1}!"
  },
  {
   "en": "Not enough coins yet.",
   "sv": "Inte tillräckligt med mynt än."
  },
  {
-  "en": "{0} packs of the {1} in stock!",
-  "sv": "{0} paket av {1} i lager!"
+  "en": "Double coins from every car gets you to the tunnel much faster.",
+  "sv": "Dubbla mynt från varje bil tar dig till tunneln mycket snabbare."
  },
  {
-  "en": "Built!",
-  "sv": "Byggt!"
+  "en": "Lane {0} is open! Hire someone to run it.",
+  "sv": "Gata {0} är öppen! Anställ någon som sköter den."
  },
  {
-  "en": "Sold {0} cards: +{1}",
-  "sv": "Sålde {0} kort: +{1}"
+  "en": "{0} is hired and starts washing!",
+  "sv": "{0} är anställd och börjar tvätta!"
  },
  {
-  "en": "{0} free packs of the {1} and {2} coins!",
-  "sv": "{0} gratispaket av {1} och {2} mynt!"
+  "en": "{0} got faster!",
+  "sv": "{0} blev snabbare!"
  },
  {
-  "en": "{0} free pack(s) of the {1}!",
-  "sv": "{0} gratispaket av {1}!"
+  "en": "Welcome to {0}!",
+  "sv": "Välkommen till {0}!"
  },
  {
-  "en": "Free pack!",
-  "sv": "Gratispaket!"
+  "en": "New cars, bigger prices: {0} coins per wash. Your old car wash keeps earning money for you.",
+  "sv": "Nya bilar och högre priser: {0} mynt per tvätt. Din gamla biltvätt fortsätter att tjäna pengar åt dig."
  },
  {
-  "en": "Open it!",
-  "sv": "Öppna det!"
+  "en": "Daily gift!",
+  "sv": "Dagens gåva!"
+ },
+ {
+  "en": "{0} coins and {1} stars!",
+  "sv": "{0} mynt och {1} stjärnor!"
+ },
+ {
+  "en": "{0} coins for the car wash!",
+  "sv": "{0} mynt till biltvätten!"
  },
  {
   "en": "Purchases are made in the app.",
@@ -556,8 +408,8 @@
   "sv": "Kunde inte nå App Store."
  },
  {
-  "en": "Purchases restored!",
-  "sv": "Köpen återställda!"
+  "en": "{0} purchases restored.",
+  "sv": "{0} köp återställda."
  },
  {
   "en": "No purchases to restore.",
@@ -572,32 +424,12 @@
   "sv": "Inget nät just nu."
  },
  {
-  "en": "Sent to the grader. Back in 1 hour.",
-  "sv": "Skickat till graderaren. Tillbaka om 1 timme."
- },
- {
-  "en": "Trade offer sent to {0}.",
-  "sv": "Bytesbudet skickat till {0}."
- },
- {
-  "en": "You already have 5 offers waiting.",
-  "sv": "Du har redan 5 bud som väntar."
- },
- {
-  "en": "You no longer have a spare {0}.",
-  "sv": "Du har inte längre något extra {0}."
- },
- {
-  "en": "Trade done! You got {0}.",
-  "sv": "Bytet är klart! Du fick {0}."
- },
- {
   "en": "Friend added!",
   "sv": "Kompis tillagd!"
  },
  {
-  "en": "No one has that code.",
-  "sv": "Ingen har den koden."
+  "en": "No player has that code.",
+  "sv": "Ingen spelare har den koden."
  },
  {
   "en": "That is your own code.",
@@ -608,56 +440,64 @@
   "sv": "Kompislistan är full."
  },
  {
-  "en": "Your shop is open. Good luck!",
-  "sv": "Din butik är öppen. Lycka till!"
+  "en": "Your car wash is open. Good luck!",
+  "sv": "Din biltvätt är öppen. Lycka till!"
  },
  {
-  "en": "Order",
-  "sv": "Beställ"
+  "en": "Equipment",
+  "sv": "Utrustning"
  },
  {
-  "en": "Open",
-  "sv": "Öppna"
+  "en": "Staff",
+  "sv": "Personal"
  },
  {
-  "en": "Duel",
-  "sv": "Duell"
+  "en": "Places",
+  "sv": "Platser"
  },
  {
-  "en": "Album",
-  "sv": "Album"
+  "en": "Car Book",
+  "sv": "Bilboken"
  },
  {
-  "en": "Buy",
-  "sv": "Köp"
+  "en": "Shop",
+  "sv": "Butik"
  },
  {
-  "en": "Build",
-  "sv": "Bygg ut"
+  "en": "Next car is coming…",
+  "sv": "Nästa bil kör in …"
  },
  {
-  "en": "Friends",
-  "sv": "Kompisar"
+  "en": "Waiting for the next car…",
+  "sv": "Väntar på nästa bil …"
  },
  {
-  "en": "Top list",
-  "sv": "Topplista"
- },
- {
-  "en": "{0} d left",
-  "sv": "{0} d kvar"
- },
- {
-  "en": "Take it!",
-  "sv": "Ta det!"
- },
- {
-  "en": "Tonight!",
-  "sv": "I kväll!"
+  "en": "Tunnel",
+  "sv": "Tunnel"
  },
  {
   "en": "Menu",
   "sv": "Meny"
+ },
+ {
+  "en": "Day {0}: {1}/{2} cars",
+  "sv": "Dag {0}: {1}/{2} bilar"
+ },
+ {
+  "en": "Today's goal",
+  "sv": "Dagens mål"
+ },
+ {
+  "en": "Wash {0} cars to finish day {1}. Each day gives coins and stars, and stars open the next place.",
+  "sv": "Tvätta {0} bilar för att klara dag {1}. Varje dag ger mynt och stjärnor, och stjärnor öppnar nästa plats."
+ },
+ {
+  "en": "Today's special car",
+  "sv": "Dagens specialbil"
+ },
+ {
+  "en": "Today a {0} comes to wash. It pays three times the price!",
+  "sv": "I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!"
  },
  {
   "en": "update ready",
@@ -668,544 +508,208 @@
   "sv": "Välkommen tillbaka!"
  },
  {
-  "en": "Your regulars missed you! A welcome-back gift: {0} coins and a free pack.",
-  "sv": "Stamkunderna har saknat dig! En välkommen-tillbaka-gåva: {0} mynt och ett gratispaket."
+  "en": "The muddy cars missed you! A welcome-back gift: {0} coins.",
+  "sv": "De leriga bilarna har saknat dig! En välkommen-tillbaka-gåva: {0} mynt."
  },
  {
-  "en": "Today's free pack is on the counter. Who knows what's inside?",
-  "sv": "Dagens gratispaket ligger på disken. Vem vet vad som finns i?"
+  "en": "Today's special car is waiting outside your car wash. It pays triple!",
+  "sv": "Dagens specialbil står och väntar utanför biltvätten. Den betalar trefaldigt!"
  },
  {
-  "en": "A collector was asking for you. Today's free pack is waiting!",
-  "sv": "En samlare frågade efter dig. Dagens gratispaket väntar!"
+  "en": "An old vintage car just rolled in. Your daily gift is waiting too!",
+  "sv": "En gammal veteranbil rullade just in. Dagens gåva väntar också!"
  },
  {
-  "en": "The regulars are at the game table, and a free pack is on the counter.",
-  "sv": "Stamkunderna sitter vid spelbordet, och ett gratispaket ligger på disken."
+  "en": "The ice cream van is covered in sprinkles and mud. Time for a wash?",
+  "sv": "Glassbilen är full av strössel och lera. Dags för en tvätt?"
  },
  {
-  "en": "A new daily challenger is in town. Your free pack is waiting.",
-  "sv": "En ny utmanare är i stan. Ditt gratispaket väntar."
+  "en": "Glimmersby is waking up, and the first muddy cars are queuing.",
+  "sv": "Glimmersby vaknar, och de första leriga bilarna köar redan."
  },
  {
-  "en": "Wickport is waking up. Open the shop and grab today's free pack!",
-  "sv": "Wickport vaknar. Öppna butiken och ta dagens gratispaket!"
+  "en": "The fire engine is back from a muddy job. Your daily gift is waiting!",
+  "sv": "Brandbilen är tillbaka från ett lerigt jobb. Dagens gåva väntar!"
  },
  {
-  "en": "Your shelves are almost empty. Order a new box before the customers walk out!",
-  "sv": "Hyllorna är nästan tomma. Beställ en ny låda innan kunderna går!"
+  "en": "The till is full! {0} and the team washed {1} cars for you.",
+  "sv": "Kassan är full! {0} och gänget har tvättat {1} bilar åt dig."
  },
  {
-  "en": "Duel Night starts in an hour. The regulars have their decks ready!",
-  "sv": "Duellkvällen börjar om en timme. Stamkunderna har lekarna redo!"
+  "en": "The queue outside your car wash is getting long. A welcome-back gift is waiting!",
+  "sv": "Kön utanför biltvätten börjar bli lång. En välkommen-tillbaka-gåva väntar!"
  },
  {
-  "en": "Your regulars keep asking when the shop opens. A welcome-back gift is waiting!",
-  "sv": "Stamkunderna undrar när butiken öppnar. En välkommen-tillbaka-gåva väntar!"
+  "en": "Muddy cars all over Glimmersby! Time to open the car wash again?",
+  "sv": "Leriga bilar i hela Glimmersby! Dags att öppna biltvätten igen?"
  },
  {
-  "en": "A new box of Glimmerbeasts just arrived at the wholesaler. Time to open the shop?",
-  "sv": "En ny låda Glimmerbeasts har kommit till grossisten. Dags att öppna butiken?"
+  "en": "Max",
+  "sv": "Max"
  },
  {
-  "en": "Tap or swipe the pack to tear it open",
-  "sv": "Tryck eller dra över paketet för att riva upp det"
+  "en": "Lanes and staff",
+  "sv": "Gator och personal"
  },
  {
-  "en": "Last card: Shiny {0}% · Legendary {1}%",
-  "sv": "Sista kortet: Glans {0} % · Legendarisk {1} %"
+  "en": "You have {0} staff lanes and {1} staff. Staff wash cars on their own, even while you are away.",
+  "sv": "Du har {0} gator med personal och {1} anställda. Personalen tvättar bilar själv, även när du är borta."
  },
  {
-  "en": "Last card: Rare {0}% · Shiny {1}% · Legendary {2}%",
-  "sv": "Sista kortet: Sällsynt {0} % · Glans {1} % · Legendarisk {2} %"
+  "en": "Open lane {0} · {1}",
+  "sv": "Öppna gata {0} · {1}"
  },
  {
-  "en": "The last card… tap!",
-  "sv": "Sista kortet … tryck!"
+  "en": "Lane {0} opens on day {1}",
+  "sv": "Gata {0} öppnar dag {1}"
  },
  {
-  "en": "Tap to flip",
-  "sv": "Tryck för att vända"
+  "en": "Reach day {0} first.",
+  "sv": "Nå dag {0} först."
  },
  {
-  "en": "Back to the shop",
-  "sv": "Till butiken"
+  "en": "Glimmersby",
+  "sv": "Glimmersby"
  },
  {
-  "en": "Open another ({0})",
-  "sv": "Öppna ett till ({0})"
+  "en": "Your other car washes earn {0} coins a minute.",
+  "sv": "Dina andra biltvättar tjänar {0} mynt i minuten."
  },
  {
-  "en": "NEW",
-  "sv": "NY"
+  "en": "{0} per wash",
+  "sv": "{0} per tvätt"
  },
  {
-  "en": "Shelf {0}",
-  "sv": "Hylla {0}"
+  "en": "You are here",
+  "sv": "Du är här"
  },
  {
-  "en": "Series on this shelf",
-  "sv": "Serie på hyllan"
+  "en": "Go",
+  "sv": "Åk dit"
  },
  {
-  "en": "Unlocks at reputation {0}",
-  "sv": "Låses upp vid rykte {0}"
+  "en": "Earn {0} more stars first.",
+  "sv": "Samla {0} stjärnor till först."
  },
  {
-  "en": "Pick a series for the shelf.",
-  "sv": "Välj en serie till hyllan."
+  "en": "Full page: the Golden Brush (+20% tips, wider brush).",
+  "sv": "Full sida: Gyllene borsten (+20 % dricks, bredare borste)."
  },
  {
-  "en": "{0} in stock",
-  "sv": "{0} i lager"
+  "en": "Full page: {0} coins.",
+  "sv": "Full sida: {0} mynt."
  },
  {
-  "en": "Price per pack",
-  "sv": "Pris per paket"
+  "en": "Page complete! Reward collected.",
+  "sv": "Sidan är full! Belöningen är din."
  },
  {
-  "en": "Low price: almost everyone buys. High price: fewer buy, but each sale earns more.",
-  "sv": "Lågt pris: nästan alla köper. Högt pris: färre köper, men varje köp ger mer."
- },
- {
-  "en": "Order a box ({0} packs): {1}",
-  "sv": "Beställ en låda ({0} paket): {1}"
- },
- {
-  "en": "Wholesaler",
-  "sv": "Grossisten"
- },
- {
-  "en": "A box has {0} packs. Customers buy them from the shelves, and you can open packs yourself.",
-  "sv": "En låda har {0} paket. Kunderna köper dem från hyllorna, och du kan öppna paket själv."
- },
- {
-  "en": "In stock: {0}",
-  "sv": "I lager: {0}"
- },
- {
-  "en": "Shelf price {0}",
-  "sv": "Hyllpris {0}"
- },
- {
-  "en": "Reputation {0}",
-  "sv": "Rykte {0}"
- },
- {
-  "en": "Last card in every pack: Rare {0}%, Shiny {1}%, Legendary {2}%. Packs are bought with coins only.",
-  "sv": "Sista kortet i varje paket: Sällsynt {0} %, Glans {1} %, Legendarisk {2} %. Paket köps bara med mynt."
- },
- {
-  "en": "Open a pack",
-  "sv": "Öppna ett paket"
- },
- {
-  "en": "No packs in stock. Order a box from the wholesaler.",
-  "sv": "Inga paket i lagret. Beställ en låda hos grossisten."
+  "en": "No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.",
+  "sv": "Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare."
  },
  {
   "en": "{0} left",
   "sv": "{0} kvar"
  },
  {
-  "en": "A glittering series for a limited time. It ends in {0}.",
-  "sv": "En glittrande serie under begränsad tid. Den slutar om {0}."
- },
- {
-  "en": "{0} days",
-  "sv": "{0} dagar"
- },
- {
-  "en": "Album {0}/{1}",
-  "sv": "Album {0}/{1}"
- },
- {
-  "en": "Page reward {0}",
-  "sv": "Sidans pris {0}"
- },
- {
-  "en": "Daily gift: a free Glimmer pack",
-  "sv": "Dagens gåva: ett gratis glanspaket"
- },
- {
-  "en": "Take it",
-  "sv": "Ta den"
- },
- {
-  "en": "Tomorrow",
-  "sv": "I morgon"
- },
- {
-  "en": "Daily task: sell {0} packs ({1}/{0})",
-  "sv": "Dagens uppdrag: sälj {0} paket ({1}/{0})"
- },
- {
-  "en": "Done ✓",
-  "sv": "Klar ✓"
- },
- {
-  "en": "Claim",
-  "sv": "Hämta"
- },
- {
-  "en": "Buy a Glimmer pack",
-  "sv": "Köp ett glanspaket"
- },
- {
-  "en": "Open a Glimmer pack ({0})",
-  "sv": "Öppna ett glanspaket ({0})"
- },
- {
-  "en": "No Glimmer packs yet",
-  "sv": "Inga glanspaket än"
- },
- {
-  "en": "Cost {0} · Power {1}",
-  "sv": "Kostnad {0} · Kraft {1}"
- },
- {
-  "en": "Grade {0}/10. ",
-  "sv": "Betyg {0}/10. "
- },
- {
-  "en": "Value about {0} coins · You have {1}",
-  "sv": "Värde runt {0} mynt · Du har {1}"
- },
- {
-  "en": "You sold this card. Find it again in a pack!",
-  "sv": "Du har sålt det här kortet. Hitta det igen i ett paket!"
- },
- {
-  "en": "In your deck ✓ (remove)",
-  "sv": "I leken ✓ (ta bort)"
- },
- {
-  "en": "Add to deck",
-  "sv": "Lägg i leken"
- },
- {
-  "en": "The deck is full (8 cards).",
-  "sv": "Leken är full (8 kort)."
- },
- {
-  "en": "Put in the display case",
-  "sv": "Sätt i vitrinen"
- },
- {
-  "en": "In the display case. Collectors will bid.",
-  "sv": "I vitrinen. Samlare kommer att bjuda."
- },
- {
-  "en": "The display case is full.",
-  "sv": "Vitrinen är full."
- },
- {
-  "en": "That copy is already in the case.",
-  "sv": "Det exet ligger redan i vitrinen."
- },
- {
-  "en": "At the grader: {0} left",
-  "sv": "Hos graderaren: {0} kvar"
- },
- {
-  "en": "Graded: {0}/10",
-  "sv": "Graderat: {0}/10"
- },
- {
-  "en": "Another card is at the grader.",
-  "sv": "Ett annat kort är hos graderaren."
- },
- {
-  "en": "Send for grading (1 h): {0}",
-  "sv": "Skicka på gradering (1 h): {0}"
- },
- {
-  "en": "Grading done!",
-  "sv": "Graderingen är klar!"
- },
- {
-  "en": "{0} got grade {1}! It is now worth about {2} coins.",
-  "sv": "{0} fick betyget {1}! Det är nu värt runt {2} mynt."
- },
- {
-  "en": "Great!",
-  "sv": "Toppen!"
- },
- {
-  "en": "Display case",
-  "sv": "Vitrinen"
- },
- {
-  "en": "Collectors come in and bid on the cards here. Shiny cards fetch the best prices.",
-  "sv": "Samlare kommer in och bjuder på korten här. Glänsande kort ger bäst pris."
- },
- {
-  "en": "Value about {0}",
-  "sv": "Värde runt {0}"
- },
- {
-  "en": "Take",
-  "sv": "Ta ut"
- },
- {
-  "en": "Empty slot",
-  "sv": "Tom plats"
- },
- {
-  "en": "Pick card",
-  "sv": "Välj kort"
- },
- {
-  "en": "Sell {0} duplicates: {1}",
-  "sv": "Sälj {0} dubbletter: {1}"
- },
- {
-  "en": "No duplicates to sell",
-  "sv": "Inga dubbletter att sälja"
- },
- {
-  "en": "Pick a card",
-  "sv": "Välj ett kort"
- },
- {
-  "en": "No free cards. Open some packs!",
-  "sv": "Inga lediga kort. Öppna några paket!"
- },
- {
-  "en": "A collector's offer",
-  "sv": "En samlare bjuder"
- },
- {
-  "en": "\"I'll give you {0} coins for {1}!\"",
-  "sv": "«Jag ger dig {0} mynt för {1}!»"
- },
- {
-  "en": "Usual value: about {0}",
-  "sv": "Brukar vara värt runt {0}"
- },
- {
-  "en": "Sell it, or keep it for your album and your deck?",
-  "sv": "Sälja det, eller behålla det till albumet och leken?"
- },
- {
-  "en": "Sell",
-  "sv": "Sälj"
- },
- {
-  "en": "Keep",
-  "sv": "Behåll"
- },
- {
-  "en": "Duels",
-  "sv": "Dueller"
- },
- {
-  "en": "{0} at the table",
-  "sv": "{0} vid bordet"
- },
- {
-  "en": "Plays {0}",
-  "sv": "Spelar {0}"
- },
- {
-  "en": "Challenge",
-  "sv": "Utmana"
- },
- {
-  "en": "Challenger: {0}",
-  "sv": "Utmanare: {0}"
- },
- {
-  "en": "Prize: pack + {0}",
-  "sv": "Pris: paket + {0}"
- },
- {
-  "en": "Friday Duel Night",
-  "sv": "Fredagens duellkväll"
- },
- {
-  "en": "Open! Win 3 duels in a row.",
-  "sv": "Öppen! Vinn 3 dueller i rad."
- },
- {
-  "en": "Opens in {0}",
-  "sv": "Öppnar om {0}"
- },
- {
-  "en": "Prize: a box + {0}",
-  "sv": "Pris: en låda + {0}"
- },
- {
-  "en": "Duel {0}/3",
-  "sv": "Duell {0}/3"
- },
- {
-  "en": "Deck ({0})",
-  "sv": "Lek ({0})"
- },
- {
-  "en": "How to duel",
-  "sv": "Så duellerar man"
- },
- {
-  "en": "Opponents match your reputation. Money never makes a card stronger.",
-  "sv": "Motståndarna matchar ditt rykte. Pengar gör aldrig ett kort starkare."
- },
- {
-  "en": "Deck {0}/{1}",
-  "sv": "Lek {0}/{1}"
- },
- {
-  "en": "Build the best deck for me",
-  "sv": "Bygg den bästa leken åt mig"
- },
- {
-  "en": "Tap a card to add or remove it. Gold border = in the deck.",
-  "sv": "Tryck på ett kort för att lägga till eller ta bort. Guldkant = i leken."
- },
- {
-  "en": "Three rounds. Round 1 gives 1 energy, round 2 gives 2 and round 3 gives 3. A card costs its number in energy.",
-  "sv": "Tre rundor. Runda 1 ger 1 energi, runda 2 ger 2 och runda 3 ger 3. Ett kort kostar sin siffra i energi."
- },
- {
-  "en": "Tap a card in your hand, then a lane. Up to two cards per lane. Tap Done.",
-  "sv": "Tryck på ett kort på handen och sedan på en bana. Högst två kort per bana. Tryck på Klar."
- },
- {
-  "en": "Both sides play at the same time. After round 3, the most power wins each lane. Win two lanes to win.",
-  "sv": "Båda sidor lägger samtidigt. Efter runda 3 vinner mest kraft varje bana. Vinn två banor så vinner du."
- },
- {
-  "en": "Fire beats Moss, Moss beats Storm, Storm beats Tide, Tide beats Shadow, Shadow beats Fire: +2 power.",
-  "sv": "Eld slår Mossa, Mossa slår Storm, Storm slår Tidvatten, Tidvatten slår Skugga, Skugga slår Eld: +2 kraft."
- },
- {
-  "en": "Every lane has a bonus, shown above it.",
-  "sv": "Varje bana har en bonus, som står ovanför den."
- },
- {
-  "en": "You won!",
-  "sv": "Du vann!"
- },
- {
-  "en": "A draw",
-  "sv": "Oavgjort"
- },
- {
-  "en": "You lost",
-  "sv": "Du förlorade"
- },
- {
-  "en": "Lane {0}",
-  "sv": "Bana {0}"
- },
- {
-  "en": "Again",
-  "sv": "Igen"
- },
- {
-  "en": "To the shop",
-  "sv": "Till butiken"
- },
- {
-  "en": "Build out the shop",
-  "sv": "Bygg ut butiken"
- },
- {
-  "en": "Rep. {0}",
-  "sv": "Rykte {0}"
- },
- {
-  "en": "No subscriptions and no ads. Packs are only bought with coins, and every card can be found by playing. Purchases never make a card stronger.",
-  "sv": "Inga prenumerationer och ingen reklam. Paket köps bara med mynt, och alla kort går att få genom att spela. Köp gör aldrig ett kort starkare."
- },
- {
   "en": "Best value",
   "sv": "Bäst värde"
- },
- {
-  "en": "Owned",
-  "sv": "Köpt"
  },
  {
   "en": "Popular",
   "sv": "Populärast"
  },
  {
+  "en": "New",
+  "sv": "Nytt"
+ },
+ {
+  "en": "Owned",
+  "sv": "Köpt"
+ },
+ {
   "en": "Restore purchases",
   "sv": "Återställ köp"
  },
  {
-  "en": "Free pack on the counter",
-  "sv": "Gratispaket på disken"
+  "en": "Daily gift",
+  "sv": "Dagens gåva"
  },
  {
   "en": "Day {0}",
   "sv": "Dag {0}"
  },
  {
-  "en": "Streak: {0} · +{1}% coins",
-  "sv": "Svit: {0} · +{1} % mynt"
+  "en": "Streak: {0} days · +{1}% coins",
+  "sv": "Svit: {0} dagar · +{1} % mynt"
  },
  {
-  "en": "A new free pack waits on the counter every day. One missed day is forgiven.",
-  "sv": "Ett nytt gratispaket väntar på disken varje dag. En missad dag förlåts."
+  "en": "A new gift waits every day you open the car wash. A missed day is forgiven.",
+  "sv": "En ny gåva väntar varje dag du öppnar biltvätten. En missad dag förlåts."
+ },
+ {
+  "en": "Take it",
+  "sv": "Ta den"
  },
  {
   "en": "Come back tomorrow",
   "sv": "Kom tillbaka i morgon"
  },
  {
-  "en": "The shelves sold out after {0}. {1} customers left empty-handed.",
-  "sv": "Hyllorna sålde slut efter {0}. {1} kunder gick tomhänta."
+  "en": "You were away for {0} h {1} min. Your staff washed {2} cars.",
+  "sv": "Du var borta i {0} h {1} min. Personalen tvättade {2} bilar."
  },
  {
-  "en": "The shop stayed open for {0} h {1} min. Customers bought {2} packs.",
-  "sv": "Butiken höll öppet i {0} h {1} min. Kunderna köpte {2} paket."
+  "en": "You were away for {0} h {1} min.",
+  "sv": "Du var borta i {0} h {1} min."
  },
  {
-  "en": "The shelves were empty, so nobody could buy anything. Order a box and fill them!",
-  "sv": "Hyllorna var tomma, så ingen kunde köpa något. Beställ en låda och fyll dem!"
+  "en": "Hire staff for your lanes and they will wash cars while you are away!",
+  "sv": "Anställ personal till gatorna, så tvättar de bilar medan du är borta!"
  },
  {
-  "en": "Your assistant ordered {0} boxes while you were away.",
-  "sv": "Biträdet beställde {0} lådor medan du var borta."
+  "en": "Your other car washes earned {0}.",
+  "sv": "Dina andra biltvättar tjänade {0}."
  },
  {
-  "en": "While you were away",
-  "sv": "Medan du var borta"
+  "en": "The till is full!",
+  "sv": "Kassan är full!"
  },
  {
-  "en": "Order a box",
-  "sv": "Beställ en låda"
+  "en": "Collect",
+  "sv": "Ta emot"
  },
  {
-  "en": "The till",
-  "sv": "Kassan"
+  "en": "To the staff",
+  "sv": "Till personalen"
  },
  {
-  "en": "Packs sold",
-  "sv": "Sålda paket"
+  "en": "Day {0} done!",
+  "sv": "Dag {0} klar!"
  },
  {
-  "en": "Total income",
-  "sv": "Total intäkt"
+  "en": "You washed {0} cars today. The town is talking about your car wash!",
+  "sv": "Du tvättade {0} bilar i dag. Hela stan pratar om din biltvätt!"
  },
  {
-  "en": "Packs opened",
-  "sv": "Öppnade paket"
+  "en": "+{0} stars",
+  "sv": "+{0} stjärnor"
  },
  {
-  "en": "Duels won",
-  "sv": "Vunna dueller"
+  "en": "Next goal: {0} cars",
+  "sv": "Nästa mål: {0} bilar"
  },
  {
-  "en": "Packs in stock",
-  "sv": "Paket i lager"
+  "en": "Next day",
+  "sv": "Nästa dag"
  },
  {
-  "en": "Sell packs, win duels and fill your album to grow your reputation.",
-  "sv": "Sälj paket, vinn dueller och fyll albumet så växer ryktet."
+  "en": "Nice!",
+  "sv": "Toppen!"
+ },
+ {
+  "en": "Friends",
+  "sv": "Kompisar"
  },
  {
   "en": "Your friend code",
@@ -1220,84 +724,28 @@
   "sv": "Lägg till"
  },
  {
-  "en": "Trade offers ({0})",
-  "sv": "Bytesbud ({0})"
+  "en": "No friends yet. Share your code and see who washes the most cars this week.",
+  "sv": "Inga kompisar än. Dela din kod, så ser du vem som tvättar flest bilar den här veckan."
  },
  {
-  "en": "No friends yet. Share your code and see how your friends do against the daily challenger.",
-  "sv": "Inga kompisar än. Dela din kod, så ser du hur det går för kompisarna mot dagens utmanare."
+  "en": "Place {0}",
+  "sv": "Plats {0}"
  },
  {
-  "en": "Trade",
-  "sv": "Byt"
+  "en": "Top list",
+  "sv": "Topplista"
  },
  {
-  "en": "Tap again to erase",
-  "sv": "Tryck igen för att radera"
+  "en": "Tap again",
+  "sv": "Tryck igen"
  },
  {
-  "en": "Reset my friend code",
-  "sv": "Nollställ min kompiskod"
+  "en": "New code",
+  "sv": "Ny kod"
  },
  {
   "en": "More games from 8bitcat",
   "sv": "Fler spel från 8bitcat"
- },
- {
-  "en": "Trade with {0}",
-  "sv": "Byt med {0}"
- },
- {
-  "en": "Pick a card you want from {0}'s spares. New cards for your album come first.",
-  "sv": "Välj ett kort du vill ha bland {0}s extra kort. Nya kort till albumet står först."
- },
- {
-  "en": "New",
-  "sv": "Ny"
- },
- {
-  "en": "You get {0}. Now pick one of your spare cards to give.",
-  "sv": "Du får {0}. Välj nu ett av dina extra kort att ge."
- },
- {
-  "en": "You have no spare cards yet. Open more packs!",
-  "sv": "Du har inga extra kort än. Öppna fler paket!"
- },
- {
-  "en": "Back",
-  "sv": "Tillbaka"
- },
- {
-  "en": "Send offer",
-  "sv": "Skicka bud"
- },
- {
-  "en": "Trade offers",
-  "sv": "Bytesbud"
- },
- {
-  "en": "No trade offers right now.",
-  "sv": "Inga bytesbud just nu."
- },
- {
-  "en": "{0} offers a trade",
-  "sv": "{0} vill byta"
- },
- {
-  "en": "You get",
-  "sv": "Du får"
- },
- {
-  "en": "You give",
-  "sv": "Du ger"
- },
- {
-  "en": "Accept",
-  "sv": "Ta emot"
- },
- {
-  "en": "Decline",
-  "sv": "Nej tack"
  },
  {
   "en": "Friend code",
@@ -1308,20 +756,20 @@
   "sv": "Veckans topplista"
  },
  {
-  "en": "Most duel wins this week.",
-  "sv": "Flest vunna dueller den här veckan."
+  "en": "Most cars washed this week.",
+  "sv": "Flest tvättade bilar den här veckan."
  },
  {
   "en": "Loading…",
   "sv": "Hämtar …"
  },
  {
-  "en": "{0} wins",
-  "sv": "{0} vinster"
+  "en": "{0} cars",
+  "sv": "{0} bilar"
  },
  {
-  "en": "Nobody is on the list this week yet. Win a duel and be first!",
-  "sv": "Ingen står på listan den här veckan än. Vinn en duell och bli först!"
+  "en": "Nobody is on the list this week yet. Wash a car and be first!",
+  "sv": "Ingen står på listan den här veckan än. Tvätta en bil och bli först!"
  },
  {
   "en": "You: place {0} of {1}",
@@ -1332,12 +780,8 @@
   "sv": "(utan nät)"
  },
  {
-  "en": "To the duels",
-  "sv": "Till duellerna"
- },
- {
-  "en": "Settings",
-  "sv": "Inställningar"
+  "en": "Continue",
+  "sv": "Fortsätt"
  },
  {
   "en": "Music",
@@ -1376,8 +820,8 @@
   "sv": "Hjälp"
  },
  {
-  "en": "TCG Card Shop collects anonymous statistics (no name, no tracking) to make the game better.",
-  "sv": "TCG Card Shop samlar anonym statistik (inget namn, ingen spårning) för att göra spelet bättre."
+  "en": "Car Wash Tycoon collects anonymous statistics (no name, no tracking) to make the game better.",
+  "sv": "Car Wash Tycoon samlar anonym statistik (inget namn, ingen spårning) för att göra spelet bättre."
  },
  {
   "en": "Language",
@@ -1400,8 +844,8 @@
   "sv": "Notiser?"
  },
  {
-  "en": "Want a note when the free pack is on the counter and Duel Night starts? Your friends can also challenge you.",
-  "sv": "Vill du få veta när gratispaketet ligger på disken och duellkvällen börjar? Dina kompisar kan också utmana dig."
+  "en": "Want a note when the till is full and today's special car is waiting? Friends can also cheer you on.",
+  "sv": "Vill du få veta när kassan är full och dagens specialbil väntar? Kompisar kan också heja på dig."
  },
  {
   "en": "Yes please",
@@ -1412,28 +856,48 @@
   "sv": "Belöning!"
  },
  {
-  "en": "Nice!",
-  "sv": "Toppen!"
+  "en": "#bfe6f6",
+  "sv": "#a8dcf4"
  },
  {
-  "en": "Empty",
-  "sv": "Tom"
+  "en": "#c8e8f8",
+  "sv": "#a8d4f0"
  },
  {
-  "en": "Order!",
-  "sv": "Beställ!"
+  "en": "#c0dcf0",
+  "sv": "#98c4e8"
  },
  {
-  "en": "FREE",
-  "sv": "GRATIS"
+  "en": "#f8e0b0",
+  "sv": "#f2c890"
  },
  {
-  "en": "Run a card shop with me in TCG Card Shop! Add my friend code {0} and let's see who wins the most duels this week.",
-  "sv": "Driv en kortbutik med mig i TCG Card Shop! Lägg till min kompiskod {0}, så ser vi vem som vinner flest dueller den här veckan."
+  "en": "#ffd8b8",
+  "sv": "#f6b8a0"
  },
  {
-  "en": "I just pulled {0} in TCG Card Shop! What's in your next pack?",
-  "sv": "Jag drog precis {0} i TCG Card Shop! Vad finns i ditt nästa paket?"
+  "en": "CAR WASH",
+  "sv": "BILTVÄTT"
+ },
+ {
+  "en": "Hire",
+  "sv": "Anställ"
+ },
+ {
+  "en": "Lane {0}",
+  "sv": "Gata {0}"
+ },
+ {
+  "en": "Waiting for customers…",
+  "sv": "Väntar på kunder …"
+ },
+ {
+  "en": "Queue full!",
+  "sv": "Kön är full!"
+ },
+ {
+  "en": "Run a car wash with me in Car Wash Tycoon! Add my friend code {0} and let's see who washes the most cars this week.",
+  "sv": "Driv en biltvätt med mig i Car Wash Tycoon! Lägg till min kompiskod {0}, så ser vi vem som tvättar flest bilar den här veckan."
  },
  {
   "en": "en",

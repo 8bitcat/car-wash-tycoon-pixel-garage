@@ -1,73 +1,73 @@
-# TCG Card Shop: Pack Opener – the English App Store page (en-US, primary language)
+# Car Wash Tycoon: Pixel Garage – the English App Store page (en-US, primary language)
 
 Read by `node app/tools/asc-app.mjs` (the code blocks under each bold heading). The Swedish page is `app/appstore.md`;
 the other 13 languages are in `tools/i18n/butik-<code>.json`. Written 2026-12-19 from KONCEPT.md and the finished game.
 
 **Name** (max 30)
 ```
-TCG Card Shop: Pack Opener
+Car Wash Tycoon: Pixel Garage
 ```
 
 **Subtitle** (max 30)
 ```
-Open packs, collect & duel
+Scrub, foam & grow your garage
 ```
 
 **Promotional Text** (max 170)
 ```
-Run your own trading card shop by the harbour. Rip open packs, hunt the shiny cards, sell to collectors and win Friday Duel Night with your best deck.
+Scrub muddy cars shiny with your finger, open new wash lanes, hire staff and grow a shabby wash bay into the biggest car wash chain in town.
 ```
 
 **Description** (max 4,000)
 ```
-Welcome to Wickport Cards, a cosy little card shop by the harbour, and it is all yours. Stock the shelves with packs of Glimmerbeasts, the trading card game everyone in town is talking about, and grow the shop into the best place to collect and duel.
+Welcome to Glimmersby! Uncle Bengt has handed you the keys to his shabby little wash bay by the country road. Muddy pickups, rally cars, ice cream vans and even a fire engine roll in and want to shine. Scrub them clean with your finger and grow the bay into the biggest car wash chain in town.
 
-RIP OPEN PACKS
-Tap a pack to tear it open and flip the cards one by one. Every pack has five cards, and the last one can shine. Will it be a Rare, a Shiny or a Legendary? The odds are always shown on the pack.
+SCRUB WITH YOUR FINGER
+Every car is covered in real pixel mud. Spray foam over it, scrub the dirt away, rinse, blow it dry and polish the wax until it sparkles. The cleaner and faster you wash, the more stars and tips you get.
 
-RUN THE SHOP
-Order boxes from the wholesaler, put a series on each shelf and set the price. Customers walk in, browse and pay at the counter, and the shop keeps selling while you are away. Build more shelves, posters, lamps, a second game table and finally a tournament hall.
+OPEN MORE LANES
+Customers queue on the road, and they do not wait forever. Open new wash lanes, hire Majken, Uncle Bengt and the rally fan Sigge, and they wash cars on their own, even while you are away.
 
-SELL TO COLLECTORS
-Put your best cards in the display case. Collectors come in and make offers. Take the 300 coins, or keep the shiny card for your album and your deck? You decide.
+UPGRADE THE GEAR
+Foam cannons, rotating brushes, pressure washers, air dryers and a wax robot make every wash quicker. Build a big sign, a coffee corner and finally a real wash tunnel.
 
-DUEL IN THREE LANES
-Build an eight-card deck and challenge the regulars at the game table. Play cards into three lanes over three quick rounds, use the five elements (Fire, Moss, Storm, Tide and Shadow) and win two lanes to win the duel. A new daily challenger arrives every day, and every Friday evening the shop hosts Duel Night: win three in a row for a whole box of packs.
+FIVE PLACES IN TOWN
+Happy customers give stars, and stars open new places: the Town Square, the Harbour, the Rally Track and Luxury Lane, each with new cars and bigger prices. Your old car washes keep earning money for you.
 
-COMPLETE THE ALBUM
-75 original creatures across five series, from the little Ember Newt to the legendary Inferno Drake. Every full album page pays a reward from the collectors' club.
+COLLECT THE CAR BOOK
+15 original cars, from the Tiny Hatch to the Limousine. Every full page gives a reward, and the first one gives the Golden Brush. A special car visits every day and pays three times the price.
 
-A FREE PACK EVERY DAY
-A new free pack waits on the counter every day, with bigger gifts through the week and a forgiving streak.
+A GIFT EVERY DAY
+A daily gift with bigger rewards through the week, daily goals and a forgiving streak.
 
 PLAY WITH FRIENDS
-Swap a six-digit friend code and see who wins the most duels this week on the weekly top list. No accounts, no chat.
+Swap a six-digit friend code and see who washes the most cars this week on the weekly top list. No accounts, no chat.
 
-Warm hand-made pixel art, cosy shop music and short sessions that fit a coffee break.
+Warm hand-made pixel art, cheerful garage music and short sessions that fit a coffee break.
 
-Free to play, with no ads, no energy timers and no tracking. Card packs are only bought with coins you earn in the shop, and every card can be found by playing. Optional purchases: the Starter Box, the Golden Shelf, the Collector Binder, the Shop Owner bundle and coin packs.
+Free to play, with no ads, no energy timers and no tracking. Everything can be earned with coins from washing cars; purchases only make the road shorter. Optional purchases: the Starter Pack, Golden Foam, the Extra Wash Lane, the Deluxe Bay, the Car Wash King bundle and a Coin Bucket.
 
 15 languages: English, Swedish, German, French, Spanish, Italian, Portuguese, Dutch, Danish, Norwegian, Finnish, Polish, Turkish, Indonesian and Malay.
 ```
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)
 ```
-trading cards,pack opening,collector,card battle,shop simulator,booster,tycoon,holo,shiny,deck
+car wash,cleaning,idle,simulator,satisfying,clean,wash,business,manager,cars,asmr,relax
 ```
 
 **What's New**
 ```
-The shop is open! Welcome to Wickport Cards.
+The car wash is open! Welcome to Glimmersby.
 ```
 
 **Support URL**
 ```
-https://8bitcat.github.io/tcg-card-shop-pack-opener/support.html
+https://8bitcat.github.io/car-wash-tycoon-pixel-garage/support.html
 ```
 
 **Marketing URL**
 ```
-https://8bitcat.github.io/tcg-card-shop-pack-opener/
+https://8bitcat.github.io/car-wash-tycoon-pixel-garage/
 ```
 
 **Copyright**
@@ -77,17 +77,15 @@ https://8bitcat.github.io/tcg-card-shop-pack-opener/
 
 **Notes**
 ```
-1) No account or login. The game opens in the card shop. A short guide points at the real buttons (the player taps the highlighted button to continue) and can be skipped; it can be started again in Settings (gear, top right) → "How to play".
+1) No account or login. The game opens in the wash bay with the first muddy car. A short guide points at the real buttons and areas (the player does the action to continue) and can be skipped; it can be started again under "Menu" (top right) → "How to play".
 
-2) How to play (portrait, one hand): tap the free pack on the counter, tap the pack to tear it open and tap again to flip the cards. A collector then makes an offer for a card (Sell or Keep). "Order" (bottom left) opens the wholesaler, where coins buy boxes of 12 packs that go onto the shelves; customers buy them automatically. "Open" opens packs from stock. "Duel" starts a short three-round card duel against a regular (tap a card in the hand, then a lane, then Done). "Album" shows the 75 cards. Tapping a shelf changes series and price; tapping the display case lets the player put cards up for collectors.
+2) How to play (portrait, one hand): drag a finger over the car in the wash bay. The tool changes by itself: foam, brush, rinse, dry and (for "Wash + Wax") wax. When the car is clean it drives out and pays. The bottom row has "Equipment" (upgrades), "Staff" (open wash lanes and hire staff who wash cars automatically), "Places" (move to new places with stars), "Car Book" (collection) and "Shop". The bar at the top shows the day goal.
 
-3) Purpose and audience: a cosy card shop simulator and collectible card game for all ages. No violence (cards are compared by power), no chat, no user generated content, no real-money gambling and no ads.
+3) Purpose and audience: a cosy car wash tycoon game for all ages. No violence, no chat, no user generated content, no gambling, no random rewards bought with money and no ads.
 
-4) Card packs and odds (guideline 3.1.1): packs are bought only with coins earned in the game, never directly with real money. The odds for the last card in every pack (Rare 70%, Shiny 22%, Legendary 8%) are shown on the pack before it is opened and at the wholesaler. Coins can also be bought as consumable in-app purchases, so the age rating declares loot boxes.
+4) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top also opens it). Starter Pack (non-consumable: 5,000 coins, Majken hired and a foam cannon; always in the shop, and offered once after day 1 is finished from the third session, valid 72 hours). Golden Foam (non-consumable: double coins from every car). Extra Wash Lane (non-consumable: one more lane at every place, with Kalle who washes on his own). Deluxe Bay (non-consumable, cosmetic: neon signs, checkered floor and rally music). Car Wash King (non-consumable bundle: Golden Foam, Extra Wash Lane, Deluxe Bay and 100,000 coins). Coin Bucket (consumable: 3,000 coins). "Restore purchases" is in the Shop and in the Menu.
 
-5) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top left also opens it). Starter Box (non-consumable starter pack: 10,000 coins, an extra display slot and a shiny album cover; always in the shop, and offered once after the first won duel from the third session, valid 72 hours). Golden Shelf (non-consumable: a fourth golden shelf, 50% more customers). Collector Binder (non-consumable: the album shows the rarity of missing cards, holo card backs, 40,000 coins). Shop Owner (non-consumable: Golden Shelf, double income, tournament hall, 60,000 coins). Coin Pocket, Coin Bag and Coin Chest (consumables: 2,500, 8,000 and 100,000 coins). Purchases never make a card stronger. "Restore purchases" is in the Shop and in Settings.
+5) Friends (optional, "Friends" button at the top right of the day goal bar): no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code shows the friend's place and cars washed this week. The weekly top list shows the built-in nicknames only. Data is stored on the game's own server carwash.8bitcat.io.
 
-6) Friends (optional, Friends icon on the shop wall): no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code shows the friend's reputation and duel wins. The weekly top list (trophy icon) shows the built-in nicknames only. Data is stored on the game's own server tcgcardshop.8bitcat.io.
-
-7) Notifications: after the first duel or the third pack the game asks with its own explanation first, then Apple's prompt. Local reminders (the free pack is on the counter, the shelves are almost empty, Duel Night starts in an hour on Fridays) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to tcgcardshop.8bitcat.io, which can send "your friend won 5 duels this week" and a reminder after 3, 7 and 14 days away. Turned off in Settings.
+6) Notifications: after the first finished day the game asks with its own explanation first, then Apple's prompt. Local reminders (the cash register is full after staff have washed for 8 hours, today's special car) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to carwash.8bitcat.io, which can send "your friend washed 30 cars this week" and a reminder after 3, 7 and 14 days away. Turned off in the Menu.
 ```
