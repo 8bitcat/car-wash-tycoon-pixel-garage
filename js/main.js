@@ -174,11 +174,13 @@ const KOP_SVAR = {
   pending: () => meddela(T(['Waiting for approval…', 'Väntar på godkännande …'])),
   error: () => meddela(T(['The purchase did not go through.', 'Köpet gick inte igenom.']), PAL.rod0),
 };
-async function kop(k) {
+// fran: var köpet trycktes (butik, erbjudande, lapp, kassa), så att mätningen ser vilken väg som säljer
+async function kop(k, fran = 'annat') {
   if (lager.ager(k)) return;
-  mat('kop_tryck_' + k);
+  mat('kop_tryck_' + k); mat(`kop_tryck:${k}:${fran}`);
   const svar = await butik.buy(k);
-  if (svar === 'ok') { mat(`kop:${k}:d${lager.speldagar()}`); kopKlart(k); return; }
+  if (svar === 'ok') { mat(`kop:${k}:d${lager.speldagar()}`); mat(`kop_pris:${k}:${D.KOP[k].usd.replace(/[^0-9]/g, "")}:${fran}`); kopKlart(k); return; }
+  mat(`kop_svar:${k}:${svar}`);
   if (KOP_SVAR[svar]) KOP_SVAR[svar]();
 }
 function kopKlart(k) {
@@ -193,9 +195,9 @@ const stor = (n) => n.charAt(0).toUpperCase() + n.slice(1);
 const utanNat = () => T(['No connection right now.', 'Inget nät just nu.']);
 rutor.handlingar({
   ljud: (n) => ljud.spela(n),
-  visad(namn) {
+  visad(namn, data) {
     mat('ruta_' + namn);
-    if (namn === 'butik') mat('butik_oppnad');
+    if (namn === 'butik') { mat('butik_oppnad'); mat('butik_fran_' + ((data && data.fran) || 'annat')); }
     else if (namn === 'bok') ljud.spela('page');
     else if (namn === 'fler') laddaFlerSpel();
     else if (namn === 'vanner') kompisar.lista(lager.idag()).then((svar) => { spel.kompisar = (svar && svar.vanner) || []; }).catch(() => {});
@@ -210,7 +212,10 @@ rutor.handlingar({
     if (namn === 'hall' && steg === 'maskin') S.mynt = Math.max(S.mynt, lager.maskinKost('tvatt') || 0);
   },
   // Startpaketet visas efter Dag klar eller när starten är klar (kassan, gåvan), aldrig direkt efter ett bygge eller köp
-  stangd(namn) { if (['dagklar', 'bort', 'gava'].includes(namn)) setTimeout(visaErbjudande, 50); },
+  stangd(namn, data) {
+    if (namn === 'erbjudande' && data && data.k && !lager.ager(data.k)) mat('erbjudande_nej_' + data.k);
+    if (['dagklar', 'bort', 'gava'].includes(namn)) setTimeout(visaErbjudande, 50);
+  },
   byggt(id) {
     ljud.spela('build'); mat('hall_' + id); rensaCache();
     meddela(T(['The {0} is built! Cars pay more now.', '{0} är byggd! Bilarna betalar mer nu.'], T(lager.hallDef(id).namn)), PAL.gul0);
@@ -418,7 +423,7 @@ function ritaAutomat(t) {
   if (studs) rect(lx + 2, y + 6, lw - 4, 15, PAL.gul0);
   bild(ikon('mynt'), lx + 5, y + 8);
   skriv(tal(saldoAttVisa()), lx + lw - 7, y + 10, { align: 'r', color: PAL.ink });
-  zon('hud_mynt', lx, y + 2, lw, 24, () => visa('butik'));
+  zon('hud_mynt', lx, y + 2, lw, 24, () => visa('butik', { fran: 'mynt' }));
   // stjärnorna mot nästa plats
   const nasta = lager.nastaPlats(), stj = S.stj[S.plats], sx = lx + lw + 4, sw = V.W - sx - 4;
   panel(sx, y + 4, sw, 21);
@@ -507,7 +512,7 @@ function ritaKontrollbord(t, y) {
   skriv(T(['Shop', 'Butik']), bx + butikW / 2, by + 5, { align: 'c', color: PAL.vit, shadow: PAL.ora4 });
   bild(ikon('mynt'), bx + butikW / 2 - 14, by + 17);
   bild(ikon('gava'), bx + butikW / 2 + 2, by + 17);
-  zon('nav_butik', bx - 2, y + 2, butikW + 4, 40, () => visa('butik'));
+  zon('nav_butik', bx - 2, y + 2, butikW + 4, 40, () => visa('butik', { fran: 'knapp' }));
   const kvar = startpaketKvar();
   if (kvar && !lager.ager('startpaket')) {
     const s = rutor.timmar(kvar).replace(/ \d+ min$/, ''), lw = textW(s) + 5;
@@ -537,7 +542,7 @@ function ritaMeddelande(nu) {
     panel(kx, ky, kw, 44, 'mork');
     skriv(m.s, V.W / 2, ky + 6, { align: 'c', color: m.farg });
     const etikett = `${T(D.KOP[m.kop].namn)} · ${butik.priceText(m.kop) || D.KOP[m.kop].usd}`;
-    knapp('toast_kop', kx + 6, ky + 18, kw - 12, 20, etikett, () => { spel.meddelande = null; kop(m.kop); }, { farg: 'gron', ikon: ikon('mynt'), ljud: 'tap' });
+    knapp('toast_kop', kx + 6, ky + 18, kw - 12, 20, etikett, () => { spel.meddelande = null; kop(m.kop, 'lapp'); }, { farg: 'gron', ikon: ikon('mynt'), ljud: 'tap' });
     return;
   }
   const rader = skarm.wrap(m.s, V.W - 30).slice(0, 2), w = Math.min(V.W - 16, Math.max(...rader.map((r) => textW(r))) + 20);

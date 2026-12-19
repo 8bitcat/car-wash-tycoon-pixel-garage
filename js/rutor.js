@@ -403,7 +403,7 @@ const RUTA = {
       if (lapp && !ag) { const lw = textW(lapp) + 6, lx = r.ix + r.iw - lw; rect(lx, y + 3, lw, 10, PAL.rod2); skriv(lapp, lx + lw / 2, y + 4, { align: 'c', color: PAL.vit }); }
       if (CHIPS[k]) CHIPS[k]().reduce((cx, [ik, s]) => cx + chip(cx, y + 18, ik, s) + 3, r.ix + 20);
       else stycke(kopText(k), r.ix + 20, y + 16, textB, { color: ink2 });
-      knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
+      knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k, 'butik'), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
       y += h + 4;
     }
     knapp('aterstall', r.ix, y + 2, r.iw, 22, T(['Restore purchases', 'Återställ köp']), () => H.aterstall && H.aterstall(), { farg: 'papp' });
@@ -465,7 +465,7 @@ const RUTA = {
       const kw = 54, sy = by + 30;
       const rad = wrap(s, r.iw - kw - 6);
       rad.forEach((t2, i) => skriv(t2, r.ix, sy + (rad.length > 1 ? -2 : 4) + i * 10, { color: PAL.ora3 }));
-      knapp('bort_skum', r.ix + r.iw - kw, sy, kw, 20, pris('gyllene'), () => { if (H.mat) H.mat('kassa_skum_tryck'); stang(); if (H.kop) H.kop('gyllene'); }, { farg: 'gron', ljud: null });
+      knapp('bort_skum', r.ix + r.iw - kw, sy, kw, 20, pris('gyllene'), () => { if (H.mat) H.mat('kassa_skum_tryck'); stang(); if (H.kop) H.kop('gyllene', 'kassa'); }, { farg: 'gron', ljud: null });
     }
   },
 
@@ -623,7 +623,7 @@ const RUTA = {
     if (d.skal) y += stycke(d.skal, r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }) + 3;
     stycke(kopText(d.k), r.ix, y, r.iw, { color: ink2, align: 'c' });
     if (d.kvar) skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, r.y + r.h - 70, { align: 'c', color: PAL.rod2 });
-    knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k), { farg: 'gron', ljud: null });
+    knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k, 'erbjudande'), { farg: 'gron', ljud: null });
     knapp('erbj_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), stang, { farg: 'papp' });
   },
   // spelets egen fråga före Apples notisfråga
