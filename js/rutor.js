@@ -5,8 +5,8 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor } from './lager.js';
-import { PLATSER, BILAR, HALLAR, FOLK_MAX, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
+  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar } from './lager.js';
+import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
@@ -159,29 +159,58 @@ const RUTA = {
   // en hall: vad den gör, personalen och maskinen (eller bygget om den inte finns än)
   hall(d) {
     const h = hallDef(d.id), id = d.id, har = byggd(id);
-    const r = ark(236, har ? 258 : 196, T(h.namn));
+    // arket är lika högt som innehållet: höjden från förra bildrutan (första gången en uppskattning)
+    const r = ark(236, d._h || (har ? 250 : 120), T(h.namn));
+    const dec = (x) => (Math.round(x * 10) / 10).toFixed(1).replace('.', ['en', 'ms', 'id'].includes(SPRAK) ? '.' : ',');
     let y = r.iy;
     bild(GR.ikon(h.ikon), r.ix, y);
     y += stycke(T(h.text), r.ix + 16, y + 1, r.iw - 16, { color: ink2 }) + 6;
+    const saknasRad = (kost) => { if (S.mynt < kost) { skriv(T(['You need {0} more coins.', 'Du saknar {0} mynt.'], tal(kost - S.mynt)), V.W / 2, y, { align: 'c', color: PAL.rod2 }); y += 12; } };
     if (!har) {
       const kost = hallKost(id), dag = hallDag(id), nasta = nastaHall() === id, dagOk = S.dag.n >= dag;
       const pris = Math.round(PLATSER[S.plats].pris * h.andel * (ager('gyllene') ? 2 : 1));
       y += stycke(T(['Every car pays about {0} more when the {1} is built.', 'Varje bil betalar ungefär {0} mer när {1} är byggd.'], tal(pris), SPRAK === 'sv' || SPRAK === 'da' || SPRAK === 'nb' ? T(h.namn).toLowerCase() : T(h.namn)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 6;
-      if (!nasta) { stycke(T(['Build the halls before it first.', 'Bygg hallarna före den först.']), r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }); return; }
+      if (!nasta) { y += stycke(T(['Build the halls before it first.', 'Bygg hallarna före den först.']), r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }); d._h = y - r.y + 12; return; }
       const gor = () => {
         if (!dagOk) return H.toast && H.toast(T(['Reach day {0} first.', 'Nå dag {0} först.'], dag));
         if (bygg(id)) { stang(); if (H.byggt) H.byggt(id); } else if (H.saknas) H.saknas();
       };
       const etikett = dagOk ? T(['Build · {0}', 'Bygg · {0}'], tal(kost)) : T(['Opens on day {0}', 'Öppnar dag {0}'], dag);
-      knapp('bygg_knapp', r.ix, r.y + r.h - 34, r.iw, 24, etikett, gor, { farg: dagOk && S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon(dagOk ? 'bygg' : 'las'), ljud: null });
+      knapp('bygg_knapp', r.ix, y, r.iw, 24, etikett, gor, { farg: dagOk && S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon(dagOk ? 'bygg' : 'las'), ljud: null });
+      y += 28;
+      if (dagOk) saknasRad(kost);
+      d._h = y - r.y + 8;
       return;
     }
-    // siffrorna: tid per bil och om hallen är flaskhalsen
+    // siffrorna: tid per bil, och om hallen är flaskhalsen: att den bestämmer takten
     const sek = hallSek(id), fl = flaskhals() === id && S.tvattade > 0;
-    skriv(T(['{0} s per car', '{0} s per bil'], (Math.round(sek * 10) / 10).toFixed(1)), r.ix, y, { color: ink });
-    if (fl) { const s = T(['Bottleneck!', 'Flaskhals!']); rect(r.ix + r.iw - textW(s) - 6, y - 2, textW(s) + 6, 11, PAL.rod2); skriv(s, r.ix + r.iw - 3, y, { align: 'r', color: PAL.vit }); }
-    y += 14;
-    // personalen: en ruta per gubbe och en knapp för nästa
+    const andra = byggdaHallar().filter((x) => x !== id).map((x) => [x, hallSek(x)]).sort((a, b) => b[1] - a[1])[0];
+    if (fl) {
+      const s = T(['Bottleneck: {0} s per car', 'Flaskhals: {0} s per bil'], dec(sek));
+      rect(r.ix - 2, y - 2, textW(s) + 8, 11, PAL.rod2); skriv(s, r.ix + 2, y, { color: PAL.vit }); y += 12;
+      y += stycke(T(['This hall sets the pace. Speed it up first.', 'Den här hallen bestämmer takten. Snabba upp den först.']), r.ix, y, r.iw, { color: ink2 }) + 3;
+    } else {
+      skriv(T(['{0} s per car', '{0} s per bil'], dec(sek)), r.ix, y, { color: ink }); y += 13;
+      const flId = S.tvattade > 0 && flaskhals();
+      if (flId && flId !== id) {
+        const s1 = T(['The {0} sets the pace', '{0} bestämmer takten'], T(hallDef(flId).namn));
+        const s2 = T(['It takes {0} s per car. This hall is already fast.', 'Den tar {0} s per bil. Här går det redan fort.'], dec(hallSek(flId)));
+        const tw = r.iw - 52, rad = wrap(s2, tw).length, bh = 16 + rad * LINE;
+        bricka(r.ix - 2, y, r.iw + 4, bh, false, PAL.rod2);
+        skriv(s1, r.ix + 3, y + 3, { color: PAL.rod2 });
+        stycke(s2, r.ix + 3, y + 13, tw, { color: ink2 });
+        knapp('dit', r.ix + r.iw - 44, y + (bh - 20) / 2, 44, 20, T(['Go >', 'Dit >']), () => { d.id = flId; d._h = 0; }, { farg: 'papp' });
+        y += bh + 4;
+      }
+    }
+    // vad ett köp ger: ny tid per bil, och vilken hall som blir flaskhals efteråt
+    let y0m = false;
+    const efter = (ny) => {
+      let s = T(['After buying: {0} s per car.', 'Efter köpet: {0} s per bil.'], dec(ny));
+      if (fl && andra && andra[1] > ny) s += ' ' + T(['The {0} becomes the bottleneck ({1} s).', '{0} blir flaskhals ({1} s).'], T(hallDef(andra[0]).namn), dec(andra[1]));
+      y += stycke(s, r.ix + (y0m ? 4 : 0), y, r.iw - (y0m ? 8 : 0), { color: PAL.filt3 }) + 2;
+    };
+    // personalen: en ruta per gubbe, och en knapp som säger vad den gör
     const roll = ROLL[h.folk], namn = folk(id);
     skriv(T(['Staff {0}/{1}', 'Personal {0}/{1}'], namn.length, FOLK_MAX), r.ix, y, { color: ink2 }); y += 11;
     for (let i = 0; i < FOLK_MAX; i++) {
@@ -193,31 +222,41 @@ const RUTA = {
         skriv(namn[i], fx + 18, y + 30, { align: 'c', color: ink });
       } else skriv('?', fx + 18, y + 16, { align: 'c', color: PAL.gr4 });
     }
-    const fk = folkKost(id), kx = r.ix + FOLK_MAX * 40 + 2, kw = r.ix + r.iw - kx;
-    if (fk != null) knapp('anst', kx, y + 4, kw, 32, tal(fk), () => (anstall(id) ? H.anstalld && H.anstalld(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
-    else skriv(T(['Full', 'Fullt']), kx + kw / 2, y + 16, { align: 'c', color: PAL.filt3 });
     y += 44;
-    skriv(T(['Hire a {0}: the hall gets faster.', 'Anställ en {0}: hallen går fortare.'], T(roll)), r.ix, y, { color: ink2 }); y += 14;
+    const fk = folkKost(id);
+    if (fk != null) {
+      knapp('anst', r.ix, y, r.iw, 22, T(['Hire a {0} · {1}', 'Anställ en {0} · {1}'], T(roll), tal(fk)), () => (anstall(id) ? H.anstalld && H.anstalld(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
+      y += 25; saknasRad(fk);
+      efter(sek * FOLK_F[Math.max(1, namn.length)] / FOLK_F[Math.max(1, namn.length + 1)]);
+    } else { skriv(T(['The hall is fully staffed.', 'Hallen har full personal.']), r.ix, y, { color: PAL.filt3 }); y += 13; }
+    y += 4;
     // maskinen
     const m = maskin(id), nasta = h.maskiner[m], mk = maskinKost(id);
-    const nText = nasta ? T(['Next: {0}, {1} times faster than by hand.', 'Nästa: {0}, {1} gånger snabbare än för hand.'], T(nasta.namn), String(nasta.f).replace('.', ['en', 'ms', 'id'].includes(SPRAK) ? '.' : ',')) : '';
-    const nRader = nasta ? wrap(nText, r.iw - 84).length : 1;
-    bricka(r.ix - 2, y, r.iw + 4, Math.max(58, 32 + nRader * LINE), false, PAL.ora2);
+    const y0 = y;
+    rect(r.ix - 2, y, 2, 1, PAL.ora2);
     skriv(T(['Machine', 'Maskin']), r.ix + 4, y + 4, { color: ink2 });
     lampor(r.ix + 8 + textW(T(['Machine', 'Maskin'])), y + 4, m, h.maskiner.length);
     skriv(m ? T(h.maskiner[m - 1].namn) : T(['By hand', 'För hand']), r.ix + 4, y + 15, { color: ink });
+    y += 27;
     if (nasta) {
-      stycke(nText, r.ix + 4, y + 27, r.iw - 84, { color: ink2 });
-      knapp('maskin', r.ix + r.iw - 74, y + 22, 74, 24, tal(mk), () => (kopMaskin(id) ? H.maskin && H.maskin(id) : H.saknas && H.saknas()), { farg: S.mynt >= mk ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
-    } else skriv(T(['The best machine there is!', 'Den bästa maskinen som finns!']), r.ix + 4, y + 29, { color: PAL.filt3 });
+      y += stycke(T(['Next: {0}, {1} times faster than by hand.', 'Nästa: {0}, {1} gånger snabbare än för hand.'], T(nasta.namn), dec(nasta.f)), r.ix + 4, y, r.iw - 8, { color: ink2 }) + 3;
+      knapp('maskin', r.ix + 4, y, r.iw - 8, 22, T(['Buy · {0}', 'Köp · {0}'], tal(mk)), () => (kopMaskin(id) ? H.maskin && H.maskin(id) : H.saknas && H.saknas()), { farg: S.mynt >= mk ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+      y += 25; saknasRad(mk);
+      const forut = m ? h.maskiner[m - 1].f : 1;
+      y0m = true; efter(sek * forut / nasta.f); y0m = false;
+    } else { skriv(T(['The best machine there is!', 'Den bästa maskinen som finns!']), r.ix + 4, y, { color: PAL.filt3 }); y += 12; }
+    // en orange list till vänster markerar maskindelen
+    rect(r.ix - 2, y0, 2, y - y0, PAL.ora2);
+    d._h = y - r.y + 8;
   },
 
   // alla hallar i ordning: byggda (med tid per bil) och nästa att bygga
-  hallar() {
-    const r = ark(236, V.H - V.top - V.bot - 40, T(['Halls', 'Hallar']));
+  hallar(d) {
+    const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Halls', 'Hallar']));
     let y = r.iy;
     y += stycke(T(['Cars drive through the halls in order. Every hall makes them pay more; the slowest hall decides how many cars you wash.', 'Bilarna kör genom hallarna i tur och ordning. Varje hall gör att de betalar mer; den långsammaste hallen avgör hur många bilar du hinner.']), r.ix, y, r.iw, { color: ink2, align: 'c' }) + 2;
     skriv(T(['A car pays {0} now', 'En bil betalar {0} nu'], tal(bilPris(PLATSER[S.plats].bilar[0]))), V.W / 2, y, { align: 'c', color: PAL.filt3 }); y += 14;
+    d._h = y - r.y + HALLAR.length * 40 + 12;
     const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, HALLAR.length * 40);
     const fl = flaskhals();
     HALLAR.forEach((h, i) => {
@@ -242,9 +281,11 @@ const RUTA = {
 
   // områdena runt fabriken: skylt, kafé, personalrum och bana 2
   omraden(d) {
-    const r = ark(236, V.H - V.top - V.bot - 40, T(['Around the car wash', 'Runt biltvätten']));
+    const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Around the car wash', 'Runt biltvätten']));
     const textB = r.iw - 76, radH = (k) => Math.max(46, 27 + wrap(T(OMR[k].text), textB).length * LINE);
-    const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, OMRORDNING.reduce((s, k) => s + radH(k), 0));
+    const summa = OMRORDNING.reduce((s, k) => s + radH(k), 0);
+    d._h = summa + 28;
+    const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, summa);
     let y = r.iy + rr.dy;
     for (const k of OMRORDNING) {
       const u = OMR[k], h = radH(k), kost = omrKost(k), fri = k === 'bana' && ager('extragata');
@@ -265,11 +306,12 @@ const RUTA = {
   },
 
   // platserna i Glimmersby
-  platser() {
-    const r = ark(236, V.H - V.top - V.bot - 40, T(['Glimmersby', 'Glimmersby']));
+  platser(d) {
+    const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Glimmersby', 'Glimmersby']));
     let y = r.iy;
     const perMin = kedjaPerMin();
     if (perMin > 0) y += stycke(T(['Your other car washes earn {0} coins a minute.', 'Dina andra biltvättar tjänar {0} mynt i minuten.'], tal(perMin)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4;
+    d._h = y - r.y + PLATSER.length * 58 + 12;
     const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, PLATSER.length * 58);
     PLATSER.forEach((p, i) => {
       const ry = y + rr.dy + i * 58, oppnad = platsOppen(i), har = i === S.plats, nasta = !oppnad && i === S.plats + 1, syns = oppnad || nasta;

@@ -11,13 +11,13 @@ await pg.route('**/stats.8bitcat.io/**', (r) => r.fulfill({ status: 204, body: '
 await pg.route('**/appar.8bitcat.io/**', (r) => r.fulfill({ status: 503, body: '' }));
 await pg.route('**/carwash.8bitcat.io/**', (r) => r.fulfill({ status: 503, body: '' }));
 await pg.addInitScript(() => localStorage.setItem('carwash.spar', JSON.stringify({
-  v: 1, guide: { klar: true, steg: null }, mynt: 12000, dag: { n: 4, bilar: 3 }, bok: { sedan: 3, kombi: 2, taxi: 1 },
+  v: 1, guide: { klar: true, steg: null }, mynt: 12000, tvattade: 40, dag: { n: 4, bilar: 3 }, bok: { sedan: 3, kombi: 2, taxi: 1 },
   fab: { 0: { h: { tvatt: { folk: ['Majken', 'Bengt'], m: 1 }, skolj: { folk: ['Sigge'], m: 0 }, tork: { folk: ['Kalle'], m: 0 } }, o: { skylt: 1 } } },
 })));
 await pg.goto(`http://127.0.0.1:${port}/?lang=${sprak}&notch=1`);
 await pg.waitForTimeout(2500);
 await pg.evaluate(() => window.__stang && window.__stang());
-const rutor = [['hall', { id: 'tvatt' }], ['hall', { id: 'puts' }], ['hallar', {}], ['omraden', {}], ['platser', {}], ['butik', {}], ['bok', { sida: 0 }], ['install', {}]];
+const rutor = [['hall', { id: 'tvatt' }], ['hall', { id: 'tork' }], ['hall', { id: 'puts' }], ['hallar', {}], ['omraden', {}], ['platser', {}], ['butik', {}], ['bok', { sida: 0 }], ['install', {}]];
 let n = 0;
 for (const [namn, data] of rutor) {
   await pg.evaluate(([a, b]) => { window.__stang(); window.__visa(a, b); }, [namn, data]);
