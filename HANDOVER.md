@@ -45,3 +45,8 @@ AI-ljudet (job-000303) ligger i audio/ men är inte godkänt av Carl och följer
 - Bygge 1.0 (2) i byggkön (bygg:250). Efter VALID: `asc-testflight.mjs`, `asc-app.mjs bygge`, `koll`, `skicka` (AFTER_APPROVAL, köpen med).
 - ASC-texterna och bilderna förs upp med `asc-app.mjs info|version|granskning|bilder --om` och `asc-iap.mjs allt` + `bild`.
 - tools/prov.mjs och tools/sim.mjs hör till det gamla skrubbspelet och används inte längre.
+
+## Läge 2026-12-19 ~20:20
+- 1.0 (3) inskickad till App Review (inskick 7f97340d, AFTER_APPROVAL) med 7 köp. Rapportens 31 delar klara (31/31).
+- Självuppdateringen på Pages står på 1.0.3; bygget har samma kod + Stjärnpersonal (köpet kräver bygget).
+- Nästa: vänta på App Review. Avslag → läs APPLE-FEL.md, rätta, nytt bygge via byggkön.
