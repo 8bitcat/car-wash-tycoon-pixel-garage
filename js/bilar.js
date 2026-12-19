@@ -105,7 +105,26 @@ export const langdLiten = (modell) => Math.round(34 * Math.sqrt(BILAR[modell].f)
 // båda riktningarna och ljuset kommer ändå uppifrån vänster. Taket är en egen, ljusare del som kastar skugga på
 // motorhuven och bagaget. mask: 1 kaross/tak, 2 glas, 3 hjul (leran, skummet och glansen läggs bara på 1).
 const ljusare = (r) => [r[0], r[0], r[1], r[2]];
+// 45° i svängarna (snett ner åt höger): bilen åt höger vriden ett åttondels varv, punkt för punkt utan utjämning
+function vrid45(src) {
+  const { w, h } = src, ut = Math.ceil((w + h) / Math.SQRT2) + 2, c = Math.SQRT1_2;
+  const sd = src.c.getContext('2d').getImageData(0, 0, w, h).data;
+  const can = document.createElement('canvas'); can.width = ut; can.height = ut;
+  const g2 = can.getContext('2d'), img = g2.createImageData(ut, ut), mask = new Uint8Array(ut * ut);
+  const mx = ut / 2, my = ut / 2, sx0 = w / 2, sy0 = h / 2;
+  for (let y = 0; y < ut; y++) for (let x = 0; x < ut; x++) {
+    const dx = x + 0.5 - mx, dy = y + 0.5 - my;
+    const u = Math.floor(c * dx + c * dy + sx0), v = Math.floor(-c * dx + c * dy + sy0);
+    if (u < 0 || v < 0 || u >= w || v >= h) continue;
+    const i = v * w + u, j = y * ut + x;
+    if (sd[i * 4 + 3] < 128) continue;
+    img.data.set(sd.subarray(i * 4, i * 4 + 4), j * 4); img.data[j * 4 + 3] = 255; mask[j] = src.mask[i];
+  }
+  g2.putImageData(img, 0, 0);
+  return { c: can, w: ut, h: ut, mask, L: src.L, B: src.B };
+}
 export function bilOvan(modell, rikt = 'ner') {
+  if (rikt === 'diag') return minns(`ovan${modell}_diag`, () => vrid45(bilOvan(modell, 'hoger')));
   return minns(`ovan${modell}_${rikt}`, () => {
     const B = BILAR[modell], typ = B.typ, ramp = RAMP[B.farg] || RAMP.rod;
     const stor = ['buss', 'last', 'brand'].includes(typ), Lg = Math.round(36 * Math.sqrt(B.f)) + (typ === 'limo' ? 6 : 0);

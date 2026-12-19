@@ -78,12 +78,23 @@ function vagTill(b, x, y) {
   v.push([x, y]);
   b.vag = v;
 }
+const SVANG = 7;   // bildpunkter före och efter ett hörn som bilen står snett
 function kor(b, dt) {
   const mal = b.vag[0];
   if (!mal) return true;
   const dx = mal[0] - b.x, dy = mal[1] - b.y, d = Math.hypot(dx, dy), v = (b.y < K.VAG ? GATFART : FART) * dt;
   if (Math.abs(dx) > Math.abs(dy) * 1.2) b.rikt = 'hoger'; else if (dy > 0.5) b.rikt = 'ner';
-  if (d <= v) { b.x = mal[0]; b.y = mal[1]; b.vag.shift(); return b.vag.length === 0; }
+  // svängen: nära ett hörn där vägen byter riktning (åt höger ↔ ner) står bilen snett, 45°
+  const nasta = b.vag[1], horn = (a0, a1) => a0 && a1 && (Math.abs(a0[0]) > 1) !== (Math.abs(a1[0]) > 1) && (Math.abs(a0[1]) > 1) !== (Math.abs(a1[1]) > 1);
+  const svanger = nasta && horn([dx, dy], [nasta[0] - mal[0], nasta[1] - mal[1]]);
+  if (svanger && d < SVANG) b.rikt = 'diag';
+  else if (b.diagKvar > 0) { b.rikt = 'diag'; b.diagKvar -= v; }
+  if (d <= v) {
+    if (svanger) b.diagKvar = SVANG;
+    b.x = mal[0]; b.y = mal[1]; b.vag.shift();
+    if (!b.vag.length && b.rikt === 'diag') { b.diagKvar = 0; b.rikt = Math.abs(dx) > Math.abs(dy) ? 'hoger' : 'ner'; }   // stannar aldrig snett
+    return b.vag.length === 0;
+  }
   b.x += dx / d * v; b.y += dy / d * v;
   return false;
 }
