@@ -341,4 +341,5 @@ export default {
   "10 minutes of your factory's income (now {0} coins).": "10 minuuttia tehtaasi tuloja (nyt {0} kolikkoa).",
   "Washer": "Pesijä",
   "Arch": "Kaari",
+  "With Golden Foam it would have been +{0}": "Kultavaahdolla olisi tullut +{0}",
 };

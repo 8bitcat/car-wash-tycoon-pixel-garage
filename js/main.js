@@ -243,6 +243,7 @@ rutor.handlingar({
   },
   plats(i) { nollaFabrik(); mat('byt_plats_' + i); meddela(T(D.PLATSER[i].namn), PAL.gul0); },
   toast: (s) => meddela(s, PAL.gul0),
+  mat: (h) => mat(h),
   startKvar: startpaketKvar,
   gava() {
     const fick = lager.taGava();

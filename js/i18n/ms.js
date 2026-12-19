@@ -341,4 +341,5 @@ export default {
   "10 minutes of your factory's income (now {0} coins).": "Pendapatan kilangmu selama 10 minit (kini {0} syiling).",
   "Washer": "Pencuci",
   "Arch": "Gerbang",
+  "With Golden Foam it would have been +{0}": "Dengan Buih Emas jadi +{0}",
 };

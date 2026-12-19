@@ -341,4 +341,5 @@ export default {
   "10 minutes of your factory's income (now {0} coins).": "10 minutters indtægt fra din fabrik (nu {0} mønter).",
   "Washer": "Vasker",
   "Arch": "Bue",
+  "With Golden Foam it would have been +{0}": "Med Gyldent skum var det blevet +{0}",
 };

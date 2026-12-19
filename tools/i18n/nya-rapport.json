@@ -403,5 +403,20 @@
   "tr": "Kemer",
   "id": "Lengkung",
   "ms": "Gerbang"
+ },
+ "With Golden Foam it would have been +{0}": {
+  "de": "Mit Goldschaum wären es +{0} gewesen",
+  "fr": "Avec la Mousse dorée, ça aurait fait +{0}",
+  "es": "Con Espuma dorada habrían sido +{0}",
+  "it": "Con la Schiuma d'oro sarebbero stati +{0}",
+  "pt": "Com a Espuma Dourada teria sido +{0}",
+  "nl": "Met Gouden Schuim was het +{0} geweest",
+  "da": "Med Gyldent skum var det blevet +{0}",
+  "nb": "Med Gyllent skum hadde det blitt +{0}",
+  "fi": "Kultavaahdolla olisi tullut +{0}",
+  "pl": "Ze Złotą pianą byłoby +{0}",
+  "tr": "Altın Köpük ile +{0} olurdu",
+  "id": "Dengan Busa Emas jadi +{0}",
+  "ms": "Dengan Buih Emas jadi +{0}"
  }
 }

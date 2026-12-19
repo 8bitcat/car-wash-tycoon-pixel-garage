@@ -341,4 +341,5 @@ export default {
   "10 minutes of your factory's income (now {0} coins).": "10 minuti di incassi della tua fabbrica (ora {0} monete).",
   "Washer": "Lavatore",
   "Arch": "Arco",
+  "With Golden Foam it would have been +{0}": "Con la Schiuma d'oro sarebbero stati +{0}",
 };

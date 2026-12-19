@@ -5,7 +5,7 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt } from './lager.js';
+  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
@@ -447,12 +447,26 @@ const RUTA = {
     else forst = T(['You were away for {0} h {1} min.', 'Du var borta i {0} h {1} min.'], h, m);
     const kedja = res.kedja ? T(['Your other car washes earned {0}.', 'Dina andra biltvättar tjänade {0}.'], tal(res.kedja)) : '';
     const textH = wrap(forst, 196).length * LINE + (kedja ? wrap(kedja, 196).length * LINE + 4 : 0);
-    const r = ark(212, 98 + textH, T(['The till is full!', 'Kassan är full!']), { stang: false });
+    // från dag 3 och högst en gång om dagen: vad Gyllene skum (dubbla mynt) hade gett, med köpknapp under Ta emot
+    if (d.skum == null) {
+      d.skum = res.summa > 0 && S.dag.n >= 3 && !ager('gyllene') && S.erbj.skumDag !== idag();
+      if (d.skum) { S.erbj.skumDag = idag(); spara(); if (H.mat) H.mat('kassa_skum_visad'); }
+    }
+    const skumH = d.skum ? 40 : 0;
+    const r = ark(212, 98 + textH + skumH, T(['The till is full!', 'Kassan är full!']), { stang: false });
     let y = r.iy + 2;
     y += stycke(forst, r.ix, y, r.iw, { color: ink, align: 'c' }) + 4;
     if (res.summa) y += storSumma(res.summa, y);
     if (kedja) stycke(kedja, r.ix, y, r.iw, { color: PAL.filt3, align: 'c' });
-    okKnapp('bort_ok', r, T(['Collect', 'Ta emot']), stang);
+    const by = r.y + r.h - 31 - skumH;
+    knapp('bort_ok', r.ix + 26, by, r.iw - 52, 22, T(['Collect', 'Ta emot']), stang, { farg: 'gul' });
+    if (d.skum) {
+      const s = T(['With Golden Foam it would have been +{0}', 'Med Gyllene skum hade det blivit +{0}'], tal(res.summa * 2));
+      const kw = 54, sy = by + 30;
+      const rad = wrap(s, r.iw - kw - 6);
+      rad.forEach((t2, i) => skriv(t2, r.ix, sy + (rad.length > 1 ? -2 : 4) + i * 10, { color: PAL.ora3 }));
+      knapp('bort_skum', r.ix + r.iw - kw, sy, kw, 20, pris('gyllene'), () => { if (H.mat) H.mat('kassa_skum_tryck'); stang(); if (H.kop) H.kop('gyllene'); }, { farg: 'gron', ljud: null });
+    }
   },
 
   // dagens mål är nått

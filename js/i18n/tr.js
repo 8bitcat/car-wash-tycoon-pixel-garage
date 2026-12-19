@@ -341,4 +341,5 @@ export default {
   "10 minutes of your factory's income (now {0} coins).": "Fabrikanın 10 dakikalık geliri (şu an {0} jeton).",
   "Washer": "Yıkayıcı",
   "Arch": "Kemer",
+  "With Golden Foam it would have been +{0}": "Altın Köpük ile +{0} olurdu",
 };
