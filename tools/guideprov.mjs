@@ -38,4 +38,4 @@ console.log('guide:', await ev(() => window.__guide()), 'mynt', await ev(() => w
 await pg.waitForTimeout(12000); await bild('efter12s');
 await pg.waitForTimeout(15000); await bild('efter27s');
 console.log(fel.length ? 'FEL: ' + fel.length : 'inga fel');
-await br.close(); srv.close();
+process.exit(0);

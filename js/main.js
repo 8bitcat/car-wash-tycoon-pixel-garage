@@ -516,7 +516,7 @@ function ritaMeddelande(nu) {
     knapp('toast_kop', kx + 6, ky + 18, kw - 12, 20, etikett, () => { spel.meddelande = null; kop(m.kop); }, { farg: 'gron', ikon: ikon('mynt'), ljud: 'tap' });
     return;
   }
-  const rader = skarm.wrap(m.s, V.W - 30).slice(0, 2), w = Math.min(V.W - 16, Math.max(...rader.map(textW)) + 20);
+  const rader = skarm.wrap(m.s, V.W - 30).slice(0, 2), w = Math.min(V.W - 16, Math.max(...rader.map((r) => textW(r))) + 20);
   const x = (V.W - w) >> 1, h = 9 + rader.length * 11, y = golv - h + Math.round(Math.max(0, 0.15 - a) * 60);
   panel(x, y, w, h, 'mork');
   rader.forEach((r, i) => skriv(r, V.W / 2, y + 5 + i * 11, { align: 'c', color: m.farg }));
@@ -575,6 +575,11 @@ function ruta(nu) {
     if (steg === 'bygg' && L2.rader[1]) karta.visaRad(L2.rader[1].y + 20);
     if (steg === 'folk' || steg === 'maskin' || steg === 'hjalp') karta.visaRad(L2.rader[0].y);
     if (steg === 'mal') KAM.mal = 0;
+  }
+  // guiden ger mynten till sitt köp även när hallrutan redan står öppen (anställ → maskin i samma ruta)
+  if (steg && R.namn === 'hall') {
+    const behov = steg === 'bygg' ? lager.hallKost('skolj') : steg === 'folk' ? lager.folkKost('tvatt') : steg === 'maskin' ? lager.maskinKost('tvatt') : 0;
+    if (behov && S.mynt < behov) S.mynt = behov;
   }
   if (!pausad) fabrik.uppdatera(dt);
   ritaAllt(t, pausad ? 0 : dt);
