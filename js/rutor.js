@@ -3,7 +3,7 @@
 // glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
+import { S, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
@@ -73,6 +73,11 @@ function ark(w, h, titel, o = {}) {
   return { x, y, w: bw, h: bh, ix: x + 10, iy: y + 16, iw: bw - 20 };
 }
 // rullande innehåll: dra med fingret
+// nivån som ett litet märke med siffran (samma på alla språk)
+function nivaMarke(x, y, n) {
+  rect(x, y, 13, 10, PAL.kontur); rect(x + 1, y + 1, 11, 8, n >= 5 ? PAL.gul1 : PAL.pap1); rect(x + 1, y + 1, 11, 1, PAL.vit);
+  skriv(String(n), x + 7, y + 2, { align: 'c', color: PAL.ink });
+}
 function rulla(x, y, w, h, total) {
   const d = R.data || {}, max = Math.max(0, total - h);
   d.sy = Math.min(max, Math.max(0, d.sy || 0));
@@ -228,9 +233,13 @@ const RUTA = {
       const fx = r.ix + i * 40;
       rect(fx, y, 36, 40, PAL.kontur); rect(fx + 1, y + 1, 34, 38, i < namn.length ? PAL.vit : PAL.gr2);
       if (i < namn.length) {
+        // figuren till vänster, egenskapens ikon och nivån till höger; ett tryck öppnar personalkortet
         const k = namn[i].toLowerCase(), L = FOLK[k] || utseende([...namn[i]].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0), 'personal');
-        bild(figur(L, 0, 0), fx + 10, y + 2);
+        bild(figur(L, 0, 0), fx + 3, y + 2);
+        bild(GR.ikon(EGENSKAP[egenskap(namn[i])].ikon), fx + 21, y + 3);
+        nivaMarke(fx + 21, y + 17, niva(xpAv(id, i)));
         skriv(namn[i], fx + 18, y + 30, { align: 'c', color: ink });
+        zon('pers_' + i, fx, y, 36, 40, () => ovanpa('personal', { hall: id, namn: namn[i] }));
       } else skriv('?', fx + 18, y + 16, { align: 'c', color: PAL.gr4 });
     }
     y += 44;
@@ -278,6 +287,48 @@ const RUTA = {
       rect(r.ix - 2, y1, 2, y - y1, PAL.bla1);
     }
     d._h = y - r.y + 8;
+  },
+
+  // personalkortet: alla anställda på platsen med egenskap, nivå och hur långt det är till nästa nivå
+  personal(d) {
+    const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Staff cards', 'Personalkort']));
+    let y = r.iy;
+    // överst: vad egenskaperna ger tillsammans just nu
+    const summa = Object.keys(EGENSKAP).map((eg) => [eg, eg === 'snabb' ? null : Math.round(bonus(eg) * 100)]);
+    y += stycke(T(['Every employee has a trait and levels up by washing cars. The higher the level, the bigger the bonus.', 'Varje anställd har en egenskap och går upp i nivå av bilarna den tvättar. Ju högre nivå, desto större bonus.']), r.ix, y, r.iw, { color: ink2, align: 'c' }) + 3;
+    // en rad per egenskap som ger något just nu (snabb gäller bara sin egen hall och står på raderna)
+    for (const [eg, v] of summa) {
+      if (!v) continue;
+      bild(GR.ikon(EGENSKAP[eg].ikon), r.ix, y); skriv(T(['All together: ', 'Tillsammans: ']) + T(EGENSKAP[eg].text, v), r.ix + 14, y + 2, { color: PAL.filt3 }); y += 13;
+    }
+    y += 2;
+    const alla = [];
+    for (const id of byggdaHallar()) folk(id).forEach((n, i) => alla.push({ id, i, n }));
+    const radH = 38;
+    d._h = y - r.y + alla.length * radH + 12;
+    const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, alla.length * radH);
+    alla.forEach((p, k) => {
+      const ry = y + rr.dy + k * radH, eg = egenskap(p.n), E = EGENSKAP[eg], xp = xpAv(p.id, p.i), nv = niva(xp);
+      const vald = d.namn === p.n && d.hall === p.id;
+      bricka(r.ix - 2, ry, r.iw + 4, radH - 3, vald, PAL.tra2);
+      const L = FOLK[p.n.toLowerCase()] || utseende([...p.n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0), 'personal');
+      bild(figur(L, 0, 0), r.ix + 2, ry + 4);
+      // rad 1: namnet och hallen, till höger nivån; rad 2: stapeln till nästa nivå; rad 3: egenskapen över hela bredden
+      const hx = r.ix + r.iw - 50;
+      skriv(p.n, r.ix + 22, ry + 4, { color: ink });
+      const hn = T(hallDef(p.id).namn), hnx = r.ix + 22 + textW(p.n) + 6;
+      if (hnx + textW(hn) < hx - 2) skriv(hn, hnx, ry + 4, { color: ink2 });
+      skriv(T(['Level {0}', 'Nivå {0}'], nv), r.ix + r.iw - 2, ry + 4, { align: 'r', color: ink });
+      if (nv < NIVA_XP.length) {
+        const fore = NIVA_XP[nv - 1], nasta = NIVA_XP[nv], kvar = T(['{0} cars to level {1}', '{0} bilar till nivå {1}'], nasta - xp, nv + 1);
+        stapel(r.ix + 22, ry + 15, r.iw - 26 - textW(kvar) - 6, 4, (xp - fore) / (nasta - fore), PAL.gul2, PAL.pap3);
+        skriv(kvar, r.ix + r.iw - 2, ry + 14, { align: 'r', color: ink2 });
+      } else skriv(T(['Highest level!', 'Högsta nivån!']), r.ix + r.iw - 2, ry + 14, { align: 'r', color: PAL.filt3 });
+      bild(GR.ikon(E.ikon), r.ix + 22, ry + 22);
+      const bt = T(E.text, Math.round(E.per * nv * 100)), helt = T(E.namn) + ' · ' + bt;
+      skriv(textW(helt) <= r.iw - 40 ? helt : bt, r.ix + 36, ry + 24, { color: PAL.filt3 });
+    });
+    rullaKlar(rr);
   },
 
   // alla hallar i ordning: byggda (med tid per bil) och nästa att bygga

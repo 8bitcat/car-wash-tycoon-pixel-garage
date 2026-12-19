@@ -71,9 +71,17 @@ function spelaMusik() { ljud.musik(lager.ager('lyxbox') ? 'lyx' : 'garage'); }
 // stjärnorna kommer av hur länge kunden fick vänta i kön; snabb service ger dricks
 function stjarnor(b) { return b.vantat < 8 ? 5 : b.vantat < 18 ? 4 : b.vantat < 30 ? 3 : 2; }
 fabrik.fabrikHandelser({
+  // en bil klar i en hall: personalen där får erfarenhet, och den som går upp i nivå firas
+  hallKlar(b, hall) {
+    for (const u of lager.geXp(hall)) {
+      const eg = lager.EGENSKAP[lager.egenskap(u.namn)];
+      mat('niva_' + u.niva); ljud.spela('levelup');
+      meddela(T(['{0} reached level {1}! {2}: {3}', '{0} nådde nivå {1}! {2}: {3}'], u.namn, u.niva, T(eg.namn), T(eg.text, Math.round(eg.per * u.niva * 100))), PAL.gul0);
+    }
+  },
   betalt(b) {
     const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special);
-    const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1));
+    const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')));
     const onsk = b.onskan && b.onskOk ? Math.round(pris) : 0;      // uppfyllt önskemål: dubbelt betalt
     const summa = Math.round(pris) + dricks + onsk;
     lager.geMynt(summa); lager.geStj(stj);

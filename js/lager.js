@@ -211,16 +211,47 @@ export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
 export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1);
 export const talamod = () => TALAMOD * (1 + omr('kafe') * 0.3);
+// ---------- personalens egenskaper (rapporten s4) ----------
+// varje anställd har en egenskap ur namnet och går upp i nivå (1–5) av bilarna den tvättar. Bonusen växer med nivån:
+// snabb = hallen går fortare, glad = mer dricks, noggrann = bilen betalar mer.
+export const EGENSKAP = {
+  snabb: { ikon: 'blixt', namn: ['Fast', 'Snabb'], per: 0.05, text: ['+{0}% speed in the hall', '+{0} % fart i hallen'] },
+  glad: { ikon: 'hjarta', namn: ['Cheerful', 'Glad'], per: 0.10, text: ['+{0}% tips from every car', '+{0} % dricks från varje bil'] },
+  noggrann: { ikon: 'glans', namn: ['Thorough', 'Noggrann'], per: 0.02, text: ['+{0}% pay from every car', '+{0} % betalt för varje bil'] },
+};
+const FASTA = { majken: 'glad', bengt: 'noggrann', sigge: 'snabb', kalle: 'snabb' };
+export function egenskap(namn) {
+  const k = namn.toLowerCase(); if (FASTA[k]) return FASTA[k];
+  let h = 0; for (const c of namn) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return ['snabb', 'glad', 'noggrann'][Math.abs(h) % 3];
+}
+export const NIVA_XP = [0, 20, 80, 180, 320];          // bilar som behövs för nivå 2–5
+export const niva = (xp) => NIVA_XP.filter((x) => xp >= x).length;
+export const xpAv = (id, i) => ((fab().h[id] && fab().h[id].xp) || [])[i] || 0;
+// bonus från all personal på platsen med en viss egenskap (eller bara i en hall)
+export function bonus(eg, hallId = null) {
+  let b = 0;
+  for (const id of hallId ? [hallId] : hallar()) folk(id).forEach((n, i) => { if (egenskap(n) === eg) b += EGENSKAP[eg].per * niva(xpAv(id, i)); });
+  return b;
+}
+// en bil klar i hallen: alla i hallen får en bil till. Ger tillbaka de som gick upp i nivå.
+export function geXp(id, n = 1) {
+  const h = fab().h[id]; if (!h) return [];
+  h.xp = h.xp || [];
+  const upp = [];
+  h.folk.forEach((namn, i) => { const fore = niva(h.xp[i] || 0); h.xp[i] = (h.xp[i] || 0) + n; const ny = niva(h.xp[i]); if (ny > fore) upp.push({ namn, niva: ny, id }); });
+  return upp;
+}
 // sekunder för en bil (storlek f) i hallen
 export function hallSek(id, f = 1) {
   const h = hallDef(id), n = Math.max(1, folk(id).length), m = maskin(id);
   const mf = m ? h.maskiner[m - 1].f : 1;
-  return h.sek * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1));
+  return h.sek * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1) * (1 + bonus('snabb', id)));
 }
 // vad en bil betalar (utan dricks): Tvätthallen ger grundpriset och varje byggd hall lägger till sin andel
 export const andel = () => hallar().reduce((a, id) => a + hallDef(id).andel, 0);
 export function bilPris(modell, special = false) {
-  return PLATSER[S.plats].pris * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1);
+  return PLATSER[S.plats].pris * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1) * (1 + bonus('noggrann'));
 }
 // flaskhalsen: hallen som tar längst tid
 export function flaskhals(f = 1) { return hallar().reduce((b, id) => (!b || hallSek(id, f) > hallSek(b, f) ? id : b), null); }
@@ -285,7 +316,7 @@ export function bortaTvatt(nu = Date.now()) {
   const summa = Math.round(antal * snitt) + kedja;
   if (!summa) return { sek, antal: 0, summa: 0, kedja: 0, folk: 1 };
   S.mynt += summa; S.intakt += summa; S.auto += antal; S.tvattade += antal;
-  if (antal) { S.stj[S.plats] += Math.floor(antal / 3); S.dag.bilar += Math.floor(antal / 3); }
+  if (antal) { S.stj[S.plats] += Math.floor(antal / 3); S.dag.bilar += Math.floor(antal / 3); hallar().forEach((id) => geXp(id, antal)); }
   spara(true);
   return { sek, antal, summa, kedja, folk: 1 };
 }

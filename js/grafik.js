@@ -186,6 +186,9 @@ const RUT = {
   hjarta: [
     '............', '.rRR...RRd..', 'rwRRR.RRRRd.', 'rRRRRRRRRRd.', 'rRRRRRRRRRd.', '.RRRRRRRRd..',
     '..RRRRRRd...', '...RRRRd....', '....RRd.....', '.....d......', '............', '............'],
+  blixt: [ // snabb: en gul blixt
+    '......YYYY..', '.....YyyY...', '....YyyY....', '...YyyY.....', '..YyyyYYYY..', '..YYYYyyyY..',
+    '......YyY...', '.....YyY....', '....YyY.....', '...YyY......', '...YY.......', '............'],
   regn: [ // ett regnmoln med droppar
     '............', '....ccc.....', '..ccwwwcc...', '.cwwwwwwwcc.', 'cwwwwwwwwwwC', 'cwwwwwwwwwwC',
     '.CCCCCCCCCC.', '............', '..n...n...n.', '.n...n...n..', '...n...n....', '..n...n.....'],
