@@ -209,7 +209,8 @@ rutor.handlingar({
     if (namn === 'hall' && steg === 'folk') S.mynt = Math.max(S.mynt, lager.folkKost('tvatt') || 0);
     if (namn === 'hall' && steg === 'maskin') S.mynt = Math.max(S.mynt, lager.maskinKost('tvatt') || 0);
   },
-  stangd(namn) { if (['butik', 'hall', 'hallar', 'omraden', 'platser', 'bok', 'dagklar'].includes(namn)) setTimeout(visaErbjudande, 50); },
+  // Startpaketet visas efter Dag klar eller när starten är klar (kassan, gåvan), aldrig direkt efter ett bygge eller köp
+  stangd(namn) { if (['dagklar', 'bort', 'gava'].includes(namn)) setTimeout(visaErbjudande, 50); },
   byggt(id) {
     ljud.spela('build'); mat('hall_' + id); rensaCache();
     meddela(T(['The {0} is built! Cars pay more now.', '{0} är byggd! Bilarna betalar mer nu.'], T(lager.hallDef(id).namn)), PAL.gul0);
@@ -302,7 +303,7 @@ guide.guideHandlingar({
     flygMynt(V.W / 2, V.H / 2, STARTGAVA);
     if (lager.gavaKlar()) visa('gava');
   },
-  hoppad() { F.paus = false; F.nasta = 1; },
+  hoppad() { F.paus = false; F.nasta = 1; if (lager.gavaKlar()) visa('gava'); },
 });
 // veckans tvättade bilar till kompisservern (högst var 20:e sekund)
 let senastSkickad = 0;

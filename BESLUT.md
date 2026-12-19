@@ -26,3 +26,5 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
 - 2026-12-19 u5 Kassan är full: från dag 3 och högst en gång om dagen står en rad under Ta emot, «Med Gyllene skum hade det blivit +X» (dubbla summan), med köpknapp. Mäts med kassa_skum_visad och kassa_skum_tryck.
 - 2026-12-19 m3/a4 Kassan: beloppet («+38»), dricksen och stjärnorna står på var sin rad och stiger i samma takt, så att stjärnorna aldrig skymmer beloppet.
 - 2026-12-19 m8 Efter guiden: guiden slutar med ~300 mynt (Bengt 150 + dagens gåva, se u3), kameran åker ner till kassan när första bilen betalar efter guiden, och Runtom öppnas med det första område spelaren har råd med markerat (oftast skylten).
+- 2026-12-19 m9 Dagens gåva: guiden nämner Gåvan i Bengts sista ruta och öppnar den när guiden är klar (u3), även när guiden hoppas över; från andra starten öppnas den av sig själv som förut.
+- 2026-12-19 m11 Startpaketet visas bara efter Dag klar eller när starten är klar (Kassan är full, dagens gåva), aldrig när spelaren just stängt en hall, butiken eller ett annat ark.
