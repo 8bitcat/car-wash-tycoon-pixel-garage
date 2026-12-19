@@ -2,55 +2,91 @@
 <script src="../js/kit.js"></script>
 <script type="module">
 // Appikonen och startbilden ritas med spelets egna ritfunktioner (tools/ikon.mjs sparar dem).
-// Drömgården-stilen: ikonen är 128×128 bildpunkter som förstoras ×8 (startbilden ×16) med heltal och utan utjämning.
-// Motivet: den röda pickupen, till vänster fortfarande lerig och till höger skinande ren, med skumbubblor över taket
-// mot himmelsblå strålar.
-import { bil } from '../js/bilar.js';
+// Drömgården-stilen: ikonen är 64×64 bildpunkter som förstoras ×16 (startbilden ×32) med heltal och utan utjämning.
+// Motivet: Tvätthallen sedd uppifrån som i spelet. En röd bil på banan, fronten skummig och bakdelen skinande,
+// Majken och Bengt skrubbar på var sin sida och trafikljuset lyser grönt. Gräs runt hallen.
+import { bilOvan } from '../js/bilar.js';
+import { figur, FOLK } from '../js/figurer.js';
+const N = 64;
+const hash = (x, y, s = 0) => { let h = (Math.imul(x + s * 911, 374761393) + Math.imul(y, 668265263)) ^ 0x5bd1e995; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 function motiv() {
-  const N = 128, P = window.ARK.Pix(N, N);
+  const P = window.ARK.Pix(N, N);
+  // gräs (Drömgårdens ramp, platta fläckar och några strån)
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const dx = x - 64, dy = y - 70, a = Math.atan2(dy, dx), r = Math.hypot(dx, dy);
-    const s = Math.floor((a + Math.PI) / (Math.PI / 9)) % 2 === 0;
-    let c = s ? 0x4fb3d9 : 0x2f80b0;
-    if (r < 52) c = s ? 0x7ccbe6 : 0x4fb3d9;
-    if (r < 34) c = s ? 0xc4ecf8 : 0x7ccbe6;
-    P.px(x, y, c);
+    const f = hash(x >> 2, y >> 2, 1);
+    P.px(x, y, f < 0.3 ? 0x5fa040 : 0x6cb04a);
+    if (hash(x, y, 2) < 0.05) P.px(x, y, 0x8cc858);
   }
-  // golvet: blanka kakelplattor och en vattenpöl
-  for (let y = 96; y < N; y++) for (let x = 0; x < N; x++) P.px(x, y, (y === 96) ? 0x5a3a2c : ((x >> 3) + (y >> 3)) % 2 ? 0xb08a72 : 0x9a7460);
-  for (let x = 14; x < 114; x++) for (let y = 99; y < 104; y++) if (Math.hypot((x - 64) / 50, (y - 101.5) / 2.6) < 1) P.px(x, y, (x + y) % 5 ? 0x7ccbe6 : 0xc4ecf8);
+  // hallens golv: ljusa kakelplattor 4×4 med fogar, väggar runt om
+  const hx = 5, hy = 9, hw = 54, hh = 55;
+  for (let y = hy; y < hy + hh; y++) for (let x = hx; x < hx + hw; x++) {
+    const fog = (x - hx) % 5 === 4 || (y - hy) % 5 === 4;
+    P.px(x, y, fog ? 0xc8ccc8 : ((x - hx) / 5 + (y - hy) / 5 | 0) % 2 ? 0xeef0ec : 0xe2e6e2);
+  }
+  // banan i mitten: grå betong och gula linjer
+  for (let y = hy; y < hy + hh; y++) for (let x = 19; x < 45; x++) P.px(x, y, x === 19 || x === 44 ? 0xf2b33d : hash(x, y, 3) < 0.08 ? 0x9a9e9a : 0xaeb2ae);
+  for (let x = 30; x < 34; x++) for (let y = 55; y < 58; y++) P.px(x, y, (x + y) % 2 ? 0x6e7270 : 0x8a8e8a);    // brunnen
+  // bakväggen: vit med blå list, öppen port med varningsränder
+  for (let x = hx - 1; x < hx + hw + 1; x++) { for (let y = 3; y < hy; y++) P.px(x, y, y === 3 ? 0xfff8ec : y < 6 ? 0xf0e4cc : 0xd8c8ac); P.px(x, 6, 0x4fb3d9); P.px(x, 7, 0x2f80b0); }
+  for (let x = 20; x < 44; x++) { P.px(x, 3, 0x2a1c1e); for (let y = 4; y < hy; y++) P.px(x, y, y === hy - 1 ? 0x8a8e8a : 0x6e7270); P.px(x, 3, ((x >> 1) % 2) ? 0xf6d050 : 0x2a1c1e); }
+  // sidoväggarna
+  for (let y = 3; y < N; y++) { P.px(hx - 1, y, 0xd8c8ac); P.px(hx + hw, y, 0xd8c8ac); }
+  // hylla med flaskor till höger, hink till vänster
+  for (let x = 47; x < 57; x++) { P.px(x, 11, 0xa46a3a); P.px(x, 12, 0x7c4a2a); }
+  [[48, 0xe8604c], [51, 0x4fb3d9], [54, 0xf6d050]].forEach(([x, c]) => { P.px(x, 9, c); P.px(x, 10, c); P.px(x + 1, 10, c); });
+  for (let x = 8; x < 12; x++) for (let y = 56; y < 60; y++) P.px(x, y, y === 56 ? 0xff9a84 : 0xc23e3a);
+  P.kontur();
+
   const k = document.createElement('canvas'); k.width = N; k.height = N; const g = k.getContext('2d');
   g.drawImage(P.canvas(), 0, 0);
-  // pickupen, vänstra halvan lerig
-  const b = bil(0, 112), bx = Math.round(64 - b.w / 2), by = 99 - b.h;
+  const skugga = (cx, cy, rx, ry) => { g.fillStyle = 'rgba(30,26,20,0.3)'; for (let y = -ry; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.5)) ** 2)); g.fillRect(cx - w, cy + y, w * 2 + 1, 1); } };
+
+  // bilen: fronten nedåt, mitt på banan
+  const b = bilOvan(0, 'ner'), bx = 32 - (b.w >> 1), by = 14;
+  skugga(32, by + b.h - 2, (b.w >> 1) + 1, 2);
+  // bakdelen ren (gnistor), fronten skummig: skummet läggs bara på karossen (mask 1)
   const bc = document.createElement('canvas'); bc.width = b.w; bc.height = b.h; const gc = bc.getContext('2d');
   gc.drawImage(b.c, 0, 0);
-  const hash = (x, y) => { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) ^ 0x5bd1e995; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  // fläckig lera: mjukt brus i grovt rutnät, mer nedtill och längre åt vänster, aldrig på konturen
-  const brus = (x, y) => { const X = x / 6, Y = y / 6, x0 = Math.floor(X), y0 = Math.floor(Y), fx = X - x0, fy = Y - y0;
-    const l = (a, c, t) => a + (c - a) * t; return l(l(hash(x0, y0), hash(x0 + 1, y0), fx), l(hash(x0, y0 + 1), hash(x0 + 1, y0 + 1), fx), fy); };
   for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) {
-    const m = b.mask[y * b.w + x];
-    if (m !== 1 && m !== 3) continue;
-    const kvar = 1 - x / (b.w * 0.55);
-    if (kvar <= 0) continue;
-    const d = brus(x, y) * 0.9 + (y / b.h) * 0.45 + kvar * 0.35 + (hash(x, y) - 0.5) * 0.12;
-    if (d > 0.95) { gc.fillStyle = hash(x, y) < 0.3 ? '#6e4428' : '#8a5a34'; gc.fillRect(x, y, 1, 1); }
+    if (b.mask[y * b.w + x] !== 1) continue;
+    const del = y / b.h;
+    if (del < 0.5) continue;
+    const r = hash(x >> 1, y >> 1, 5) * 0.7 + hash(x, y, 6) * 0.3 + (del - 0.5) * 0.9;
+    if (r > 0.72) { gc.fillStyle = r > 0.9 && hash(x, y, 7) < 0.5 ? '#c4ecf8' : '#fff8ec'; gc.fillRect(x, y, 1, 1); }
   }
-  // markskugga och bilen
-  g.fillStyle = '#5a3a2c'; g.fillRect(bx + 6, 98, b.w - 12, 2);
   g.drawImage(bc, bx, by);
-  // skumbubblor över den smutsiga halvan
+  // skumbubblor med blå kant runt fronten
   const bubbla = (x, y, r) => {
-    for (let yy = -r - 1; yy <= r + 1; yy++) for (let xx = -r - 1; xx <= r + 1; xx++) {
-      const d = Math.hypot(xx, yy);
-      if (d <= r + 0.5) { g.fillStyle = d > r - 0.6 ? '#7ccbe6' : (xx < 0 && yy < 0 && d < r * 0.6 ? '#ffffff' : '#fff8ec'); g.fillRect(x + xx, y + yy, 1, 1); }
+    for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) {
+      const d = Math.hypot(xx, yy); if (d > r + 0.3) continue;
+      g.fillStyle = d > r - 0.7 ? '#7ccbe6' : (xx < 0 && yy < 0 ? '#ffffff' : '#fff8ec'); g.fillRect(x + xx, y + yy, 1, 1);
     }
   };
-  [[20, by + 6, 6], [31, by - 2, 8], [44, by + 2, 5], [12, by + 16, 4], [26, by + 14, 5], [40, by - 14, 4], [52, by - 6, 3], [18, by - 8, 3]].forEach(([x, y, r]) => bubbla(x, y, r));
-  // gnistor över den rena halvan
+  [[22, 42, 2], [42, 38, 2], [25, 50, 1], [40, 48, 1], [21, 33, 1], [43, 30, 1], [36, 56, 1]].forEach(([x, y, r]) => bubbla(x, y, r));
+  // gnistor över den rena bakdelen
   const gn = (x, y, s, f) => { g.fillStyle = f; g.fillRect(x - s, y, s * 2 + 1, 1); g.fillRect(x, y - s, 1, s * 2 + 1); };
-  gn(92, by + 2, 4, '#fff8ec'); gn(108, by + 18, 3, '#fff0a0'); gn(80, by - 10, 2, '#fff8ec'); gn(114, by - 4, 2, '#fff8ec'); gn(100, by + 30, 2, '#fff0a0');
+  gn(27, 19, 2, '#fff8ec'); gn(38, 24, 1, '#fff0a0'); gn(35, 16, 1, '#fff8ec');
+
+  // Majken till vänster (vänd åt höger) och Bengt till höger (spegelvänd), båda skrubbar
+  const gubbe = (L, x, y, spegel, verktyg) => {
+    skugga(x + 8, y + 25, 5, 1);
+    const f = figur(L, 2, 1);
+    g.save();
+    if (spegel) { g.translate(x + 16, y); g.scale(-1, 1); g.drawImage(f, 0, 0); } else g.drawImage(f, x, y);
+    g.restore();
+    verktyg(spegel ? x - 1 : x + 13, y + 14);
+  };
+  const svamp = (x, y) => { g.fillStyle = '#2a1c1e'; g.fillRect(x - 1, y - 1, 5, 4); g.fillStyle = '#f6d050'; g.fillRect(x, y, 3, 2); g.fillStyle = '#fff0a0'; g.fillRect(x, y, 2, 1); };
+  const borste = (x, y) => { g.fillStyle = '#2a1c1e'; g.fillRect(x - 1, y - 1, 5, 4); g.fillStyle = '#4fb3d9'; g.fillRect(x, y, 3, 2); g.fillStyle = '#c4ecf8'; g.fillRect(x, y, 3, 1); };
+  gubbe(FOLK.majken, 4, 26, false, svamp);
+  gubbe(FOLK.bengt, 44, 30, true, borste);
+
+  // trafikljuset vid porten: grönt
+  const tx = 47, ty = 0;
+  g.fillStyle = '#2a1c1e'; g.fillRect(tx, ty, 6, 10); g.fillRect(tx + 2, ty + 10, 2, 3);
+  g.fillStyle = '#443e3c'; g.fillRect(tx + 1, ty + 1, 4, 8);
+  g.fillStyle = '#5a2a2a'; g.fillRect(tx + 2, ty + 2, 2, 2);
+  g.fillStyle = '#7cc05a'; g.fillRect(tx + 2, ty + 6, 2, 2); g.fillStyle = '#c8f0a0'; g.fillRect(tx + 2, ty + 6, 1, 1);
   return k;
 }
 function upp(src, skala, W, H, bg) {
@@ -61,7 +97,7 @@ function upp(src, skala, W, H, bg) {
   return k.toDataURL('image/png');
 }
 window.__ut = {
-  ikon: () => upp(motiv(), 8, 1024, 1024, '#2f80b0'),
-  splash: () => upp(motiv(), 16, 2732, 2732, '#2f80b0'),
+  ikon: () => upp(motiv(), 16, 1024, 1024, '#6cb04a'),
+  splash: () => upp(motiv(), 32, 2732, 2732, '#6cb04a'),
 };
 </script></body></html>
