@@ -129,7 +129,9 @@ export function uppdatera(dt, o = {}) {
   });
   // den främsta i kön kör fram till ljuset i en ledig bana
   if (F.ko.length && !o.stopp) {
-    const b = F.ko[0], bana = F.banor.find((ba) => !ba.st[0].bil);
+    // banan med ledig väntplats och minst bilar i, så att bana 2 får bilar medan bana 1 är upptagen (inte alltid bana 1)
+    const last = (ba) => ba.st.reduce((n, st) => n + (st.bil ? 1 : 0), 0) + (ba.st[1] && ba.st[1].bil ? 0.5 : 0);
+    const b = F.ko[0], bana = F.banor.filter((ba) => !ba.st[0].bil).sort((x, y) => last(x) - last(y))[0];
     if (bana && b.y >= K.VAG && Math.abs(b.y - koPlats(0).y) < 2) {
       F.ko.shift(); b.fas = 'bana'; b.bana = F.banor.indexOf(bana); b.st = 0; bana.st[0].bil = b; vagTill(b, bana.x, bana.st[0].y);
     }

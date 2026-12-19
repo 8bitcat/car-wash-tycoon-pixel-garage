@@ -376,7 +376,7 @@ function ritaBil(b, t) {
 }
 
 // ---------- gubbarna ----------
-const ARB = new Map();          // nyckel hall:bana:k → { x, y, t }
+const ARB = new Map();          // nyckel hall:k → { x, y, t }
 const VERKTYG = {
   tvatt: (x, y, t) => { rect(x, y, 4, 3, PAL.gul1); px(x, y, PAL.gul0); },
   skolj: (x, y) => { rect(x, y, 4, 2, '#3d6cb8'); px(x + 4, y, '#b8d8ff'); },
@@ -387,10 +387,13 @@ const VERKTYG = {
 };
 const PARTIKEL = { tvatt: 'bubbla', skolj: 'droppe', tork: 'luft', puts: 'glitter', vax: 'glitter', inne: 'damm' };
 function look(namn) { const k = namn.toLowerCase(); if (FOLK[k]) return FOLK[k]; let h = 0; for (const c of namn) h = (h * 31 + c.charCodeAt(0)) | 0; return utseende(h, 'personal'); }
-function gubbar(rad, bana, bil, t, dt, lista) {
-  const namn = folk(rad.id), bx = K.BANA[bana];
+// en uppsättning personal per hall: med två banor går de till bilen som tvättas, och är båda banorna igång delar de
+// upp sig (första och tredje i bana 1, andra i bana 2)
+function gubbar(rad, bilar, t, dt, lista) {
+  const namn = folk(rad.id), igang = bilar.map((b) => !!(b && b.fas === 'jobb'));
   namn.forEach((n, k) => {
-    const nyckel = `${rad.id}:${bana}:${k}`;
+    const bana = igang[0] && igang[1] ? k % 2 : igang[1] ? 1 : 0, bil = bilar[bana], bx = K.BANA[bana];
+    const nyckel = `${rad.id}:${k}`;
     let a = ARB.get(nyckel);
     if (!a) { a = { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; ARB.set(nyckel, a); }
     let mx, my, dir = 0, spegel = false;
@@ -500,13 +503,15 @@ export function rita(t, dt, o = {}) {
   // hallarna: gubbar, maskiner och ljus
   L.rader.forEach((r) => {
     if (!r.byggd || !synlig(r.y - 40, r.y + K.HALL_H + 20)) return;
+    const bilar = [];
     for (let b = 0; b < banor(); b++) {
       const bana = F.banor[b], s = bana && bana.st.find((x) => x.typ === 'hall' && x.hall === r.id);
       const bil = s && s.bil && !s.bil.vag.length ? s.bil : null;
-      gubbar(r, b, bil, t, dt, lista);
+      bilar.push(bil);
       maskiner(r, b, bil, t, lista);
       lista.push({ y: r.y - 2, rita: () => ritaLjus(K.BANA[b] + 16, r.y - 14, ljusRott(b, r.id)) });
     }
+    gubbar(r, bilar, t, dt, lista);
   });
   // bilarna
   for (const b of F.bilar) {

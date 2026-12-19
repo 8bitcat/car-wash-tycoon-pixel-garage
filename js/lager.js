@@ -175,7 +175,8 @@ export function kopOmr(k) {
   return true;
 }
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
-export const kundFaktor = () => 1 + omr('skylt') * 0.2;
+// skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
+export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor();
 export const talamod = () => TALAMOD * (1 + omr('kafe') * 0.3);
 // sekunder för en bil (storlek f) i hallen
 export function hallSek(id, f = 1) {
