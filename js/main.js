@@ -74,8 +74,10 @@ fabrik.fabrikHandelser({
   betalt(b) {
     const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special);
     const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1));
-    const summa = Math.round(pris) + dricks;
+    const onsk = b.onskan && b.onskOk ? Math.round(pris) : 0;      // uppfyllt önskemål: dubbelt betalt
+    const summa = Math.round(pris) + dricks + onsk;
     lager.geMynt(summa); lager.geStj(stj);
+    if (b.onskan) mat(b.onskOk ? 'onskan_ok' : 'onskan_miss');
     S.tvattade += 1; lager.spara();
     ljud.spela('kassa');
     const kx = b.x, ky = fabrik.L.kassa + 6;
@@ -107,6 +109,16 @@ fabrik.fabrikHandelser({
 karta.kartHandelser({
   hall: (id) => visa('hall', { id }),
   omrade: (k) => visa('omraden', { markera: k }),
+  // första kunden med önskemål: en lapp som förklarar
+  nyOnskan(b) {
+    if (S.sett.onskan) return;
+    S.sett.onskan = true; lager.spara(); mat('onskan_forsta');
+    meddela(T(['A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!', 'En kund med pratbubbla vill ha extra omsorg i {0}. Tryck på bilen där så betalar den dubbelt!'], T(lager.hallDef(b.onskan).namn)), PAL.gul0, { d: 6 });
+  },
+  onskan(b) {
+    ljud.spela('pling'); mat('onskan_uppfylld');
+    meddela(T(['Wish granted! This car pays double.', 'Önskan uppfylld! Bilen betalar dubbelt.']), PAL.gul0);
+  },
   hjalp(b, hall) {
     ljud.spela({ tvatt: 'borste', skolj: 'skolj', tork: 'flakt', puts: 'vax', vax: 'vax', inne: 'flakt' }[hall] || 'borste');
     if (!S.sett.hjalp) { S.sett.hjalp = true; lager.spara(); mat('forsta_hjalp'); }

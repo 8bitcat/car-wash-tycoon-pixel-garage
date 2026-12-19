@@ -343,4 +343,6 @@ export default {
   "Arch": "Boog",
   "With Golden Foam it would have been +{0}": "Met Gouden Schuim was het +{0} geweest",
   "You need {0} more coins": "Je mist nog {0} munten",
+  "Wish granted! This car pays double.": "Wens vervuld! Deze auto betaalt dubbel.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Een klant met een tekstballon wil extra zorg in de {0}. Tik daar op de auto en hij betaalt dubbel!",
 };

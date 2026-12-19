@@ -343,4 +343,6 @@ export default {
   "Arch": "Łuk",
   "With Golden Foam it would have been +{0}": "Ze Złotą pianą byłoby +{0}",
   "You need {0} more coins": "Brakuje ci {0} monet",
+  "Wish granted! This car pays double.": "Życzenie spełnione! To auto płaci podwójnie.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Klient z dymkiem chce specjalnej troski w: {0}. Dotknij tam auta, a zapłaci podwójnie!",
 };

@@ -343,4 +343,6 @@ export default {
   "Arch": "Kemer",
   "With Golden Foam it would have been +{0}": "Altın Köpük ile +{0} olurdu",
   "You need {0} more coins": "{0} jeton eksik",
+  "Wish granted! This car pays double.": "Dilek yerine geldi! Bu araba iki kat ödüyor.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Konuşma balonlu müşteri {0} içinde ekstra özen istiyor. Oradaki arabaya dokun, iki kat ödesin!",
 };

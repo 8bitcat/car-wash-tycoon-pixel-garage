@@ -117,6 +117,9 @@ function vard(b, hall, p) {
 export function hjalp(b) {
   if (!b || b.fas !== 'jobb') return false;
   b.arbete = Math.min(1, b.arbete + HJALP); b.hjalp = 0.25;
+  // kundönskemålet: trycker spelaren på bilen i hallen den önskade, blir önskan uppfylld
+  const st = b.bana >= 0 && F.banor[b.bana] && F.banor[b.bana].st[b.st];
+  if (b.onskan && !b.onskOk && st && st.hall === b.onskan) { b.onskOk = true; H.onskan?.(b); }
   return true;
 }
 
@@ -130,6 +133,9 @@ export function uppdatera(dt, o = {}) {
       F.nasta = (PLATSER[S.plats].takt / kundFaktor()) * (0.7 + Math.random() * 0.6);
       const sp = specialIdag(), harSp = F.bilar.some((b) => b.special);
       const b = nyBil(!sp.klar && !harSp && S.tvattade >= 3 && Math.random() < 0.25);
+      // var sjätte kund ungefär har ett önskemål om en av de byggda hallarna (från bil 8 och två hallar)
+      const byggda = hallar();
+      if (!b.special && S.tvattade >= 8 && byggda.length >= 2 && Math.random() < 0.17) { b.onskan = byggda[Math.floor(Math.random() * byggda.length)]; H.nyOnskan?.(b); }
       if (F.ko.length >= KO_MAX) { b.fas = 'forbi'; b.y = FORBIFIL; b.vag = [[K.W + 40, FORBIFIL]]; F.gick++; S.gick++; H.full?.(b); }
       else F.ko.push(b);
       F.bilar.push(b);

@@ -433,5 +433,35 @@
   "tr": "{0} jeton eksik",
   "id": "Kurang {0} koin",
   "ms": "Kurang {0} syiling"
+ },
+ "Wish granted! This car pays double.": {
+  "de": "Wunsch erfüllt! Dieses Auto zahlt doppelt.",
+  "fr": "Souhait exaucé ! Cette voiture paie double.",
+  "es": "¡Deseo cumplido! Este coche paga el doble.",
+  "it": "Desiderio esaudito! Quest'auto paga il doppio.",
+  "pt": "Desejo atendido! Este carro paga em dobro.",
+  "nl": "Wens vervuld! Deze auto betaalt dubbel.",
+  "da": "Ønsket opfyldt! Bilen betaler dobbelt.",
+  "nb": "Ønsket oppfylt! Bilen betaler dobbelt.",
+  "fi": "Toive täytetty! Auto maksaa tuplasti.",
+  "pl": "Życzenie spełnione! To auto płaci podwójnie.",
+  "tr": "Dilek yerine geldi! Bu araba iki kat ödüyor.",
+  "id": "Keinginan terpenuhi! Mobil ini bayar dua kali lipat.",
+  "ms": "Hajat dipenuhi! Kereta ini bayar dua kali ganda."
+ },
+ "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": {
+  "de": "Ein Kunde mit Sprechblase möchte in der {0} besonders gepflegt werden. Tippe dort auf das Auto, dann zahlt es doppelt!",
+  "fr": "Un client avec une bulle veut un soin spécial dans {0}. Touche la voiture là-bas et elle paie double !",
+  "es": "Un cliente con bocadillo quiere un cuidado extra en {0}. ¡Toca el coche allí y pagará el doble!",
+  "it": "Un cliente con il fumetto vuole una cura speciale in {0}. Tocca l'auto lì e pagherà il doppio!",
+  "pt": "Um cliente com balão quer um cuidado extra em {0}. Toque no carro lá e ele paga em dobro!",
+  "nl": "Een klant met een tekstballon wil extra zorg in de {0}. Tik daar op de auto en hij betaalt dubbel!",
+  "da": "En kunde med taleboble vil have ekstra omsorg i {0}. Tryk på bilen der, så betaler den dobbelt!",
+  "nb": "En kunde med snakkeboble vil ha ekstra omsorg i {0}. Trykk på bilen der, så betaler den dobbelt!",
+  "fi": "Puhekuplallinen asiakas haluaa erityishoitoa: {0}. Napauta autoa siellä, niin se maksaa tuplasti!",
+  "pl": "Klient z dymkiem chce specjalnej troski w: {0}. Dotknij tam auta, a zapłaci podwójnie!",
+  "tr": "Konuşma balonlu müşteri {0} içinde ekstra özen istiyor. Oradaki arabaya dokun, iki kat ödesin!",
+  "id": "Pelanggan dengan balon kata ingin perawatan ekstra di {0}. Ketuk mobilnya di sana dan ia bayar dua kali lipat!",
+  "ms": "Pelanggan dengan belon kata mahu jagaan lebih di {0}. Ketik kereta di sana dan ia bayar dua kali ganda!"
  }
 }

@@ -524,6 +524,7 @@ export function rita(t, dt, o = {}) {
       if (b.fas === 'jobb') stapel(r.sx + 2, r.sy - 5, r.w - 4, 3, b.arbete, PAL.filt1, PAL.kontur);
       if (b.arg) { rect(r.sx + r.w / 2 - 3, r.sy - 12, 7, 9, PAL.kontur); rect(r.sx + r.w / 2 - 2, r.sy - 11, 5, 7, PAL.vit); rect(r.sx + r.w / 2, r.sy - 10, 1, 3, PAL.rod2); px(r.sx + r.w / 2, r.sy - 6, PAL.rod2); }
       else if (b.special && b.fas !== 'ut') bild(ikon('stjarna'), r.sx + r.w / 2 - 6, r.sy - 14);
+      else if (b.onskan && b.fas !== 'ut') pratbubbla(r.sx + r.w / 2, r.sy - 3, b.onskOk ? 'bock' : HALLAR.find((h) => h.id === b.onskan).ikon, t);
       else if (F.ko.includes(b) && b.vantat > b.talamod * 0.6 && !b.special) bild(ikon('klocka'), r.sx + r.w / 2 - 6, r.sy - 14);
     } });
   }
@@ -556,6 +557,15 @@ function lapp(sx, sy, s, list, hoger = false) {
   skriv(s, x + 5, y + 2, { color: PAL.ink });
   return w;
 }
+// kundens önskemål: en pratbubbla med hallens ikon (eller en bock när önskan är uppfylld) ovanför bilen
+function pratbubbla(cx, botten, ik, t) {
+  const c = ikon(ik), w = c.width + 6, h = c.height + 5, x = Math.round(cx - w / 2), y = botten - h - 3 - (Math.floor(t * 2) % 2);
+  rect(x + 1, y, w - 2, h, PAL.kontur); rect(x, y + 1, w, h - 2, PAL.kontur);
+  rect(x + 1, y + 1, w - 2, h - 2, PAL.vit);
+  rect(x + 3, y + h, 3, 1, PAL.kontur); rect(x + 4, y + h - 1, 1, 1, PAL.vit); px(x + 4, y + h + 1, PAL.kontur);
+  bild(c, x + 3, y + 2);
+}
+
 // ---------- liv runt fabriken: gäster vid kaféet och personal på rast vid personalrummet ----------
 function anga(sx, sy, t, fas) { const f = Math.floor(t * 3 + fas) % 3; px(sx + (f === 1 ? 1 : 0), sy - 2 - f, 'rgba(255,248,236,0.8)'); px(sx, sy - 5 - f, 'rgba(255,248,236,0.5)'); }
 function liv(t, lista, synlig) {

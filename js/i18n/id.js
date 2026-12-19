@@ -343,4 +343,6 @@ export default {
   "Arch": "Lengkung",
   "With Golden Foam it would have been +{0}": "Dengan Busa Emas jadi +{0}",
   "You need {0} more coins": "Kurang {0} koin",
+  "Wish granted! This car pays double.": "Keinginan terpenuhi! Mobil ini bayar dua kali lipat.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Pelanggan dengan balon kata ingin perawatan ekstra di {0}. Ketuk mobilnya di sana dan ia bayar dua kali lipat!",
 };

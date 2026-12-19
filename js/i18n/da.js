@@ -343,4 +343,6 @@ export default {
   "Arch": "Bue",
   "With Golden Foam it would have been +{0}": "Med Gyldent skum var det blevet +{0}",
   "You need {0} more coins": "Du mangler {0} mønter",
+  "Wish granted! This car pays double.": "Ønsket opfyldt! Bilen betaler dobbelt.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "En kunde med taleboble vil have ekstra omsorg i {0}. Tryk på bilen der, så betaler den dobbelt!",
 };

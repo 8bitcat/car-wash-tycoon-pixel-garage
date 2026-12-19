@@ -343,4 +343,6 @@ export default {
   "Arch": "Kaari",
   "With Golden Foam it would have been +{0}": "Kultavaahdolla olisi tullut +{0}",
   "You need {0} more coins": "Sinulta puuttuu {0} kolikkoa",
+  "Wish granted! This car pays double.": "Toive täytetty! Auto maksaa tuplasti.",
+  "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!": "Puhekuplallinen asiakas haluaa erityishoitoa: {0}. Napauta autoa siellä, niin se maksaa tuplasti!",
 };
