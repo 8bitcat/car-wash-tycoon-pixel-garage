@@ -16,6 +16,8 @@ function ny() {
     dag: { n: 1, bilar: 0 },                 // dagens mål (skiftet)
     bok: {},                                 // Bilboken: modell → antal tvättade
     sidor: {},                               // Bilbokens fulla sidor: index → tid
+    guld: {},                                // guldbilarna: 'plats:modell' → antal
+    dekor: {},                               // dekorationerna vid fabriken: namn → tid
     borste: false,                           // den gyllene borsten (första sidan)
     special: { dag: '', klar: false, modell: -1 },
     tvattade: 0, auto: 0, intakt: 0, gick: 0, vecka: { v: '', n: 0 },
@@ -282,11 +284,21 @@ export function nastaDag() { S.dag.n++; S.dag.bilar = 0; spara(true); }
 export const iBoken = (m) => (S.bok[m] || 0) > 0;
 export const bokAntal = () => BILAR.filter((_, m) => iBoken(m)).length;
 // svarar med sidans index om en sida blev full just nu
+// guldbilarna räknas per plats: guldsidan för en plats fylls bara av guldbilar som tvättats där
+export const iGuld = (p, m) => (S.guld[`${p}:${m}`] || 0) > 0;
+export function laggIGuld(m) {
+  const ny = !iGuld(S.plats, m);
+  S.guld[`${S.plats}:${m}`] = (S.guld[`${S.plats}:${m}`] || 0) + 1;
+  let sida = -1;
+  if (ny) SIDOR.forEach((s, i) => { if (s.guld && s.plats === S.plats && !S.sidor[i] && s.bilar.every((x) => iGuld(s.plats, x))) { S.sidor[i] = Date.now(); sida = i; S.dekor[s.pris.dekor] = Date.now(); } });
+  spara();
+  return { ny, sida };
+}
 export function laggIBoken(m) {
   const ny = !iBoken(m);
   S.bok[m] = (S.bok[m] || 0) + 1;
   let sida = -1;
-  if (ny) SIDOR.forEach((s, i) => { if (!S.sidor[i] && s.bilar.every(iBoken)) { S.sidor[i] = Date.now(); sida = i; if (s.pris.typ === 'borste') S.borste = true; else S.mynt += s.pris.mynt; } });
+  if (ny) SIDOR.forEach((s, i) => { if (!s.guld && !S.sidor[i] && s.bilar.every(iBoken)) { S.sidor[i] = Date.now(); sida = i; if (s.pris.typ === 'borste') S.borste = true; else S.mynt += s.pris.mynt; } });
   spara();
   return { ny, sida };
 }

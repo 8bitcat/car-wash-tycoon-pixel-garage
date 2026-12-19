@@ -42,7 +42,18 @@ export const SIDOR = [
   { namn: ['Country and town', 'Landet och stan'], bilar: [0, 1, 2, 3, 4, 5], pris: { typ: 'borste' } },
   { namn: ['Harbour, rally and luxury', 'Hamn, rally och lyx'], bilar: [6, 7, 8, 9, 10, 11], pris: { typ: 'mynt', mynt: 40000 } },
   { namn: ['Special cars', 'Specialbilar'], bilar: [12, 13, 14], pris: { typ: 'mynt', mynt: 25000 } },
+  // guldsidorna (rapporten s5): en per plats med platsens tre bilar i guld. En full sida ger en dekoration vid fabriken.
+  { guld: true, plats: 0, bilar: [0, 1, 2], pris: { typ: 'dekor', dekor: 'blommor' } },
+  { guld: true, plats: 1, bilar: [3, 4, 5], pris: { typ: 'dekor', dekor: 'flagga' } },
+  { guld: true, plats: 2, bilar: [6, 7, 4], pris: { typ: 'dekor', dekor: 'fontan' } },
+  { guld: true, plats: 3, bilar: [8, 9, 1], pris: { typ: 'dekor', dekor: 'staty' } },
+  { guld: true, plats: 4, bilar: [10, 11, 3], pris: { typ: 'dekor', dekor: 'guldbil' } },
 ];
+export const GULD_CHANS = 0.05;      // var tjugonde vanliga bil är guldfärgad (från 30 tvättade bilar) och betalar dubbelt
+export const DEKOR = {
+  blommor: ['Flower beds', 'Blomsterrabatter'], flagga: ['Flag pole', 'Flaggstång'], fontan: ['Fountain', 'Fontän'],
+  staty: ['Washer statue', 'Tvättarstaty'], guldbil: ['Golden car on a pedestal', 'Guldbil på sockel'],
+};
 export const SPECIAL_F = 3;
 
 // ---------- hallarna (i den ordning bilarna kör genom dem) ----------

@@ -3,10 +3,10 @@
 // glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
+import { S, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
-import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR } from './data.js';
+import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
@@ -429,28 +429,42 @@ const RUTA = {
   // Bilboken: sex bilar per sida
   bok(d) {
     const r = ark(236, 304, T(['Car Book', 'Bilboken']));
-    const nr = d.sida || 0, sida = SIDOR[nr], spalt = Math.floor((r.iw - 4) / 2);
-    skriv(T(sida.namn), V.W / 2, r.iy, { align: 'c', color: ink });
-    skriv(`${sida.bilar.filter(iBoken).length}/${sida.bilar.length}`, V.W / 2, r.iy + 11, { align: 'c', color: ink2 });
+    const nr = d.sida || 0, sida = SIDOR[nr], spalt = Math.floor((r.iw - 4) / 2), guld = !!sida.guld;
+    // guldsidorna: en per plats, med platsens bilar i guld (bara de som tvättats där räknas)
+    const har = (m) => (guld ? iGuld(sida.plats, m) : iBoken(m)), antal = (m) => (guld ? S.guld[`${sida.plats}:${m}`] : S.bok[m]);
+    const oppen = !guld || platsOppen(sida.plats);
+    if (guld) { bild(GR.ikon('glans'), V.W / 2 - textW(T(['Gold: {0}', 'Guld: {0}'], T(PLATSER[sida.plats].namn))) / 2 - 15, r.iy - 2); }
+    skriv(guld ? T(['Gold: {0}', 'Guld: {0}'], T(PLATSER[sida.plats].namn)) : T(sida.namn), V.W / 2, r.iy, { align: 'c', color: guld ? PAL.gul4 : ink });
+    skriv(`${sida.bilar.filter(har).length}/${sida.bilar.length}`, V.W / 2, r.iy + 11, { align: 'c', color: ink2 });
     sida.bilar.forEach((m, i) => {
-      const fx = r.ix + (i % 2) * (spalt + 4), fy = r.iy + 24 + (i >> 1) * 52, har = iBoken(m);
-      rect(fx, fy, spalt, 48, PAL.kontur);
-      rect(fx + 1, fy + 1, spalt - 2, 46, har ? PAL.vit : PAL.gr2);
-      rect(fx + 1, fy + 33, spalt - 2, 1, har ? PAL.gr2 : PAL.gr3);
-      const L = Math.min(spalt - 10, langdLiten(m) + 10), c = har ? bil(m, L).c : siluett(m, L);
+      const fx = r.ix + (i % 2) * (spalt + 4), fy = r.iy + 24 + (i >> 1) * 52, ja = har(m);
+      rect(fx, fy, spalt, 48, guld ? PAL.gul3 : PAL.kontur);
+      rect(fx + 1, fy + 1, spalt - 2, 46, ja ? (guld ? PAL.gul0 : PAL.vit) : PAL.gr2);
+      rect(fx + 1, fy + 33, spalt - 2, 1, ja ? PAL.gr2 : PAL.gr3);
+      const L = Math.min(spalt - 10, langdLiten(m) + 10), c = ja ? bil(m, L, guld ? 'guld' : null).c : siluett(m, L);
       bild(c, fx + ((spalt - c.width) >> 1), fy + 32 - c.height);
-      skriv(har ? T(BILAR[m].namn) : '???', fx + spalt / 2, fy + 36, { align: 'c', color: har ? ink : PAL.ink3 });
+      skriv(ja ? T(BILAR[m].namn) : '???', fx + spalt / 2, fy + 36, { align: 'c', color: ja ? ink : PAL.ink3 });
       if (BILAR[m].special) bild(GR.ikon('stjarna'), fx + 2, fy + 2);
-      if (har) skriv('×' + S.bok[m], fx + spalt - 3, fy + 3, { align: 'r', color: ink2 });
+      if (ja) skriv('×' + antal(m), fx + spalt - 3, fy + 3, { align: 'r', color: ink2 });
+      // guldbilen glittrar: tre kors som tänds i tur och ordning
+      if (ja && guld) for (let k = 0; k < 3; k++) {
+        if ((Math.floor(performance.now() / 300) + k + i) % 3) continue;
+        const gx = fx + 10 + ((k * 37 + i * 11) % (spalt - 20)), gy = fy + 8 + ((k * 13 + i * 7) % 18);
+        rect(gx - 1, gy, 3, 1, PAL.vit); rect(gx, gy - 1, 1, 3, PAL.vit);
+      }
     });
-    const belo = sida.pris.typ === 'borste'
+    const klar = S.sidor[nr];
+    let belo;
+    if (guld && !oppen) belo = T(['Opens when you move to {0}.', 'Öppnas när du flyttar till {0}.'], T(PLATSER[sida.plats].namn));
+    else if (guld) belo = T(['Golden cars are rare and pay double. Full page: {0} for your factory.', 'Guldbilar är sällsynta och betalar dubbelt. Full sida: {0} till fabriken.'], T(DEKOR[sida.pris.dekor]));
+    else belo = sida.pris.typ === 'borste'
       ? T(['Full page: the Golden Brush (+20% tips).', 'Full sida: Gyllene borsten (+20 % dricks).'])
       : T(['Full page: {0} coins.', 'Full sida: {0} mynt.'], tal(sida.pris.mynt));
-    const klar = S.sidor[nr];
-    stycke(klar ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : belo, r.ix, r.y + r.h - 58, r.iw, { color: klar ? PAL.filt3 : PAL.ora3, align: 'c' });
-    const halv = (r.iw >> 1) - 2, by = r.y + r.h - 32;
-    knapp('bok_bak', r.ix, by, halv, 22, '<', () => { d.sida = (nr + SIDOR.length - 1) % SIDOR.length; }, { farg: 'papp' });
-    knapp('bok_fram', r.ix + halv + 4, by, halv, 22, '>', () => { d.sida = (nr + 1) % SIDOR.length; }, { farg: 'papp' });
+    stycke(klar ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : belo, r.ix, r.y + r.h - 58, r.iw, { color: klar ? PAL.filt3 : guld && !oppen ? PAL.ink3 : PAL.ora3, align: 'c' });
+    const tred = Math.floor((r.iw - 8) / 3), by = r.y + r.h - 32;
+    knapp('bok_bak', r.ix, by, tred, 22, '<', () => { d.sida = (nr + SIDOR.length - 1) % SIDOR.length; }, { farg: 'papp' });
+    skriv(`${nr + 1}/${SIDOR.length}`, V.W / 2, by + 7, { align: 'c', color: ink2 });
+    knapp('bok_fram', r.ix + r.iw - tred, by, tred, 22, '>', () => { d.sida = (nr + 1) % SIDOR.length; }, { farg: 'papp' });
   },
 
   // butiken: köpen i App Store. Startpaketet först när klockan går, sedan det som gör mest för spelet; det köpta sist

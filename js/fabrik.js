@@ -3,7 +3,7 @@
 // hallen är ledig; sedan kör de genom hallarna en i taget (varje hall tar en bil per bana), stannar vid rödljuset
 // framför nästa hall om den är upptagen, betalar i kassan och kör ut på gatan längst ner.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
-import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP } from './data.js';
+import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS } from './data.js';
 import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu } from './lager.js';
 
 export const K = {
@@ -56,8 +56,8 @@ function nyBil(special = false) {
   const p = PLATSER[S.plats];
   let modell = p.bilar[Math.floor(Math.random() * p.bilar.length)];
   if (special) modell = specialIdag().modell;
-  const m = BILAR[modell];
-  return { id: ++nr, modell, special, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
+  const m = BILAR[modell], guld = !special && S.tvattade >= 30 && Math.random() < GULD_CHANS;
+  return { id: ++nr, modell, special, guld, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
     lera: lerdagNu() ? Math.max(m.lera, 0.8) : m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
 }
 // guiden: en bestämd första bil (den leriga pickupen) som inte tröttnar

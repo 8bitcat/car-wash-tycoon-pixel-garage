@@ -13,6 +13,8 @@ export const RAMP = {
   turkos: ['#a8ece0', '#5cc8b8', '#3a9a90', '#26706c'], svart: ['#8a8298', '#5a5268', '#3e384a', '#2a2434'],
   lila: ['#e0b8f0', '#b884d8', '#8a58b0', '#5c3a80'], ljusbla: ['#d8f2ff', '#a8dcf4', '#78b8e0', '#4e8ab8'],
   gradde: ['#fff4dc', '#f2e0b8', '#d8c090', '#a8905c'],
+  // guldbilarna: varmare och mörkare i skuggan än taxins gula, så att de syns som metall
+  guld: ['#fffbe0', '#f2b42c', '#b87414', '#6a3a10'],
 };
 const GLAS = ['#e0f6ff', '#a8dcf4', '#6cb4dc', '#4a86b4'], MORKT_GLAS = ['#8a8aa8', '#5a5878', '#3e3c58', '#2a2840'];
 const DACK = ['#5e5658', '#443e3c', '#2e2a2a', '#1e1a1a'], FALG = ['#e8e4dc', '#b0a898', '#8a8278'];
@@ -52,9 +54,9 @@ const FORM = {
 };
 
 // bil(modell, L): ritar bilen L bildpunkter lång. Cachas per (modell, L).
-export function bil(modell, L) {
-  return minns(`bil${modell}_${L}`, () => {
-    const B = BILAR[modell], F = FORM[B.typ], ramp = RAMP[B.farg] || RAMP.rod;
+export function bil(modell, L, farg = null) {
+  return minns(`bil${modell}_${L}${farg ? '_' + farg : ''}`, () => {
+    const B = BILAR[modell], F = FORM[B.typ], ramp = RAMP[farg || B.farg] || RAMP.rod;
     const H = Math.round(L * F.hR) + 3, w = L + 2, h = H + 2;
     const S = Skiss(w, h), X = (x) => 1 + x * L, Y = (y) => 1 + y * H;
     const poly = (pts, m) => S.poly(pts.map(([x, y]) => [X(x), Y(y)]), m);
@@ -123,10 +125,11 @@ function vrid45(src) {
   g2.putImageData(img, 0, 0);
   return { c: can, w: ut, h: ut, mask, L: src.L, B: src.B };
 }
-export function bilOvan(modell, rikt = 'ner') {
-  if (rikt === 'diag') return minns(`ovan${modell}_diag`, () => vrid45(bilOvan(modell, 'hoger')));
-  return minns(`ovan${modell}_${rikt}`, () => {
-    const B = BILAR[modell], typ = B.typ, ramp = RAMP[B.farg] || RAMP.rod;
+export function bilOvan(modell, rikt = 'ner', farg = null) {
+  const fk = farg ? '_' + farg : '';
+  if (rikt === 'diag') return minns(`ovan${modell}_diag${fk}`, () => vrid45(bilOvan(modell, 'hoger', farg)));
+  return minns(`ovan${modell}_${rikt}${fk}`, () => {
+    const B = BILAR[modell], typ = B.typ, ramp = RAMP[farg || B.farg] || RAMP.rod;
     const stor = ['buss', 'last', 'brand'].includes(typ), Lg = Math.round(36 * Math.sqrt(B.f)) + (typ === 'limo' ? 6 : 0);
     const Br = stor ? 22 : typ === 'mini' || typ === 'sport' ? 18 : typ === 'veteran' ? 18 : 20;
     const ner = rikt === 'ner', SID = ner ? 3 : 4;          // sidan/fronten som syns mot betraktaren (3/4-vy)

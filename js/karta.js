@@ -3,7 +3,7 @@
 // En bildpunkt överallt, ljuset uppifrån vänster, sel-out-kontur på allt som står på marken, varma färger.
 // Det som står still ritas en gång till en egen bild (cache); bilar, gubbar, maskiner, ljus och partiklar varje bildruta.
 import { g, V, PAL, rect, px, bild, skriv, textW, zon, pek, stapel, skugga } from './skarm.js';
-import { bilOvan } from './bilar.js';
+import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
@@ -357,12 +357,17 @@ function overlag(modell, rikt, typ, niva) {
 }
 const steg6 = (v) => Math.max(0, Math.min(6, Math.round(v * 6)));
 function ritaBil(b, t) {
-  const sp = bilOvan(b.modell, b.rikt), [sx, sy] = tillSkarm(Math.round(b.x - sp.w / 2), Math.round(b.y - sp.h / 2));
+  const sp = bilOvan(b.modell, b.rikt, b.guld ? 'guld' : null), [sx, sy] = tillSkarm(Math.round(b.x - sp.w / 2), Math.round(b.y - sp.h / 2));
   skugga(sx + sp.w / 2, sy + sp.h - 2, Math.round(sp.w / 2) + 1, 3);
   bild(sp.c, sx, sy);
   if (b.lera > 0.02) bild(overlag(b.modell, b.rikt, 'lera', steg6(b.lera / 0.8)), sx, sy);
   if (b.skum > 0.05) bild(overlag(b.modell, b.rikt, 'skum', steg6(b.skum)), sx, sy);
   if (b.vat > 0.05) bild(overlag(b.modell, b.rikt, 'vat', steg6(b.vat)), sx, sy);
+  if (b.guld) {
+    // guldbilen blänker hela tiden: ett vitt kors som vandrar över taket
+    const a = (t * 0.9 + b.id * 0.31) % 1;
+    if (a < 0.4) { const gx = sx + 3 + Math.round(a / 0.4 * (sp.w - 6)), gy = sy + 3 + Math.round((sp.h - 10) * (0.3 + 0.4 * (b.id % 2))), s = a < 0.1 || a > 0.3 ? 1 : 2; rect(gx - s, gy, s * 2 + 1, 1, PAL.vit); rect(gx, gy - s, 1, s * 2 + 1, PAL.vit); }
+  }
   if (b.glans > 0.3) {
     // glittret: små kors som blinkar
     for (let i = 0; i < 3; i++) {
@@ -545,6 +550,7 @@ export function rita(t, dt, o = {}) {
     } });
   }
   liv(t, lista, synlig);
+  dekorer(t, lista, synlig);
   lista.sort((a, b) => a.y - b.y);
   for (const d of lista) d.rita();
   ritaPartiklar(dt);
@@ -607,6 +613,111 @@ function liv(t, lista, synlig) {
       skugga(sx + 8, sy + 25, 5, 2);
       bild(figur(utseende(77 + S.plats, 'personal'), 0, vinka ? Math.floor(t * 6) % 2 + 1 : 0), sx, sy);
       rect(sx + 11, sy + 15, 3, 3, PAL.vit); anga(sx + 12, sy + 14, t, 0);
+    } });
+  }
+}
+
+// ---------- dekorationerna från Bilbokens guldsidor (rapporten s5): på gräsmattan till höger om infarten ----------
+const DEKOR_PLATS = { blommor: [124, 124], flagga: [184, 62], fontan: [150, 96], staty: [126, 78], guldbil: [176, 128] };
+let DEKOR_NY = null;
+export function visaDekor(dk) { DEKOR_NY = { dk, t0: performance.now() / 1000 }; KAM.mal = 0; }
+function blommor() {
+  return minns('dek_blommor', () => {
+    const P = A().Pix(28, 12);
+    P.skugga(14, 10, 13, 1, 0.25);
+    P.rect(1, 4, 26, 6, 0x96643c); P.rect(1, 4, 26, 1, 0xb98450); P.rect(1, 9, 26, 1, 0x74482c);
+    const f = [0xe8604c, 0xf6d050, 0xfff8ec, 0xf2a090, 0xb884d8];
+    for (let i = 0; i < 8; i++) { const x = 3 + i * 3, y = 2 + (i % 2); P.rect(x, y + 1, 1, 3, 0x4f9a44); P.rect(x - 1, y, 3, 1, f[i % 5]); P.px(x, y - 1, f[i % 5]); P.px(x, y, 0xfff0a0); }
+    P.kontur();
+    return P.canvas();
+  });
+}
+function flaggStang() {
+  return minns('dek_flagga', () => {
+    const P = A().Pix(6, 36);
+    P.skugga(3, 34, 3, 1, 0.3);
+    P.rect(2, 2, 2, 31, 0xb0a898); P.rect(2, 2, 1, 31, 0xe8e4dc); P.rect(1, 0, 4, 3, 0xf6d050); P.px(2, 0, 0xfff0a0);
+    P.rect(0, 32, 6, 2, 0x8a8278);
+    P.kontur();
+    return P.canvas();
+  });
+}
+function flagga(fas) {
+  // röd flagga med en gul bil, som fladdrar i två lägen
+  return minns('dek_flaggtyg' + fas, () => {
+    const P = A().Pix(16, 11);
+    for (let x = 0; x < 14; x++) { const dy = fas ? (x % 6 < 3 ? 0 : 1) : (x % 6 < 3 ? 1 : 0), m = x > 0 ? dy : 0; P.rect(x, 1 + m, 1, 8, x % 6 < 3 ? 0xe8604c : 0xc23e3a); P.px(x, 1 + m, 0xff9a84); }
+    P.rect(4, 4, 6, 2, 0xf6d050); P.rect(5, 3, 3, 1, 0xf6d050); P.px(5, 6, 0x443e3c); P.px(9, 6, 0x443e3c);
+    P.kontur();
+    return P.canvas();
+  });
+}
+function fontanBas() {
+  return minns('dek_fontan', () => {
+    const P = A().Pix(30, 20);
+    P.skugga(15, 17, 14, 2, 0.3);
+    P.ellips(15, 12, 13, 5, 0x8a8278); P.ellips(15, 11, 12, 4, 0xd8d0c0); P.ellips(15, 11, 10, 3, 0x3e9ad0); P.ellips(14, 10, 6, 1, 0x7ccbe6);
+    P.rect(14, 3, 3, 8, 0xd8d0c0); P.rect(14, 3, 1, 8, 0xfff8ec); P.rect(12, 2, 7, 2, 0xb0a898);
+    P.kontur();
+    return P.canvas();
+  });
+}
+function staty() {
+  // en tvättare i sten med svamp, på en sockel: figuren ritas om i stenens toner efter ljusheten
+  return minns('dek_staty', () => {
+    const fig = figur(look('Majken'), 0, 0), w = fig.width, h = fig.height;
+    const P = A().Pix(w + 6, h + 10);
+    P.skugga((w + 6) / 2, h + 8, 9, 1, 0.3);
+    P.rect(1, h + 2, w + 4, 6, 0xb0a898); P.rect(1, h + 2, w + 4, 1, 0xe8e4dc); P.rect(1, h + 7, w + 4, 1, 0x8a8278); P.rect(4, h + 4, w - 2, 2, 0xf6d050);
+    const g2 = fig.getContext('2d'), d = g2.getImageData(0, 0, w, h).data, STEN = [0x5e5658, 0x8a8278, 0xb0a898, 0xd8d0c0, 0xf0ece4];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4; if (d[i + 3] < 128) continue;
+      const l = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
+      P.px(x + 3, y + 2, STEN[Math.min(4, Math.floor(l * 5))]);
+    }
+    P.kontur();
+    return P.canvas();
+  });
+}
+function guldbil() {
+  return minns('dek_guldbil', () => {
+    const c = bil(11, 30, 'guld').c, P = A().Pix(c.width + 4, c.height + 8);
+    P.skugga((c.width + 4) / 2, c.height + 6, 16, 1, 0.3);
+    P.rect(1, c.height, c.width + 2, 6, 0x7c4a2a); P.rect(1, c.height, c.width + 2, 1, 0xa46a3a); P.rect(4, c.height + 2, c.width - 4, 2, 0xf6d050);
+    P.kontur();
+    const cv = P.canvas(), x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 2, 1);
+    return cv;
+  });
+}
+function dekorer(t, lista, synlig) {
+  for (const dk of Object.keys(DEKOR_PLATS)) {
+    if (!S.dekor || !S.dekor[dk]) continue;
+    const [x, y] = DEKOR_PLATS[dk];
+    if (!synlig(y - 40, y + 10)) continue;
+    lista.push({ y, rita: () => {
+      let c;
+      if (dk === 'blommor') c = blommor();
+      else if (dk === 'flagga') c = flaggStang();
+      else if (dk === 'fontan') c = fontanBas();
+      else if (dk === 'staty') c = staty();
+      else c = guldbil();
+      const [sx, sy] = tillSkarm(Math.round(x - c.width / 2), y - c.height);
+      bild(c, sx, sy);
+      if (dk === 'flagga') bild(flagga(Math.floor(t * 3) % 2), sx + 4, sy + 1);
+      if (dk === 'fontan') {
+        // vattnet: droppar i en båge åt båda håll från pipen
+        for (let i = 0; i < 8; i++) {
+          const a = (t * 1.2 + i / 8) % 1, sida = i % 2 ? 1 : -1, dx = Math.round(sida * a * 9), dy = Math.round(-6 * a * 4 * (1 - a) * 1.2);
+          px(sx + 15 + dx, sy + 3 + dy + Math.round(a * 6), a < 0.5 ? PAL.vit : PAL.bla1);
+        }
+      }
+      if (dk === 'guldbil' && (t * 0.8) % 1 < 0.3) { const a = ((t * 0.8) % 1) / 0.3, gx = sx + 4 + Math.round(a * (c.width - 8)), gy = sy + 4; rect(gx - 1, gy, 3, 1, PAL.vit); rect(gx, gy - 1, 1, 3, PAL.vit); }
+      // nyss vunnen: glitter runt dekorationen i tre sekunder
+      if (DEKOR_NY && DEKOR_NY.dk === dk) {
+        const tt = performance.now() / 1000 - DEKOR_NY.t0;
+        if (tt > 3) DEKOR_NY = null;
+        else for (let i = 0; i < 6; i++) { const a = (tt * 1.5 + i / 6) % 1, gx = sx + Math.round(c.width / 2 + Math.cos(i + tt * 2) * (c.width / 2 + 4)), gy = sy + Math.round(c.height / 2 + Math.sin(i * 1.7 + tt * 2) * (c.height / 2 + 2)); if (a < 0.6) { rect(gx - 1, gy, 3, 1, PAL.gul0); rect(gx, gy - 1, 1, 3, PAL.gul0); } }
+      }
     } });
   }
 }

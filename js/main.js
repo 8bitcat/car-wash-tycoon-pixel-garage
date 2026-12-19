@@ -80,7 +80,7 @@ fabrik.fabrikHandelser({
     }
   },
   betalt(b) {
-    const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special);
+    const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special) * (b.guld ? 2 : 1);
     const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')));
     const onsk = b.onskan && b.onskOk ? Math.round(pris) : 0;      // uppfyllt önskemål: dubbelt betalt
     const summa = Math.round(pris) + dricks + onsk;
@@ -141,6 +141,17 @@ function efterBil(bilen) {
     att.push(['nybil', { modell: bilen.modell, titel: T(['Today\'s special car!', 'Dagens specialbil!']), text: T(['The {0} paid three times the price. Come back tomorrow for a new one!', '{0} betalade tre gånger så mycket. I morgon kommer en ny!'], namn) }]);
   } else if (bok.ny && S.tvattade > 1 && !guide.guideAktiv()) {
     att.push(['nybil', { modell: bilen.modell, titel: T(['New in the Car Book!', 'Ny i Bilboken!']), text: T(['{0}: {1} of {2} cars collected.', '{0}: {1} av {2} bilar samlade.'], namn, lager.bokAntal(), D.BILAR.length) }]);
+  }
+  // guldbilen: i guldsidan för platsen, och en full guldsida ger en dekoration vid fabriken
+  if (bilen.guld) {
+    const gb = lager.laggIGuld(bilen.modell);
+    mat(gb.ny ? 'guldbil_ny' : 'guldbil');
+    if (gb.ny && gb.sida < 0) meddela(T(['Golden car! {0} paid double and is now on the gold page of the Car Book.', 'Guldbil! {0} betalade dubbelt och finns nu på guldsidan i Bilboken.'], namn), PAL.gul0, { d: 5 });
+    if (gb.sida >= 0) {
+      const dk = D.SIDOR[gb.sida].pris.dekor;
+      mat('guld_sida_' + gb.sida); ljud.spela('cheer');
+      att.push(['beloning', { titel: T(['Gold page complete!', 'En guldsida är full!']), ikon: 'glans', text: T(['All golden cars from {0} are collected. A new decoration stands by your factory: {1}.', 'Alla gyllene bilar från {0} är samlade. En ny dekoration står vid fabriken: {1}.'], T(D.PLATSER[D.SIDOR[gb.sida].plats].namn), T(D.DEKOR[dk])), sedan: () => karta.visaDekor(dk) }]);
+    }
   }
   if (bok.sida >= 0) {
     const sida = D.SIDOR[bok.sida], borste = sida.pris.typ === 'borste';
