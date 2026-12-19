@@ -543,6 +543,7 @@ export function rita(t, dt, o = {}) {
     skriv(lasT ? T(['Day {0}', 'Dag {0}'], hallDag(r.id)) : tal(hallKost(r.id)), sx - 8, sy + 14, { color: lasT ? PAL.ink2 : S.mynt >= hallKost(r.id) ? PAL.filt3 : PAL.rod2 });
   }
   ritaBygge(synlig);
+  ritaFest();
   lappar(synlig);
   ritaKassaremsa(t);
   g.restore();
@@ -581,6 +582,27 @@ function liv(t, lista, synlig) {
       rect(sx + 11, sy + 15, 3, 3, PAL.vit); anga(sx + 12, sy + 14, t, 0);
     } });
   }
+}
+
+// ---------- dagen klar: konfetti regnar över fabriken i 1,8 s innan arket kommer ----------
+const FEST_S = 1.8, FEST_F = ['rod1', 'gul0', 'bla1', 'filt1', 'ora1', 'vit'];
+let FEST = null;
+export function fest() { FEST = performance.now() / 1000; }
+function ritaFest() {
+  if (FEST == null) return;
+  const t = performance.now() / 1000 - FEST;
+  if (t > FEST_S) { FEST = null; return; }
+  const hash = A().hash;
+  for (let i = 0; i < 90; i++) {
+    const start = hash(i, 1, 21) * 0.5, tt = t - start;
+    if (tt < 0) continue;
+    const x = Math.round(hash(i, 2, 21) * V.W + Math.sin(tt * 5 + i) * 4), y = Math.round(KAM.top - 4 + tt * (50 + hash(i, 3, 21) * 50));
+    if (y > KAM.bot) continue;
+    const f = PAL[FEST_F[i % FEST_F.length]] || PAL.gul0, vand = Math.floor(tt * 8 + i) % 2;
+    // en lapp på 4 × 2 som vänder sig: platt eller på kant, med en mörkare kant nertill
+    if (vand) { rect(x, y, 4, 2, f); rect(x, y + 2, 4, 1, PAL.kontur); } else { rect(x + 1, y, 2, 4, f); rect(x + 1, y + 4, 2, 1, PAL.kontur); }
+  }
+
 }
 
 // ---------- bygget av en hall: väggarna växer upp ur gruset bakom en byggställning, med damm och till sist glitter ----------

@@ -139,7 +139,9 @@ function dagenKlar() {
   spel.dagVisad = true;
   lager.geMynt(mynt); lager.geStj(D.DAG_STJARNOR);
   ljud.spela('levelup'); mat('dag_klar_' + Math.min(n, 30));
-  visa('dagklar', {
+  // först firar fabriken på kartan: konfetti och bilarna tutar, sedan kommer arket
+  karta.fest(); setTimeout(() => ljud.spela('horn'), 350); setTimeout(() => ljud.spela('horn', { ton: 1.2 }), 800);
+  setTimeout(() => visa('dagklar', {
     n, bilar: S.dag.bilar, mynt, stj: D.DAG_STJARNOR, nasta: D.dagMal(n + 1),
     sedan() {
       lager.nastaDag(); spel.dagVisad = false;
@@ -148,7 +150,7 @@ function dagenKlar() {
       skickaVecka();
       setTimeout(visaErbjudande, 300);
     },
-  });
+  }), 1500);
 }
 
 // ---------- erbjudandena (Startpaketet i 72 timmar, Extra tvättgata vid full kö, Gyllene skum vid bana 2) ----------
