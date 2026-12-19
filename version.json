@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "title": "Hallrutan förklarar flaskhalsen, bana 2 får bilar, butiken i rätt ordning, bilarna svänger och fabriken firar när dagen är klar",
-  "zip": "app-paket/carwash-1.0.1.zip",
-  "sha256": "fb0be098c1882c4d33a50276336dbb89d3a9b321baa078db487a51bcc892e41d"
+  "version": "1.0.2",
+  "title": "Kunder med önskemål betalar dubbelt, lerdag en dag i veckan och förmän som sköter hallarna",
+  "zip": "app-paket/carwash-1.0.2.zip",
+  "sha256": "217fd8dcd0721e4bcb7c591eb0359aa2ff0232e8d613b1327b34d10bb74c7bf4"
 }
