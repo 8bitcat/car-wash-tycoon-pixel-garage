@@ -25,3 +25,9 @@ Sessionen som äger spelet: «Car Wash Tycoon: Pixel Garage» (Claude Code i VS 
    (`apple-privacy.rb satt` + `privacy-statistik.rb lagg-till`), CHN avstängt.
 7. Inskick: `asc-app.mjs skicka` (AFTER_APPROVAL), köpen i samma inskick. Kolla APPLE-FEL.md och NAMNVAL.md först.
 8. sessioner.json, rapporter till tornet och App Store-läget, `klart.mjs`, fasfältet (`python fas.py <fas> "<text>"`).
+
+
+## Läge 2026-12-19 ~14:30
+- 1.0 (1) ligger i TestFlight. Kvar: storebilder (tools/storebilder-alla.sh, logg ../storebilder.log) → `node app/tools/asc-iap.mjs allt` (granskningsbilden)
+  → `node app/tools/asc-app.mjs bilder` → `bygge` → `koll` → `skicka` (AFTER_APPROVAL, köpen i samma inskick) → `python fas.py inskickad …`.
+- AI-ljudet (job-000303) släpps senare med självuppdatering efter Carls godkännande.

@@ -12,3 +12,10 @@ Bevis per klar deluppgift (commit, testutdata, exitkod).
 | 14:10 | Ikon, startbild, App Store-texter | `assets/ui/appicon.png`, commit efter `eb2fccf` |
 | 14:35 | 15 språk i spelet och butiken, köpen på 15 språk | `node tools/i18n.mjs koll` → 13 × ✓; `ece1e23`; `prov.mjs de` och `fi` → GODKÄNT |
 | 14:40 | Likhetskoll | 47 % mot TCG (FEL), 25 % Ski Resort, 1 % Pizzeria → omskrivning av gränssnittet pågår |
+
+## 2026-12-19 eftermiddag
+- Likhet mot TCG sänkt till 14 % (likhetskoll.py mot alla 91 mappar, högst 14 %). Commit 89a30f1.
+- prov.mjs sv och de: PROVET GODKÄNT. server/test.mjs: SERVERTEST GODKÄNT (servern omdriftsatt, version e3ee335c).
+- Bygge 1.0 (1): inskickskoll 0 fel, VALID 14:06, IN_BETA_TESTING i gruppen Intern. Carl INVITED → inbjudan skickad igen.
+- ASC: info, version (15 språk), granskning, pris (174 länder, ingen Kina), App Privacy och statistik publicerade, 6 köp skapade (saknar granskningsbild).
+- Pages: privacy.html och support.html svarar 200 (repo 8bitcat/car-wash-tycoon-pixel-garage).
