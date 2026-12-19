@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "Hallen har full bemanning.",
   "Buy · {0}": "Kjøp · {0}",
   "Go >": "Dit >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Fint! Myntene får du av meg: bygg en skyllehall nedenfor. Hver hall får bilene til å betale mer.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Her er mynter fra meg. Trykk på vaskehallen og ansett en vasker til. To skrubber fortere enn én!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Maskiner er mye raskere enn hender. Denne spanderer jeg også: kjøp en høytrykksbue!",
+  "From Bengt": "Fra Bengt",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Bilvasken din er åpen! Her er {0} mynter å starte med. Åpne Gaven hver dag for flere.",
 };

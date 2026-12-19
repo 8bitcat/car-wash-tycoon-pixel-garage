@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "De hal is volledig bemand.",
   "Buy · {0}": "Koop · {0}",
   "Go >": "Erheen >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Mooi! De munten krijg je van mij: bouw hieronder een spoelhal. Elke hal laat auto's meer betalen.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Hier zijn munten van mij. Tik op de washal en neem nog een wasser aan. Twee schrobben sneller dan één!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Machines zijn veel sneller dan handen. Deze trakteer ik ook: koop een hogedrukboog!",
+  "From Bengt": "Van Bengt",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Je wasstraat is open! Hier zijn {0} munten om mee te beginnen. Open elke dag het Cadeau voor meer.",
 };

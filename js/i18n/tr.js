@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "Salonun kadrosu tam.",
   "Buy · {0}": "Satın al · {0}",
   "Go >": "Git >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Harika! Jetonlar benden hediye: aşağıya bir durulama salonu kur. Her salon arabaların daha çok ödemesini sağlar.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Bu jetonlar benden. Yıkama salonuna dokun ve bir yıkayıcı daha işe al. İki kişi birden hızlı ovar!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Makineler ellerden çok daha hızlı. Bu da benden: bir basınçlı kemer al!",
+  "From Bengt": "Bengt'ten",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Oto yıkaman açıldı! Başlangıç için {0} jeton. Daha fazlası için her gün Hediye'yi aç.",
 };

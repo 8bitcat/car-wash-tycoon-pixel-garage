@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "Hallissa on täysi miehitys.",
   "Buy · {0}": "Osta · {0}",
   "Go >": "Sinne >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Hienoa! Kolikot saat minulta: rakenna huuhteluhalli alle. Jokainen halli saa autot maksamaan enemmän.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Tässä kolikoita minulta. Napauta pesuhallia ja palkkaa toinen pesijä. Kaksi hankaa nopeammin kuin yksi!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Koneet ovat paljon käsiä nopeampia. Tämänkin tarjoan minä: osta painepesukaari!",
+  "From Bengt": "Bengtiltä",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Autopesulasi on auki! Tässä {0} kolikkoa alkuun. Avaa Lahja joka päivä saadaksesi lisää.",
 };

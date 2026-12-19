@@ -288,9 +288,17 @@ rutor.handlingar({
   notisJa: () => notiser.askOnce(),
   notisNej: () => notiser.declineAsk(),
 });
+const STARTGAVA = 150;   // + dagens gåva dag 1 (150) = ~300 mynt efter guiden
 guide.guideHandlingar({
   st8: mat,
-  klar() { F.paus = false; F.nasta = 1; meddela(T(['Your car wash is open. Good luck!', 'Din biltvätt är öppen. Lycka till!']), PAL.gul0); },
+  // guiden slutar med en startgåva från Bengt och dagens gåva, så att spelaren har något att köpa direkt
+  klar() {
+    F.paus = false; F.nasta = 1;
+    S.mynt += STARTGAVA; lager.spara(true); mat('guide_startgava');
+    visa('beloning', { titel: T(['From Bengt', 'Från Bengt']), ikon: 'mynt', text: T(['Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.', 'Din biltvätt är öppen! Här är {0} mynt att börja med. Öppna Gåvan varje dag för fler.'], tal(STARTGAVA)) });
+    flygMynt(V.W / 2, V.H / 2, STARTGAVA);
+    if (lager.gavaKlar()) visa('gava');
+  },
   hoppad() { F.paus = false; F.nasta = 1; },
 });
 // veckans tvättade bilar till kompisservern (högst var 20:e sekund)

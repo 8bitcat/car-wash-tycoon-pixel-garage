@@ -3,7 +3,7 @@
 // går vidare först när du trycker på just den; första steget (hjälp till med bilen) går vidare när bilen har betalat.
 // Bara steget som förklarar dagens mål har «Nästa». Guiden kan hoppas över och startas igen från Menyn (Så spelar man).
 // Fem steg: hjälp till i Tvätthallen, bygg Sköljhallen, anställ en tvättare, köp en högtrycksbåge, dagens mål.
-import { g, V, PAL, rect, px, stycke, knapp, nyaZonerMed, baraZon, wrap, LINE, bild } from './skarm.js';
+import { g, V, PAL, rect, px, stycke, knapp, nyaZonerMed, ritadZon, baraZon, wrap, LINE, bild } from './skarm.js';
 import { S, spara } from './lager.js';
 import { T } from './sprak.js';
 import { figur, FOLK } from './figurer.js';
@@ -11,9 +11,9 @@ import { figur, FOLK } from './figurer.js';
 // varje steg har delar: { var: 'spel' eller arkets namn, zon: id-prefix att trycka på, till: händelse i stället för tryck }
 const STEG = [
   { id: 'hjalp', delar: [{ var: 'spel', zon: ['hjalp_tvatt'], till: 'bil_klar' }], text: ['Cars wait at the red light and drive in when the hall is free. Tap the car in the Wash Hall to help Majken scrub!', 'Bilarna väntar vid rödljuset och kör in när hallen är ledig. Tryck på bilen i Tvätthallen och hjälp Majken att skrubba!'] },
-  { id: 'bygg', delar: [{ var: 'spel', zon: ['bygg_skolj'] }, { var: 'hall', zon: ['bygg_knapp'] }], text: ['Nice! Build a Rinse Hall below. Every hall makes the cars pay more.', 'Snyggt! Bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer.'] },
-  { id: 'folk', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['anst'] }], text: ['Tap the Wash Hall and hire one more washer. Two scrub faster than one!', 'Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!'] },
-  { id: 'maskin', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['maskin'] }], text: ['Machines are much faster than hands. Buy a Pressure arch!', 'Maskiner är mycket snabbare än händer. Köp en Högtrycksbåge!'] },
+  { id: 'bygg', delar: [{ var: 'spel', zon: ['bygg_skolj'] }, { var: 'hall', zon: ['bygg_knapp'] }], text: ['Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.', 'Snyggt! Mynten får du av mig: bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer.'] },
+  { id: 'folk', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['anst'] }], text: ['Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!', 'Här är mynt från mig. Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!'] },
+  { id: 'maskin', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['maskin'] }], text: ['Machines are much faster than hands. This one is on me too: buy a Pressure arch!', 'Maskiner är mycket snabbare än händer. Den här bjuder jag också på: köp en Högtrycksbåge!'] },
   { id: 'mal', delar: [{ var: 'spel', zon: ['dag_mal'], nasta: true }], text: ['Reach today\'s goal to finish the day. Stars from happy customers open the next place: Town Square!', 'Nå dagens mål för att klara dagen. Stjärnor från nöjda kunder öppnar nästa plats: Centrum!'] },
 ];
 
@@ -76,10 +76,12 @@ export function ritaGuide(ctx, t) {
   // pratbubblan med farbror Bengt, ovanför eller under knappen
   const text = T(st.text), bw = Math.min(V.W - 12, 228), textB = bw - 40;
   const bh = Math.max(34, wrap(text, textB).length * LINE + 24);
-  const under = V.H - V.bot - y1 >= y0 - V.top;            // på den sida där det finns mest plats
-  let by = under ? y1 + 10 : y0 - bh - 10;
+  // är ett ark öppet ligger bubblan ovanför arket (över kartan), annars på den sida om knappen där det finns mest plats
+  const ark = ctx.ruta && ritadZon('ram');
+  const under = !ark && V.H - V.bot - y1 >= y0 - V.top;
+  let by = ark ? ark.y - bh - 16 : under ? y1 + 10 : y0 - bh - 10;
   by = Math.max(V.top + 4, Math.min(V.H - V.bot - bh - 4, by));
-  if (by < y1 && by + bh > y0) by = under ? Math.min(V.H - V.bot - bh - 4, y1 + 6) : Math.max(V.top + 4, y0 - bh - 6);
+  if (!ark && by < y1 && by + bh > y0) by = under ? Math.min(V.H - V.bot - bh - 4, y1 + 6) : Math.max(V.top + 4, y0 - bh - 6);
   const bx = (V.W - bw) >> 1;
   rect(bx + 1, by, bw - 2, bh, PAL.kontur); rect(bx, by + 1, bw, bh - 2, PAL.kontur);
   rect(bx + 1, by + 1, bw - 2, bh - 2, PAL.vit);

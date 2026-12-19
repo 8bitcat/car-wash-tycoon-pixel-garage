@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "Aula sudah penuh staf.",
   "Buy · {0}": "Beli · {0}",
   "Go >": "Ke sana >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Bagus! Koinnya hadiah dariku: bangun Ruang Bilas di bawah. Setiap ruang membuat mobil membayar lebih.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Ini koin dariku. Ketuk Ruang Cuci dan rekrut satu pencuci lagi. Dua orang menggosok lebih cepat!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Mesin jauh lebih cepat dari tangan. Yang ini juga aku traktir: beli lengkung tekanan!",
+  "From Bengt": "Dari Bengt",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Tempat cuci mobilmu sudah buka! Ini {0} koin untuk mulai. Buka Hadiah setiap hari untuk dapat lebih.",
 };

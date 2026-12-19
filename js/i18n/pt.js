@@ -333,4 +333,9 @@ export default {
   "The hall is fully staffed.": "O galpão está com equipe completa.",
   "Buy · {0}": "Comprar · {0}",
   "Go >": "Ir >",
+  "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.": "Boa! As moedas são presente meu: construa uma sala de enxágue abaixo. Cada sala faz os carros pagarem mais.",
+  "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!": "Aqui vão moedas minhas. Toque na sala de lavagem e contrate mais um lavador. Dois esfregam mais rápido que um!",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure arch!": "Máquinas são muito mais rápidas que mãos. Essa também é por minha conta: compre um arco de pressão!",
+  "From Bengt": "Do Bengt",
+  "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.": "Seu lava-rápido está aberto! Aqui vão {0} moedas para começar. Abra o Presente todo dia para ganhar mais.",
 };

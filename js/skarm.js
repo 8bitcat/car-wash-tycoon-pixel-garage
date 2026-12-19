@@ -187,6 +187,8 @@ export function klippZoner(fran, y0, y1) {
   ytor.ritas = fore.concat(klippta);
 }
 export function nyaZonerMed(pre) { return ytor.ritas.filter((z) => z.gor && z.id.startsWith(pre)); }
+// en yta som ritats i den här bildrutan, med eller utan handling (guiden letar efter arkets ram)
+export function ritadZon(id) { return ytor.ritas.find((z) => z.id === id) || null; }
 // guiden spärrar allt utom de utpekade ytorna
 export function baraZon(lista, ovrigt) {
   ytor.ritas.push({ id: 'guide_block', x: -99, y: -99, w: 9999, h: 9999, gor: ovrigt, nyp: 0, ljud: null });
