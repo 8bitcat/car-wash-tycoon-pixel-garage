@@ -238,7 +238,7 @@ export function bortaTvatt(nu = Date.now()) {
   if (sek < 60) return null;
   const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
   const kunder = sek / (PLATSER[S.plats].takt / kundFaktor());
-  const antal = Math.floor(Math.min(sek * kapacitet(f) * BORTA_F, kunder));
+  const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * BORTA_F);     // personalen hinner mindre utan dig
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
   const kedja = Math.round(kedjaPerMin() * sek / 60);
   const summa = Math.round(antal * snitt) + kedja;
