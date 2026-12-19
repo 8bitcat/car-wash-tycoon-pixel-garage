@@ -18,6 +18,7 @@ function ny() {
     sidor: {},                               // Bilbokens fulla sidor: index → tid
     guld: {},                                // guldbilarna: 'plats:modell' → antal
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
+    franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
     borste: false,                           // den gyllene borsten (första sidan)
     special: { dag: '', klar: false, modell: -1 },
     tvattade: 0, auto: 0, intakt: 0, gick: 0, vecka: { v: '', n: 0 },
@@ -35,7 +36,7 @@ function lasIn() {
     if (s && s.v === 1) {
       const b = ny();
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
-      for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett']) s[k] = { ...b[k], ...(s[k] || {}) };
+      for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett', 'franchise']) s[k] = { ...b[k], ...(s[k] || {}) };
       return s;
     }
   } catch { /* trasig sparning: börja om */ }
@@ -102,7 +103,26 @@ export function taGava() {
 
 // ---------- köp ----------
 export const ager = (k) => !KOP[k]?.forbruk && (!!S.kop.own[k] || (['gyllene', 'extragata', 'lyxbox'].includes(k) && !!S.kop.own.allt));
-export const myntFaktor = () => (ager('gyllene') ? 2 : 1);
+export const myntFaktor = () => (ager('gyllene') ? 2 : 1) * (1 + GLANS_PER * glansMarken());
+// ---------- franchise (rapporten s6): sälj kedjan när Lyxgatan är öppen och börja om med Glansmärken ----------
+// märkena räknas ur det som tjänats sedan förra starten: roten ur (intäkt / 50 000). Varje märke ger +10 % mynt för alltid.
+export const GLANS_PER = 0.10, GLANS_BAS = 50000, FRANCHISE_START = 1000;
+export const glansMarken = () => (S.franchise && S.franchise.marken) || 0;
+const intaktSedan = () => Math.max(0, S.intakt - ((S.franchise && S.franchise.intaktVid) || 0));
+export const nyaMarken = () => Math.floor(Math.sqrt(intaktSedan() / GLANS_BAS));
+export const nastaMarkeKvar = () => Math.max(0, (nyaMarken() + 1) ** 2 * GLANS_BAS - intaktSedan());
+export const franchiseOppen = () => S.platser.includes(PLATSER.length - 1);
+export function saljKedjan() {
+  const n = nyaMarken();
+  if (!franchiseOppen() || n < 1) return 0;
+  const b = ny();
+  for (const k of ['plats', 'platser', 'stj', 'fab', 'dag', 'special']) S[k] = b[k];
+  S.mynt = FRANCHISE_START; S.borta = Date.now();
+  S.franchise = { marken: glansMarken() + n, intaktVid: S.intakt, ggr: ((S.franchise && S.franchise.ggr) || 0) + 1, t: Date.now() };
+  S.sett.franchiseNy = n;
+  spara(true);
+  return n;
+}
 export function geMynt(n) { S.mynt += Math.round(n); S.intakt += Math.max(0, Math.round(n)); spara(); }
 export function geProdukt(k) {
   const p = KOP[k];

@@ -3,7 +3,7 @@
 // glidit ner. main.js ger handlingarna (H), så att modulerna inte importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wrap, LINE, stapel, pek, zonAntal, klippZoner, bild } from './skarm.js';
 import * as GR from './grafik.js';
-import { S, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
+import { S, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR } from './data.js';
@@ -391,10 +391,12 @@ const RUTA = {
     const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Glimmersby', 'Glimmersby']));
     let y = r.iy;
     const perMin = kedjaPerMin();
+    if (glansMarken()) { bild(GR.ikon('glans'), r.ix, y - 1); skriv(T(['{0} Shine Badges: +{1}% coins', '{0} Glansmärken: +{1} % mynt'], glansMarken(), Math.round(glansMarken() * GLANS_PER * 100)), r.ix + 15, y + 1, { color: PAL.gul4 }); y += 13; }
     if (perMin > 0) y += stycke(T(['Your other car washes earn {0} coins a minute.', 'Dina andra biltvättar tjänar {0} mynt i minuten.'], tal(perMin)), r.ix, y, r.iw, { color: PAL.filt3, align: 'c' }) + 4;
     // nästa plats för dyr: en rad med hur många mynt som saknas och ett köp som hjälper (Gyllene skum, annars Myntspann)
     const ni = S.plats + 1, kopRad = ni < PLATSER.length && !platsOppen(ni) && S.mynt < PLATSER[ni].kost ? 34 : 0;
-    const radY = (i) => i * 58 + (i > ni ? kopRad : 0), totalt = PLATSER.length * 58 + kopRad;
+    const franH = franchiseOppen() ? 62 : 0;
+    const radY = (i) => i * 58 + (i > ni ? kopRad : 0), totalt = PLATSER.length * 58 + kopRad + franH;
     d._h = y - r.y + totalt + 12;
     const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, totalt);
     PLATSER.forEach((p, i) => {
@@ -423,7 +425,39 @@ const RUTA = {
         }
       } else bild(GR.ikon('las'), hx - 14, ry + 4);
     });
+    // franchise när Lyxgatan är öppen: sälj kedjan och börja om med Glansmärken
+    if (franH) {
+      const ry = y + rr.dy + PLATSER.length * 58 + kopRad, n = nyaMarken();
+      bricka(r.ix - 2, ry, r.iw + 4, franH - 4, n >= 1, PAL.gul3);
+      bild(GR.ikon('glans'), r.ix + 4, ry + 4);
+      skriv(T(['Franchise', 'Franchise']), r.ix + 20, ry + 6, { color: ink });
+      stycke(n >= 1 ? T(['Sell the chain for {0} Shine Badges: +{1}% coins forever.', 'Sälj kedjan för {0} Glansmärken: +{1} % mynt för alltid.'], n, Math.round(n * GLANS_PER * 100)) : T(['Earn {0} more coins for your first Shine Badge.', 'Tjäna {0} mynt till för ditt första Glansmärke.'], tal(nastaMarkeKvar())), r.ix + 4, ry + 20, r.iw - 76, { color: ink2 });
+      knapp('franchise', r.ix + r.iw - 66, ry + 18, 66, 22, T(['Read more', 'Läs mer']), () => ovanpa('franchise'), { farg: n >= 1 ? 'gul' : 'papp' });
+    }
     rullaKlar(rr);
+  },
+
+  // franchise: vad man får och vad som börjar om, och en knapp som måste tryckas två gånger
+  franchise(d) {
+    const r = ark(224, d._h || 260, T(['Franchise', 'Franchise']));
+    let y = r.iy;
+    const n = nyaMarken(), har = glansMarken();
+    y += stycke(T(['Sell your chain of car washes to a big company and start over on the Country Road. You get Shine Badges, and every badge gives +10% coins forever.', 'Sälj din kedja av biltvättar till ett stort företag och börja om på Landsvägen. Du får Glansmärken, och varje märke ger +10 % mynt för alltid.']), r.ix, y, r.iw, { color: ink2, align: 'c' }) + 6;
+    const ms = T(['+{0} Shine Badges', '+{0} Glansmärken'], n);
+    bild(GR.ikon('glans'), V.W / 2 - (textW(ms) + 15) / 2, y + 1);
+    skriv(ms, V.W / 2 - (textW(ms) + 15) / 2 + 15, y + 3, { color: n >= 1 ? PAL.gul4 : PAL.ink3 }); y += 16;
+    skriv(T(['Coins: +{0}% now, +{1}% after', 'Mynt: +{0} % nu, +{1} % efteråt'], Math.round(har * GLANS_PER * 100), Math.round((har + n) * GLANS_PER * 100)), V.W / 2, y, { align: 'c', color: PAL.filt3 }); y += 12;
+    skriv(T(['Next badge: {0} more coins earned', 'Nästa märke: {0} mynt till'], tal(nastaMarkeKvar())), V.W / 2, y, { align: 'c', color: ink2 }); y += 16;
+    y += stycke(T(['You keep: everything you bought, the Car Book, the gold pages and the decorations.', 'Du behåller: allt du har köpt, Bilboken, guldsidorna och dekorationerna.']), r.ix, y, r.iw, { color: PAL.filt3 }) + 3;
+    y += stycke(T(['You start over: places, halls, staff and coins (you get 1,000 to start with).', 'Du börjar om: platser, hallar, personal och mynt (du får 1 000 att börja med).']), r.ix, y, r.iw, { color: PAL.rod2 }) + 8;
+    const saker = !!d.saker;
+    knapp('salj', r.ix, y, r.iw, 24, n < 1 ? T(['No badges yet', 'Inga märken än']) : saker ? T(['Tap again to sell', 'Tryck igen för att sälja']) : T(['Sell the chain', 'Sälj kedjan']), () => {
+      if (n < 1) return;
+      if (!saker) { d.saker = true; if (H.mat) H.mat('franchise_tryck'); return; }
+      if (H.franchise) H.franchise();
+    }, { farg: n < 1 ? 'gra' : saker ? 'rod' : 'ora', tryckAv: n < 1 });
+    y += 28;
+    d._h = y - r.y + 8;
   },
 
   // Bilboken: sex bilar per sida

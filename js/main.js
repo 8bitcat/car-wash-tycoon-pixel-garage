@@ -255,6 +255,13 @@ rutor.handlingar({
     const r = fabrik.layout().rader.find((x) => x.id === id); if (r) karta.visaRad(r.y);
   },
   anstalld(id) { karta.nyAnstalld(id); ljud.spela('cheer'); mat('anstalld_' + id + '_' + lager.folk(id).length); meddela(T(['{0} is hired and gets to work!', '{0} är anställd och börjar jobba!'], lager.folk(id).at(-1)), PAL.gul0); },
+  // franchise: kedjan säljs, spelet sparas och laddas om från början (märkena visas vid starten)
+  franchise() {
+    const n = lager.saljKedjan();
+    if (!n) return;
+    mat('franchise_salj_' + n); ljud.spela('cheer');
+    setTimeout(() => location.reload(), 300);
+  },
   forman(id) { ljud.spela('cheer'); mat('forman_' + id); meddela(T(['Foreman {0} takes charge of the {1}!', 'Förman {0} tar hand om {1}!'], lager.forman(id), T(lager.hallDef(id).namn)), PAL.gul0); },
   maskin(id) { ljud.spela('levelup'); mat(`maskin_${id}_${lager.maskin(id)}`); meddela(T(['{0} is in place. The hall is much faster now!', '{0} är på plats. Hallen går mycket fortare nu!'], T(lager.hallDef(id).maskiner[lager.maskin(id) - 1].namn)), PAL.gul0); },
   omrKopt(k) {
@@ -629,6 +636,10 @@ if (lager.nySpelare) mat('ny_spelare');
     const gava = Math.round({ 3: 400, 7: 800, 14: 1500 }[dagarBorta >= 14 ? 14 : dagarBorta >= 7 ? 7 : 3] * (1 + S.plats * 0.6));
     S.mynt += gava; lager.spara(true); mat('valkommen_tillbaka');
     visa('beloning', { titel: T(['Welcome back!', 'Välkommen tillbaka!']), ikon: 'gava', text: T(['The muddy cars missed you! A welcome-back gift: {0} coins.', 'De leriga bilarna har saknat dig! En välkommen-tillbaka-gåva: {0} mynt.'], tal(gava)) });
+  }
+  if (S.sett.franchiseNy) {
+    const n = S.sett.franchiseNy; delete S.sett.franchiseNy; lager.spara(true);
+    visa('beloning', { titel: T(['A new start!', 'En ny start!']), ikon: 'glans', text: T(['You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!', 'Du sålde kedjan och fick {0} Glansmärken. Alla dina mynt är nu värda +{1} %. Bygg upp den igen, fortare den här gången!'], n, Math.round(lager.glansMarken() * lager.GLANS_PER * 100)) });
   }
   if (lager.gavaKlar() && !lager.nySpelare) visa('gava');
   if (S.dag.bilar >= lager.dagensMal()) setTimeout(dagenKlar, 600);
