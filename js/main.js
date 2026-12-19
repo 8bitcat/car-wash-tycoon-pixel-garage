@@ -559,7 +559,7 @@ if (lager.nySpelare) mat('ny_spelare');
   if (S.dag.bilar >= lager.dagensMal()) setTimeout(dagenKlar, 600);
   setTimeout(visaErbjudande, 400);
 })();
-Object.assign(window, { __visa: visa, __stang: stang, __V: V, __zon: skarm.zonAv, __guide: () => guide.guideSteg() });
+Object.assign(window, { __visa: visa, __stang: stang, __V: V, __zon: skarm.zonAv, __guide: () => guide.guideSteg(), __sim: (sek) => { for (let i = 0; i < sek * 30; i++) fabrik.uppdatera(1 / 30); } });
 
 // ---------- bildrutan ----------
 let sistaRuta = performance.now(), guideVisat = '';

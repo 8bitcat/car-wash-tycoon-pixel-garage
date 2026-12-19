@@ -51,12 +51,12 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 // ---------- köpen (1.0, 2026-12-19; innehållet som i js/data.js KOP). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
 const PFX = 'io.eightbitcat.carwashtycoonpixelgarage.';
 const PRODUKTER = [
-  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', '5,000 coins, Majken hired, foam cannon'], sv: ['Startpaket', '5 000 mynt, Majken anställd, skumkanon'] } },
-  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Bucket', '3,000 coins for new equipment'], sv: ['Myntspann', '3 000 mynt till ny utrustning'] } },
+  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', '5,000 coins, a washer and a pressure arch'], sv: ['Startpaket', '5 000 mynt, en tvättare och en båge'] } },
+  { sku: PFX + 'myntficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Bucket', '3,000 coins for new halls and machines'], sv: ['Myntspann', '3 000 mynt till hallar och maskiner'] } },
   { sku: PFX + 'lyxbox', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Deluxe Bay', 'Neon signs, checkered floor, rally music'], sv: ['Lyxboxen', 'Neonskyltar, rutigt golv och rallymusik'] } },
-  { sku: PFX + 'extragata', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Extra Wash Lane', 'One more lane everywhere, with Kalle'], sv: ['Extra tvättgata', 'En gata till överallt, med Kalle'] } },
+  { sku: PFX + 'extragata', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Extra Wash Lane', 'Lane 2 through every hall: twice the cars'], sv: ['Extra tvättgata', 'Bana 2 i alla hallar: dubbelt så många bilar'] } },
   { sku: PFX + 'gyllene', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Golden Foam', 'Double coins from every car'], sv: ['Gyllene skum', 'Dubbla mynt från alla bilar'] } },
-  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['Car Wash King', 'Golden Foam, lane, Deluxe Bay, 100,000'], sv: ['Biltvättskung', 'Gyllene skum, gata, Lyxboxen, 100 000'] } },
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['Car Wash King', 'Golden Foam, Lane 2, Deluxe Bay, 100,000'], sv: ['Biltvättskung', 'Gyllene skum, Bana 2, Lyxboxen, 100 000'] } },
 ];
 // 1.2: köpens namn och text på de övriga 13 språken ur tools/i18n/butik-<id>.json
 {
@@ -158,7 +158,11 @@ if (cmd === 'allt') {
     for (const [locale, [name, description]] of Object.entries(P.loc)) {
       const fin = har.find((x) => x.attributes.locale === locale);
       if (!fin) { await call('POST', '/v1/inAppPurchaseLocalizations', { data: { type: 'inAppPurchaseLocalizations', attributes: { locale, name, description }, relationships: { inAppPurchaseV2: { data: { type: 'inAppPurchases', id } } } } }); console.log(`  + ${locale}: ${name} – ${description}`); }
-      else if (fin.attributes.name !== name || fin.attributes.description !== description) console.log(`  (${locale} finns redan: "${fin.attributes.name}" / "${fin.attributes.description}" – lämnas)`);
+      else if (fin.attributes.name !== name || fin.attributes.description !== description) {
+        // texten följer spelet (priset rörs aldrig här)
+        await call('PATCH', `/v1/inAppPurchaseLocalizations/${fin.id}`, { data: { type: 'inAppPurchaseLocalizations', id: fin.id, attributes: { name, description } } });
+        console.log(`  ~ ${locale}: ${name} – ${description}`);
+      }
     }
     // priset: USA som basland, exakt Apple-prispunkt i USD
     const sched = await tyst404(call('GET', `/v2/inAppPurchases/${id}/iapPriceSchedule`));

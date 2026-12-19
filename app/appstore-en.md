@@ -10,32 +10,35 @@ Car Wash Tycoon: Pixel Garage
 
 **Subtitle** (max 30)
 ```
-Scrub, foam & grow your garage
+Build your car wash factory
 ```
 
 **Promotional Text** (max 170)
 ```
-Scrub muddy cars shiny with your finger, open new wash lanes, hire staff and grow a shabby wash bay into the biggest car wash chain in town.
+Cars wait at the red light and roll through your halls. Hire washers and polishers, buy faster machines and build the biggest car wash in town.
 ```
 
 **Description** (max 4,000)
 ```
-Welcome to Glimmersby! Uncle Bengt has handed you the keys to his shabby little wash bay by the country road. Muddy pickups, rally cars, ice cream vans and even a fire engine roll in and want to shine. Scrub them clean with your finger and grow the bay into the biggest car wash chain in town.
+Welcome to Glimmersby! Uncle Bengt has handed you the keys to a little car wash by the country road: one hall, one bucket and Majken with a sponge. Muddy pickups, rally cars, ice cream vans and even a fire engine queue on the road. Build it into a whole car wash factory.
 
-SCRUB WITH YOUR FINGER
-Every car is covered in real pixel mud. Spray foam over it, scrub the dirt away, rinse, blow it dry and polish the wax until it sparkles. The cleaner and faster you wash, the more stars and tips you get.
+CARS ROLL THROUGH YOUR HALLS
+Every car stops at the red light and drives in when the hall is free. It gets foamed and scrubbed in the Wash Hall, rinsed, dried, polished, waxed and finally vacuumed inside, then pays at the kiosk on the way out. Every new hall makes each car pay more.
 
-OPEN MORE LANES
-Customers queue on the road, and they do not wait forever. Open new wash lanes, hire Majken, Uncle Bengt and the rally fan Sigge, and they wash cars on their own, even while you are away.
+HIRE WASHERS AND POLISHERS
+In the beginning everything is done by hand. Hire washers, polishers and cleaners, up to three in every hall, and watch them scrub side by side. Tap a car to lend a hand yourself.
 
-UPGRADE THE GEAR
-Foam cannons, rotating brushes, pressure washers, air dryers and a wax robot make every wash quicker. Build a big sign, a coffee corner and finally a real wash tunnel.
+MACHINES GO FASTER
+Pressure arches, rotating brushes, blowers, polishing robots and a ceramic wax robot make every hall many times faster. The slowest hall decides how many cars you wash, so find the bottleneck and fix it.
+
+BUILD AROUND THE CAR WASH
+A big sign brings more customers, the waiting room and café makes them more patient, the staff room makes everyone work faster, and Lane 2 sends twice as many cars through every hall.
 
 FIVE PLACES IN TOWN
-Happy customers give stars, and stars open new places: the Town Square, the Harbour, the Rally Track and Luxury Lane, each with new cars and bigger prices. Your old car washes keep earning money for you.
+Happy customers give stars, and stars open new places: the Town Square, the Harbour, the Rally Track and Luxury Lane, each with new cars and bigger prices. Your car washes keep earning while you are away.
 
 COLLECT THE CAR BOOK
-15 original cars, from the Tiny Hatch to the Limousine. Every full page gives a reward, and the first one gives the Golden Brush. A special car visits every day and pays three times the price.
+15 original cars, from the Tiny Hatch to the Limousine. Every full page gives a reward. A special car visits every day and pays three times the price.
 
 A GIFT EVERY DAY
 A daily gift with bigger rewards through the week, daily goals and a forgiving streak.
@@ -52,7 +55,7 @@ Free to play, with no ads, no energy timers and no tracking. Everything can be e
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)
 ```
-car wash,cleaning,idle,simulator,satisfying,clean,wash,business,manager,cars,asmr,relax
+car wash,factory,idle,simulator,tycoon,business,manager,cars,clean,wash,machines,staff
 ```
 
 **What's New**
@@ -77,13 +80,13 @@ https://8bitcat.github.io/car-wash-tycoon-pixel-garage/
 
 **Notes**
 ```
-1) No account or login. The game opens in the wash bay with the first muddy car. A short guide points at the real buttons and areas (the player does the action to continue) and can be skipped; it can be started again under "Menu" (top right) → "How to play".
+1) No account or login. The game opens on the car wash seen from above, with the first car at the red light. A short guide points at the real buttons and areas (the player does the action to continue) and can be skipped; it can be started again under "Menu" (top left) → "How to play".
 
-2) How to play (portrait, one hand): drag a finger over the car in the wash bay. The tool changes by itself: foam, brush, rinse, dry and (for "Wash + Wax") wax. When the car is clean it drives out and pays. The bottom row has "Equipment" (upgrades), "Staff" (open wash lanes and hire staff who wash cars automatically), "Places" (move to new places with stars), "Car Book" (collection) and "Shop". The bar at the top shows the day goal.
+2) How to play (portrait, one hand): cars arrive on the road, wait at the traffic light and drive through the halls on their own. Tap a car in a hall to help the workers. Tap a hall to hire staff or buy a machine, and tap the building site below the last hall to build the next one. The bottom row has "Halls" (all halls and their speed), "Around" (sign, café, staff room and Lane 2), "Places" (move to new places with stars), "Car Book" (collection) and "Shop". The bar at the top shows the day goal. Drag the map to scroll.
 
 3) Purpose and audience: a cosy car wash tycoon game for all ages. No violence, no chat, no user generated content, no gambling, no random rewards bought with money and no ads.
 
-4) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top also opens it). Starter Pack (non-consumable: 5,000 coins, Majken hired and a foam cannon; always in the shop, and offered once after day 1 is finished from the third session, valid 72 hours). Golden Foam (non-consumable: double coins from every car). Extra Wash Lane (non-consumable: one more lane at every place, with Kalle who washes on his own). Deluxe Bay (non-consumable, cosmetic: neon signs, checkered floor and rally music). Car Wash King (non-consumable bundle: Golden Foam, Extra Wash Lane, Deluxe Bay and 100,000 coins). Coin Bucket (consumable: 3,000 coins). "Restore purchases" is in the Shop and in the Menu.
+4) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top also opens it). Starter Pack (non-consumable: 5,000 coins, an extra washer and a pressure arch in the Wash Hall; always in the shop, and offered once after day 1 is finished from the third session, valid 72 hours). Golden Foam (non-consumable: double coins from every car). Extra Wash Lane (non-consumable: Lane 2 through every hall at every place). Deluxe Bay (non-consumable, cosmetic: neon signs, checkered floor and rally music). Car Wash King (non-consumable bundle: Golden Foam, Extra Wash Lane, Deluxe Bay and 100,000 coins). Coin Bucket (consumable: 3,000 coins). "Restore purchases" is in the Shop and in the Menu.
 
 5) Friends (optional, "Friends" button at the top right of the day goal bar): no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code shows the friend's place and cars washed this week. The weekly top list shows the built-in nicknames only. Data is stored on the game's own server carwash.8bitcat.io.
 

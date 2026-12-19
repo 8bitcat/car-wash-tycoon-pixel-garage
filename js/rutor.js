@@ -200,12 +200,14 @@ const RUTA = {
     skriv(T(['Hire a {0}: the hall gets faster.', 'Anställ en {0}: hallen går fortare.'], T(roll)), r.ix, y, { color: ink2 }); y += 14;
     // maskinen
     const m = maskin(id), nasta = h.maskiner[m], mk = maskinKost(id);
-    bricka(r.ix - 2, y, r.iw + 4, 58, false, PAL.ora2);
+    const nText = nasta ? T(['Next: {0}, {1} times faster than by hand.', 'Nästa: {0}, {1} gånger snabbare än för hand.'], T(nasta.namn), String(nasta.f).replace('.', ['en', 'ms', 'id'].includes(SPRAK) ? '.' : ',')) : '';
+    const nRader = nasta ? wrap(nText, r.iw - 84).length : 1;
+    bricka(r.ix - 2, y, r.iw + 4, Math.max(58, 32 + nRader * LINE), false, PAL.ora2);
     skriv(T(['Machine', 'Maskin']), r.ix + 4, y + 4, { color: ink2 });
     lampor(r.ix + 8 + textW(T(['Machine', 'Maskin'])), y + 4, m, h.maskiner.length);
     skriv(m ? T(h.maskiner[m - 1].namn) : T(['By hand', 'För hand']), r.ix + 4, y + 15, { color: ink });
     if (nasta) {
-      stycke(T(['Next: {0}, {1} times faster than by hand.', 'Nästa: {0}, {1} gånger snabbare än för hand.'], T(nasta.namn), String(nasta.f).replace('.', ['en', 'ms', 'id'].includes(SPRAK) ? '.' : ',')), r.ix + 4, y + 27, r.iw - 84, { color: ink2 });
+      stycke(nText, r.ix + 4, y + 27, r.iw - 84, { color: ink2 });
       knapp('maskin', r.ix + r.iw - 74, y + 22, 74, 24, tal(mk), () => (kopMaskin(id) ? H.maskin && H.maskin(id) : H.saknas && H.saknas()), { farg: S.mynt >= mk ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
     } else skriv(T(['The best machine there is!', 'Den bästa maskinen som finns!']), r.ix + 4, y + 29, { color: PAL.filt3 });
   },
@@ -222,7 +224,8 @@ const RUTA = {
       const ry = y + rr.dy + i * 40, har = byggd(h.id), nasta = nastaHall() === h.id;
       bricka(r.ix - 2, ry, r.iw + 4, 36, false, har ? PAL.tra2 : nasta ? PAL.filt2 : PAL.gr3);
       bild(GR.ikon(h.ikon), r.ix + 3, ry + 4);
-      skriv(T(h.namn), r.ix + 19, ry + 5, { color: har || nasta ? ink : PAL.ink3 });
+      const tva = nasta && !har && wrap(T(h.text), r.ix + r.iw - 84 - r.ix).length > 1;
+      skriv(T(h.namn), r.ix + 19, ry + (tva ? 3 : 5), { color: har || nasta ? ink : PAL.ink3 });
       const hx = r.ix + r.iw;
       if (har) {
         skriv(T(['{0} s · {1} staff · {2}', '{0} s · {1} pers. · {2}'], (Math.round(hallSek(h.id) * 10) / 10).toFixed(1), folk(h.id).length, maskin(h.id) ? T(h.maskiner[maskin(h.id) - 1].namn) : T(['by hand', 'för hand'])), r.ix + 4, ry + 18, { color: h.id === fl && S.tvattade > 0 ? PAL.rod2 : ink2 });
@@ -231,7 +234,7 @@ const RUTA = {
         const kost = hallKost(h.id), dagOk = S.dag.n >= hallDag(h.id);
         knapp('bygg_' + h.id, hx - 78, ry + 7, 78, 22, dagOk ? tal(kost) : T(['Day {0}', 'Dag {0}'], hallDag(h.id)), () => ovanpa('hall', { id: h.id }), { farg: dagOk && S.mynt >= kost ? 'gron' : 'gra', ikon: GR.ikon(dagOk ? 'bygg' : 'las') });
         const rader = wrap(T(h.text), hx - 84 - r.ix).slice(0, 2);
-        rader.forEach((s2, j) => skriv(s2, r.ix + 4, ry + (rader.length > 1 ? 14 : 18) + j * 10, { color: ink2 }));
+        rader.forEach((s2, j) => skriv(s2, r.ix + 4, ry + (rader.length > 1 ? 15 : 18) + j * 10, { color: ink2 }));
       } else bild(GR.ikon('las'), hx - 14, ry + 4);
     });
     rullaKlar(rr);

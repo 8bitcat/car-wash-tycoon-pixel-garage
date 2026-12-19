@@ -3,8 +3,8 @@
 //   → app/store/skarmbilder/<språk>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken med köpen, 1242×2208)
 //   node tools/storebilder.mjs alla → alla 15 språk
-// Bilderna: 1 skölj av skummet på Hamnen med full kö, 2 skummet på en lerig bil på Rallybanan, 3 glansen och mynten, 4 Bilboken,
-// 5 platserna, 6 personalen på gatorna.
+// Bilderna (fabriken på Hamnen med fem hallar och bana 2): 1 kön vid rödljuset och Tvätthallen, 2 putsen och vaxet längre ner,
+// 3 Tvätthallen med personal och maskin, 4 hallarna, 5 runt biltvätten, 6 Bilboken.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,17 +16,19 @@ const IAP = process.argv[2] === 'iap';
 const ALLA = ['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms'];
 const SPRAK = IAP ? ['en'] : process.argv[2] === 'alla' ? ALLA : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const ENHET = { iphone69: { vp: [440, 956], dpr: 3 }, iphone65: { vp: [414, 896], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 }, iap: { vp: [414, 736], dpr: 3 } };
-const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'iphone65', 'ipad'];
+const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'ipad'];      // 6,5" behövs inte när 6,9" finns
 
-// en spelare som kommit en bit: platsen p öppnad, tre gator med personal, utrustning, halva Bilboken
+// en spelare som kommit en bit: Hamnen med fem hallar, personal, maskiner, alla områden och bana 2, halva Bilboken
 function spar(p = 2) {
   const nu = Date.now(), d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const bok = { 0: 14, 1: 11, 2: 9, 3: 8, 4: 6, 5: 5, 6: 4, 7: 2, 8: 3, 12: 1 };
+  const hamnen = { h: { tvatt: { folk: ['Majken', 'Bengt', 'Sigge'], m: 2 }, skolj: { folk: ['Kalle', 'Ada'], m: 2 }, tork: { folk: ['Nils'], m: 1 },
+    puts: { folk: ['Greta', 'Olle'], m: 0 }, vax: { folk: ['Saga'], m: 0 } }, o: { skylt: 3, kafe: 2, rast: 1, bana: 1 } };
   return {
-    v: 1, skapad: nu - 9 * 864e5, mynt: 18450,
+    v: 1, skapad: nu - 9 * 864e5, mynt: 18450, namnNr: 12,
     plats: p, platser: [0, 1, 2, 3].filter((i) => i <= Math.max(p, 2)), stj: [160, 140, 96, 40, 0],
-    utr: { skum: 3, borste: 3, skolj: 2, flakt: 2, vax: 2, skylt: 2, kaffe: 1 },
-    gator: 3, personal: { majken: 3, bengt: 2 }, dag: { n: 9, bilar: 11 }, bok, sidor: { 0: nu - 3e8 }, borste: true,
+    fab: { [p]: hamnen, 0: { h: { tvatt: { folk: ['Majken', 'Bengt'], m: 3 }, skolj: { folk: ['Sigge'], m: 2 }, tork: { folk: ['Kalle'], m: 2 } }, o: { skylt: 2 } } },
+    dag: { n: 9, bilar: 11 }, bok, sidor: { 0: nu - 3e8 }, borste: true,
     special: { dag: idag, klar: true, modell: 12 },
     tvattade: 186, auto: 240, intakt: 61200, gick: 12, vecka: { v: '', n: 0 },
     gava: { i: 5, sista: idag }, svit: { n: 6, sista: idag, bast: 6, forlat: '' }, borta: nu,
@@ -60,53 +62,27 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(mapp, 'granskning.jpg'), type: 'jpeg', quality: 92 });
     console.log('✓ app/store/iap/granskning.jpg'); await pg.close(); continue;
   }
-  async function tryck(id, vanta = 250) {
-    for (let f = 0; f < 40; f++) {
-      const p = await ev((id) => { const z = window.__zon(id); if (!z) return null; const v = window.__V, r = document.getElementById('spel').getBoundingClientRect(); return [r.left + (z.x + z.w / 2) * r.width / v.W, r.top + (z.y + z.h / 2) * r.height / v.H]; }, id);
-      if (p) { await pg.mouse.click(p[0], p[1]); await pg.waitForTimeout(vanta); return true; }
-      await pg.waitForTimeout(100);
-    }
-    throw new Error('hittar inte ' + id);
-  }
   let n = 0;
   const bild = async (vanta, nr) => { await pg.waitForTimeout(vanta); await pg.screenshot({ path: path.join(mapp, `${enh}-${nr}.png`) }); n++; };
-
-  // drar fingret över bilen tills steget `mal` har kommit till andelen `del` (0–1); fingret hålls kvar när det är klart
-  const skarm = (x, y) => ev(([x, y]) => { const v = window.__V, r = document.getElementById('spel').getBoundingClientRect(); return [r.left + x * r.width / v.W, r.top + y * r.height / v.H]; }, [x, y]);
-  async function tvatta(mal, del) {
-    await pg.waitForFunction(() => window.__W.fas === 'tvatt', null, { timeout: 60000 });
-    for (let k = 0; k < 160; k++) {
-      const st = await ev(() => { const W = window.__W; return { fas: W.fas, steg: W.bil && W.bil.steg[W.steg], x: W.x, b: W.bil && { w: W.bil.b.w, h: W.bil.b.h }, golv: window.__L.bay.golv }; });
-      if (st.fas !== 'tvatt') return;
-      const y = st.golv - st.b.h + st.b.h * (0.2 + (k % 5) * 0.16);
-      const a = await skarm(st.x + 2, y), b = await skarm(st.x + st.b.w - 2, y);
-      await pg.mouse.move(a[0], a[1]); await pg.mouse.down();
-      await pg.mouse.move(b[0], b[1], { steps: 8 });
-      const klar = st.steg === mal && (await ev(() => window.__tvattFramsteg())) >= del;
-      if (klar) { await pg.mouse.move((a[0] + b[0]) / 2, a[1] - 6, { steps: 3 }); return; }
-      await pg.mouse.up();
-    }
-  }
-  // 1. skölj av skummet med full kö och personal på gatorna
-  await pg.waitForTimeout(plats === 2 ? 22000 : 4000); await stang();
-  if (plats === 2) {
-    await tvatta('skolj', 0.5);
-    await bild(200, 1); await pg.mouse.up();
-    // 3. glansen när bilen är klar
-    await tvatta('vax', 2); await pg.waitForFunction(() => window.__W.fas === 'glans', null, { timeout: 20000 }).catch(() => {});
-    await bild(700, 3); await stang();
-    // 4. Bilboken
-    await ev(() => window.__visa('bok', { sida: 0 })); await bild(600, 4); await stang();
-    // 5. platserna
-    await ev(() => window.__visa('platser', {})); await bild(600, 5); await stang();
-    // 6. personalen
-    await ev(() => window.__visa('personal', {})); await bild(600, 6); await stang();
-  } else {
-    // 2. skummet på en lerig bil på Rallybanan (bildnumret 2 sätts av anroparen)
-    await tvatta('skum', 0.25); await bild(200, 2); await pg.mouse.up();
-  }
+  const kamera = (rad) => ev((rad) => { const r = window.__FL.rader[rad]; window.__K.mal = Math.max(0, r ? r.y - 30 : 0); }, rad);
+  // fabriken får gå en stund så att kön, hallarna och bilarna fylls
+  await ev(() => window.__sim(70)); await stang();
+  // 1. kön vid rödljuset och Tvätthallen
+  await ev(() => { window.__K.mal = 0; window.__K.y = 0; }); await bild(1500, 1); await stang();
+  // 2. putsen och vaxet längre ner
+  await ev(() => window.__sim(6)); await stang();
+  await kamera(2); await bild(1800, 2); await stang();
+  // 3. Tvätthallen med personal och maskin
+  await ev(() => { window.__K.mal = 0; }); await pg.waitForTimeout(800);
+  await ev(() => window.__visa('hall', { id: 'tvatt' })); await bild(700, 3); await stang();
+  // 4. hallarna
+  await ev(() => window.__visa('hallar', {})); await bild(700, 4); await stang();
+  // 5. runt biltvätten
+  await ev(() => window.__visa('omraden', {})); await bild(700, 5); await stang();
+  // 6. Bilboken
+  await ev(() => window.__visa('bok', { sida: 0 })); await bild(700, 6); await stang();
   console.log(`✓ ${lang} ${enh}: ${n} bilder`);
   await pg.close();
 }
-await br.close(); srv.close();
 if (fel.length) { console.log('FEL:\n' + [...new Set(fel)].join('\n')); process.exitCode = 1; }
+process.exit(process.exitCode || 0);
