@@ -6,7 +6,7 @@
   "description": "Car Wash Tycoon (io.eightbitcat.carwashtycoonpixelgarage)",
   "scripts": {
     "serve": "node tools/serve.mjs",
-    "test": "node tools/prov.mjs"
+    "test": "node tools/guideprov.mjs sv"
   },
   "devDependencies": {
     "playwright": "1.65.2"
