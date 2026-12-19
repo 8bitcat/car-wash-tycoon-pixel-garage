@@ -314,4 +314,12 @@ export default {
   "by hand": "käsin",
   "Around the car wash": "Autopesulan ympäristö",
   "Full page: the Golden Brush (+20% tips).": "Täysi sivu: Kultaharja (+20 % juomarahaa).",
+  "Café": "Kahvila",
+  "Sign": "Kyltti",
+  "Break room": "Tauko",
+  "Bottleneck · {0} s": "Pullonkaula · {0} s",
+  "Hire · {0}": "Palkkaa · {0}",
+  "Machine · {0}": "Kone · {0}",
+  "Cash desk": "Kassa",
+  "Gift": "Lahja",
 };

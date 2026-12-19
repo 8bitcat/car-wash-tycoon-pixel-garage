@@ -314,4 +314,12 @@ export default {
   "by hand": "met de hand",
   "Around the car wash": "Rond de wasstraat",
   "Full page: the Golden Brush (+20% tips).": "Volle pagina: de Gouden Borstel (+20% fooi).",
+  "Café": "Café",
+  "Sign": "Bord",
+  "Break room": "Pauze",
+  "Bottleneck · {0} s": "Knelpunt · {0} s",
+  "Hire · {0}": "Aannemen · {0}",
+  "Machine · {0}": "Machine · {0}",
+  "Cash desk": "Kassa",
+  "Gift": "Cadeau",
 };

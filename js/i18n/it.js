@@ -314,4 +314,12 @@ export default {
   "by hand": "a mano",
   "Around the car wash": "Intorno all'autolavaggio",
   "Full page: the Golden Brush (+20% tips).": "Pagina completa: la Spazzola d'oro (+20% di mance).",
+  "Café": "Caffè",
+  "Sign": "Insegna",
+  "Break room": "Pausa",
+  "Bottleneck · {0} s": "Collo · {0} s",
+  "Hire · {0}": "Assumi · {0}",
+  "Machine · {0}": "Macchina · {0}",
+  "Cash desk": "Cassa",
+  "Gift": "Regalo",
 };

@@ -314,4 +314,12 @@ export default {
   "by hand": "elle",
   "Around the car wash": "Oto yıkamanın çevresi",
   "Full page: the Golden Brush (+20% tips).": "Tam sayfa: Altın Fırça (+%20 bahşiş).",
+  "Café": "Kafe",
+  "Sign": "Tabela",
+  "Break room": "Mola",
+  "Bottleneck · {0} s": "Darboğaz · {0} sn",
+  "Hire · {0}": "İşe al · {0}",
+  "Machine · {0}": "Makine · {0}",
+  "Cash desk": "Kasa",
+  "Gift": "Hediye",
 };

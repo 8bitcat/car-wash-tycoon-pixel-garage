@@ -7,7 +7,7 @@ import { bilOvan } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR } from './data.js';
-import { S, ager, banor, folk, maskin, omr, hallKost, hallDag, nastaHall } from './lager.js';
+import { S, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 
@@ -239,7 +239,6 @@ function omrBild(k, niva) {
       for (let x = 2; x < 42; x += 4) { P.rect(x, 38, 2, 4, 0xa46a3a); P.px(x, 38, 0xe8b878); }
       P.rect(2, 39, 40, 1, 0xc98e52);
       P.rect(20, 18, 2, 20, 0x7c4a2a); P.rect(12, 10, 18, 11, 0xc98e52); P.rect(12, 10, 18, 1, 0xe8b878); P.rect(12, 20, 18, 1, 0x7c4a2a);
-      P.rect(19, 13, 4, 1, 0xfff8ec); P.rect(20, 12, 2, 3, 0xfff8ec);
       P.kontur(); return P.canvas();
     }
     P.skugga(22, 41, 20, 3, 0.3);
@@ -322,7 +321,7 @@ function ritaStatisk() {
   statisk.c = c;
   return c;
 }
-export const OMR_PLATS = () => ({ skylt: [2, 42], kafe: [2, L.h0 - 4], rast: [K.W - 46, L.h0 + 74] });
+export const OMR_PLATS = () => ({ skylt: [4, 42], kafe: [4, L.h0 - 4], rast: [K.W - 47, L.h0 + 74] });     // 4 in från kanten: 430-skärmen visar 215 av 224
 
 // ---------- lera, skum, vatten och glans på bilen ----------
 // en mask per bil och nivå (0–6): leran är fläckar i jordtoner, skummet vita bubblor, vattnet blå glimtar
@@ -534,9 +533,58 @@ export function rita(t, dt, o = {}) {
     bild(ikon(lasT ? 'las' : 'mynt'), sx - 22, sy + 12);
     skriv(lasT ? T(['Day {0}', 'Dag {0}'], hallDag(r.id)) : tal(hallKost(r.id)), sx - 8, sy + 14, { color: lasT ? PAL.ink2 : S.mynt >= hallKost(r.id) ? PAL.filt3 : PAL.rod2 });
   }
+  lappar(synlig);
+  ritaKassaremsa(t);
   g.restore();
   zoner(o);
 }
+// en liten lapp i kartans fönster: pergament med färgad list (röd = flaskhals, grön = något att köpa)
+function lapp(sx, sy, s, list, hoger = false) {
+  const w = textW(s) + 8, x = Math.round(hoger ? sx - w : sx), y = Math.round(sy);
+  rect(x, y, w, 11, PAL.kontur); rect(x + 1, y + 1, w - 2, 9, PAL.pap0); rect(x + 1, y + 1, 2, 9, list); rect(x + 1, y + 9, w - 2, 1, PAL.pap2);
+  skriv(s, x + 5, y + 2, { color: PAL.ink });
+  return w;
+}
+// flaskhalsen och köpen syns på hallarna, tomterna säger vad de är och kostar
+function lappar(synlig) {
+  const fl = S.tvattade > 0 ? flaskhals() : null;
+  for (const r of L.rader) {
+    if (!r.byggd || !synlig(r.y, r.y + K.HALL_H)) continue;
+    let [sx, sy] = tillSkarm(HX1 - 3, r.y + VAGG + 2);
+    if (r.id === fl) { lapp(sx, sy, T(['Bottleneck · {0} s', 'Flaskhals · {0} s'], (Math.round(hallSek(r.id) * 10) / 10).toFixed(1)), PAL.rod2, true); sy += 13; }
+    const fk = folkKost(r.id), mk = maskinKost(r.id);
+    const kop = [fk != null && S.mynt >= fk ? [fk, T(['Hire · {0}', 'Anställ · {0}'], tal(fk))] : null, mk != null && S.mynt >= mk ? [mk, T(['Machine · {0}', 'Maskin · {0}'], tal(mk))] : null].filter(Boolean).sort((a, b) => a[0] - b[0])[0];
+    if (kop) lapp(sx, sy, kop[1], PAL.filt2, true);
+  }
+  for (const [k, [x, y]] of Object.entries(OMR_PLATS())) {
+    if (omr(k) || !synlig(y, y + 44)) continue;
+    const c = omrKost(k), [sx, sy] = tillSkarm(x, y);
+    const s = T(OMR[k].kort), w = Math.max(textW(s), textW(tal(c)) + 15) + 6, lx = Math.round(sx + 22 - w / 2);
+    rect(lx, sy + 8, w, 22, PAL.kontur); rect(lx + 1, sy + 9, w - 2, 20, PAL.pap0); rect(lx + 1, sy + 27, w - 2, 1, PAL.pap2);
+    skriv(s, sx + 22, sy + 10, { align: 'c', color: PAL.ink });
+    bild(ikon('mynt'), lx + 2, sy + 18);
+    skriv(tal(c), lx + w - 3, sy + 20, { align: 'r', color: S.mynt >= c ? PAL.filt3 : PAL.ink2 });
+  }
+}
+// kassaremsan: när kassan är utanför bild syns vad senaste bilen betalade, och ett tryck åker dit
+const KASSA = { summa: 0, stj: 0, t: -9 };
+export function kassaBetalt(summa, stj) { KASSA.summa = summa; KASSA.stj = stj; KASSA.t = performance.now() / 1000; }
+export function kassaSyns() { const [, sy] = tillSkarm(0, L.kassa + 10); return sy > KAM.top + 6 && sy < KAM.bot - 6; }
+function ritaKassaremsa(t) {
+  if (!S.tvattade || kassaSyns()) { remsa.id = null; return; }
+  const [, ky] = tillSkarm(0, L.kassa + 10), ner = ky >= KAM.bot - 6, h = 13, y = ner ? KAM.bot - h : KAM.top;
+  const nu = performance.now() / 1000, blink = nu - KASSA.t < 0.7;
+  const s = KASSA.summa ? `${T(['Cash desk', 'Kassan'])} · +${tal(KASSA.summa)}` : T(['Cash desk', 'Kassan']);
+  const w = textW(s) + 22 + (KASSA.stj ? 20 : 0), x = Math.round((V.W - w) / 2);
+  rect(x, y, w, h, PAL.kontur); rect(x + 1, ner ? y + 1 : y, w - 2, h - 1, blink ? PAL.gul0 : PAL.pap0);
+  // pilen ner (eller upp)
+  for (let i = 0; i < 4; i++) rect(x + 5 + i, y + (ner ? 4 + i : 8 - i), 7 - i * 2, 1, PAL.tra3);
+  skriv(s, x + 15, y + 3, { color: PAL.ink });
+  if (KASSA.stj) { bild(ikon('stjarna'), x + w - 21, y); skriv(String(KASSA.stj), x + w - 7, y + 3, { color: PAL.ink }); }
+  remsa.id = 'kassa_remsa'; remsa.x = x; remsa.y = y; remsa.w = w; remsa.h = h;
+}
+const remsa = { id: null };
+export function kassaremsaPunkt() { return remsa.id ? [remsa.x + remsa.w / 2, remsa.y + 6] : null; }
 // tryckytorna på kartan (inom fönstret): bilen i en hall = hjälp till, resten av hallen = hallens ruta
 function zoner(o) {
   const inne = (y, h) => y + h > KAM.top && y < KAM.bot;
@@ -555,4 +603,5 @@ function zoner(o) {
       klipp(`hjalp_${r.id}_${b}`, bx, by, 30, sp.h + 8, () => { if (hjalp(bil)) { H.hjalp && H.hjalp(bil, r.id); for (let i = 0; i < 4; i++) partikel(PARTIKEL[r.id] || 'bubbla', K.BANA[b] - 8 + Math.random() * 16, bil.y - 6 + Math.random() * 12); } });
     }
   }
+  if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.kassa + 10), { nyp: 1 });
 }

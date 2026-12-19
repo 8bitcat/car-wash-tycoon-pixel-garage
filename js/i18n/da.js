@@ -314,4 +314,12 @@ export default {
   "by hand": "i hånden",
   "Around the car wash": "Rundt om vaskehallen",
   "Full page: the Golden Brush (+20% tips).": "Fuld side: den Gyldne børste (+20 % drikkepenge).",
+  "Café": "Café",
+  "Sign": "Skilt",
+  "Break room": "Pause",
+  "Bottleneck · {0} s": "Flaskehals · {0} s",
+  "Hire · {0}": "Ansæt · {0}",
+  "Machine · {0}": "Maskine · {0}",
+  "Cash desk": "Kassen",
+  "Gift": "Gave",
 };

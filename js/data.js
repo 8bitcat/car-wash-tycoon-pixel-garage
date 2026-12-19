@@ -104,10 +104,10 @@ export const NAMN = ['Majken', 'Bengt', 'Sigge', 'Kalle', 'Ines', 'Omar', 'Lova'
 
 // ---------- områdena runt fabriken ----------
 export const OMR = {
-  kafe: { namn: ['Waiting room', 'Väntrum och kafé'], text: ['Customers wait 30% longer per level.', 'Kunderna väntar 30 % längre per nivå.'], kost: [350, 2500, 14000], ikon: 'kaffe' },
-  skylt: { namn: ['Big sign', 'Reklamskylt'], text: ['+20% more customers per level.', '+20 % fler kunder per nivå.'], kost: [300, 1800, 9000, 40000], ikon: 'skylt' },
-  rast: { namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
-  bana: { namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
+  kafe: { kort: ['Café', 'Kafé'], namn: ['Waiting room', 'Väntrum och kafé'], text: ['Customers wait 30% longer per level.', 'Kunderna väntar 30 % längre per nivå.'], kost: [350, 2500, 14000], ikon: 'kaffe' },
+  skylt: { kort: ['Sign', 'Skylt'], namn: ['Big sign', 'Reklamskylt'], text: ['+20% more customers per level.', '+20 % fler kunder per nivå.'], kost: [300, 1800, 9000, 40000], ikon: 'skylt' },
+  rast: { kort: ['Break room', 'Rast'], namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
+  bana: { kort: ['Lane 2', 'Bana 2'], namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
 };
 export const OMRORDNING = ['skylt', 'kafe', 'rast', 'bana'];
 

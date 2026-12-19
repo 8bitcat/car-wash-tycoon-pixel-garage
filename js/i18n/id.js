@@ -314,4 +314,12 @@ export default {
   "by hand": "dengan tangan",
   "Around the car wash": "Sekitar cuci mobil",
   "Full page: the Golden Brush (+20% tips).": "Halaman penuh: Sikat Emas (tip +20%).",
+  "Café": "Kafe",
+  "Sign": "Papan",
+  "Break room": "Istirahat",
+  "Bottleneck · {0} s": "Hambatan · {0} dtk",
+  "Hire · {0}": "Rekrut · {0}",
+  "Machine · {0}": "Mesin · {0}",
+  "Cash desk": "Kasir",
+  "Gift": "Hadiah",
 };

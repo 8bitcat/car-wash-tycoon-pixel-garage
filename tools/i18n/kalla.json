@@ -224,6 +224,10 @@
   "sv": "städare"
  },
  {
+  "en": "Café",
+  "sv": "Kafé"
+ },
+ {
   "en": "Waiting room",
   "sv": "Väntrum och kafé"
  },
@@ -232,12 +236,20 @@
   "sv": "Kunderna väntar 30 % längre per nivå."
  },
  {
+  "en": "Sign",
+  "sv": "Skylt"
+ },
+ {
   "en": "Big sign",
   "sv": "Reklamskylt"
  },
  {
   "en": "+20% more customers per level.",
   "sv": "+20 % fler kunder per nivå."
+ },
+ {
+  "en": "Break room",
+  "sv": "Rast"
  },
  {
   "en": "Staff room",
@@ -336,6 +348,22 @@
   "sv": "Dag {0}"
  },
  {
+  "en": "Bottleneck · {0} s",
+  "sv": "Flaskhals · {0} s"
+ },
+ {
+  "en": "Hire · {0}",
+  "sv": "Anställ · {0}"
+ },
+ {
+  "en": "Machine · {0}",
+  "sv": "Maskin · {0}"
+ },
+ {
+  "en": "Cash desk",
+  "sv": "Kassan"
+ },
+ {
   "en": "Tip +{0}",
   "sv": "Dricks +{0}"
  },
@@ -394,10 +422,6 @@
  {
   "en": "The purchase did not go through.",
   "sv": "Köpet gick inte igenom."
- },
- {
-  "en": "erbjudande",
-  "sv": "butik"
  },
  {
   "en": "Thank you!",
@@ -512,6 +536,14 @@
   "sv": "Bilboken"
  },
  {
+  "en": "Gift",
+  "sv": "Gåva"
+ },
+ {
+  "en": "Friends",
+  "sv": "Vänner"
+ },
+ {
   "en": "Day {0}: {1}/{2} cars",
   "sv": "Dag {0}: {1}/{2} bilar"
  },
@@ -620,16 +652,16 @@
   "sv": "Anställ en {0}: hallen går fortare."
  },
  {
+  "en": "Next: {0}, {1} times faster than by hand.",
+  "sv": "Nästa: {0}, {1} gånger snabbare än för hand."
+ },
+ {
   "en": "Machine",
   "sv": "Maskin"
  },
  {
   "en": "By hand",
   "sv": "För hand"
- },
- {
-  "en": "Next: {0}, {1} times faster than by hand.",
-  "sv": "Nästa: {0}, {1} gånger snabbare än för hand."
  },
  {
   "en": "The best machine there is!",
@@ -786,10 +818,6 @@
  {
   "en": "Nice!",
   "sv": "Toppen!"
- },
- {
-  "en": "Friends",
-  "sv": "Kompisar"
  },
  {
   "en": "Your friend code",

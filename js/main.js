@@ -83,7 +83,9 @@ fabrik.fabrikHandelser({
     if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
     spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky - 16 };
     const [sx, sy] = karta.tillSkarm(kx, ky);
-    if (sy > KAM.top && sy < KAM.bot) flygMynt(sx, sy, summa); else spel.mynt.iLuften += 0;
+    karta.kassaBetalt(summa, stj);
+    const fran = sy > KAM.top && sy < KAM.bot ? [sx, sy] : karta.kassaremsaPunkt();
+    if (fran) flygMynt(fran[0], fran[1], summa);
     if (S.tvattade === 1) { mat('forsta_vinst'); mat('forsta_bil'); }
     if (S.tvattade === 3) mat('tre_bilar');
     guide.guideHandelse('bil_klar');
@@ -320,7 +322,7 @@ async function laddaFlerSpel() {
 }
 
 // ---------- skärmen ----------
-const AUTOMAT_H = 28, SKYLT_H = 22, BORD_H = 44;
+const AUTOMAT_H = 28, SKYLT_H = 26, BORD_H = 44;
 const BORD = [
   { id: 'hallar', ikon: 'hall', namn: ['Halls', 'Hallar'], ruta: 'hallar', lampa: () => kanHallar() },
   { id: 'omraden', ikon: 'omrade', namn: ['Around', 'Runtom'], ruta: 'omraden', lampa: () => kanOmrade() },
@@ -423,17 +425,24 @@ function tra(x, y, w, h) {
 // ---------- dagens mål på pergament, och små skyltar för gåvan, specialbilen och kompisarna ----------
 function ritaVagskylt(t) {
   const y = V.top + AUTOMAT_H, h = SKYLT_H;
-  const markenAntal = specialenVantar() ? 3 : 2, mw = 22, skyltW = V.W - 8 - markenAntal * (mw + 3);
+  const etik = { tb_gava: T(['Gift', 'Gåva']), tb_vanner: T(['Friends', 'Vänner']) };
+  const bredd = (id) => Math.max(22, etik[id] ? textW(etik[id]) + 6 : 22);
+  const ids = ['tb_gava', ...(specialenVantar() ? ['tb_special'] : []), 'tb_vanner'];
+  const skyltW = V.W - 8 - ids.reduce((a, id) => a + bredd(id) + 3, 0);
   const mal = lager.dagensMal(), del = Math.min(1, S.dag.bilar / mal);
   panel(4, y, skyltW, h - 3);
-  skriv(T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 3, { align: 'c', color: PAL.ink });
-  stapel(9, y + 12, skyltW - 10, 4, del, PAL.filt1, PAL.pap3);
+  skriv(T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 5, { align: 'c', color: PAL.ink });
+  stapel(9, y + 14, skyltW - 10, 5, del, PAL.filt1, PAL.pap3);
   zon('dag_mal', 4, y, skyltW, h - 2, () => visa('info', { titel: T(['Today\'s goal', 'Dagens mål']), text: T(['Wash {0} cars to finish day {1}. Each day gives coins and stars, and stars open the next place.', 'Tvätta {0} bilar för att klara dag {1}. Varje dag ger mynt och stjärnor, och stjärnor öppnar nästa plats.'], mal, S.dag.n) }));
   let x = 4 + skyltW + 3;
   const marke = (id, ik, farg, gor, lampa) => {
-    const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === id;
+    const nere = skarm.pek.ner && skarm.pek.zon && skarm.pek.zon.id === id, mw = bredd(id), dy = nere ? 2 : 0;
     skarm.platta(x, y - 1, mw, h - 1, farg, nere);
-    bild(ikon(ik), x + 5, y + 2 + (nere ? 2 : 0));
+    if (etik[id]) {
+      // ikonen till vänster om texten när det finns plats, annars bara texten under en liten ikon
+      bild(ikon(ik), Math.round(x + mw / 2 - 6), y + dy);
+      skriv(etik[id], x + mw / 2, y + 13 + dy, { align: 'c', color: farg === 'papp' || farg === 'gul' ? PAL.ink : PAL.vit, shadow: farg === 'papp' || farg === 'gul' ? null : 'rgba(30,26,20,0.4)' });
+    } else bild(ikon(ik), Math.round(x + mw / 2 - 6), y + 5 + dy);
     zon(id, x - 1, y - 1, mw + 2, h, gor);
     if (lampa) prick(x + mw - 3, y + 1);
     x += mw + 3;
@@ -441,7 +450,7 @@ function ritaVagskylt(t) {
   marke('tb_gava', 'gava', lager.gavaKlar() ? 'gul' : 'papp', () => visa('gava'), lager.gavaKlar());
   if (specialenVantar()) {
     const sp = lager.specialIdag();
-    marke('tb_special', 'stjarna', 'ora', () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
+    marke('tb_special', 'bil', 'ora', () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
   }
   marke('tb_vanner', 'vanner', 'gron', () => visa('vanner'));
 }

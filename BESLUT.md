@@ -18,3 +18,4 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
 - 2026-12-19 kväll: Borta-tvätten ger 40 % av vad fabriken och kunderna klarar (var 70 % av fabriken), eftersom 3 timmar gav 27 000 mynt dag 3.
 - 2026-12-19 kväll: AI-ljudet följer med bygget först när `audio/GODKANT` finns. 1.0 (2) skickas med syntljudet.
 - 2026-12-19 kväll: Butiksbilder bara iPhone 6,9" och iPad 13" (6,5" behövs inte).
+- 2026-12-19 kväll (rapporten u1): lapparna på kartan visar flaskhalsen (röd, sekunder per bil) och det billigaste köpet som går att göra i hallen (grön). Tomterna visar kort namn och pris. Kassaremsan syns bara när kassan är utanför bild. Gåva och Vänner fick text, specialbilen en bil som ikon. Tomterna flyttade in 2–3 bp så att 430-skärmen visar dem hela.
