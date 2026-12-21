@@ -17,7 +17,11 @@ await pg.waitForTimeout(1500);
 await pg.evaluate(() => { while (window.__R.namn) window.__stang(); window.__visa('omraden', {}); });
 await pg.waitForTimeout(500);
 await pg.screenshot({ path: `shots/omr-${sprak}.png` });
-await pg.evaluate(() => { const z = window.__zon('omr_korv'); });
-await pg.mouse.wheel(0, 400); await pg.touchscreen.tap(195, 700).catch(() => {});
+// rullat längst ner (Storlinjen och Bana 2) och bilbokens nya sida
+await pg.mouse.move(195, 500); await pg.mouse.wheel(0, 1500); await pg.waitForTimeout(400);
+await pg.screenshot({ path: `shots/omr-${sprak}-2.png` });
+await pg.evaluate(() => { while (window.__R.namn) window.__stang(); window.__visa('bok', { sida: 8 }); });
+await pg.waitForTimeout(400);
+await pg.screenshot({ path: `shots/omr-${sprak}-bok.png` });
 console.log(`shots/omr-${sprak}.png`);
 await br.close(); srv.close();

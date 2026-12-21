@@ -1,46 +1,51 @@
 // Car Wash Tycoon – fabriken: kartan uppifrån och bilarnas väg genom den.
-// Bilarna kommer på gatan överst, svänger ner i infarten och köar. Först betalar de i kassan (kiosken mellan banorna),
-// där föraren kliver ur och går ner till väntrummet. Vid rödljuset framför Tvätthallen väntar bilen tills hallen är
-// ledig; sedan kör den genom hallarna en i taget (varje hall tar en bil per bana), stannar vid rödljuset framför
-// nästa hall om den är upptagen och ställer sig vid upphämtningen längst ner, där föraren hämtar den och kör ut.
+// Bilarna kommer på gatan överst, svänger ner i infarten och köar. Vid avlämningen kliver föraren ur och går ner till
+// väntrummet. Vid rödljuset framför Tvätthallen väntar bilen tills hallen är ledig; sedan kör den genom hallarna en i
+// taget (varje hall tar en bil per bana), stannar vid rödljuset framför nästa hall om den är upptagen och ställer sig
+// vid kassan längst bak (kiosken mellan banorna vid upphämtningen). Där kliver föraren in, betalar och kör ut.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
 import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS } from './data.js';
 import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu } from './lager.js';
 import { nyForare, uppdateraFolk, forareFramme, forareSlapp } from './folk.js';
+import { uppdateraStor } from './stor.js';
 
 export const K = {
   W: 224, VAG: 40, KO_STEG: 46, HALL_H: 68, BLOCK: 112, KASSA_H: 120,
   BANA: [84, 140], BRED: 24,
 };
 // var allt ligger: räknas om när en hall byggs eller bana 2 öppnas
-// disk = kassan längst fram (bilens mitt), kassa = ytan längst ner med väntrummet och upphämtningen
-export const L = { h0: 0, disk: 0, rader: [], kassa: 0, utfart: 0, H: 0, nyckel: '' };
+// lamna = avlämningen längst fram där föraren kliver ur, kassa = ytan längst ner med väntrummet, upphämtningen och
+// kassakiosken, disk = kassan (bilens mitt vid upphämtningen), stor = Storlinjen för bussar, lastbilar och spårvagnar
+export const L = { h0: 0, lamna: 0, disk: 0, rader: [], kassa: 0, utfart: 0, stor: 0, H: 0, nyckel: '' };
+export const STOR_H = 92;
 export function layout() {
   const byggda = hallar(), nasta = nastaHall(), rader = byggda.length + (nasta ? 1 : 0);
   const nyckel = `${byggda.join(',')}|${nasta}|${banor()}|${S.plats}`;
   if (nyckel === L.nyckel) return L;
   L.nyckel = nyckel;
   L.h0 = K.VAG + 4 * K.KO_STEG + 6;                       // Tvätthallens överkant
-  L.disk = L.h0 - 24 - K.KO_STEG;                         // kassan: mellan kön och första rödljuset
+  L.lamna = L.h0 - 24 - K.KO_STEG;                        // avlämningen: mellan kön och första rödljuset
   L.rader = [];
   for (let i = 0; i < rader; i++) {
     const id = i < byggda.length ? byggda[i] : nasta, y = L.h0 + i * K.BLOCK;
     L.rader.push({ id, y, byggd: i < byggda.length, mitt: y + 12 + 28, gap: y + K.HALL_H + 22 });
   }
   L.kassa = L.h0 + rader * K.BLOCK;
+  L.disk = L.kassa + 30;                                  // kassan längst bak, vid upphämtningen
   L.utfart = L.kassa + K.KASSA_H;
-  L.H = L.utfart + 40;
-  // stationerna per bana: kassan, väntplatsen vid första ljuset, sedan hall och väntplats om vartannat, sist upphämtningen
+  L.stor = L.utfart + 34;                                 // Storlinjen under utfarten
+  L.H = L.stor + STOR_H;
+  // stationerna per bana: avlämningen, väntplatsen vid första ljuset, sedan hall och väntplats om vartannat, sist upphämtningen
   F.banor = [0, 1].slice(0, banor()).map((b) => {
     const gammal = F.banor[b];
-    const st = [{ typ: 'kassa', y: L.disk }, { typ: 'ljus', y: L.h0 - 24, hall: byggda[0] }];
+    const st = [{ typ: 'lamna', y: L.lamna }, { typ: 'ljus', y: L.h0 - 24, hall: byggda[0] }];
     L.rader.forEach((r, i) => {
       if (!r.byggd) return;
       st.push({ typ: 'hall', y: r.mitt, hall: r.id, rad: i });
       st.push({ typ: 'vant', y: r.gap, hall: byggda[i + 1] || null });
     });
     st.pop();                                              // sista väntplatsen behövs inte, upphämtningen kommer efter
-    st.push({ typ: 'hamta', y: L.kassa + 30 });
+    st.push({ typ: 'hamta', y: L.disk });
     st.forEach((s) => { s.bil = null; });
     // bilar som redan står i banan får behålla sin plats om stationen finns kvar
     if (gammal) for (const s of gammal.st) if (s.bil) { const ny = st.find((x) => x.typ === s.typ && x.hall === s.hall && x.y === s.y) || st.find((x) => !x.bil && x.typ === 'hamta'); if (ny && !ny.bil) { ny.bil = s.bil; s.bil.st = st.indexOf(ny); } }
@@ -50,7 +55,7 @@ export function layout() {
 }
 
 // ---------- tillståndet medan appen är öppen ----------
-export const F = { bilar: [], ko: [], banor: [], folk: [], nasta: 1.2, paus: false, gick: 0, tid: 0 };
+export const F = { bilar: [], ko: [], banor: [], folk: [], stor: [], nasta: 1.2, paus: false, gick: 0, tid: 0 };
 let H = {};
 export const fabrikHandelser = (h) => { H = h; };
 let nr = 0;
@@ -73,7 +78,7 @@ const KOFIL = 25, FORBIFIL = 11;
 const langd = (b) => (b ? Math.round(36 * Math.sqrt(BILAR[b.modell].f)) + (BILAR[b.modell].typ === 'limo' ? 6 : 0) + 2 : 40);
 // köplatserna: först infarten (två platser ovanför ljuset), sedan gatan åt vänster
 function koPlats(i) {
-  const fram = L.disk - K.KO_STEG;
+  const fram = L.lamna - K.KO_STEG;
   if (i < 2) return { x: K.BANA[0], y: fram - i * K.KO_STEG, rikt: 'ner' };
   // på gatan: bil efter bil med 5 bildpunkters lucka, efter hur långa de är (bussen tar mer plats än minibilen)
   let kant = K.BANA[0] - 16, x = kant;
@@ -178,17 +183,19 @@ export function uppdatera(dt, o = {}) {
           if (b.arbete >= 1) { b.fas = 'vanta'; b.klar = true; H.hallKlar?.(b, s.hall); }
         }
       }
-      // kassan: bilen betalar och föraren kliver ur och går till väntrummet
-      if (s.typ === 'kassa' && !b.betalt) {
-        b.t += dt; b.vidKassa = true;
-        if (b.t > 0.9) { b.betalt = true; H.betalt?.(b); nyForare(b); }
+      // avlämningen: föraren kliver ur och går till väntrummet
+      if (s.typ === 'lamna' && !b.lamnad) {
+        b.t += dt;
+        if (b.t > 0.7) { b.lamnad = true; nyForare(b); }
         continue;
       }
-      // upphämtningen: bilen väntar på föraren (högst 8 sekunder), sedan kör den ut på gatan
+      // kassan längst bak: bilen väntar på föraren (högst 10 sekunder), föraren kliver in och betalar i kiosken
+      // genom rutan, sedan kör bilen ut på gatan
       if (s.typ === 'hamta') {
         b.t += dt;
-        if (b.fas !== 'ut' && (forareFramme(b) || b.t > 8)) {
-          forareSlapp(b);
+        if (!b.iBil && (forareFramme(b) || b.t > 10)) { forareSlapp(b); b.iBil = true; b.t = 0; b.vidKassa = true; }
+        if (b.iBil && b.fas !== 'ut' && b.t > 1.1) {
+          b.betalt = true; b.vidKassa = false; H.betalt?.(b);
           b.fas = 'ut'; s.bil = null; b.vag = [[bana.x, L.utfart + 20], [K.W + 40, L.utfart + 20]]; H.klar?.(b);
         }
         continue;
@@ -202,6 +209,7 @@ export function uppdatera(dt, o = {}) {
     }
   }
   uppdateraFolk(dt);
+  uppdateraStor(dt);
   // rörelsen
   for (const b of F.bilar) {
     if (b.hjalp > 0) b.hjalp -= dt;
@@ -210,13 +218,17 @@ export function uppdatera(dt, o = {}) {
   }
   F.bilar = F.bilar.filter((b) => !b.borta);
 }
-// ljuset framför en hall: rött när hallen har en bil (eller en bil på väg in)
-export function ljusRott(bana, hall) {
+// ljuset framför en hall: grönt när hallen är ledig eller nästa bil kör in, gult när bilen i hallen snart är klar
+// (eller är klar och väntar på att komma vidare), annars rött
+export function ljusLage(bana, hall) {
   const ba = F.banor[bana];
-  if (!ba) return true;
-  const s = ba.st.find((x) => x.typ === 'hall' && x.hall === hall);
-  return !!(s && s.bil);
+  if (!ba) return 'rod';
+  const s = ba.st.find((x) => x.typ === 'hall' && x.hall === hall), b = s && s.bil;
+  if (!b || b.vag.length) return 'gron';
+  if (b.klar || (b.fas === 'jobb' && b.arbete > 0.75)) return 'gul';
+  return 'rod';
 }
+export const ljusRott = (bana, hall) => ljusLage(bana, hall) !== 'gron';
 export function bilIHall(bana, hall) {
   const ba = F.banor[bana];
   const s = ba && ba.st.find((x) => x.typ === 'hall' && x.hall === hall);

@@ -1,9 +1,10 @@
-// Car Wash Tycoon – förarna. När bilen har betalat i kassan längst fram kliver föraren ur, går längs gångvägen till
-// vänster om hallarna ner till väntrummet och sätter sig (eller ställer sig när stolarna är fulla). Med kaffe- och
-// snacksautomaten går kunden dit och handlar. När bilen är i sista hallen går föraren ut till upphämtningen och kliver
-// in, och bilen kör iväg. Allt räknas i kartans bildpunkter och körs i fabrikens takt (även i window.__sim).
+// Car Wash Tycoon – förarna. Vid avlämningen längst fram kliver föraren ur, går längs gångvägen till vänster om
+// hallarna ner till väntrummet och sätter sig (eller ställer sig när stolarna är fulla). Med kaffe- och snacksautomaten
+// går kunden dit och handlar. När bilen snart är klar (det som är kvar av tvätten tar ungefär lika lång tid som
+// promenaden) går föraren ut till upphämtningen vid kassan, kliver in och betalar, och bilen kör iväg. Allt räknas i kartans bildpunkter och körs i fabrikens takt (även i window.__sim).
 import { K, L, F } from './fabrik.js';
-import { omr } from './lager.js';
+import { omr, hallSek } from './lager.js';
+import { BILAR } from './data.js';
 
 // väntrummet längst ner till vänster, gångvägen längs hallarna och var förarna går över banorna
 export const VR = () => ({ x: 4, y: L.kassa + 2, w: 56, h: 110 });
@@ -61,7 +62,7 @@ function vagTill(p, x, y, utDorr = false) {
 }
 export function nyForare(b) {
   const bx = b.bana >= 0 ? K.BANA[b.bana] : K.BANA[0];
-  const p = { id: ++nr, bil: b, fro: b.id * 7 + b.modell, x: bx - 13, y: L.disk + 6, vag: [], fas: 'gar', t: 0, dx: -1, dy: 0, gar: false, rast: 1 + Math.random() * 4 };
+  const p = { id: ++nr, bil: b, fro: b.id * 7 + b.modell, x: bx - 13, y: L.lamna + 6, vag: [], fas: 'gar', t: 0, dx: -1, dy: 0, gar: false, rast: 1 + Math.random() * 4 };
   p.plats = ledigPlats(p);
   const [x, y] = platsPos(p);
   vagTill(p, x, y);
@@ -71,13 +72,32 @@ export function nyForare(b) {
 export const forareFramme = (b) => !b.forare || b.forare.fas === 'framme' || !F.folk.includes(b.forare);
 export function forareSlapp(b) { const p = b.forare; if (p) { F.folk.splice(F.folk.indexOf(p), 1); b.forare = null; } }
 
-// bilens läge i sin bana: i sista hallen (snart klar) eller vid upphämtningen
-function bilSnartKlar(b) {
+// hur många sekunder som är kvar innan bilen står vid upphämtningen: hallarna som är kvar och körningen mellan dem
+function restSek(b) {
+  const bana = F.banor[b.bana];
+  if (!bana || b.st < 0) return 0;
+  let t = 0;
+  for (let i = b.st; i < bana.st.length; i++) {
+    const s = bana.st[i];
+    if (s.typ === 'hall') { const hel = hallSek(s.hall, BILAR[b.modell].f); t += i > b.st ? hel : b.klar ? 0 : b.fas === 'jobb' ? hel * (1 - b.arbete) : hel; }
+    if (i > b.st) t += 1.4;
+  }
+  return t;
+}
+// hur länge promenaden till bilen vid upphämtningen tar
+function gangSek(p, malX) {
+  const q = { x: p.x, y: p.y, vag: [] };
+  vagTill(q, malX, hamtY(), true);
+  let d = 0, x = p.x, y = p.y;
+  for (const [vx, vy] of q.vag) { d += Math.hypot(vx - x, vy - y); x = vx; y = vy; }
+  return d / 36;
+}
+function bilSnartKlar(b, p) {
   const bana = F.banor[b.bana];
   if (!bana || b.st < 0) return false;
-  const sista = bana.st.length - 1;
-  if (b.st === sista) return true;
-  return b.st === sista - 1 && bana.st[b.st].typ === 'hall' && (b.fas !== 'jobb' || b.arbete > 0.55);
+  if (b.st === bana.st.length - 1) return true;
+  if (b.st < 2) return false;                                     // bilen har inte kommit in i första hallen än
+  return restSek(b) <= gangSek(p, K.BANA[b.bana] - 13) + 1.5;
 }
 function ga(p, dt, fart) {
   const m = p.vag[0];
@@ -101,7 +121,7 @@ export function uppdateraFolk(dt) {
     const b = p.bil;
     p.t += dt;
     // bilen är snart klar: gå ut till upphämtningen (fortare om bilen redan väntar)
-    if (p.fas !== 'hamtar' && p.fas !== 'framme' && bilSnartKlar(b)) {
+    if (p.fas !== 'hamtar' && p.fas !== 'framme' && bilSnartKlar(b, p)) {
       p.fas = 'hamtar'; p.malX = (b.bana >= 0 ? K.BANA[b.bana] : K.BANA[0]) - 13;
       vagTill(p, p.malX, hamtY(), true);
       p.plats = null;

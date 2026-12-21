@@ -1,6 +1,6 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
-import { PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
+import { TID_F, STORA, STOR_SEK, STOR_FART, STOR_TAKT, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
   KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
@@ -284,12 +284,12 @@ export const stjarnFolk = (id) => (ager('personalpaket') && byggd(id) ? STJARNOR
 export function hallSek(id, f = 1) {
   const h = hallDef(id), n = Math.max(1, folk(id).length), m = maskin(id);
   const mf = m ? h.maskiner[m - 1].f : 1;
-  return h.sek * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1) * (1 + bonus('snabb', id)) * (1 + STJARN_F * stjarnFolk(id).length));
+  return h.sek * TID_F * f / (FOLK_F[n] * mf * (1 + omr('rast') * 0.1) * (1 + bonus('snabb', id)) * (1 + STJARN_F * stjarnFolk(id).length));
 }
 // vad en bil betalar (utan dricks): Tvätthallen ger grundpriset och varje byggd hall lägger till sin andel
 export const andel = () => hallar().reduce((a, id) => a + hallDef(id).andel, 0);
 export function bilPris(modell, special = false) {
-  return PLATSER[S.plats].pris * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1) * (1 + bonus('noggrann'));
+  return PLATSER[S.plats].pris * TID_F * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1) * (1 + bonus('noggrann'));
 }
 // flaskhalsen: hallen som tar längst tid
 export function flaskhals(f = 1) { return hallar().reduce((b, id) => (!b || hallSek(id, f) > hallSek(b, f) ? id : b), null); }
@@ -361,7 +361,15 @@ export function bortaTvatt(nu = Date.now()) {
   const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * bortaF());     // personalen hinner mindre utan dig
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
   const kedja = Math.round(kedjaPerMin() * sek / 60);
-  const summa = Math.round(antal * snitt) + kedja;
+  // Storlinjen: bussarna, lastbilarna och spårvagnarna fortsätter också (lika långsamt utan dig)
+  let stor = 0;
+  const sn = omr('stor');
+  if (sn) {
+    const ms = STORA.filter((m) => BILAR[m].stor <= sn), per = ms.reduce((a, m) => a + bilPris(m), 0) / ms.length;
+    const tid = Math.max(ms.reduce((a, m) => a + STOR_SEK * BILAR[m].f * TID_F / STOR_FART[sn - 1], 0) / ms.length + 6, STOR_TAKT * TID_F / Math.sqrt(kundFaktor()));
+    stor = Math.round(sek / tid * per * bortaF());
+  }
+  const summa = Math.round(antal * snitt) + kedja + stor;
   if (!summa) return { sek, antal: 0, summa: 0, kedja: 0, folk: 1 };
   S.mynt += summa; S.intakt += summa; S.auto += antal; S.tvattade += antal;
   if (antal) { S.stj[S.plats] += Math.floor(antal / 3); S.dag.bilar += Math.floor(antal / 3); hallar().forEach((id) => geXp(id, antal)); }

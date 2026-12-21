@@ -56,3 +56,22 @@ Rekommenderade val som togs utan att fråga (uppdraget 2026-12-19: «fråga inte
   - Nya områden: Korvkiosk (1 200/8 000/40 000, förbipasserande köper för 40 % av platsens pris × nivå) och Lekplats (4 000/20 000/90 000, +10 % dricks per nivå, barn på gunga, i sandlåda, rutschkana och studsmatta). Folk promenerar på trottoarerna, en del med hund.
   - Tvätthallen: för hand har tvättarna hink och svamp och går till kranen och fyller hinken när den är tom. Maskin 1 heter nu Högtryckstvätt (förut Högtrycksbåge, även i guiden och startpaketets text i spelet; köpets text i App Store Connect är oförändrad): en vagn vid väggen, slang och lans, två tvättare sprutar på bilen. Maskin 2: roterande borstar på båda sidor och en rulle över taket, mycket skum och skumpölar på golvet. Maskin 3: borsttunneln med regnbågsskum. Sköljhallen för hand sprutar med slang.
   - Hamnen: brygga under lekplatsen och väntrummet. Allt nytt är ritat i Drömgården-stilen med P.kontur(). Nya texter i 15 språk (tools/i18n/nya-liv.py).
+
+## 2026-12-21 (kväll) – 1.0.5 Storlinjen, kassan längst bak, trefärgat ljus, längre tvätt
+Carl: «lägga till en ny bana eller linje som kan ta emot bussar. Sen lastbilar och spårvagnar.. massa. Lägg kassan längst bak.
+Ljussignalerna byter aldrig färg … folk sätter sig aldrig i fikarummet. Det ska ta längre tid att tvätta en bil.»
+- **Storlinjen** (ny plats i Runtom, 12 000 / 60 000 / 200 000): en lång tvätthall under utfarten där fordonen kör igenom från
+  vänster till höger. Nivå 1 bussar (stadsbuss, turistbuss, ledbuss), nivå 2 lastbilar (lastbil med släp, tankbil) och en borstportal
+  som åker längs fordonet, nivå 3 spårvagn på räls och en sköljbåge. Tre egna tvättare (två med långa borstar, en med lans/puts),
+  rödljus vid infarten, tryck på fordonet hjälper till. Betalar `bilPris` (fordonets storlek f 4–6,6), räknas i dagens mål och
+  Bilboken (ny sida 9 «Bussar, lastbilar och spårvagnar», 150 000 mynt), tjänar också medan spelaren är borta. Kod: `js/stor.js`,
+  ritningen i `karta.js` (storMark/storHall/ritaStor), fordonen i `bilar.js`. Prov: `node tools/storprov.mjs [1-3]`.
+- **Kassan längst bak** (tolkning av «längst bakningen»): kiosken står nu mellan banorna vid upphämtningen. Föraren kliver ur vid en
+  gul avlämningsruta längst fram, och vid kassan kliver hen in och betalar genom rutan innan bilen kör ut. Billigt att flytta tillbaka.
+- **Ljuset** har tre lampor: grönt när hallen är ledig eller nästa bil kör in, gult (blinkar) när bilen i hallen snart är klar, rött
+  annars. Förut var det rött så fort hallen hade en bil, alltså nästan alltid.
+- **Väntrummet:** förarna gick till upphämtningen redan när bilen körde in i sista hallen (med en hall direkt), så de hann aldrig sitta.
+  Nu går de när det som är kvar av tvätten tar ungefär lika lång tid som promenaden.
+- **Längre tvätt:** `TID_F = 1.5` – hallarna tar 1,5 gånger längre tid, kunderna kommer i samma takt och varje bil betalar 1,5 gånger
+  mer, så intäkten per minut är densamma. Tålamodet 45 → 65 s och stjärngränserna följer med. banprov: 17+17 bilar på 3 min (förut 25+25).
+- Prov: guideprov sv «inga fel», kolla.mjs utan fel, i18n koll 13 språk × 430 texter.

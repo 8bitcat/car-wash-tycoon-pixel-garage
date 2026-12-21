@@ -1,4 +1,4 @@
-// Car Wash Tycoon – livet runt hallarna i Drömgården-stilen: kassakiosken längst fram med kassören, väntrummet med
+// Car Wash Tycoon – livet runt hallarna i Drömgården-stilen: kassakiosken längst bak med kassören, väntrummet med
 // stolar, kaffe- och snacksautomat och tv, förarna som går mellan kassan, väntrummet och upphämtningen, lekplatsen med
 // barnen, korvkiosken vid gatan och folket som promenerar på trottoarerna.
 // En bildpunkt överallt, ljuset uppifrån vänster, sel-out-kontur på det som står på marken, varma färger.
@@ -16,7 +16,7 @@ const minns = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get
 export function rensaMiljo() { cache.clear(); }
 
 // ---------- var sakerna står (kartans bildpunkter) ----------
-export const KIOSK = { x: 100, w: 24 };                      // ön mellan banorna där kassan står
+export const KIOSK = { x: 100, w: 24 };                      // ön mellan banorna vid upphämtningen där kassan står
 export const LEK = { x: 4, y: 96, w: 54, h: 80 };
 export const KORV = { x: 178, y: 42, w: 44, h: 44, disk: 200 };
 const KORV_KO = () => KORV.y + 48;                           // där kunden står vid korvkiosken (fötterna)
@@ -58,7 +58,7 @@ export function ritaKassa(t, lista, synlig) {
   const y0 = L.disk - 18;
   if (!synlig(y0, y0 + 44)) return;
   let mot = -1, del = 0;
-  F.banor.forEach((ba, i) => { const b = ba.st[0] && ba.st[0].bil; if (b && !b.betalt && !b.vag.length) { mot = i; del = Math.min(1, b.t / 0.9); } });
+  F.banor.forEach((ba, i) => { const s = ba.st[ba.st.length - 1], b = s && s.bil; if (b && b.vidKassa && !b.vag.length) { mot = i; del = Math.min(1, b.t / 1.1); } });
   const fy = L.disk + 4;
   lista.push({ y: fy, rita: () => {
     const [sx, sy] = tillSkarm(112 - 8, fy - 26);

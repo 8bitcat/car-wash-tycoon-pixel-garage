@@ -11,6 +11,7 @@ import * as D from './data.js';
 import * as fabrik from './fabrik.js';
 import { F, forstaKund, koLangd } from './fabrik.js';
 import { folkHandelser } from './folk.js';
+import { storHandelser } from './stor.js';
 import * as karta from './karta.js';
 import { KAM, rensaCache } from './karta.js';
 import * as rutor from './rutor.js';
@@ -70,7 +71,7 @@ function spelaMusik() { ljud.musik(lager.ager('lyxbox') ? 'lyx' : 'garage'); }
 
 // ---------- betalningen i kassan ----------
 // stjärnorna kommer av hur länge kunden fick vänta i kön; snabb service ger dricks
-function stjarnor(b) { return b.vantat < 8 ? 5 : b.vantat < 18 ? 4 : b.vantat < 30 ? 3 : 2; }
+function stjarnor(b) { const v = b.vantat / D.TID_F; return v < 8 ? 5 : v < 18 ? 4 : v < 30 ? 3 : 2; }
 fabrik.fabrikHandelser({
   // en bil klar i en hall: personalen där får erfarenhet, och den som går upp i nivå firas
   hallKlar(b, hall) {
@@ -80,7 +81,7 @@ fabrik.fabrikHandelser({
       meddela(T(['{0} reached level {1}! {2}: {3}', '{0} nådde nivå {1}! {2}: {3}'], u.namn, u.niva, T(eg.namn), T(eg.text, Math.round(eg.per * u.niva * 100))), PAL.gul0);
     }
   },
-  // kassan längst fram: kunden betalar tvätten och dricks innan bilen kör in (stjärnorna kommer av tiden i kön)
+  // kassan längst bak: föraren kliver in vid upphämtningen och betalar tvätten och dricks (stjärnorna kommer av tiden i kön)
   betalt(b) {
     const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special) * (b.guld ? 2 : 1);
     const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')) * (1 + D.LEK_DRICKS * lager.omr('lek')));
@@ -88,7 +89,7 @@ fabrik.fabrikHandelser({
     b.pris = Math.round(pris);
     lager.geMynt(summa); lager.geStj(stj);
     ljud.spela('kassa');
-    const kx = b.x + (b.bana === 1 ? 16 : -16), ky = fabrik.L.disk - 14;     // bort från kiosken, så att bana 1 och 2 inte krockar
+    const kx = b.x, ky = fabrik.L.disk - 40;                                 // ovanför bilen, fritt från kiosken och väntrummets lapp
     siffra(kx, ky, '+' + tal(summa));
     if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
     spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky + (dricks ? 22 : 11) };   // stjärnorna på en egen rad under beloppet
@@ -134,6 +135,21 @@ function rusningTryck() {
   } else if (lager.rusningKvar() > 0) meddela(T(['The rush is on! Help in the halls.', 'Rusningen pågår! Hjälp till i hallarna.']), PAL.ora1);
   else meddela(T(['The next rush is ready in {0} minutes.', 'Nästa rusning är redo om {0} minuter.'], Math.ceil(lager.rusningOm() / 60)), PAL.gul0);
 }
+// Storlinjen: bussen, lastbilen eller spårvagnen är tvättad och betalar på väg ut (stor storlek = mycket mynt)
+storHandelser({
+  in(b) { const [, sy] = karta.tillSkarm(0, b.y); if (sy > KAM.top && sy < KAM.bot && !oppen()) ljud.spela('horn', { vol: 0.25, ton: 0.7 }); },
+  klar(b) {
+    const pris = Math.round(lager.bilPris(b.modell) * (1 + lager.bonus('glad') * 0.5));
+    lager.geMynt(pris); lager.geStj(3);
+    siffra(b.x, b.y - 22, '+' + tal(pris));
+    const [sx, sy] = karta.tillSkarm(b.x, b.y - 20);
+    if (sy > KAM.top && sy < KAM.bot) { ljud.spela('kassa'); flygMynt(sx, sy, pris); }
+    if (!S.sett.stor) { S.sett.stor = true; mat('stor_forsta'); }
+    mat('stor_' + D.BILAR[b.modell].typ);
+    S.tvattade += 1; lager.spara();
+    efterBil(b);
+  },
+});
 // väntrummets automater: kunden köper kaffe eller snacks medan bilen tvättas
 folkHandelser({
   kop(vad, x, y) {
@@ -306,6 +322,7 @@ rutor.handlingar({
     ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
     meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.OMR[k].namn), lager.omr(k)), PAL.gul0);
     if (k === 'bana') { F.banor = []; fabrik.L.nyckel = ''; }
+    if (k === 'stor') { stang(); setTimeout(() => karta.visaRad(fabrik.L.stor + 30), 150); }
   },
   saknas(text) {
     ljud.spela('warn');

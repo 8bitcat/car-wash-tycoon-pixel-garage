@@ -49,6 +49,26 @@ const FORM = {
     glas: [[[0.73, 0.33], [0.85, 0.33], [0.92, 0.5], [0.73, 0.5]], [[0.2, 0.22], [0.58, 0.22], [0.58, 0.48], [0.2, 0.48]]], hjul: [[0.18, 0.15], [0.82, 0.15]], strut: true, rand: [0.62, 0.68] },
   veteran: { hR: 0.5, kropp: [[[0.06, 0.46], [0.68, 0.46], [0.68, 0.72], [0.06, 0.72]], [[0.28, 0.48], [0.3, 0.1], [0.66, 0.1], [0.68, 0.48]], [[0.66, 0.42], [0.94, 0.44], [0.96, 0.66], [0.66, 0.66]]],
     glas: [[[0.33, 0.17], [0.47, 0.17], [0.47, 0.42], [0.33, 0.42]], [[0.5, 0.17], [0.63, 0.17], [0.63, 0.42], [0.5, 0.42]]], hjul: [[0.2, 0.19], [0.8, 0.19]], skarm: true },
+  // Storlinjens fordon: långa och låga, så att de får plats i Bilbokens ruta
+  stadsbuss: { hR: 0.3, kropp: [[[0.01, 0.06], [0.97, 0.06], [0.995, 0.16], [0.995, 0.86], [0.005, 0.86]]],
+    glas: [[[0.91, 0.17], [0.985, 0.17], [0.99, 0.6], [0.91, 0.6]], [[0.8, 0.17], [0.87, 0.17], [0.87, 0.8], [0.8, 0.8]], [[0.42, 0.17], [0.49, 0.17], [0.49, 0.8], [0.42, 0.8]],
+      [[0.04, 0.17], [0.2, 0.17], [0.2, 0.5], [0.04, 0.5]], [[0.22, 0.17], [0.4, 0.17], [0.4, 0.5], [0.22, 0.5]], [[0.51, 0.17], [0.65, 0.17], [0.65, 0.5], [0.51, 0.5]], [[0.67, 0.17], [0.78, 0.17], [0.78, 0.5], [0.67, 0.5]]],
+    hjul: [[0.15, 0.13], [0.72, 0.13]], rand: [0.6, 0.66] },
+  turist: { hR: 0.32, kropp: [[[0.03, 0.1], [0.9, 0.04], [0.98, 0.12], [0.995, 0.3], [0.995, 0.84], [0.005, 0.84], [0.005, 0.18]]],
+    glas: [[[0.06, 0.15], [0.88, 0.1], [0.88, 0.46], [0.06, 0.46]], [[0.9, 0.12], [0.97, 0.16], [0.985, 0.55], [0.9, 0.55]]],
+    hjul: [[0.14, 0.13], [0.7, 0.13], [0.82, 0.13]], rand: [0.56, 0.7], tonat: true },
+  ledbuss: { hR: 0.25, kropp: [[[0.53, 0.06], [0.97, 0.06], [0.995, 0.16], [0.995, 0.86], [0.53, 0.86]], [[0.005, 0.06], [0.5, 0.06], [0.5, 0.86], [0.005, 0.86]]],
+    glas: [[[0.92, 0.17], [0.985, 0.17], [0.99, 0.6], [0.92, 0.6]], [[0.03, 0.17], [0.47, 0.17], [0.47, 0.5], [0.03, 0.5]], [[0.56, 0.17], [0.9, 0.17], [0.9, 0.5], [0.56, 0.5]]],
+    hjul: [[0.12, 0.11], [0.42, 0.11], [0.86, 0.11]], rand: [0.6, 0.67], balg: [0.5, 0.53] },
+  trailer: { hR: 0.3, kropp: [[[0.01, 0.04], [0.74, 0.04], [0.74, 0.76], [0.01, 0.76]], [[0.77, 0.28], [0.92, 0.24], [0.985, 0.42], [0.995, 0.86], [0.77, 0.86]], [[0.01, 0.76], [0.995, 0.76], [0.995, 0.84], [0.01, 0.84]]],
+    glas: [[[0.8, 0.32], [0.91, 0.3], [0.96, 0.46], [0.8, 0.46]]], hjul: [[0.07, 0.11], [0.16, 0.11], [0.6, 0.11], [0.69, 0.11], [0.9, 0.11]], lada: [0.01, 0.04, 0.74, 0.76] },
+  tank: { hR: 0.3, kropp: [[[0.02, 0.22], [0.05, 0.1], [0.7, 0.1], [0.73, 0.22], [0.73, 0.72], [0.02, 0.72]], [[0.76, 0.28], [0.91, 0.24], [0.985, 0.42], [0.995, 0.86], [0.76, 0.86]], [[0.02, 0.72], [0.995, 0.72], [0.995, 0.82], [0.02, 0.82]]],
+    glas: [[[0.79, 0.32], [0.9, 0.3], [0.95, 0.46], [0.79, 0.46]]], hjul: [[0.1, 0.12], [0.22, 0.12], [0.6, 0.12], [0.88, 0.12]], tank: [0.02, 0.1, 0.73, 0.72] },
+  sparvagn: { hR: 0.2, kropp: [[[0.02, 0.2], [0.98, 0.2], [0.995, 0.36], [0.995, 0.9], [0.005, 0.9], [0.005, 0.36]]],
+    glas: [[[0.012, 0.3], [0.05, 0.28], [0.05, 0.6], [0.008, 0.6]], [[0.95, 0.28], [0.988, 0.3], [0.992, 0.6], [0.95, 0.6]],
+      [[0.08, 0.3], [0.22, 0.3], [0.22, 0.6], [0.08, 0.6]], [[0.25, 0.3], [0.31, 0.3], [0.31, 0.84], [0.25, 0.84]], [[0.34, 0.3], [0.5, 0.3], [0.5, 0.6], [0.34, 0.6]],
+      [[0.53, 0.3], [0.66, 0.3], [0.66, 0.6], [0.53, 0.6]], [[0.69, 0.3], [0.75, 0.3], [0.75, 0.84], [0.69, 0.84]], [[0.78, 0.3], [0.92, 0.3], [0.92, 0.6], [0.78, 0.6]]],
+    hjul: [[0.16, 0.08], [0.24, 0.08], [0.76, 0.08], [0.84, 0.08]], rand: [0.68, 0.74], pant: true },
   brand: { hR: 0.5, kropp: [[[0.02, 0.24], [0.73, 0.24], [0.73, 0.86], [0.02, 0.86]], [[0.72, 0.16], [0.9, 0.16], [0.98, 0.38], [0.99, 0.86], [0.72, 0.86]]],
     glas: [[[0.75, 0.22], [0.88, 0.22], [0.93, 0.4], [0.75, 0.4]]], hjul: [[0.16, 0.14], [0.36, 0.14], [0.84, 0.14]], stege: true, rand: [0.56, 0.62] },
 };
@@ -75,6 +95,10 @@ export function bil(modell, L, farg = null) {
     if (F.logo && !liten) { const cx = X(0.36), cy = Y(0.42), r = Math.round(H * 0.18); S.ell(cx, cy, r, r, VITM); S.ell(cx, cy, r - 2, r - 2, S.M([B.farg === 'turkos' ? '#5a90dc' : '#e8b878', B.farg === 'turkos' ? '#3d6cb8' : '#c98e52'], { z: 3 })); }
     if (F.nummer && !liten) { const cx = X(0.52), cy = Y(0.62), r = Math.round(H * 0.12); S.ell(cx, cy, r, r, VITM); S.rect(Math.round(cx) - 1, Math.round(cy - r / 2), 2, Math.max(2, r), S.M(['#2a2434'], { flat: true })); S.rect(Math.round(X(0.02)), Math.round(Y(0.5)), Math.round(L * 0.96), 2, S.M(['#fff8ec', '#f0e4cc'], { z: 2 })); }
     if (F.bage) { const BA = S.M(['#5e5658', '#443e3c', '#2e2a2a'], { z: 3 }); S.line(X(0.3), Y(0.52), X(0.38), Y(0.12), BA, liten ? 1 : 2); S.line(X(0.38), Y(0.12), X(0.62), Y(0.14), BA, liten ? 1 : 2); S.line(X(0.62), Y(0.14), X(0.72), Y(0.52), BA, liten ? 1 : 2); }
+    if (F.lada) { const [x0, y0, x1, y1] = F.lada; S.rect(Math.round(X(x0)), Math.round(Y(y0)), Math.round((x1 - x0) * L), Math.round((y1 - y0) * H), VITM); if (!liten) for (let i = 1; i < 8; i++) S.rect(Math.round(X(x0 + i * (x1 - x0) / 8)), Math.round(Y(y0)) + 1, 1, Math.round((y1 - y0) * H) - 2, S.M(['#d8c8ac'], { flat: true })); }
+    if (F.tank) { const [x0, y0, x1, y1] = F.tank; poly([[x0, y0 + 0.12], [x0 + 0.03, y0], [x1 - 0.03, y0], [x1, y0 + 0.12], [x1, y1], [x0, y1]], KR); S.rect(Math.round(X(x0 + 0.04)), Math.round(Y(y0 + 0.14)), Math.round((x1 - x0 - 0.08) * L), 2, VITM); for (const u of [0.2, 0.45]) S.rect(Math.round(X(u)), Math.round(Y(y0)), 2, Math.round((y1 - y0) * H), S.M(['#a8a090'], { flat: true })); }
+    if (F.balg) { const [a, b] = F.balg; for (let x = Math.round(X(a)); x < Math.round(X(b)) + 1; x++) S.rect(x, Math.round(Y(0.1)), 1, Math.round(H * 0.72), S.M([x % 2 ? '#3e384a' : '#5a5268'], { flat: true })); }
+    if (F.pant) { const PT = S.M(['#5e5658', '#443e3c'], { z: 3 }); S.line(X(0.42), Y(0.2), X(0.5), Y(0.02), PT, 1); S.line(X(0.5), Y(0.02), X(0.58), Y(0.2), PT, 1); S.rect(Math.round(X(0.44)), Math.round(Y(0.02)), Math.round(L * 0.12), 1, PT); }
     if (F.skarm) { for (const [hx] of F.hjul) S.ell(X(hx), Y(0.74), L * 0.16, H * 0.16, KAR); S.rect(Math.round(X(0.2)), Math.round(Y(0.74)), Math.round(L * 0.6), 2, MORK); }
     for (const g of F.glas) poly(g, GL);
     // lampor
@@ -107,6 +131,9 @@ export const langdLiten = (modell) => Math.round(34 * Math.sqrt(BILAR[modell].f)
 // båda riktningarna och ljuset kommer ändå uppifrån vänster. Taket är en egen, ljusare del som kastar skugga på
 // motorhuven och bagaget. mask: 1 kaross/tak, 2 glas, 3 hjul (leran, skummet och glansen läggs bara på 1).
 const ljusare = (r) => [r[0], r[0], r[1], r[2]];
+// Storlinjens fordon: hjulens lägen längs fordonet (spårvagnens boggier syns knappt under korgen)
+const STORA_TYP = ['stadsbuss', 'turist', 'ledbuss', 'trailer', 'tank', 'sparvagn'];
+const HJUL_OVAN = { stadsbuss: [0.15, 0.74], turist: [0.14, 0.7, 0.8], ledbuss: [0.12, 0.42, 0.86], trailer: [0.07, 0.16, 0.6, 0.68, 0.9], tank: [0.1, 0.22, 0.6, 0.88], sparvagn: [0.2, 0.8] };
 // 45° i svängarna (snett ner åt höger): bilen åt höger vriden ett åttondels varv, punkt för punkt utan utjämning
 function vrid45(src) {
   const { w, h } = src, ut = Math.ceil((w + h) / Math.SQRT2) + 2, c = Math.SQRT1_2;
@@ -130,7 +157,7 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
   if (rikt === 'diag') return minns(`ovan${modell}_diag${fk}`, () => vrid45(bilOvan(modell, 'hoger', farg)));
   return minns(`ovan${modell}_${rikt}${fk}`, () => {
     const B = BILAR[modell], typ = B.typ, ramp = RAMP[farg || B.farg] || RAMP.rod;
-    const stor = ['buss', 'last', 'brand'].includes(typ), Lg = Math.round(36 * Math.sqrt(B.f)) + (typ === 'limo' ? 6 : 0);
+    const lang = STORA_TYP.includes(typ), stor = lang || ['buss', 'last', 'brand'].includes(typ), Lg = Math.round(36 * Math.sqrt(B.f)) + (typ === 'limo' ? 6 : 0);
     const Br = stor ? 22 : typ === 'mini' || typ === 'sport' ? 18 : typ === 'veteran' ? 18 : 20;
     const ner = rikt === 'ner', SID = ner ? 3 : 4;          // sidan/fronten som syns mot betraktaren (3/4-vy)
     const w = (ner ? Br : Lg) + 2, h = (ner ? Lg : Br) + 2 + SID;
@@ -148,8 +175,8 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
     const DK = S.M(DACK, { z: 0 }), FG = S.M([FALG[1]], { flat: true }), KR = S.M(KROM, { z: 4 }), MORK = S.M([ramp[3]], { flat: true });
     const VITM = S.M(['#fff8ec', '#f0e4cc', '#d8c8ac'], { z: 4 }), LJUS = S.M(['#fff8b0'], { flat: true }), BAKL = S.M(['#ff6a5a'], { flat: true });
     const SVART = S.M(['#3e384a'], { flat: true });
-    const hjul = typ === 'last' || typ === 'brand' ? [0.12, 0.3, 0.82] : typ === 'buggy' ? [0.16, 0.8] : [0.18, 0.8];
-    const hl = typ === 'buggy' ? 0.17 : 0.13, kv = typ === 'buggy' ? 0.16 : 0.07;   // hjulens längd och hur långt in karossen börjar
+    const hjul = lang ? HJUL_OVAN[typ] : typ === 'last' || typ === 'brand' ? [0.12, 0.3, 0.82] : typ === 'buggy' ? [0.16, 0.8] : [0.18, 0.8];
+    const hl = lang ? 6 / Lg : typ === 'buggy' ? 0.17 : 0.13, kv = typ === 'buggy' ? 0.16 : 0.07;   // hjulens längd och hur långt in karossen börjar
     // hjulen ovanifrån: syns utanför karossen på båda sidor
     for (const hu of hjul) { R(hu - hl / 2, hu + hl / 2, 0, 0.2, DK); R(hu - hl / 2, hu + hl / 2, 0.8, 1, DK); }
     const kropp = (u0, u1, v0, v1, m) => { R(u0 + 0.03, u1 - 0.03, v0, v1, m); R(u0, u1, v0 + 0.08, v1 - 0.08, m); };
@@ -181,9 +208,27 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
       case 'veteran': glas(0.62, 0.7, 0.26, 0.74); tak(0.3, 0.62, 0.24, 0.76); R(0.72, 0.94, 0.48, 0.52, KR); break;
       case 'brand': glas(0.84, 0.92, 0.12, 0.88); tak(0.03, 0.82, 0.1, 0.9); R(0.08, 0.76, 0.32, 0.36, KR); R(0.08, 0.76, 0.64, 0.68, KR);
         for (let u = 0.1; u < 0.76; u += 0.07) R(u, u + 0.02, 0.36, 0.64, KR); R(0.92, 0.95, 0.3, 0.7, S.M(['#9cc8f4', '#5a90dc'], { z: 5 })); break;
+      // Storlinjens fordon
+      case 'stadsbuss': glas(0.91, 0.97, 0.12, 0.88); tak(0.02, 0.91, 0.1, 0.9);
+        R(0.3, 0.42, 0.28, 0.72, KR); R(0.31, 0.41, 0.34, 0.4, MORK); R(0.6, 0.68, 0.34, 0.66, KR); R(0.12, 0.16, 0.4, 0.6, SVART); break;
+      case 'turist': glas(0.88, 0.96, 0.12, 0.88); tak(0.03, 0.88, 0.1, 0.9); R(0.05, 0.86, 0.46, 0.54, VITM);
+        R(0.2, 0.26, 0.24, 0.38, KR); R(0.55, 0.61, 0.62, 0.76, KR); break;
+      case 'ledbuss': glas(0.92, 0.97, 0.12, 0.88); tak(0.02, 0.48, 0.1, 0.9); tak(0.54, 0.92, 0.1, 0.9);
+        for (let u = 0.48; u < 0.54; u += 0.012) R(u, u + 0.006, 0.12, 0.88, SVART);
+        R(0.2, 0.3, 0.3, 0.7, KR); R(0.68, 0.76, 0.32, 0.68, KR); break;
+      case 'trailer': { const LADA = S.M(['#fff8ec', '#f0e4cc', '#d8c8ac', '#b0a088'], { z: 3 });
+        R(0.01, 0.74, 0.06, 0.94, LADA); k0 = 0.01; for (let u = 0.08; u < 0.72; u += 0.08) R(u, u + 0.01, 0.1, 0.9, S.M(['#d8c8ac'], { flat: true }));
+        R(0.74, 0.78, 0.3, 0.7, SVART); glas(0.89, 0.96, 0.12, 0.88); tak(0.78, 0.89, 0.12, 0.88); break; }
+      case 'tank': R(0.02, 0.72, 0.1, 0.9, S.M(KROM, { z: 3 })); R(0.03, 0.71, 0.42, 0.5, VITM); k0 = 0.02;
+        for (const u of [0.2, 0.45]) R(u, u + 0.02, 0.1, 0.9, S.M(['#a8a090'], { flat: true }));
+        for (const u of [0.12, 0.34, 0.58]) E(u, 0.5, 0.035, 0.14, S.M(['#d8d0c0', '#a8a090'], { z: 4 }));
+        R(0.72, 0.76, 0.3, 0.7, SVART); glas(0.88, 0.95, 0.12, 0.88); tak(0.76, 0.88, 0.12, 0.88); break;
+      case 'sparvagn': glas(0.015, 0.05, 0.14, 0.86); glas(0.95, 0.985, 0.14, 0.86); tak(0.05, 0.95, 0.1, 0.9);
+        for (const u of [0.22, 0.5, 0.78]) R(u - 0.03, u + 0.03, 0.3, 0.7, KR);
+        R(0.42, 0.58, 0.46, 0.54, SVART); R(0.45, 0.47, 0.24, 0.76, SVART); R(0.53, 0.55, 0.24, 0.76, SVART); break;
       default: glas(0.62, 0.72); tak(0.3, 0.62); glas(0.2, 0.3);
     }
-    if (!['buggy', 'last', 'buss', 'brand'].includes(typ)) { R(0.6, 0.64, 0, kv + 0.03, KAR); R(0.6, 0.64, 1 - kv - 0.03, 1, KAR); }
+    if (!lang && !['buggy', 'last', 'buss', 'brand'].includes(typ)) { R(0.6, 0.64, 0, kv + 0.03, KAR); R(0.6, 0.64, 1 - kv - 0.03, 1, KAR); }
     R(0, 0.025, kv + 0.04, kv + 0.17, BAKL); R(0, 0.025, 0.83 - kv, 0.96 - kv, BAKL);
     // sidan mot betraktaren: fronten (ner) eller högersidan (höger), med fönster, hjul och lyktor
     if (ner) {
