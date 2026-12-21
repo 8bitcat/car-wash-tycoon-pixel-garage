@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Penghitung: mandor balik modal dalam kurang dari sejam kamu pergi.",
   "Calculator: the foreman pays for himself after about an hour away.": "Penghitung: mandor balik modal setelah sekitar sejam kamu pergi.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Penghitung: mandor balik modal setelah sekitar {0} jam kamu pergi.",
+  "Salt day": "Hari garam",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Salju turun di Glimmersby dan jalanan diberi garam. Semua mobil putih karena garam, pelanggan datang {0}% lebih banyak dan semuanya membayar 50% lebih. Di musim dingin salju turun dua hari seminggu.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Hari garam! Salju turun dan setiap mobil bergaram membayar 50% lebih hari ini.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Salju turun di Glimmersby! Jalanan diberi garam, lebih banyak mobil datang dan membayar 50% lebih hari ini.",
 };

@@ -5,7 +5,7 @@
 // - Frågan ställs efter första dagens mål: först spelets egen ruta (rutor.js «notis»), sedan Apples.
 // - Pushkoden går till servern via vanner.reg({ token }) – servern skickar «din kompis öppnade just Hamnen».
 import { T, SPRAK, tal } from './sprak.js';
-import { S, svitNu, kapacitet, folk as hallFolk, lerdag, bortaF } from './lager.js';
+import { S, svitNu, kapacitet, folk as hallFolk, lerdag, saltdag, bortaF } from './lager.js';
 import { BILAR, PLATSER, BORTA_MAX_H, BORTA_F, TID_F } from './data.js';
 import { vanner } from './vanner.js';
 
@@ -15,7 +15,7 @@ const TESTN = (() => { try { return new URLSearchParams(location.search).has('te
 const LN = () => plugins().LocalNotifications || (TESTN ? { checkPermissions: async () => ({ display: 'prompt' }), requestPermissions: async () => ({ display: 'granted' }) } : null);
 const PN = () => plugins().PushNotifications || null;
 const DAY = 864e5;
-const IDS = { kassa: 401, dag: 402, back3: 404, back7: 405, lerdag: 406 };
+const IDS = { kassa: 401, dag: 402, back3: 404, back7: 405, lerdag: 406, saltdag: 407 };
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 function read() { try { return { asked: false, token: '', hour: 18, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { asked: false, token: '', hour: 18 }; } }
 const N = read();
@@ -44,6 +44,8 @@ export function plan(now = Date.now()) {
     out.push({ id: IDS.kassa, prio: 0, t: now + BORTA_MAX_H * 3600e3, body: T(['The till is full! {0} and the team washed {1} cars for you.', 'Kassan är full! {0} och gänget har tvättat {1} bilar åt dig.'], namn.charAt(0).toUpperCase() + namn.slice(1), tal(bilar)) });
   }
   out.push({ id: IDS.dag, prio: 1, t: at(1, h, 5), body: T(DAGTEXT[(dayNo + 1) % DAGTEXT.length]) });
+  // nästa saltdag på vintern (rapporten ns3): en notis på morgonen
+  if (S.dag.n >= 3) for (let k = 1; k <= 7; k++) if (saltdag(at(k, 12))) { out.push({ id: IDS.saltdag, prio: 0, t: at(k, 9, 0), body: T(['It\'s snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.', 'Det snöar i Glimmersby! Vägarna är saltade, fler bilar kommer och de betalar 50 % mer i dag.']) }); break; }
   // nästa lerdag (från dag 3): en notis på morgonen
   if (S.dag.n >= 3) for (let k = 1; k <= 7; k++) if (lerdag(at(k, 12))) { out.push({ id: IDS.lerdag, prio: 0, t: at(k, 9, 0), body: T(['It\'s raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.', 'Det regnar i Glimmersby! Alla bilar är leriga i dag, fler kommer och de betalar 50 % mer.']) }); break; }
   out.push({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: T(['The queue outside your car wash is getting long. A welcome-back gift is waiting!', 'Kön utanför biltvätten börjar bli lång. En välkommen-tillbaka-gåva väntar!']) });

@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Kalkulatør: værkføreren tjener sin løn ind på under en time væk.",
   "Calculator: the foreman pays for himself after about an hour away.": "Kalkulatør: værkføreren tjener sin løn ind efter omkring en time væk.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Kalkulatør: værkføreren tjener sin løn ind efter omkring {0} timer væk.",
+  "Salt day": "Saltdag",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Det sner i Glimmersby, og vejene er saltet. Alle biler er hvide af salt, der kommer {0} % flere kunder, og de betaler alle 50 % mere. Om vinteren sner det to dage om ugen.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Saltdag! Det sner, og hver saltet bil betaler 50 % mere i dag.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Det sner i Glimmersby! Vejene er saltet, flere biler kommer, og de betaler 50 % mere i dag.",
 };

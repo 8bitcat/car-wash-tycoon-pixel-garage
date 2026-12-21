@@ -76,12 +76,23 @@ export const speldagar = () => S.dagar.length;
 // lerdagen: en dag i veckan regnar det (vilken dag följer veckan), alla bilar är leriga, det kommer fler och de betalar 50 % mer.
 // Från dag 3, så att guiden och de första dagarna är som vanligt.
 export const LERDAG_PRIS = 1.5, LERDAG_KUNDER = 1.3;
+const lerVeckodag = (d) => { let h = 7; for (const c of veckaNu(d)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 7; };
 export function lerdag(ms = Date.now()) {
-  const d = new Date(ms), v = veckaNu(d);
-  let h = 7; for (const c of v) h = (h * 31 + c.charCodeAt(0)) | 0;
-  return (d.getDay() + 6) % 7 === Math.abs(h) % 7;
+  const d = new Date(ms);
+  return (d.getDay() + 6) % 7 === lerVeckodag(d);
 }
 export const lerdagNu = () => S.dag.n >= 3 && lerdag();
+// saltdagen (rapporten ns3): i december–februari snöar det två dagar i veckan (två och fyra dagar efter lerdagen). Vägarna
+// saltas, alla bilar är vita av salt, det kommer lika många fler som på lerdagen och de betalar lika mycket mer.
+export const vinter = (d = new Date()) => [11, 0, 1].includes(d.getMonth());
+export function saltdag(ms = Date.now()) {
+  const d = new Date(ms);
+  if (!vinter(d)) return false;
+  const ld = lerVeckodag(d), wd = (d.getDay() + 6) % 7;
+  return wd === (ld + 2) % 7 || wd === (ld + 4) % 7;
+}
+export const saltdagNu = () => S.dag.n >= 3 && saltdag();
+export const vaderdagNu = () => lerdagNu() || saltdagNu();
 export const forraVeckan = () => veckaNu(new Date(Date.now() - 7 * 864e5));
 export function veckaNu(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return idag(x.getTime()); }
 
@@ -246,7 +257,7 @@ export function kopOmr(k) {
 }
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
-export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1) * (rusningKvar() > 0 ? 2 : 1);
+export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (vaderdagNu() ? LERDAG_KUNDER : 1) * (rusningKvar() > 0 ? 2 : 1);
 // rusning (rapporten s8): ett tryck på kassan ger 3 minuter (60 s × TID_F, rapporten nm2) med dubbelt så många kunder,
 // en gång i timmen, så att den ger lika många extra bilar som innan tvätten blev långsammare
 export const RUSNING_S = 60 * TID_F, RUSNING_PAUS = 3600e3, RUSNING_FRAN = 10;
@@ -302,7 +313,7 @@ export function hallSek(id, f = 1) {
 // vad en bil betalar (utan dricks): Tvätthallen ger grundpriset och varje byggd hall lägger till sin andel
 export const andel = () => hallar().reduce((a, id) => a + hallDef(id).andel, 0);
 export function bilPris(modell, special = false) {
-  return PLATSER[S.plats].pris * TID_F * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (lerdagNu() ? LERDAG_PRIS : 1) * (1 + bonus('noggrann'));
+  return PLATSER[S.plats].pris * TID_F * BILAR[modell].f * andel() * (special ? 3 : 1) * myntFaktor() * (vaderdagNu() ? LERDAG_PRIS : 1) * (1 + bonus('noggrann'));
 }
 // flaskhalsen: hallen som tar längst tid
 export function flaskhals(f = 1) { return hallar().reduce((b, id) => (!b || hallSek(id, f) > hallSek(b, f) ? id : b), null); }

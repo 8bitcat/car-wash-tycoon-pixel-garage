@@ -5,7 +5,7 @@
 // vid kassan längst bak (kiosken mellan banorna vid upphämtningen). Där kliver föraren in, betalar och kör ut.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
 import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS, TID_F, MC, MOPED, TRAKTOR, SMA_CHANS, LINJEID } from './data.js';
-import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu, omr } from './lager.js';
+import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, saltdagNu, vaderdagNu, omr } from './lager.js';
 import { nyForare, uppdateraFolk, forareFramme, forareSlapp } from './folk.js';
 import { uppdateraStor } from './stor.js';
 
@@ -76,7 +76,7 @@ function nyBil(special = false) {
   else if (S.tvattade >= 5) { const r = Math.random(); if (r < SMA_CHANS[0]) modell = MC; else if (r < SMA_CHANS[0] + SMA_CHANS[1]) modell = MOPED; else if (S.plats === 0 && r < SMA_CHANS[0] + SMA_CHANS[1] + SMA_CHANS[2]) modell = TRAKTOR; }
   const m = BILAR[modell], guld = !special && p.bilar.includes(modell) && S.tvattade >= 30 && Math.random() < GULD_CHANS;
   return { id: ++nr, modell, special, guld, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
-    lera: lerdagNu() ? Math.max(m.lera, 0.8) : m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
+    lera: vaderdagNu() ? Math.max(m.lera, 0.8) : m.lera, salt: saltdagNu(), skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
 }
 // rusningen (rapporten na3): 3–4 bilar kör in på gatan på en gång, en kolonn som syns direkt
 export function rusningsKunder(n = 4) {

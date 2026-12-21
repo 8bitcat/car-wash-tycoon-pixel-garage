@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Calcolatrice: il caposquadra si ripaga in meno di un'ora di assenza.",
   "Calculator: the foreman pays for himself after about an hour away.": "Calcolatrice: il caposquadra si ripaga dopo circa un'ora di assenza.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Calcolatrice: il caposquadra si ripaga dopo circa {0} ore di assenza.",
+  "Salt day": "Giorno del sale",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Nevica a Glimmersby e le strade sono salate. Tutte le auto sono bianche di sale, arrivano il {0}% di clienti in più e tutti pagano il 50% in più. D'inverno nevica due giorni a settimana.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Giorno del sale! Nevica e ogni auto salata paga il 50% in più oggi.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Nevica a Glimmersby! Le strade sono salate, arrivano più auto e pagano il 50% in più oggi.",
 };

@@ -157,3 +157,8 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   Köpet av nivå 2 åker till den hallen. Nivå 3: förmansdelen visar hur många timmar borta förmannen behöver för att
   tjäna in sin lön (`formanTimmar`, samma räkning som bortaTvatt). Hennes moment på kartan visas bara vid nivå 1.
   Prov: tools/kalkprov.mjs.
+- **ns3 Saltdagar på vintern:** december–februari snöar det två dagar i veckan (två och fyra dagar efter veckans lerdag,
+  så de krockar aldrig). Samma effekt som lerdagen (`vaderdagNu`: 30 % fler kunder, 50 % mer betalt) från dag 3. Bilarna
+  (även linjernas fordon) får ett vitt saltdamm i stället för lera, marken får snödrivor (i kartans cache), snöflingor
+  singlar ner med ett ljust dis, listen får en blå snöflinga med förklaring, en lapp första gången på dagen och en
+  morgonnotis (id 407) dagen före. Prov: tools/saltprov.mjs (klockan ställd på en saltdag i januari), lerprov oförändrat.

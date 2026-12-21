@@ -242,6 +242,9 @@ Object.assign(RUT, {
   uppdrag: [ // en skrivplatta med en bockad lista (rapporten ns1)
     '....SSSS....', '.TTTSssSTTT.', '.TwwwwwwwwTu', '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu',
     '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu', '.TwwwwkkkwTu', '.TTTTTTTTTTu', '..uuuuuuuuuu'],
+  sno: [ // en snöflinga (rapporten ns3)
+    '.....n......', '...n.n.n....', '....nnn.....', '.n...n...n..', '..n..n..n...', 'nnnnnwnnnnn.',
+    '..n..n..n...', '.n...n...n..', '....nnn.....', '...n.n.n....', '.....n......', '............'],
   korv: [ // varmkorv i bröd
     '............', '............', '...tttttt...', '..tRRRRRRt..', '.tRrrrrrRRt.', 'tYYYYYYYYYYt',
     'tRRRRRRRRRRT', '.TRRRRRRRRT.', '..TTTTTTTT..', '............', '............', '............'],

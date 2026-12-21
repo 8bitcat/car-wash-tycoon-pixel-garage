@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Laskija: työnjohtaja maksaa itsensä alle tunnin poissaolossa.",
   "Calculator: the foreman pays for himself after about an hour away.": "Laskija: työnjohtaja maksaa itsensä noin tunnin poissaolon jälkeen.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Laskija: työnjohtaja maksaa itsensä noin {0} tunnin poissaolon jälkeen.",
+  "Salt day": "Suolapäivä",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Glimmersbyssä sataa lunta ja tiet on suolattu. Kaikki autot ovat suolasta valkoisia, asiakkaita tulee {0} % enemmän ja kaikki maksavat 50 % enemmän. Talvella sataa lunta kahtena päivänä viikossa.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Suolapäivä! Sataa lunta ja jokainen suolainen auto maksaa tänään 50 % enemmän.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Glimmersbyssä sataa lunta! Tiet on suolattu, autoja tulee enemmän ja ne maksavat tänään 50 % enemmän.",
 };

@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Calculator: de voorman verdient zichzelf terug in minder dan een uur weg.",
   "Calculator: the foreman pays for himself after about an hour away.": "Calculator: de voorman verdient zichzelf terug na ongeveer een uur weg.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Calculator: de voorman verdient zichzelf terug na ongeveer {0} uur weg.",
+  "Salt day": "Zoutdag",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Het sneeuwt in Glimmersby en de wegen zijn gestrooid. Alle auto's zijn wit van het zout, er komen {0}% meer klanten en ze betalen allemaal 50% meer. In de winter sneeuwt het twee dagen per week.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Zoutdag! Het sneeuwt en elke zoute auto betaalt vandaag 50% meer.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Het sneeuwt in Glimmersby! De wegen zijn gestrooid, er komen meer auto's en ze betalen vandaag 50% meer.",
 };

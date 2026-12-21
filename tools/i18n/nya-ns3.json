@@ -1,0 +1,62 @@
+{
+ "Salt day": {
+  "de": "Salztag",
+  "fr": "Jour de sel",
+  "es": "Día de sal",
+  "it": "Giorno del sale",
+  "pt": "Dia de sal",
+  "nl": "Zoutdag",
+  "da": "Saltdag",
+  "nb": "Saltdag",
+  "fi": "Suolapäivä",
+  "pl": "Dzień soli",
+  "tr": "Tuz günü",
+  "id": "Hari garam",
+  "ms": "Hari garam"
+ },
+ "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": {
+  "de": "In Glimmersby schneit es und die Straßen sind gesalzen. Alle Autos sind weiß vom Salz, es kommen {0} % mehr Kunden und alle zahlen 50 % mehr. Im Winter schneit es zwei Tage pro Woche.",
+  "fr": "Il neige à Glimmersby et les routes sont salées. Toutes les voitures sont blanches de sel, {0} % de clients en plus viennent et tous paient 50 % de plus. En hiver, il neige deux jours par semaine.",
+  "es": "Nieva en Glimmersby y las carreteras tienen sal. Todos los coches están blancos de sal, llegan un {0} % más de clientes y todos pagan un 50 % más. En invierno nieva dos días por semana.",
+  "it": "Nevica a Glimmersby e le strade sono salate. Tutte le auto sono bianche di sale, arrivano il {0}% di clienti in più e tutti pagano il 50% in più. D'inverno nevica due giorni a settimana.",
+  "pt": "Está nevando em Glimmersby e as estradas têm sal. Todos os carros estão brancos de sal, vêm {0}% mais clientes e todos pagam 50% a mais. No inverno neva dois dias por semana.",
+  "nl": "Het sneeuwt in Glimmersby en de wegen zijn gestrooid. Alle auto's zijn wit van het zout, er komen {0}% meer klanten en ze betalen allemaal 50% meer. In de winter sneeuwt het twee dagen per week.",
+  "da": "Det sner i Glimmersby, og vejene er saltet. Alle biler er hvide af salt, der kommer {0} % flere kunder, og de betaler alle 50 % mere. Om vinteren sner det to dage om ugen.",
+  "nb": "Det snør i Glimmersby, og veiene er saltet. Alle biler er hvite av salt, det kommer {0} % flere kunder, og alle betaler 50 % mer. Om vinteren snør det to dager i uka.",
+  "fi": "Glimmersbyssä sataa lunta ja tiet on suolattu. Kaikki autot ovat suolasta valkoisia, asiakkaita tulee {0} % enemmän ja kaikki maksavat 50 % enemmän. Talvella sataa lunta kahtena päivänä viikossa.",
+  "pl": "W Glimmersby pada śnieg, a drogi są posolone. Wszystkie auta są białe od soli, przychodzi o {0}% więcej klientów i wszyscy płacą o 50% więcej. Zimą śnieg pada dwa dni w tygodniu.",
+  "tr": "Glimmersby'de kar yağıyor ve yollar tuzlandı. Tüm arabalar tuzdan bembeyaz, %{0} daha fazla müşteri geliyor ve hepsi %50 fazla ödüyor. Kışın haftada iki gün kar yağar.",
+  "id": "Salju turun di Glimmersby dan jalanan diberi garam. Semua mobil putih karena garam, pelanggan datang {0}% lebih banyak dan semuanya membayar 50% lebih. Di musim dingin salju turun dua hari seminggu.",
+  "ms": "Salji turun di Glimmersby dan jalan raya digaram. Semua kereta putih dengan garam, {0}% lebih ramai pelanggan datang dan semuanya membayar 50% lebih. Pada musim sejuk salji turun dua hari seminggu."
+ },
+ "Salt day! It's snowing and every salty car pays 50% more today.": {
+  "de": "Salztag! Es schneit und jedes salzige Auto zahlt heute 50 % mehr.",
+  "fr": "Jour de sel ! Il neige et chaque voiture salée paie 50 % de plus aujourd'hui.",
+  "es": "¡Día de sal! Nieva y cada coche con sal paga un 50 % más hoy.",
+  "it": "Giorno del sale! Nevica e ogni auto salata paga il 50% in più oggi.",
+  "pt": "Dia de sal! Está nevando e cada carro com sal paga 50% a mais hoje.",
+  "nl": "Zoutdag! Het sneeuwt en elke zoute auto betaalt vandaag 50% meer.",
+  "da": "Saltdag! Det sner, og hver saltet bil betaler 50 % mere i dag.",
+  "nb": "Saltdag! Det snør, og hver saltete bil betaler 50 % mer i dag.",
+  "fi": "Suolapäivä! Sataa lunta ja jokainen suolainen auto maksaa tänään 50 % enemmän.",
+  "pl": "Dzień soli! Pada śnieg i każde zasolone auto płaci dziś o 50% więcej.",
+  "tr": "Tuz günü! Kar yağıyor ve tuzlu her araba bugün %50 fazla ödüyor.",
+  "id": "Hari garam! Salju turun dan setiap mobil bergaram membayar 50% lebih hari ini.",
+  "ms": "Hari garam! Salji turun dan setiap kereta bergaram membayar 50% lebih hari ini."
+ },
+ "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": {
+  "de": "In Glimmersby schneit es! Die Straßen sind gesalzen, mehr Autos kommen und sie zahlen heute 50 % mehr.",
+  "fr": "Il neige à Glimmersby ! Les routes sont salées, plus de voitures arrivent et elles paient 50 % de plus aujourd'hui.",
+  "es": "¡Nieva en Glimmersby! Las carreteras tienen sal, llegan más coches y pagan un 50 % más hoy.",
+  "it": "Nevica a Glimmersby! Le strade sono salate, arrivano più auto e pagano il 50% in più oggi.",
+  "pt": "Está nevando em Glimmersby! As estradas têm sal, mais carros estão vindo e pagam 50% a mais hoje.",
+  "nl": "Het sneeuwt in Glimmersby! De wegen zijn gestrooid, er komen meer auto's en ze betalen vandaag 50% meer.",
+  "da": "Det sner i Glimmersby! Vejene er saltet, flere biler kommer, og de betaler 50 % mere i dag.",
+  "nb": "Det snør i Glimmersby! Veiene er saltet, flere biler kommer, og de betaler 50 % mer i dag.",
+  "fi": "Glimmersbyssä sataa lunta! Tiet on suolattu, autoja tulee enemmän ja ne maksavat tänään 50 % enemmän.",
+  "pl": "W Glimmersby pada śnieg! Drogi są posolone, przyjeżdża więcej aut i płacą dziś o 50% więcej.",
+  "tr": "Glimmersby'de kar yağıyor! Yollar tuzlandı, daha çok araba geliyor ve bugün %50 fazla ödüyorlar.",
+  "id": "Salju turun di Glimmersby! Jalanan diberi garam, lebih banyak mobil datang dan membayar 50% lebih hari ini.",
+  "ms": "Salji turun di Glimmersby! Jalan raya digaram, lebih banyak kereta datang dan membayar 50% lebih hari ini."
+ }
+}

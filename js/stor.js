@@ -3,7 +3,7 @@
 // segelbåtar, fiskebåtar). Fordonen kommer in från vänster, väntar vid ljuset, åker in mitt i hallen eller till
 // bryggan, tvättas (skum, skrubb, sköljning, glans) och åker ut åt höger. Allt körs i fabrikens takt (även i __sim).
 import { L, F, K } from './fabrik.js';
-import { S, omr, kundFaktor } from './lager.js';
+import { S, omr, kundFaktor, saltdagNu } from './lager.js';
 import { BILAR, LINJER, BATAR, STOR_SEK, STOR_FART, TID_F } from './data.js';
 import { bilOvan } from './bilar.js';
 
@@ -38,7 +38,7 @@ function linje(cfg) {
       if (li.filter((b) => b.fas === 'kommer' || b.fas === 'vantar').length < 1) {
         const m = LI.valj(n), l = lang(m);
         li.push({ id: cfg.nyckel + (++nr), modell: m, linje: cfg.nyckel, x: -l / 2 - 8, y, rikt: 'hoger', fas: 'kommer', arbete: 0, l,
-          lera: BILAR[m].lera, skum: 0, vat: 0, glans: 0, vantat: 0, t: 0, special: false, guld: false, betalt: false });
+          lera: BILAR[m].lera, salt: saltdagNu(), skum: 0, vat: 0, glans: 0, vantat: 0, t: 0, special: false, guld: false, betalt: false });
       }
     }
     const inne = LI.iHallen();

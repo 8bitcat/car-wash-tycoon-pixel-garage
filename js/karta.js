@@ -7,7 +7,7 @@ import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR, LINJER, LINJEID } from './data.js';
-import { S, bastaKop, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, bastaKop, stjarnFolk, lerdagNu, saltdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusLage, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 import { KIOSK, LEK, KORV, kioskBak, vantrumBild, lekBild, korvBild, ritaKassa, ritaVantrum, ritaForare, ritaLek, ritaGatan, korvHandelse, rensaMiljo } from './miljo.js';
@@ -69,7 +69,26 @@ function grasRuta(P, ox, oy, v, bas = GRAS[1]) {
 }
 // platsens mark: gräs på landet, stenlagt i stan, gräs vid hamnen, sand vid rallybanan och ljust gräs på Lyxgatan
 const MARKBAS = [GRAS[1], 0xc8c0b0, GRAS[1], 0xe2c27e, 0x94cc58];
+// snö på marken en saltdag (rapporten ns3): två–tre mjuka drivor per ruta i gräddvitt med kall skugga nertill
+let snoMark = false;
+function snoRuta(P, ox, oy, rx, ry) {
+  const hash = A().hash;
+  for (let i = 0; i < 3; i++) {
+    if (i === 2 && hash(rx, ry, 61) < 0.5) break;
+    const cx = 2 + ((hash(rx + i, ry, 62) * 12) | 0), cy = 2 + ((hash(rx, ry + i, 63) * 12) | 0), rw = 2 + ((hash(rx, ry, 64 + i) * 3) | 0);
+    for (let y = -2; y <= 2; y++) for (let x = -rw; x <= rw; x++) {
+      if ((x * x) / (rw * rw + 0.5) + (y * y) / 5 > 1) continue;
+      const px = cx + x, py = cy + y;
+      if (px < 0 || py < 0 || px > 15 || py > 15) continue;
+      P.px(ox + px, oy + py, y === 2 || (y === 1 && Math.abs(x) === rw) ? 0xd8e0e4 : y === -2 ? 0xffffff : 0xfff8ec);
+    }
+  }
+}
 function markRuta(P, ox, oy, typ, rx, ry) {
+  markRuta0(P, ox, oy, typ, rx, ry);
+  if (snoMark) snoRuta(P, ox, oy, rx, ry);
+}
+function markRuta0(P, ox, oy, typ, rx, ry) {
   const hash = A().hash, v = (hash(rx, ry, 7) * 4) | 0;
   if (typ === 1) {        // gatsten
     P.rect(ox, oy, 16, 16, 0xc8c0b0);
@@ -281,9 +300,9 @@ function omrBild(k, niva) {
 // ---------- hela kartan som står still ----------
 const statisk = { c: null, nyckel: '' };
 function ritaStatisk() {
-  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'kalk', 'bat', ...LINJEID].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
+  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'kalk', 'bat', ...LINJEID].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}|${saltdagNu() ? 1 : 0}`;
   if (statisk.nyckel === nyckel) return statisk.c;
-  statisk.nyckel = nyckel;
+  statisk.nyckel = nyckel; snoMark = saltdagNu();
   const W = K.W, Hm = L.H, P = A().Pix(W, Hm), typ = S.plats, b2 = banor() > 1, lyx = ager('lyxbox');
   for (let y = 0; y < Hm; y += 16) for (let x = 0; x < W; x += 16) markRuta(P, x, y, typ, x >> 4, y >> 4);
   if (typ === 2) {
@@ -380,6 +399,11 @@ function overlag(modell, rikt, typ, niva) {
           const kant = hash((x - 1) >> 2, y >> 2, 3) * 0.75 + hash((x - 1) >> 1, y >> 1, 4) * 0.25 - (y / b.h) * 0.3 + 0.1 >= t * 0.8;
           P.px(x, y, kant ? 0xb98450 : hash(x >> 2, y >> 2, 5) < 0.4 ? 0x74482c : 0x96643c);
         }
+      } else if (typ === 'salt') {
+        // vägsalt (rapporten ns3): ett fint vitt damm i små korn, tätast längs kanterna och nertill där det stänker
+        const kant = !b.mask[y * b.w + x - 1] || !b.mask[y * b.w + x + 1] || !b.mask[(y - 1) * b.w + x] || !b.mask[(y + 1) * b.w + x];
+        const r = hash(x >> 1, y >> 1, 13) * 0.6 + hash(x, y, 14) * 0.4 - (kant ? 0.25 : 0) - (y / b.h) * 0.15 + 0.1;
+        if (r < t * 0.75) P.px(x, y, hash(x, y, 15) < 0.3 ? 0xc8c4bc : hash(x, y, 16) < 0.5 ? 0xe8e4dc : 0xfff8ec);
       } else if (typ === 'vat') {
         if (hash(x, y, 8) < t * 0.07) P.px(x, y, 0xa8e4f0);
       }
@@ -402,7 +426,7 @@ function ritaBil(b, t) {
   const sp = bilOvan(b.modell, b.rikt, b.guld ? 'guld' : null), [sx, sy] = tillSkarm(Math.round(b.x - sp.w / 2), Math.round(b.y - sp.h / 2));
   skugga(sx + sp.w / 2, sy + sp.h - 2, Math.round(sp.w / 2) + 1, 3);
   bild(sp.c, sx, sy);
-  if (b.lera > 0.02) bild(overlag(b.modell, b.rikt, 'lera', steg6(b.lera / 0.8)), sx, sy);
+  if (b.lera > 0.02) bild(overlag(b.modell, b.rikt, b.salt ? 'salt' : 'lera', steg6(b.lera / 0.8)), sx, sy);
   if (b.skum > 0.05) bild(overlag(b.modell, b.rikt, 'skum', steg6(b.skum)), sx, sy);
   if (b.vat > 0.05) bild(overlag(b.modell, b.rikt, 'vat', steg6(b.vat)), sx, sy);
   if (b.guld) {
@@ -1200,6 +1224,7 @@ export function rita(t, dt, o = {}) {
   }
   ritaBygge(synlig);
   if (lerdagNu()) ritaRegn(t);
+  if (saltdagNu()) ritaSno(t);
   ritaFest();
   lappar(synlig);
   ritaRusning(t);
@@ -1380,6 +1405,16 @@ function ritaRegn(t) {
     const f = i % 3 ? PAL.bla1 : PAL.vit;
     rect(x, y, 1, 3, f); px(x + 1, y - 1, f);
     if (tt > 0.94) { px(x - 1, y + 3, PAL.bla1); px(x + 2, y + 3, PAL.bla1); }
+  }
+}
+// ---------- saltdagen: snöflingor som singlar ner och vajar (rapporten ns3) ----------
+function ritaSno(t) {
+  const hash = A().hash, h = KAM.bot - KAM.top;
+  g.save(); g.globalAlpha = 0.08; rect(0, KAM.top, V.W, h, PAL.vit); g.restore();
+  for (let i = 0; i < 60; i++) {
+    const fart = 14 + hash(i, 4, 33) * 16, tt = ((t * fart / h) + hash(i, 5, 33)) % 1;
+    const y = Math.round(KAM.top + tt * h), x = Math.round((hash(i, 6, 33) * V.W + Math.sin(t * 1.3 + i) * 4 + V.W) % V.W);
+    if (i % 4 === 0) { rect(x, y, 2, 2, PAL.vit); px(x + 1, y + 1, PAL.pap2); } else px(x, y, i % 3 ? PAL.vit : PAL.pap1);
   }
 }
 // ---------- dagen klar: konfetti regnar över fabriken i 1,8 s innan arket kommer ----------

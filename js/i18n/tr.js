@@ -507,4 +507,8 @@ export default {
   "Calculator: the foreman pays for himself in under an hour away.": "Hesapçı: ustabaşı bir saatten kısa sürede kendini amorti eder.",
   "Calculator: the foreman pays for himself after about an hour away.": "Hesapçı: ustabaşı yaklaşık bir saat sonra kendini amorti eder.",
   "Calculator: the foreman pays for himself after about {0} hours away.": "Hesapçı: ustabaşı yaklaşık {0} saat sonra kendini amorti eder.",
+  "Salt day": "Tuz günü",
+  "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Glimmersby'de kar yağıyor ve yollar tuzlandı. Tüm arabalar tuzdan bembeyaz, %{0} daha fazla müşteri geliyor ve hepsi %50 fazla ödüyor. Kışın haftada iki gün kar yağar.",
+  "Salt day! It's snowing and every salty car pays 50% more today.": "Tuz günü! Kar yağıyor ve tuzlu her araba bugün %50 fazla ödüyor.",
+  "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Glimmersby'de kar yağıyor! Yollar tuzlandı, daha çok araba geliyor ve bugün %50 fazla ödüyorlar.",
 };
