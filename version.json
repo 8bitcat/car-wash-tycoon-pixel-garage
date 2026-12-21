@@ -1,6 +1,6 @@
 {
-  "version": "1.0.12",
-  "title": "Uppdrag från företag, Kalkyleraren i tre nivåer och saltdagar med snö på vintern",
-  "zip": "app-paket/carwash-1.0.12.zip",
-  "sha256": "51d3044020ba61a8f30f730e60194616913e8e287247c33f04e112a3f61a5c0e"
+  "version": "1.0.13",
+  "title": "Stamkunder med egen sida i Bilboken och veckans utmaning med ett Glansmärke som pris",
+  "zip": "app-paket/carwash-1.0.13.zip",
+  "sha256": "e0d8e24501da9b331ca4043311797c95ddd638e0f4f0cf7f1a3a2f2cc99b73ef"
 }
