@@ -1,6 +1,6 @@
 {
-  "version": "1.0.11",
-  "title": "Rusningen syns direkt, rusningsskylten ovanför kiosken och en träbro för linjerna i Hamnen",
-  "zip": "app-paket/carwash-1.0.11.zip",
-  "sha256": "e23ff358d0bd838ddca273b0160f8f3782be7358260751c9b04d8564edefa9ae"
+  "version": "1.0.12",
+  "title": "Uppdrag från företag, Kalkyleraren i tre nivåer och saltdagar med snö på vintern",
+  "zip": "app-paket/carwash-1.0.12.zip",
+  "sha256": "51d3044020ba61a8f30f730e60194616913e8e287247c33f04e112a3f61a5c0e"
 }
