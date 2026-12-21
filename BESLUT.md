@@ -130,3 +130,12 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 - **nu5 Butiken vid 430:** två rader per köp (namn och pris överst, texten eller Stella/Rocco/Mio under över hela bredden);
   lappen «Populärast»/«Bäst värde» får egen rad när namnet är långt. Allt inklusive Återställ köp ryms vid 430.
   Erbjudandet är lika högt som innehållet.
+- **nm1 Dagens mål:** `dagMal = min(20, 3 + dag)` i stället för `min(60, 4 + 3·dag)`, en tredjedel eftersom tvätten tar
+  TID_F = 3 gånger längre. Dag 4 = 7 bilar (förut 16), så att en dag tar 2–3 minuter.
+- **nm2 Rusningen:** varar 60 s × TID_F = 3 minuter (texten säger «i 3 minuter»). Prov rusprov: 8 nya bilar med, 6 utan.
+- **nm3 Kalkylerartipset under guiden:** den gula rutan i hallrutan syns inte medan guiden pågår. Efter guiden, när det finns
+  två hallar och spelaren har råd, kommer en gång «Från Bengt: Vilken hall bromsar? …» med knappen Visa (öppnar Runtom
+  med Kalkyleraren utfälld). Flikordet för Runtom i varje språk är taget från spelets egen översättning.
+- **nm4 Kalkylerarens ögonblick:** köpet stänger rutan, kameran åker till kontoret, hon reser sig efter ~1 s, går dubbelt så
+  fort som vanligt till flaskhalsen och kameran följer (tills spelaren drar i kartan). Där står i 6 s en pratbubbla
+  «Torkhallen bestämmer takten!» under hennes fötter, så att den inte hamnar under hallens lappar.
