@@ -120,3 +120,13 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   En gammal sparfil flyttas över: Storlinjen nivå 1 → buss, 2 → + lastbil, 3 → + spårvagn, 4 → + tåg och flyg.
   Bilbokens sida «Båtar, tåg och flyg» har nu sex fordon (31 totalt). Prov: tools/linjeprov.mjs (alla fem i gång,
   flytten av en nivå 3-sparfil, Runtom med Flyghangaren låst) och allaprov i Hamnen, «inga fel».
+- **nu2 Tomterna vid 430:** prislapparna på tomterna hålls inom skärmen (i stället för att flytta tomterna), så att de syns
+  hela på alla telefoner. Prov vid 430 och 390: Skylt, Lekplats, Korvkiosk, Kalkylerare och Rast hela.
+- **nu3 Runtom på en skärm:** en rad per område med en kort mening, hela texten vid tryck på raden. Ordning: Nytt (gul list
+  och röd lapp, en gång per öppning, t.ex. Busslinjen och nästa linje som låses upp), det spelaren har råd med (billigast
+  först), för dyrt, låsta linjer («Bygg X först») och sist det färdiga. Alla 13 rader ryms vid 390.
+- **nu4 En remsa för kassan och rusningen:** «▼ Kassan | Rusning redo!» i samma remsa med två egna tryckytor (rusningsdelen
+  startar rusningen direkt), och kioskens tryckyta klipps så att den aldrig ligger under remsan. Prov: inga överlapp.
+- **nu5 Butiken vid 430:** två rader per köp (namn och pris överst, texten eller Stella/Rocco/Mio under över hela bredden);
+  lappen «Populärast»/«Bäst värde» får egen rad när namnet är långt. Allt inklusive Återställ köp ryms vid 430.
+  Erbjudandet är lika högt som innehållet.
