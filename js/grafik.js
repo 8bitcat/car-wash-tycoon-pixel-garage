@@ -220,6 +220,9 @@ Object.assign(RUT, {
   kalk: [ // en miniräknare
     '..SSSSSSSS..', '.SkkkkkkkkS.', '.SkggggggkS.', '.SkkkkkkkkS.', '.SwwCwwCwwS.', '.SCCSCCSCCS.',
     '.SwwCwwCwwS.', '.SCCSCCSCCS.', '.SwwCwwCRRS.', '.SCCSCCSddS.', '..SSSSSSSS..', '............'],
+  bat: [ // en segelbåt på vågor
+    '.....w......', '.....ww.....', '....Swww....', '....Swwww...', '....Swwwww..', '....S.......',
+    '.RRRRRRRRRR.', '..RwwwwwwR..', '...dddddd...', 'BnBBnBBnBBnB', 'nBnnBnnBnnBn', '............'],
   buss: [ // en röd buss från sidan
     '............', '.SRRRRRRRRR.', 'RRRRRRRRRRRd', 'RbbRbbRbbRBd', 'RBBRBBRBBRBd', 'RRRRRRRRRRRd',
     'RwwwwwwwwwRd', 'RRRRRRRRRRRd', 'dddddddddddd', '.kSk....kSk.', '..k......k..', '............'],

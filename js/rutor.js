@@ -7,7 +7,7 @@ import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franch
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, kopOmr, kalkyl, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
-import { bil, langdLiten } from './bilar.js';
+import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 
@@ -381,11 +381,12 @@ const RUTA = {
   omraden(d) {
     const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Around the car wash', 'Runt biltvätten']));
     const textB = r.iw - 76, radH = (k) => Math.max(46, 27 + wrap(T(OMR[k].text), textB).length * LINE);
-    const summa = OMRORDNING.reduce((s, k) => s + radH(k), 0);
+    const ordning = OMRORDNING.filter((k) => OMR[k].plats == null || OMR[k].plats === S.plats);   // båttvätten bara i Hamnen
+    const summa = ordning.reduce((s, k) => s + radH(k), 0);
     d._h = summa + 28;
     const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, summa);
     let y = r.iy + rr.dy;
-    for (const k of OMRORDNING) {
+    for (const k of ordning) {
       const u = OMR[k], h = radH(k), kost = omrKost(k), fri = k === 'bana' && ager('extragata');
       bricka(r.ix - 2, y, r.iw + 4, h - 4, d.markera === k);
       bild(GR.ikon(u.ikon), r.ix + 2, y + 4);
@@ -492,7 +493,7 @@ const RUTA = {
       rect(fx, fy, spalt, 48, guld ? PAL.gul3 : PAL.kontur);
       rect(fx + 1, fy + 1, spalt - 2, 46, ja ? (guld ? PAL.gul0 : PAL.vit) : PAL.gr2);
       rect(fx + 1, fy + 33, spalt - 2, 1, ja ? PAL.gr2 : PAL.gr3);
-      const L = Math.min(spalt - 10, langdLiten(m) + 10), c = ja ? bil(m, L, guld ? 'guld' : null).c : siluett(m, L);
+      const L = Math.min(spalt - 10, langdLiten(m) + 10, Math.floor(28 / formHR(m))), c = ja ? bil(m, L, guld ? 'guld' : null).c : siluett(m, L);
       bild(c, fx + ((spalt - c.width) >> 1), fy + 32 - c.height);
       skriv(ja ? T(BILAR[m].namn) : '???', fx + spalt / 2, fy + 36, { align: 'c', color: ja ? ink : PAL.ink3 });
       if (BILAR[m].special) bild(GR.ikon('stjarna'), fx + 2, fy + 2);
@@ -627,7 +628,7 @@ const RUTA = {
 
   // kvittot för en specialbil eller en ny bil i Bilboken
   nybil(d) {
-    const c = bil(d.modell, Math.min(110, langdLiten(d.modell) * 3)).c;
+    const c = bil(d.modell, Math.min(110, langdLiten(d.modell) * 3, Math.floor(70 / formHR(d.modell)))).c;
     const r = ark(212, 122 + c.height, d.titel, { stang: false });
     bild(c, V.W / 2 - (c.width >> 1), r.iy + 4);
     rect(r.ix + 10, r.iy + 5 + c.height, r.iw - 20, 1, PAL.gr2);

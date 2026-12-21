@@ -323,6 +323,7 @@ rutor.handlingar({
     meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.OMR[k].namn), lager.omr(k)), PAL.gul0);
     if (k === 'bana') { F.banor = []; fabrik.L.nyckel = ''; }
     if (k === 'stor') { stang(); setTimeout(() => karta.visaRad(fabrik.L.stor + 30), 150); }
+    if (k === 'bat') { stang(); setTimeout(() => karta.visaRad(fabrik.L.bat + 30), 150); }
   },
   saknas(text) {
     ljud.spela('warn');

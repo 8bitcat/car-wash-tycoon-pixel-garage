@@ -1,6 +1,6 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
-import { TID_F, STORA, STOR_SEK, STOR_FART, STOR_TAKT, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
+import { TID_F, STORA, BATAR, STOR_SEK, STOR_FART, STOR_TAKT, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
   KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
@@ -364,13 +364,19 @@ export function bortaTvatt(nu = Date.now()) {
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
   const kedja = Math.round(kedjaPerMin() * sek / 60);
   // Storlinjen: bussarna, lastbilarna och spårvagnarna fortsätter också (lika långsamt utan dig)
+  // (och båtarna i Hamnens båttvätt)
   let stor = 0;
-  const sn = omr('stor');
-  if (sn) {
-    const ms = STORA.filter((m) => BILAR[m].stor <= sn), per = ms.reduce((a, m) => a + bilPris(m), 0) / ms.length;
-    const tid = Math.max(ms.reduce((a, m) => a + STOR_SEK * BILAR[m].f * TID_F / STOR_FART[sn - 1], 0) / ms.length + 6, STOR_TAKT * TID_F / Math.sqrt(kundFaktor()));
-    stor = Math.round(sek / tid * per * bortaF());
-  }
+  const linje = (nyckel, lista, bas, fart, takt) => {
+    const n = omr(nyckel);
+    if (!n) return 0;
+    const ms = lista.filter((m) => BILAR[m][nyckel] <= n && (BILAR[m].bara == null || BILAR[m].bara === S.plats));
+    if (!ms.length) return 0;
+    const per = ms.reduce((a, m) => a + bilPris(m), 0) / ms.length;
+    const tid = Math.max(ms.reduce((a, m) => a + bas * BILAR[m].f * TID_F / fart[n - 1], 0) / ms.length + 6, takt * TID_F / Math.sqrt(kundFaktor()));
+    return Math.round(sek / tid * per * bortaF());
+  };
+  stor += linje('stor', STORA, STOR_SEK, STOR_FART, STOR_TAKT);
+  if (S.plats === 2) stor += linje('bat', BATAR, 5, [1, 1.6], 18);
   const summa = Math.round(antal * snitt) + kedja + stor;
   if (!summa) return { sek, antal: 0, summa: 0, kedja: 0, folk: 1 };
   S.mynt += summa; S.intakt += summa; S.auto += antal; S.tvattade += antal;

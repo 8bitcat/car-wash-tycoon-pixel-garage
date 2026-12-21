@@ -42,10 +42,23 @@ export const BILAR = [
   { namn: ['Truck and Trailer', 'Lastbil med släp'], typ: 'trailer', farg: 'rod', f: 5.6, lera: 0.65, stor: 2 },
   { namn: ['Tanker', 'Tankbil'], typ: 'tank', farg: 'ora', f: 4.8, lera: 0.6, stor: 2 },
   { namn: ['Tram', 'Spårvagn'], typ: 'sparvagn', farg: 'gul', f: 6.6, lera: 0.35, stor: 3 },
+  // Carl 21 dec: «alla» – motorcyklar och mopeder på banorna, lantbruk på Landsvägen (bara = platsen), båtar i Hamnens
+  // båttvätt (bat = nivån som krävs) och flygplanet i Storlinjens hangar (nivå 4)
+  { namn: ['Motorbike', 'Motorcykel'], typ: 'mc', farg: 'svart', f: 0.5, lera: 0.5 },
+  { namn: ['Moped', 'Moped'], typ: 'moped', farg: 'turkos', f: 0.4, lera: 0.35 },
+  { namn: ['Tractor', 'Traktor'], typ: 'traktor', farg: 'gron', f: 1.3, lera: 0.95, bara: 0 },
+  { namn: ['Combine Harvester', 'Skördetröska'], typ: 'trosk', farg: 'gul', f: 5.0, lera: 0.95, stor: 1, bara: 0 },
+  { namn: ['Motorboat', 'Motorbåt'], typ: 'motorbat', farg: 'vit', f: 1.6, lera: 0.4, bat: 1 },
+  { namn: ['Sailboat', 'Segelbåt'], typ: 'segel', farg: 'ljusbla', f: 2.0, lera: 0.35, bat: 1 },
+  { namn: ['Fishing Boat', 'Fiskebåt'], typ: 'fiske', farg: 'rod', f: 2.6, lera: 0.7, bat: 2 },
+  { namn: ['Airplane', 'Flygplan'], typ: 'flyg', farg: 'vit', f: 9.0, lera: 0.3, stor: 4 },
 ];
-export const STORA = [15, 16, 17, 18, 19, 20];
+export const STORA = [15, 16, 17, 18, 19, 20, 24, 28];
+export const BATAR = [25, 26, 27];
+// små kunder på banorna: så ofta en kund kommer på motorcykel, moped eller (på Landsvägen) traktor
+export const MC = 21, MOPED = 22, TRAKTOR = 23, SMA_CHANS = [0.07, 0.06, 0.12];
 // Storlinjen: sekunder per tvätt = STOR_SEK × fordonets storlek / nivåns fart, och ett nytt fordon ungefär så här ofta
-export const STOR_SEK = 4.5, STOR_FART = [1, 1.5, 2.1], STOR_TAKT = 22;
+export const STOR_SEK = 4.5, STOR_FART = [1, 1.5, 2.1, 2.6], STOR_TAKT = 22;
 export const SPECIAL = [12, 13, 14];
 // Bilbokens sidor: en full sida ger en belöning en gång
 export const SIDOR = [
@@ -59,6 +72,8 @@ export const SIDOR = [
   { guld: true, plats: 3, bilar: [8, 9, 1], pris: { typ: 'dekor', dekor: 'staty' } },
   { guld: true, plats: 4, bilar: [10, 11, 3], pris: { typ: 'dekor', dekor: 'guldbil' } },
   { namn: ['Buses, trucks and trams', 'Bussar, lastbilar och spårvagnar'], bilar: [15, 16, 17, 18, 19, 20], pris: { typ: 'mynt', mynt: 150000 } },
+  { namn: ['Bikes and farm', 'Motorcyklar och lantbruk'], bilar: [21, 22, 23, 24], pris: { typ: 'mynt', mynt: 40000 } },
+  { namn: ['Boats and planes', 'Båtar och flyg'], bilar: [25, 26, 27, 28], pris: { typ: 'mynt', mynt: 250000 } },
 ];
 export const GULD_CHANS = 0.05;      // var tjugonde vanliga bil är guldfärgad (från 30 tvättade bilar) och betalar dubbelt
 export const DEKOR = {
@@ -132,10 +147,11 @@ export const OMR = {
   rast: { kort: ['Break room', 'Rast'], namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
   lek: { kort: ['Playground', 'Lekplats'], namn: ['Playground', 'Lekplats'], text: ['Kids play while the car is washed: +10% tips per level.', 'Barnen leker medan bilen tvättas: +10 % dricks per nivå.'], kost: [4000, 20000, 90000], ikon: 'lek' },
   kalk: { kort: ['Calculator', 'Kalkylerare'], namn: ['Calculator', 'Kalkylerare'], text: ['Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.', 'Anställ en kalkylerare som räknar ut vilken hall som är flaskhalsen. Hon visar det på kartan och i hallarna och går dit med sitt block.'], kost: [500], ikon: 'kalk' },
-  stor: { kort: ['Big line', 'Storlinjen'], namn: ['Big vehicle line', 'Storlinjen'], text: ['A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.', 'En lång tvätthall för stora fordon som betalar mycket. Nivå 1: bussar. Nivå 2: lastbilar och en borstportal. Nivå 3: spårvagnsräls och en sköljbåge. Varje nivå tvättar fortare.'], kost: [12000, 60000, 200000], ikon: 'buss' },
+  stor: { kort: ['Big line', 'Storlinjen'], namn: ['Big vehicle line', 'Storlinjen'], text: ['A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.', 'En lång tvätthall för stora fordon som betalar mycket. Nivå 1: bussar (och skördetröskor på Landsvägen). Nivå 2: lastbilar och en borstportal. Nivå 3: spårvagnsräls och en sköljbåge. Nivå 4: en hangar för flygplan. Varje nivå tvättar fortare.'], kost: [12000, 60000, 200000, 600000], ikon: 'buss' },
+  bat: { kort: ['Boat wash', 'Båttvätt'], namn: ['Boat wash', 'Båttvätt'], text: ['Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.', 'Bara i Hamnen: en kanal med en tvättbrygga. Nivå 1: motorbåtar och segelbåtar. Nivå 2: fiskebåtar och en sprutbåge över vattnet.'], kost: [15000, 70000], ikon: 'bat', plats: 2 },
   bana: { kort: ['Lane 2', 'Bana 2'], namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
 };
-export const OMRORDNING = ['kalk', 'skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'stor'];
+export const OMRORDNING = ['kalk', 'skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'stor', 'bat'];
 // väntrummets automater och korvkiosken: vad ett köp ger (gånger platsens pris)
 export const KAFFE_F = 0.25, SNACKS_F = 0.35, KORV_F = 0.4, LEK_DRICKS = 0.1;
 

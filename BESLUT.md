@@ -87,3 +87,15 @@ Carl: «Nej det ska gå långsammare. Och flaskhals tippset då får man anstäl
   under korvkiosken och räknar, och var tionde sekund går hon ner längs hallarnas högra sida till flaskhalsen med sitt block
   och en klocka i pratbubblan. Rekommenderat val: billig (500), så att nya spelare kan ta den tidigt.
 - 15 språk (tools/i18n/nya-kalk.py). Prov: guideprov sv «inga fel», kolla.mjs utan fel.
+
+## 2026-12-21 (kväll) – 1.0.7 «Alla»: mc, moped, traktor, skördetröska, båtar och flygplan
+Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla».
+- **Motorcykel och moped** kommer ibland på de vanliga banorna (7 % resp. 6 % av kunderna från bil 5), små och snabba.
+- **Traktor** (12 %) bara på Landsvägen, lerig. **Skördetröskan** kör genom Storlinjen nivå 1, bara på Landsvägen.
+- **Båttvätt** (ny plats, bara i Hamnen, 15 000 / 70 000): en kanal med tvättbrygga under Storlinjen. Nivå 1 motorbåt och
+  segelbåt, nivå 2 fiskebåt och en sprutbåge över vattnet. Tjänar också medan spelaren är borta.
+- **Flygplanet**: Storlinjen får nivå 4, en hangar (600 000), där flygplanet tvättas. Rekommenderat val: dyr toppnivå,
+  så att den blir ett långsiktigt mål efter spårvagnen.
+- Bilboken: två nya sidor, «Motorcyklar och lantbruk» (40 000) och «Båtar och flyg» (250 000).
+- 13 nya texter i 15 språk (tools/i18n/nya-alla.py). Prov: guideprov sv «inga fel», banprov 8+8 bilar på 3 min, kolla.mjs exit 0,
+  i18n koll 446 texter i alla språk, allaprov (tools/allaprov.mjs) med båtar, flyg och tröska i hallen.
