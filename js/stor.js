@@ -31,7 +31,9 @@ function linje(cfg) {
     if (!n || (cfg.plats != null && cfg.plats !== S.plats)) { li.length = 0; return; }
     const y = cfg.y();
     LI.nasta -= dt;
-    if (LI.nasta <= 0) {
+    // nästa fordon kommer först när det i hallen är mer än halvvägs (rapporten na1), så att kön inte står länge vid kanten
+    const halv = !li.some((b) => b.fas === 'in' || (b.fas === 'jobb' && b.arbete < 0.5));
+    if (LI.nasta <= 0 && halv) {
       LI.nasta = (cfg.takt * TID_F / Math.sqrt(kundFaktor())) * (0.75 + Math.random() * 0.5);
       if (li.filter((b) => b.fas === 'kommer' || b.fas === 'vantar').length < 1) {
         const m = LI.valj(n), l = lang(m);

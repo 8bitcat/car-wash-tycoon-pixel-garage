@@ -896,9 +896,16 @@ function storMark(P, k, Y0) {
     P.rect(0, Y0 + 35, K.W, 1, 0x8a8278); P.rect(0, Y0 + 60, K.W, 1, 0x645e58);
   } else asfalt(P, 0, Y0 + 34, K.W, 28, 11);
   P.rect(0, Y0 + 34, K.W, 1, 0x8a8278); P.rect(0, Y0 + 61, K.W, 1, 0x4e4844);
+  // Hamnen (rapporten na1): en träbro med räcken över vattnet vid vänsterkanten, så att fordonen inte står på vattnet
+  const bro = S.plats === 2 ? 30 : 0;
+  if (bro) {
+    for (let y = Y0 + 33; y < Y0 + 63; y++) for (let x = 0; x < bro; x++) P.px(x, y, (x >> 2) % 2 ? 0xc98e52 : 0xb87e46);
+    for (let x = 3; x < bro; x += 4) P.rect(x, Y0 + 33, 1, 30, 0x7c4a2a);
+    for (const ry of [Y0 + 31, Y0 + 62]) { P.rect(0, ry, bro, 2, 0x7c4a2a); P.rect(0, ry, bro, 1, 0xa46a3a); for (let x = 1; x < bro; x += 7) P.rect(x, ry - 2, 2, 4, 0x7c4a2a); }
+  }
   P.rect(SL.ljusX, Y0 + 36, 2, 24, 0xfff8ec);                                  // stopplinjen vid ljuset
   if (!tm.rals) {
-    for (let x = 2; x < SL.ljusX - 6; x += 14) P.rect(x, Y0 + 47, 7, 2, 0xfff8ec);
+    for (let x = 2 + bro; x < SL.ljusX - 6; x += 14) P.rect(x, Y0 + 47, 7, 2, 0xfff8ec);
     for (let x = SL.x1 + 6; x < K.W; x += 14) P.rect(x, Y0 + 47, 7, 2, 0xfff8ec);
   }
   if (tm.rals) {
