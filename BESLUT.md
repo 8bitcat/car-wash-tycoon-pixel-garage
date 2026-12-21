@@ -192,3 +192,11 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   tools/depaprov.mjs. Köpet läggs in i App Store Connect med asc-iap.mjs och skickas med 1.0.1.
 - 2026-12-21: asc-iap.mjs hade kvar TCG Card Shops Review Notes, och de sju första köpen godkändes med den texten. Nu står
   Car Washs egen text där, och den följer med Bussdepån. De godkända köpen rörs inte.
+- 2026-12-21 kväll: **1.0 ute i App Store** (READY_FOR_SALE, 174 länder, alla 7 köp APPROVED). Tornet väckte 18:21. Nästa
+  version 1.0.1 påbörjad direkt: Bussdepån (np4, nytt köp READY_TO_SUBMIT) och nya App Store-bilder på 15 språk (np3).
+  Rekommenderade val: What's New räknar upp allt sedan 1.0 (levande biltvätt, fem linjer, båttvätt, uppdrag, Kalkyleraren,
+  saltdagar, stamkunder, veckans utmaning, Bussdepån); namnet behålls (appen står inte i NAMNVAL.md); släpps efter godkännande.
+- 2026-12-21 kväll: **1.0.1 (4) inskickad till App Review** (inskick 0227cba6) med Bussdepån (np4). Bygget gjordes hemma
+  (job-000357, VALID 17:48, inskickskoll 0 fel), TestFlight: bygge 4 IN_BETA_TESTING och Carl INSTALLED. 180 nya bilder
+  (np3: 15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk, granskningsnoterna nämner Bussdepån. Släpps efter
+  godkännande. Rekommenderade val: inga 6,5"-bilder (som 1.0), bilderna byts helt (`bilder --om`).

@@ -3,6 +3,10 @@
 Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arbete pågår, inga bakgrundsjobb, ingen vakt.
 
 ## Läget nu
+- **21 dec kväll: 1.0 ute i App Store** (alla 7 köp APPROVED). **1.0.1 (4) hos App Review** (inskick `0227cba6`, AFTER_APPROVAL)
+  med det nya köpet `bussdepa` $2.99 och 180 nya bilder. Självuppdateringen står på 1.0.15. Bussdepån syns i spelet först när
+  App Store svarar med produkten (`KOP.bussdepa.ny`). Rapporten 21 dec: 21/21 klara. Nästa: godkänd → inget att göra
+  (AFTER_APPROVAL); avslag → APPLE-FEL.md, rätta, nytt bygge (`MSYS_NO_PATHCONV=1` före `jobb.mjs kor` i Git Bash).
 - **1.0 (3) ligger hos App Review**: inskick `7f97340d`, släpps efter godkännande (AFTER_APPROVAL). Kina avstängt, 174 länder.
 - **7 köp i samma inskick**, alla READY_TO_SUBMIT med granskningsbild och 15 språk: `startpaket` 1.99, `myntficka` 0.99,
   `lyxbox` 2.99, `extragata` 3.99, `gyllene` 4.99, `allt` 24.99, `personalpaket` 1.99 (Stjärnpersonal, ny).
