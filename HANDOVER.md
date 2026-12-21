@@ -5,7 +5,7 @@ grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 
 ## Läget nu
 - **1.0 är ute i App Store** sedan 21 dec (READY_FOR_SALE, 174 länder, Kina avstängt). Alla 7 köp APPROVED.
-- **1.0.1 (bygge 4) ligger hos App Review**: inskick `0227cba6`, släpps efter godkännande (AFTER_APPROVAL).
+- **1.0.1 (bygge 4) är ute i App Store** sedan 21 dec kväll (inskick `0227cba6`). Bussdepån och alla 8 köp APPROVED.
   Med i inskicket: det nya köpet `bussdepa` (Bussdepå, $2.99, id 6850329519, 15 språk, granskningsbild), 180 nya
   skärmbilder (15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk och granskningsnoter som nämner Bussdepån.
 - **TestFlight:** bygge 4 VALID och IN_BETA_TESTING, Carl INSTALLED.
@@ -20,7 +20,7 @@ grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 - 1.0.1 med Bussdepå-köpet och nya bilder (np3) inskickad.
 
 ## Väntar på
-- **Apple:** App Review för 1.0.1 + köpet `bussdepa`. Inget i byggkön eller grafikkortets kö.
+- Inget. Apple har godkänt 1.0.1, inget i byggkön eller grafikkortets kö. Nästa App Store-version behövs bara för nya köp eller ändringar i app/.
 
 ## Nästa steg när tornet väcker
 1. **1.0.1 godkänd:** inget att göra för att släppa (AFTER_APPROVAL). Kolla `node app/tools/asc-app.mjs koll` och
