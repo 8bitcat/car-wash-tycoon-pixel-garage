@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
-  "title": "Levande biltvätt: kassan längst fram, väntrum med kaffe- och snacksautomat, lekplats, korvkiosk, högtryckstvätt och borstar med massor av skum",
-  "zip": "app-paket/carwash-1.0.4.zip",
-  "sha256": "384c7950ee0e99934510524c88338a06891e76240a50b0c056d2af2c2bfeba92"
+  "version": "1.0.5",
+  "title": "Storlinjen: bussar, lastbilar och spårvagnar, kassan längst bak, trefärgat rödljus, kunder som sitter i väntrummet och längre tvätt",
+  "zip": "app-paket/carwash-1.0.5.zip",
+  "sha256": "be63bafccb9b94fe58e394813c0682a2bb25dc58241cbaa352af1cbfe9493b62"
 }
