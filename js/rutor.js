@@ -6,7 +6,7 @@ import * as GR from './grafik.js';
 import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
   omr, omrMax, omrKost, omrKraver, kopOmr, kalkyl, bastaKop, formanTimmar, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
-import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
+import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, LINJEID, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
 import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
@@ -425,7 +425,9 @@ const RUTA = {
     const fri = (k) => k === 'bana' && ager('extragata');
     const grupp = (k) => { const c = omrKost(k); return c == null || fri(k) ? 4 : omrKraver(k) ? 3 : d.nytt.includes(k) ? 0 : S.mynt >= c ? 1 : 2; };
     const ordning = alla.map((k, i) => [k, i, grupp(k)]).sort((a, b) => a[2] - b[2] || ((a[2] === 1 || a[2] === 2) ? omrKost(a[0]) - omrKost(b[0]) : a[1] - b[1])).map((x) => x[0]);
-    const radH = (k) => (d.oppen === k ? Math.max(RH, 20 + wrap(T(OMR[k].text), r.iw - 8).length * LINE + 4) : RH);
+    // en linje som är för dyr (rapporten np2): hur många mynt som saknas och ett köp som hjälper, som i Platser
+    const saknasKop = (k) => LINJEID.includes(k) && !omrKraver(k) && omrKost(k) != null && S.mynt < omrKost(k);
+    const radH = (k) => (d.oppen === k ? Math.max(RH, 27 + wrap(T(OMR[k].text), r.iw - 8).length * LINE + 4) : RH) + (saknasKop(k) ? 33 : 0);
     const summa = ordning.reduce((s, k) => s + radH(k), 0);
     d._h = summa + 28;
     const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, summa);
@@ -441,10 +443,10 @@ const RUTA = {
       if (g4 === 0) { const s2 = T(['New', 'Nytt']), w2 = textW(s2) + 6; rect(lx, y + 3, w2, 10, PAL.kontur); rect(lx + 1, y + 4, w2 - 2, 8, PAL.rod2); skriv(s2, lx + 3, y + 4, { color: PAL.vit }); }
       // en rad text (resten vid tryck); den öppna raden visar hela texten under, över hela bredden
       const kx = r.ix + r.iw - 70, kr = omrKraver(k);
-      if (oppen) stycke(T(u.text), r.ix + 4, y + 18, r.iw - 8, { color: ink2 });
+      if (oppen) stycke(T(u.text), r.ix + 4, y + 26, r.iw - 8, { color: ink2 });     // under priset, inte bakom det
       else if (kr) skriv(T(['Build the {0} first', 'Bygg {0} först'], T(OMR[kr].namn)), r.ix + 4, y + 16, { color: PAL.ora3 });
       else { const rad = wrap(T(u.text), textB); skriv(rad[0] + (rad.length > 1 ? '…' : ''), r.ix + 4, y + 16, { color: ink2 }); }
-      zon('omrrad_' + k, r.ix - 2, y, r.iw - 72, h - 3, () => { d.oppen = oppen ? null : k; d._h = 0; });
+      zon('omrrad_' + k, r.ix - 2, y, r.iw - 72, h - 3 - (saknasKop(k) ? 33 : 0), () => { d.oppen = oppen ? null : k; d._h = 0; });
       if (kost == null || fri(k)) skriv(fri(k) ? T(['Owned', 'Köpt']) : T(['Max', 'Max']), kx + 36, y + 9, { align: 'c', color: PAL.filt3 });
       else if (kr) {
         // linjerna öppnas i tur och ordning: ett lås och vilken linje som behövs först
@@ -452,6 +454,11 @@ const RUTA = {
       } else {
         const kop = () => { if (kopOmr(k)) return H.omrKopt && H.omrKopt(k); if (H.saknas) H.saknas(); if (k === 'bana' && H.banaLas) H.banaLas(); };
         knapp('omr_' + k, kx, y + 3, 70, 21, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+      }
+      if (saknasKop(k)) {
+        const ky = y + h - 36, kk = ager('gyllene') ? 'myntficka' : 'gyllene';
+        skriv(T(['You need {0} more coins', 'Du saknar {0} mynt'], tal(kost - S.mynt)), r.ix + 4, ky + 2, { color: PAL.rod2 });
+        knapp('omr_kop_' + k, r.ix + 2, ky + 12, r.iw - 4, 20, `${T(KOP[kk].namn)} · ${pris(kk)}`, () => { if (H.mat) H.mat('linje_kop_' + kk); if (H.kop) H.kop(kk, 'linje'); }, { farg: 'gron', ikon: GR.ikon(kk === 'gyllene' ? 'skum' : 'mynt'), ljud: null });
       }
       y += h;
     }

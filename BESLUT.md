@@ -178,3 +178,8 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   bara dagar som började i samma session, `rusning_bilar:<9` räknar bilarna som betalade medan rusningen pågick, och
   `kalk_kopt_min:<20` (`kalk_kopt_min2/3` för nivåerna) räknar speltid. Speltiden sparas nu i `S.spelSek`, och 1.0.14
   är första versionen som räknar den. Prov: tools/matprov.mjs.
+- 2026-12-21 · np2 (rapporten): köpknapp vid linjerna i «Runt biltvätten». När en linje går att bygga men mynten inte
+  räcker visar raden «Du saknar X mynt» och en grön knapp till Gyllene skum (eller Myntficka/Myntspann om Gyllene skum
+  redan är köpt). Knappen köper direkt via butikens köp och skickar `linje_kop_<köp>`. Inga nya texter behövdes.
+  Samtidigt: i en utfälld rad gick texten in under prisknappen (fanns förut), nu börjar texten under knappen.
+  Prov: tools/linjekopprov.mjs (390 och 430).
