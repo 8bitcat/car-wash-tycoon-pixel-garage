@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Umyj {0} złote auta",
   "Get {0} visits from regulars": "Zdobądź {0} wizyt stałych klientów",
   "Wash {0} vehicles on the lines": "Umyj {0} pojazdów na liniach",
+  "Bus Depot": "Zajezdnia autobusowa",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Linia autobusowa na poziomie 2 w każdym miejscu i czwarty myjący autobusy: autobusy myte są o 50% szybciej.",
 };

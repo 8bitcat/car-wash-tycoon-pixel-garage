@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Vask {0} guldbiler",
   "Get {0} visits from regulars": "Få {0} besøg af stamkunder",
   "Wash {0} vehicles on the lines": "Vask {0} køretøjer på linjerne",
+  "Bus Depot": "Busdepot",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Buslinjen på niveau 2 alle steder og en fjerde busvasker: busserne vaskes 50 % hurtigere.",
 };

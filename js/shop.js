@@ -12,6 +12,8 @@ export const canBuy = () => !!plug() || TEST;
 const prices = {};
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 let kopPagar = false;
+// ett nytt köp (KOP.ny) visas först när App Store har svarat med det, eller när det redan är köpt
+export const finns = (k) => !!KOP[k] && (!KOP[k].ny || TEST || !!prices[k] || !!S.kop.own[k]);
 export const priceText = (k) => prices[k] || (canBuy() ? KOP[k].usd : KOP[k].usd);
 
 function book(tx) {

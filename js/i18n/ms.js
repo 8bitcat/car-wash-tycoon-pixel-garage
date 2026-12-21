@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Cuci {0} kereta emas",
   "Get {0} visits from regulars": "Dapatkan {0} lawatan pelanggan tetap",
   "Wash {0} vehicles on the lines": "Cuci {0} kenderaan di laluan",
+  "Bus Depot": "Depoh bas",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Laluan bas pada tahap 2 di setiap tempat dan pencuci bas keempat: bas dicuci 50% lebih pantas.",
 };

@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Lava {0} auto d'oro",
   "Get {0} visits from regulars": "Ricevi {0} visite di clienti abituali",
   "Wash {0} vehicles on the lines": "Lava {0} veicoli sulle linee",
+  "Bus Depot": "Deposito autobus",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "La linea autobus al livello 2 in ogni luogo e un quarto lavatore di autobus: gli autobus vengono lavati il 50% più in fretta.",
 };

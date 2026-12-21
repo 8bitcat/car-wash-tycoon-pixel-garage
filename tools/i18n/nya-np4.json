@@ -1,0 +1,32 @@
+{
+ "Bus Depot": {
+  "de": "Busdepot",
+  "fr": "Dépôt de bus",
+  "es": "Cochera de autobuses",
+  "it": "Deposito autobus",
+  "pt": "Garagem de ônibus",
+  "nl": "Busremise",
+  "da": "Busdepot",
+  "nb": "Bussdepot",
+  "fi": "Bussivarikko",
+  "pl": "Zajezdnia autobusowa",
+  "tr": "Otobüs garajı",
+  "id": "Depo bus",
+  "ms": "Depoh bas"
+ },
+ "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": {
+  "de": "Die Buslinie auf Stufe 2 an jedem Ort und ein vierter Buswäscher: Busse werden 50 % schneller gewaschen.",
+  "fr": "La ligne de bus au niveau 2 partout, plus un quatrième laveur de bus : les bus sont lavés 50 % plus vite.",
+  "es": "La línea de autobuses en nivel 2 en todos los lugares y un cuarto lavador de autobuses: los autobuses se lavan un 50 % más rápido.",
+  "it": "La linea autobus al livello 2 in ogni luogo e un quarto lavatore di autobus: gli autobus vengono lavati il 50% più in fretta.",
+  "pt": "A linha de ônibus no nível 2 em todos os lugares e um quarto lavador de ônibus: os ônibus são lavados 50% mais rápido.",
+  "nl": "De buslijn op niveau 2 op elke plek, plus een vierde buswasser: bussen worden 50% sneller gewassen.",
+  "da": "Buslinjen på niveau 2 alle steder og en fjerde busvasker: busserne vaskes 50 % hurtigere.",
+  "nb": "Busslinjen på nivå 2 på alle steder og en fjerde bussvasker: bussene vaskes 50 % raskere.",
+  "fi": "Bussilinja tasolla 2 kaikissa paikoissa ja neljäs bussinpesijä: bussit pestään 50 % nopeammin.",
+  "pl": "Linia autobusowa na poziomie 2 w każdym miejscu i czwarty myjący autobusy: autobusy myte są o 50% szybciej.",
+  "tr": "Her yerde 2. seviyede otobüs hattı ve dördüncü bir otobüs yıkayıcı: otobüsler %50 daha hızlı yıkanır.",
+  "id": "Jalur bus di level 2 di setiap tempat dan pencuci bus keempat: bus dicuci 50% lebih cepat.",
+  "ms": "Laluan bas pada tahap 2 di setiap tempat dan pencuci bas keempat: bas dicuci 50% lebih pantas."
+ }
+}

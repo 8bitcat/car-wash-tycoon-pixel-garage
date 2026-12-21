@@ -3,8 +3,8 @@
 // segelbåtar, fiskebåtar). Fordonen kommer in från vänster, väntar vid ljuset, åker in mitt i hallen eller till
 // bryggan, tvättas (skum, skrubb, sköljning, glans) och åker ut åt höger. Allt körs i fabrikens takt (även i __sim).
 import { L, F, K } from './fabrik.js';
-import { S, omr, kundFaktor, saltdagNu } from './lager.js';
-import { BILAR, LINJER, BATAR, STOR_SEK, STOR_FART, TID_F } from './data.js';
+import { S, omr, kundFaktor, saltdagNu, ager } from './lager.js';
+import { BILAR, LINJER, BATAR, STOR_SEK, STOR_FART, TID_F, DEPA_FART } from './data.js';
 import { bilOvan } from './bilar.js';
 
 let H = {};
@@ -23,7 +23,7 @@ function linje(cfg) {
     for (let i = 0; i < ok.length; i++) { r -= vikt[i]; if (r <= 0) return ok[i]; }
     return ok[0];
   };
-  LI.sek = (m, n = omr(cfg.nyckel)) => (cfg.bas * BILAR[m].f * TID_F) / (cfg.fartNiva[Math.max(0, n - 1)] * (1 + omr('rast') * 0.1));
+  LI.sek = (m, n = omr(cfg.nyckel)) => (cfg.bas * BILAR[m].f * TID_F) / (cfg.fartNiva[Math.max(0, n - 1)] * (1 + omr('rast') * 0.1) * (cfg.nyckel === 'buss' && ager('bussdepa') ? DEPA_FART : 1));
   LI.iHallen = () => lista().find((b) => b.fas === 'in' || b.fas === 'jobb');
   LI.ljus = () => { const b = LI.iHallen(); return !b || b.fas === 'in' ? 'gron' : b.arbete > 0.82 ? 'gul' : 'rod'; };
   LI.uppdatera = (dt) => {

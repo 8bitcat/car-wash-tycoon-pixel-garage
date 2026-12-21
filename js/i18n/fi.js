@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Pese {0} kultaista autoa",
   "Get {0} visits from regulars": "Saa {0} kanta-asiakkaan käyntiä",
   "Wash {0} vehicles on the lines": "Pese {0} ajoneuvoa linjoilla",
+  "Bus Depot": "Bussivarikko",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Bussilinja tasolla 2 kaikissa paikoissa ja neljäs bussinpesijä: bussit pestään 50 % nopeammin.",
 };

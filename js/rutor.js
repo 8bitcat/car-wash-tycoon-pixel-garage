@@ -142,7 +142,8 @@ function siluett(m, L) {
   return skuggBilar.get(k);
 }
 const pris = (k) => (H.pris && H.pris(k)) || KOP[k].usd;
-const KOPIKON = { startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna', personalpaket: 'personal' };
+const finnsKop = (k) => (H.finns ? H.finns(k) : !KOP[k].ny);
+const KOPIKON = { startpaket: 'gava', myntficka: 'mynt', lyxbox: 'skylt', extragata: 'gata', gyllene: 'skum', allt: 'stjarna', personalpaket: 'personal', bussdepa: 'buss' };
 export { ovanpa };
 const kopIkon = (k) => GR.ikon(KOPIKON[k] || 'mynt');
 const stor = (s, x, y, f) => skriv(s, x, y, { color: f, scale: 2 });
@@ -456,9 +457,10 @@ const RUTA = {
         knapp('omr_' + k, kx, y + 3, 70, 21, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
       }
       if (saknasKop(k)) {
-        const ky = y + h - 36, kk = ager('gyllene') ? 'myntficka' : 'gyllene';
+        // Busslinjen: Bussdepån (rapporten np4) ger nivå 2 direkt; annars Gyllene skum, sedan Myntspann
+        const ky = y + h - 36, kk = k === 'buss' && !ager('bussdepa') && finnsKop('bussdepa') ? 'bussdepa' : ager('gyllene') ? 'myntficka' : 'gyllene';
         skriv(T(['You need {0} more coins', 'Du saknar {0} mynt'], tal(kost - S.mynt)), r.ix + 4, ky + 2, { color: PAL.rod2 });
-        knapp('omr_kop_' + k, r.ix + 2, ky + 12, r.iw - 4, 20, `${T(KOP[kk].namn)} · ${pris(kk)}`, () => { if (H.mat) H.mat('linje_kop_' + kk); if (H.kop) H.kop(kk, 'linje'); }, { farg: 'gron', ikon: GR.ikon(kk === 'gyllene' ? 'skum' : 'mynt'), ljud: null });
+        knapp('omr_kop_' + k, r.ix + 2, ky + 12, r.iw - 4, 20, `${T(KOP[kk].namn)} · ${pris(kk)}`, () => { if (H.mat) H.mat('linje_kop_' + kk); if (H.kop) H.kop(kk, 'linje'); }, { farg: 'gron', ikon: kopIkon(kk), ljud: null });
       }
       y += h;
     }
@@ -618,12 +620,12 @@ const RUTA = {
     // så att allt inklusive Återställ köp får plats vid 430 och inget namn hamnar under prisknappen
     const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 22;
     const klocka = (H.startKvar && H.startKvar()) || 0;
-    const lappAv = (k) => (ager(k) ? null : k === 'startpaket' && klocka ? T(['{0} left', '{0} kvar'], timmar(klocka).replace(/ \d+ min$/, '')) : KOP[k].basta ? T(['Best value', 'Bäst värde']) : KOP[k].popular ? T(['Popular', 'Populärast']) : k === 'lyxbox' && S.dag.n >= 3 ? T(['New', 'Nytt']) : null);
+    const lappAv = (k) => (ager(k) ? null : k === 'startpaket' && klocka ? T(['{0} left', '{0} kvar'], timmar(klocka).replace(/ \d+ min$/, '')) : KOP[k].basta ? T(['Best value', 'Bäst värde']) : KOP[k].popular ? T(['Popular', 'Populärast']) : (k === 'lyxbox' && S.dag.n >= 3) || k === 'bussdepa' ? T(['New', 'Nytt']) : null);
     // ryms lappen efter namnet? annars får den en egen rad under namnet
     const ryms = (k) => { const l = lappAv(k); return !l || 24 + textW(T(KOP[k].namn)) + textW(l) + 6 <= inre - 66; };
     const radH = (k) => 20 + (ryms(k) ? 0 : 12) + (CHIPS[k] ? 17 : wrap(kopText(k), textB).length * LINE) + 4;
-    const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'personalpaket', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'personalpaket', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
-    const ordning = bas.filter((k) => KOP[k]).sort((a, b) => Number(ager(a)) - Number(ager(b)));
+    const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'personalpaket', 'bussdepa', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'personalpaket', 'bussdepa', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
+    const ordning = bas.filter((k) => KOP[k] && finnsKop(k)).sort((a, b) => Number(ager(a)) - Number(ager(b)));
     const fot = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
     const innehall = ordning.reduce((s, k) => s + radH(k) + 4, 0) + 30 + wrap(fot, inre).length * LINE;
     const r = ark(bredd, Math.min(V.H - V.top - V.bot - 36, innehall + 34), T(['Shop', 'Butik']));

@@ -6,7 +6,7 @@ import { g, V, PAL, rect, px, bild, skriv, textW, zon, pek, stapel, skugga } fro
 import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
-import { BILAR, HALLAR, OMR, LINJER, LINJEID } from './data.js';
+import { BILAR, HALLAR, OMR, LINJER, LINJEID, DEPA_NAMN } from './data.js';
 import { S, bastaKop, stjarnFolk, lerdagNu, saltdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusLage, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
@@ -1078,14 +1078,16 @@ function ritaLinje(lk, Y0, t, dt, lista, synlig) {
     } });
   }
   // personalen: två skrubbar med långa borstar (en ovanför och en under fordonet), den tredje sköljer med lans
-  for (const [k, namn] of STOR_NAMN[lk].entries()) {
+  // Bussdepån (köpet bussdepa): en fjärde busstvättare som skrubbar på ovansidan i otakt med den första
+  const lag = lk === 'buss' && ager('bussdepa') ? [...STOR_NAMN[lk], DEPA_NAMN] : STOR_NAMN[lk];
+  for (const [k, namn] of lag.entries()) {
     let a = ARB.get(k);
-    if (!a) { a = { x: SL.x0 + 20 + k * 40, y: k === 1 ? Y0 + 76 : Y0 + 32 }; ARB.set(k, a); }
+    if (!a) { a = { x: SL.x0 + 20 + (k % 3) * 40, y: k === 1 ? Y0 + 76 : Y0 + 32 }; ARB.set(k, a); }
     let mx, my, dir = k === 1 ? 1 : 0, spegel = false, jobbar = false, lans = false;
-    if (k < 2) {
-      my = k === 0 ? Y0 + 32 : Y0 + 76;
-      if (b && p < 0.85) { jobbar = true; mx = bak + 4 + (fram - bak - 8) * (0.5 + 0.5 * Math.sin(t * (0.7 + k * 0.25) + k * 2)); }
-      else mx = k === 0 ? SL.x0 + 30 : SL.x0 + 52;
+    if (k < 2 || k === 3) {
+      my = k === 1 ? Y0 + 76 : Y0 + 32;
+      if (b && p < 0.85) { jobbar = true; mx = bak + 4 + (fram - bak - 8) * (0.5 + 0.5 * Math.sin(t * (0.7 + (k % 3) * 0.25) + k * 2 + (k === 3 ? Math.PI : 0))); }
+      else mx = k === 0 ? SL.x0 + 30 : k === 3 ? SL.x0 + 8 : SL.x0 + 52;
     } else {
       // utan sköljbåge sköljer hon med lans framför fordonet; med bågen (nivå 3) putsar hon blankt på slutet
       if (!harBage && b && p >= 0.5 && p < 0.88) { mx = fram + 16; my = Y0 + 52; jobbar = true; lans = true; dir = 2; spegel = true; }
@@ -1095,16 +1097,16 @@ function ritaLinje(lk, Y0, t, dt, lista, synlig) {
     const dx = mx - a.x, dy = my - a.y, d = Math.hypot(dx, dy), gar = d > 1.5;
     if (gar) { const v = Math.min(d, 30 * dt); a.x += dx / d * v; a.y += dy / d * v; if (!jobbar || d > 6) { dir = Math.abs(dx) > Math.abs(dy) ? 2 : dy > 0 ? 0 : 1; spegel = dx < 0; } }
     const bildNr = gar ? 1 + (Math.floor(t * 8) % 2) : jobbar ? Math.floor(t * 4) % 2 : 0;
-    const skrubbar = jobbar && !lans && b && k < 2;
+    const skrubbar = jobbar && !lans && b && k !== 2;
     if (k === 2 && jobbar && !lans && Math.random() < dt * 5) partikel('glitter', a.x + (Math.random() - 0.5) * 6, Y0 + 38);
-    if (skrubbar && Math.random() < dt * 6) partikel(p < 0.55 ? 'skumklick' : 'bubbla', a.x + (Math.random() - 0.5) * 4, k === 0 ? Y0 + 38 : Y0 + 58);
+    if (skrubbar && Math.random() < dt * 6) partikel(p < 0.55 ? 'skumklick' : 'bubbla', a.x + (Math.random() - 0.5) * 4, k !== 1 ? Y0 + 38 : Y0 + 58);
     lista.push({ y: a.y, rita: () => {
       const [sx, sy] = tillSkarm(Math.round(a.x - 8), Math.round(a.y - 26));
       skugga(sx + 8, sy + 25, 6, 2);
       // den långa borsten: skaftet från handen till fordonets kant och ett borsthuvud som gnider fram och tillbaka
       if (skrubbar && k === 1) { const hx = sx + 8 + (Math.floor(t * 6) % 2), top = tillSkarm(0, Y0 + 58)[1]; rect(hx, top + 2, 1, sy + 12 - top - 2, '#a46a3a'); rect(hx - 3, top, 7, 3, PAL.kontur); rect(hx - 2, top, 5, 2, '#f6d050'); }
       bild(figur(look(namn), dir, bildNr), sx, sy, spegel);
-      if (skrubbar && k === 0) { const hx = sx + 8 + (Math.floor(t * 6) % 2), bot = tillSkarm(0, Y0 + 38)[1]; rect(hx, sy + 16, 1, bot - sy - 16, '#a46a3a'); rect(hx - 3, bot - 1, 7, 3, PAL.kontur); rect(hx - 2, bot, 5, 2, '#f6d050'); }
+      if (skrubbar && k !== 1) { const hx = sx + 8 + (Math.floor(t * 6) % 2), bot = tillSkarm(0, Y0 + 38)[1]; rect(hx, sy + 16, 1, bot - sy - 16, '#a46a3a'); rect(hx - 3, bot - 1, 7, 3, PAL.kontur); rect(hx - 2, bot, 5, 2, '#f6d050'); }
       if (lans && !gar) {
         const hy = sy + 16, hx = sx - 4;
         rect(hx, hy, 6, 1, PAL.sten3); rect(hx + 4, hy + 1, 2, 2, PAL.kontur);

@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "Was {0} gouden auto's",
   "Get {0} visits from regulars": "Krijg {0} bezoeken van vaste klanten",
   "Wash {0} vehicles on the lines": "Was {0} voertuigen op de lijnen",
+  "Bus Depot": "Busremise",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "De buslijn op niveau 2 op elke plek, plus een vierde buswasser: bussen worden 50% sneller gewassen.",
 };

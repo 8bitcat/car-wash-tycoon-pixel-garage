@@ -1,6 +1,6 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
-import { TID_F, LINJER, BATAR, STOR_SEK, STOR_FART, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
+import { TID_F, DEPA_FART, LINJER, BATAR, STOR_SEK, STOR_FART, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
   KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
@@ -244,7 +244,8 @@ export function formanKop() {
 }
 export const bortaF = () => { const h = hallar(); return BORTA_F * (1 + (h.length ? h.filter(forman).length / h.length : 0)); };
 // områdena runt fabriken
-export const omr = (k) => fab().o[k] || 0;
+// Bussdepån (köpet bussdepa) ger Busslinjen nivå 2 på alla platser
+export const omr = (k) => (k === 'buss' && ager('bussdepa') ? Math.max(2, fab().o[k] || 0) : fab().o[k] || 0);
 export const omrMax = (k) => OMR[k].kost.length;
 // kalkyleraren (Carl 21 dec): flaskhalstipset syns bara när hon är anställd
 export const kalkyl = () => omr('kalk') > 0;
@@ -424,7 +425,7 @@ export function bortaTvatt(nu = Date.now()) {
     const ms = lista.filter((m) => BILAR[m][nyckel] <= n && (BILAR[m].bara == null || BILAR[m].bara === S.plats));
     if (!ms.length) return 0;
     const per = ms.reduce((a, m) => a + bilPris(m), 0) / ms.length;
-    const tid = Math.max(ms.reduce((a, m) => a + bas * BILAR[m].f * TID_F / fart[n - 1], 0) / ms.length + 6, takt * TID_F / Math.sqrt(kundFaktor()));
+    const tid = Math.max(ms.reduce((a, m) => a + bas * BILAR[m].f * TID_F / (fart[n - 1] * (nyckel === 'buss' && ager('bussdepa') ? DEPA_FART : 1)), 0) / ms.length + 6, takt * TID_F / Math.sqrt(kundFaktor()));
     return Math.round(sek / tid * per * bortaF());
   };
   for (const l of LINJER) stor += linje(l.k, l.modeller, STOR_SEK, STOR_FART, l.takt);

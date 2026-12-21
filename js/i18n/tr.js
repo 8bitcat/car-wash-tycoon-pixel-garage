@@ -533,4 +533,6 @@ export default {
   "Wash {0} golden cars": "{0} altın araba yıka",
   "Get {0} visits from regulars": "Müdavimlerden {0} ziyaret al",
   "Wash {0} vehicles on the lines": "Hatlarda {0} araç yıka",
+  "Bus Depot": "Otobüs garajı",
+  "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Her yerde 2. seviyede otobüs hattı ve dördüncü bir otobüs yıkayıcı: otobüsler %50 daha hızlı yıkanır.",
 };

@@ -323,10 +323,13 @@ async function kop(k, fran = 'annat') {
 }
 function kopKlart(k) {
   ljud.spela('kassa');
-  if (R.namn === 'erbjudande' || R.namn === 'butik') stang();
+  // Runtom och Platser har också köpknappar (rapporten np2): stäng dem så att tacket syns direkt
+  if (['erbjudande', 'butik', 'omraden', 'platser'].includes(R.namn)) stang();
   if (k === 'lyxbox' || k === 'allt') { rensaCache(); spelaMusik(); }
   if (k === 'personalpaket') for (const id of ['tvatt', 'skolj', 'tork']) if (lager.byggd(id)) karta.nyAnstalld(id, lager.folk(id).length);
-  visa('beloning', { titel: T(['Thank you!', 'Tack!']), ikon: 'gava', text: T(['{0} is yours. Enjoy your car wash!', '{0} är din. Lycka till med biltvätten!'], T(D.KOP[k].namn)) });
+  // Bussdepån (rapporten np4): efter tacket visar kameran Busslinjen med Märta, den fjärde busstvättaren
+  const sedan = k === 'bussdepa' ? () => { rensaCache(); setTimeout(() => karta.visaRad((fabrik.layout().lin.buss ?? fabrik.L.stor) + 30), 150); } : undefined;
+  visa('beloning', { titel: T(['Thank you!', 'Tack!']), ikon: 'gava', text: T(['{0} is yours. Enjoy your car wash!', '{0} är din. Lycka till med biltvätten!'], T(D.KOP[k].namn)), sedan });
 }
 
 // ---------- vad arken kan be om ----------
@@ -421,6 +424,7 @@ rutor.handlingar({
     flygMynt(V.W / 2, V.H / 2, fick.mynt);
   },
   pris: (k) => butik.priceText(k),
+  finns: (k) => butik.finns(k),
   kop,
   async aterstall() {
     const n = await butik.restore(false);

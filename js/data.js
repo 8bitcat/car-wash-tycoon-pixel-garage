@@ -203,8 +203,12 @@ export const KOP = {
   lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, checkered floors and rally music in every hall.', 'Neonskyltar, rutiga golv och rallymusik i alla hallar.'], usd: '$2.99' },
   extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['Lane 2 through every hall at every place: twice as many cars.', 'Bana 2 genom alla hallar på alla platser: dubbelt så många bilar.'], usd: '$3.99', popular: true },
   gyllene: { namn: ['Golden Foam', 'Gyllene skum'], text: ['Double coins from every car, forever.', 'Dubbla mynt från alla bilar, för alltid.'], usd: '$4.99' },
+  // Bussdepån (rapporten np4, 1.0.1): Busslinjen på nivå 2 på alla platser och en fjärde busstvättare, Märta.
+  // ny: syns bara när App Store har köpet (appen 1.0 får koden med självuppdateringen innan köpet är godkänt)
+  bussdepa: { namn: ['Bus Depot', 'Bussdepå'], text: ['The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.', 'Busslinjen på nivå 2 på alla platser och en fjärde busstvättare: bussarna tvättas 50 % fortare.'], usd: '$2.99', ny: true },
   allt: { namn: ['Car Wash King', 'Biltvättskung'], text: ['Golden Foam, the Extra Wash Lane, the Deluxe Bay and 100,000 coins.', 'Gyllene skum, Extra tvättgata, Lyxboxen och 100 000 mynt.'], usd: '$24.99', mynt: 100000, basta: true },
 };
-export const KOPORDNING = ['allt', 'startpaket', 'gyllene', 'extragata', 'personalpaket', 'lyxbox', 'myntficka'];
+export const KOPORDNING = ['allt', 'startpaket', 'gyllene', 'extragata', 'bussdepa', 'personalpaket', 'lyxbox', 'myntficka'];
+export const DEPA_FART = 1.5, DEPA_NAMN = 'Märta';
 // Stjärnpersonalen (köpet personalpaket, rapporten p7): en i var och en av de tre första hallarna, 50 % snabbare
 export const STJARNOR = [{ namn: 'Stella', hall: 'tvatt' }, { namn: 'Rocco', hall: 'skolj' }, { namn: 'Mio', hall: 'tork' }];

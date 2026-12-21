@@ -183,3 +183,12 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   redan är köpt). Knappen köper direkt via butikens köp och skickar `linje_kop_<köp>`. Inga nya texter behövdes.
   Samtidigt: i en utfälld rad gick texten in under prisknappen (fanns förut), nu börjar texten under knappen.
   Prov: tools/linjekopprov.mjs (390 och 430).
+- 2026-12-21 · np4 (rapporten) Bussdepå, nytt engångsköp $2.99 (`bussdepa`): Busslinjen på nivå 2 på alla platser
+  (`omr('buss')` ger minst 2) och en fjärde busstvättare, Märta, som skrubbar i otakt med Vasa; bussarna tvättas 50 %
+  fortare (`DEPA_FART`, även i borta-intäkten). Säljs i butiken (märkt Nytt) och vid Busslinjen i Runtom när mynten inte
+  räcker (före Gyllene skum). Köpet har `ny: true` och syns bara när App Store svarar med produkten, så att appen 1.0 som
+  får koden med självuppdateringen aldrig visar ett köp som inte går att göra. Tacket stänger nu också Runtom och Platser,
+  annars köade det bakom rutan. Rekommenderade val: namnet «Bussdepå»/«Bus Depot», priset från rapporten. Prov:
+  tools/depaprov.mjs. Köpet läggs in i App Store Connect med asc-iap.mjs och skickas med 1.0.1.
+- 2026-12-21: asc-iap.mjs hade kvar TCG Card Shops Review Notes, och de sju första köpen godkändes med den texten. Nu står
+  Car Washs egen text där, och den följer med Bussdepån. De godkända köpen rörs inte.
