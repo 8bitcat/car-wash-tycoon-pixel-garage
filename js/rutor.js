@@ -385,32 +385,49 @@ const RUTA = {
     rullaKlar(rr);
   },
 
-  // områdena runt fabriken: skylt, kafé, personalrum och bana 2
+  // områdena runt fabriken (rapporten nu3: på en skärm): en rad per område med en kort mening, hela texten vid tryck.
+  // Det nya och det spelaren har råd med står först, sedan det som är för dyrt, de låsta linjerna och sist det färdiga.
   omraden(d) {
     const max = V.H - V.top - V.bot - 40, r = ark(236, Math.min(max, d._h || max), T(['Around the car wash', 'Runt biltvätten']));
-    const textB = r.iw - 76, radH = (k) => Math.max(46, 27 + wrap(T(OMR[k].text), textB).length * LINE);
-    const ordning = OMRORDNING.filter((k) => OMR[k].plats == null || OMR[k].plats === S.plats);   // båttvätten bara i Hamnen
+    const textB = r.iw - 78, RH = 29;
+    const alla = OMRORDNING.filter((k) => OMR[k].plats == null || OMR[k].plats === S.plats);   // båttvätten bara i Hamnen
+    // «Nytt»: det som går att köpa och som spelaren inte har sett i Runtom förut (en gång per öppning)
+    if (!S.sett.omr) S.sett.omr = OMRORDNING.filter((k) => !['buss', 'last', 'sparv', 'tag', 'flyg'].includes(k));
+    if (!d.nytt) {
+      d.nytt = alla.filter((k) => !S.sett.omr.includes(k) && !omrKraver(k) && omrKost(k) != null);
+      S.sett.omr.push(...d.nytt); spara();
+      if (d.markera) d.oppen = d.markera;
+    }
+    const fri = (k) => k === 'bana' && ager('extragata');
+    const grupp = (k) => { const c = omrKost(k); return c == null || fri(k) ? 4 : omrKraver(k) ? 3 : d.nytt.includes(k) ? 0 : S.mynt >= c ? 1 : 2; };
+    const ordning = alla.map((k, i) => [k, i, grupp(k)]).sort((a, b) => a[2] - b[2] || ((a[2] === 1 || a[2] === 2) ? omrKost(a[0]) - omrKost(b[0]) : a[1] - b[1])).map((x) => x[0]);
+    const radH = (k) => (d.oppen === k ? Math.max(RH, 20 + wrap(T(OMR[k].text), r.iw - 8).length * LINE + 4) : RH);
     const summa = ordning.reduce((s, k) => s + radH(k), 0);
     d._h = summa + 28;
     const rr = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 28, summa);
     let y = r.iy + rr.dy;
     for (const k of ordning) {
-      const u = OMR[k], h = radH(k), kost = omrKost(k), fri = k === 'bana' && ager('extragata');
-      bricka(r.ix - 2, y, r.iw + 4, h - 4, d.markera === k);
-      bild(GR.ikon(u.ikon), r.ix + 2, y + 4);
-      skriv(T(u.namn), r.ix + 18, y + 5, { color: ink });
-      lampor(r.ix + 18, y + 15, fri ? 1 : omr(k), omrMax(k));
-      stycke(T(u.text), r.ix + 4, y + 23, textB, { color: ink2 });
-      const kx = r.ix + r.iw - 70;
-      const kr = omrKraver(k);
-      if (kost == null || fri) skriv(fri ? T(['Owned', 'Köpt']) : T(['Max', 'Max']), kx + 36, y + 16, { align: 'c', color: PAL.filt3 });
+      const u = OMR[k], h = radH(k), kost = omrKost(k), g4 = grupp(k), oppen = d.oppen === k;
+      bricka(r.ix - 2, y, r.iw + 4, h - 3, d.markera === k, g4 === 0 ? PAL.gul2 : g4 === 1 ? PAL.filt2 : g4 === 4 ? PAL.tra2 : PAL.gr3);
+      bild(GR.ikon(u.ikon), r.ix + 2, y + 3);
+      const namn = T(u.namn);
+      skriv(namn, r.ix + 18, y + 4, { color: g4 === 3 ? PAL.ink3 : ink });
+      let lx = r.ix + 22 + textW(namn);
+      lampor(lx, y + 6, fri(k) ? 1 : omr(k), omrMax(k)); lx += omrMax(k) * 6 + 4;
+      if (g4 === 0) { const s2 = T(['New', 'Nytt']), w2 = textW(s2) + 6; rect(lx, y + 3, w2, 10, PAL.kontur); rect(lx + 1, y + 4, w2 - 2, 8, PAL.rod2); skriv(s2, lx + 3, y + 4, { color: PAL.vit }); }
+      // en rad text (resten vid tryck); den öppna raden visar hela texten under, över hela bredden
+      const kx = r.ix + r.iw - 70, kr = omrKraver(k);
+      if (oppen) stycke(T(u.text), r.ix + 4, y + 18, r.iw - 8, { color: ink2 });
+      else if (kr) skriv(T(['Build the {0} first', 'Bygg {0} först'], T(OMR[kr].namn)), r.ix + 4, y + 16, { color: PAL.ora3 });
+      else { const rad = wrap(T(u.text), textB); skriv(rad[0] + (rad.length > 1 ? '…' : ''), r.ix + 4, y + 16, { color: ink2 }); }
+      zon('omrrad_' + k, r.ix - 2, y, r.iw - 72, h - 3, () => { d.oppen = oppen ? null : k; d._h = 0; });
+      if (kost == null || fri(k)) skriv(fri(k) ? T(['Owned', 'Köpt']) : T(['Max', 'Max']), kx + 36, y + 9, { align: 'c', color: PAL.filt3 });
       else if (kr) {
         // linjerna öppnas i tur och ordning: ett lås och vilken linje som behövs först
-        bild(GR.ikon('las'), kx + 30, y + 6);
-        stycke(T(['Build the {0} first', 'Bygg {0} först'], T(OMR[kr].namn)), kx - 4, y + 20, 78, { color: PAL.ora3, align: 'c' });
+        bild(GR.ikon('las'), kx + 29, y + 7);
       } else {
         const kop = () => { if (kopOmr(k)) return H.omrKopt && H.omrKopt(k); if (H.saknas) H.saknas(); if (k === 'bana' && H.banaLas) H.banaLas(); };
-        knapp('omr_' + k, kx, y + 10, 70, 22, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
+        knapp('omr_' + k, kx, y + 3, 70, 21, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
       }
       y += h;
     }
