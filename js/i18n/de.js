@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Pendlerzug",
   "Freight Train": "Güterzug",
   "Boats, trains and planes": "Boote, Züge und Flugzeuge",
+  "Rush ready!": "Ansturm bereit!",
 };

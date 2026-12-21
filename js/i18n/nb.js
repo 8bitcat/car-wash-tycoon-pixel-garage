@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Lokaltog",
   "Freight Train": "Godstog",
   "Boats, trains and planes": "Båter, tog og fly",
+  "Rush ready!": "Rushtid klar!",
 };

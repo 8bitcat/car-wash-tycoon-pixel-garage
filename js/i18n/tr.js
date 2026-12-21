@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Banliyö treni",
   "Freight Train": "Yük treni",
   "Boats, trains and planes": "Tekneler, trenler ve uçaklar",
+  "Rush ready!": "Yoğun saat hazır!",
 };

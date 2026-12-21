@@ -116,6 +116,8 @@ T = {
 "Commuter Train": ["Pendlerzug", "Train de banlieue", "Tren de cercanías", "Treno regionale", "Trem urbano", "Forensentrein", "Pendlertog", "Lokaltog", "Lähijuna", "Pociąg podmiejski", "Banliyö treni", "Kereta komuter", "Kereta komuter"],
 "Freight Train": ["Güterzug", "Train de marchandises", "Tren de mercancías", "Treno merci", "Trem de carga", "Goederentrein", "Godstog", "Godstog", "Tavarajuna", "Pociąg towarowy", "Yük treni", "Kereta barang", "Kereta barang"],
 "Boats, trains and planes": ["Boote, Züge und Flugzeuge", "Bateaux, trains et avions", "Barcos, trenes y aviones", "Barche, treni e aerei", "Barcos, trens e aviões", "Boten, treinen en vliegtuigen", "Både, tog og fly", "Båter, tog og fly", "Veneet, junat ja koneet", "Łodzie, pociągi i samoloty", "Tekneler, trenler ve uçaklar", "Kapal, kereta dan pesawat", "Bot, kereta api dan kapal terbang"],
+# nu4: rusningen i kassaremsan
+"Rush ready!": ["Ansturm bereit!", "Rush prêt !", "¡Hora punta lista!", "Ora di punta pronta!", "Hora do rush pronta!", "Spits klaar!", "Myldretid klar!", "Rushtid klar!", "Ruuhka valmis!", "Godzina szczytu gotowa!", "Yoğun saat hazır!", "Jam sibuk siap!", "Waktu sibuk sedia!"],
 }
 ut = {en: dict(zip(K, v)) for en, v in T.items()}
 for en, v in T.items(): assert len(v) == 13, en

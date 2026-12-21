@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Tren de cercanías",
   "Freight Train": "Tren de mercancías",
   "Boats, trains and planes": "Barcos, trenes y aviones",
+  "Rush ready!": "¡Hora punta lista!",
 };

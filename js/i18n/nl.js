@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Forensentrein",
   "Freight Train": "Goederentrein",
   "Boats, trains and planes": "Boten, treinen en vliegtuigen",
+  "Rush ready!": "Spits klaar!",
 };

@@ -268,5 +268,20 @@
   "tr": "Tekneler, trenler ve uçaklar",
   "id": "Kapal, kereta dan pesawat",
   "ms": "Bot, kereta api dan kapal terbang"
+ },
+ "Rush ready!": {
+  "de": "Ansturm bereit!",
+  "fr": "Rush prêt !",
+  "es": "¡Hora punta lista!",
+  "it": "Ora di punta pronta!",
+  "pt": "Hora do rush pronta!",
+  "nl": "Spits klaar!",
+  "da": "Myldretid klar!",
+  "nb": "Rushtid klar!",
+  "fi": "Ruuhka valmis!",
+  "pl": "Godzina szczytu gotowa!",
+  "tr": "Yoğun saat hazır!",
+  "id": "Jam sibuk siap!",
+  "ms": "Waktu sibuk sedia!"
  }
 }

@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Lähijuna",
   "Freight Train": "Tavarajuna",
   "Boats, trains and planes": "Veneet, junat ja koneet",
+  "Rush ready!": "Ruuhka valmis!",
 };

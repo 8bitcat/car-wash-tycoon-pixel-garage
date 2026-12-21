@@ -463,4 +463,5 @@ export default {
   "Commuter Train": "Kereta komuter",
   "Freight Train": "Kereta barang",
   "Boats, trains and planes": "Bot, kereta api dan kapal terbang",
+  "Rush ready!": "Waktu sibuk sedia!",
 };

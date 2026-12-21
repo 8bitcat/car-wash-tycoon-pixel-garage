@@ -1429,16 +1429,16 @@ function ritaKassaremsa(t) {
   const [, ky] = tillSkarm(0, L.disk), ner = ky >= KAM.bot - 6, h = 13, y = ner ? KAM.bot - h : KAM.top;
   const nu = performance.now() / 1000, blink = nu - KASSA.t < 0.7;
   const s = KASSA.summa ? `${T(['Cash desk', 'Kassan'])} · +${tal(KASSA.summa)}` : T(['Cash desk', 'Kassan']);
-  // rusningen är redo: en orange lapp till höger om remsan, så att den syns var kameran än är
-  const rus = rusningOppen() && rusningOm() <= 0 ? T(['Rush!', 'Rusning!']) : '', rw = rus ? textW(rus) + 8 : 0;
-  const w = textW(s) + 22 + (KASSA.stj ? 20 : 0), x = Math.round((V.W - w - (rw ? rw + 2 : 0)) / 2);
-  if (rus) { const rx = x + w + 2, hopp = Math.round(Math.abs(Math.sin(t * 4)) * (ner ? -1 : 1)); rect(rx, y + hopp, rw, h, PAL.kontur); rect(rx + 1, (ner ? y + 1 : y) + hopp, rw - 2, h - 1, PAL.ora2); skriv(rus, rx + 4, y + 3 + hopp, { color: PAL.vit }); }
+  // rusningen är redo: en orange del i samma remsa (rapporten nu4), med en egen tryckyta som startar rusningen
+  const rus = rusningOppen() && rusningOm() <= 0 && rusningKvar() <= 0 ? T(['Rush ready!', 'Rusning redo!']) : '', rw = rus ? textW(rus) + 8 : 0;
+  const w = textW(s) + 22 + (KASSA.stj ? 20 : 0), x = Math.round((V.W - w - rw) / 2);
+  if (rus) { const rx = x + w - 1, puls = Math.floor(t * 3) % 2; rect(rx, y, rw + 1, h, PAL.kontur); rect(rx + 1, ner ? y + 1 : y, rw - 1, h - 1, puls ? PAL.ora2 : PAL.ora1); skriv(rus, rx + 4, y + 3, { color: PAL.vit }); }
   rect(x, y, w, h, PAL.kontur); rect(x + 1, ner ? y + 1 : y, w - 2, h - 1, blink ? PAL.gul0 : PAL.pap0);
   // pilen ner (eller upp)
   for (let i = 0; i < 4; i++) rect(x + 5 + i, y + (ner ? 4 + i : 8 - i), 7 - i * 2, 1, PAL.tra3);
   skriv(s, x + 15, y + 3, { color: PAL.ink });
   if (KASSA.stj) { bild(ikon('stjarna'), x + w - 21, y); skriv(String(KASSA.stj), x + w - 7, y + 3, { color: PAL.ink }); }
-  remsa.id = 'kassa_remsa'; remsa.x = x; remsa.y = y; remsa.w = w + (rw ? rw + 2 : 0); remsa.h = h;
+  remsa.id = 'kassa_remsa'; remsa.x = x; remsa.y = y; remsa.w = w; remsa.h = h; remsa.rw = rw;
 }
 const remsa = { id: null };
 export function kassaremsaPunkt() { return remsa.id ? [remsa.x + remsa.w / 2, remsa.y + 6] : null; }
@@ -1467,9 +1467,17 @@ function zoner(o) {
     const sb = rr.byggd && F[rr.k].find((x) => x.fas === 'jobb');
     if (sb) { const [bx, by] = tillSkarm(sb.x - sb.l / 2, sb.y - 16); if (inne(by, 32)) klipp('hjalp_' + rr.k, bx, by, sb.l, 32, () => { if (LIN[rr.k].hjalp(sb)) { H.hjalp && H.hjalp(sb, 'stor'); for (let i = 0; i < 4; i++) partikel('skumklick', sb.x + (Math.random() - 0.5) * sb.l * 0.8, sb.y + (Math.random() - 0.5) * 16); } }); }
   }
-  if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.disk), { nyp: 1 });
-  // kassans kiosk: ett tryck startar rusningen
-  if (rusningOppen()) { const [kx, ky] = tillSkarm(KIOSK.x - 2, L.disk - 34); if (inne(ky, 62)) klipp('rusning', kx, ky, KIOSK.w + 4, 62, () => H.rusning && H.rusning()); }
+  if (remsa.id) {
+    zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 4, remsa.h + 4, () => visaRad(L.disk), { nyp: 1 });
+    if (remsa.rw) zon('rusning_remsa', remsa.x + remsa.w, remsa.y - 2, remsa.rw + 4, remsa.h + 4, () => H.rusning && H.rusning(), { nyp: 1 });
+  }
+  // kassans kiosk: ett tryck startar rusningen (aldrig under remsan, så att tryckytorna inte ligger på varandra)
+  if (rusningOppen()) {
+    const [kx, ky] = tillSkarm(KIOSK.x - 2, L.disk - 34);
+    let y0 = ky, y1 = ky + 62;
+    if (remsa.id) { if (remsa.y <= KAM.top + 1) y0 = Math.max(y0, remsa.y + remsa.h + 3); else y1 = Math.min(y1, remsa.y - 3); }
+    if (inne(y0, y1 - y0) && y1 - y0 > 4) klipp('rusning', kx, y0, KIOSK.w + 4, y1 - y0, () => H.rusning && H.rusning());
+  }
 }
 // ---------- rusningen (rapporten s8): en skylt över kassan och en röd banderoll överst medan den pågår ----------
 function ritaRusning(t) {
