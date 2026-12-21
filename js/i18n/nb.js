@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Det snør i Glimmersby, og veiene er saltet. Alle biler er hvite av salt, det kommer {0} % flere kunder, og alle betaler 50 % mer. Om vinteren snør det to dager i uka.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Saltdag! Det snør, og hver saltete bil betaler 50 % mer i dag.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Det snør i Glimmersby! Veiene er saltet, flere biler kommer, og de betaler 50 % mer i dag.",
+  "A new regular!": "En ny stamkunde!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} likte vasken og kommer tilbake med sin {1}. Hvert besøk gir mer tips. {0} har nå en side i Bilboka.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} er stamkunde nivå {1}: +{2} % tips!",
+  "{0} is back with the {1}!": "{0} er tilbake med sin {1}!",
+  "Regulars": "Stamkunder",
+  "+{0}% tips": "+{0} % tips",
+  "Comes to {0}": "Kommer til {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Stamkunder kommer tilbake med sin egen bil. Hvert besøk øker nivået: +10 % tips per nivå.",
 };

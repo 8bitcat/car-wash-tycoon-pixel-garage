@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "In Glimmersby schneit es und die Straßen sind gesalzen. Alle Autos sind weiß vom Salz, es kommen {0} % mehr Kunden und alle zahlen 50 % mehr. Im Winter schneit es zwei Tage pro Woche.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Salztag! Es schneit und jedes salzige Auto zahlt heute 50 % mehr.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "In Glimmersby schneit es! Die Straßen sind gesalzen, mehr Autos kommen und sie zahlen heute 50 % mehr.",
+  "A new regular!": "Ein neuer Stammkunde!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} mochte die Wäsche und kommt mit dem {1} wieder. Jeder Besuch bringt mehr Trinkgeld. {0} hat jetzt eine Seite im Autobuch.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} ist Stammkunde Stufe {1}: +{2} % Trinkgeld!",
+  "{0} is back with the {1}!": "{0} ist wieder da mit dem {1}!",
+  "Regulars": "Stammkunden",
+  "+{0}% tips": "+{0} % Trinkgeld",
+  "Comes to {0}": "Kommt nach {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Stammkunden kommen mit ihrem eigenen Auto wieder. Jeder Besuch hebt die Stufe: +10 % Trinkgeld pro Stufe.",
 };

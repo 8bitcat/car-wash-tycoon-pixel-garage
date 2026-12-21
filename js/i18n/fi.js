@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Glimmersbyssä sataa lunta ja tiet on suolattu. Kaikki autot ovat suolasta valkoisia, asiakkaita tulee {0} % enemmän ja kaikki maksavat 50 % enemmän. Talvella sataa lunta kahtena päivänä viikossa.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Suolapäivä! Sataa lunta ja jokainen suolainen auto maksaa tänään 50 % enemmän.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Glimmersbyssä sataa lunta! Tiet on suolattu, autoja tulee enemmän ja ne maksavat tänään 50 % enemmän.",
+  "A new regular!": "Uusi kanta-asiakas!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} piti pesusta ja tulee takaisin autollaan ({1}). Jokainen käynti tuo enemmän tippiä. {0} sai oman sivun Autokirjaan.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} on tason {1} kanta-asiakas: +{2} % tippiä!",
+  "{0} is back with the {1}!": "{0} on taas täällä ({1})!",
+  "Regulars": "Kanta-asiakkaat",
+  "+{0}% tips": "+{0} % tippiä",
+  "Comes to {0}": "Tulee: {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Kanta-asiakkaat palaavat omalla autollaan. Jokainen käynti nostaa tasoa: +10 % tippiä tasoa kohden.",
 };

@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Glimmersby'de kar yağıyor ve yollar tuzlandı. Tüm arabalar tuzdan bembeyaz, %{0} daha fazla müşteri geliyor ve hepsi %50 fazla ödüyor. Kışın haftada iki gün kar yağar.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Tuz günü! Kar yağıyor ve tuzlu her araba bugün %50 fazla ödüyor.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Glimmersby'de kar yağıyor! Yollar tuzlandı, daha çok araba geliyor ve bugün %50 fazla ödüyorlar.",
+  "A new regular!": "Yeni bir müdavim!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} yıkamayı sevdi ve {1} ile geri gelecek. Her ziyaret daha çok bahşiş verir. {0} artık Araba Kitabı'nda bir sayfaya sahip.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} artık {1}. seviye müdavim: +%{2} bahşiş!",
+  "{0} is back with the {1}!": "{0}, {1} ile geri döndü!",
+  "Regulars": "Müdavimler",
+  "+{0}% tips": "+%{0} bahşiş",
+  "Comes to {0}": "Gelir: {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Müdavimler kendi arabalarıyla geri gelir. Her ziyaret seviyeyi artırır: seviye başına +%10 bahşiş.",
 };

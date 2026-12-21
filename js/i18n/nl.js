@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Het sneeuwt in Glimmersby en de wegen zijn gestrooid. Alle auto's zijn wit van het zout, er komen {0}% meer klanten en ze betalen allemaal 50% meer. In de winter sneeuwt het twee dagen per week.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Zoutdag! Het sneeuwt en elke zoute auto betaalt vandaag 50% meer.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Het sneeuwt in Glimmersby! De wegen zijn gestrooid, er komen meer auto's en ze betalen vandaag 50% meer.",
+  "A new regular!": "Een nieuwe vaste klant!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} vond de wasbeurt fijn en komt terug met de {1}. Elk bezoek geeft meer fooi. {0} heeft nu een pagina in het Autoboek.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} is vaste klant niveau {1}: +{2}% fooi!",
+  "{0} is back with the {1}!": "{0} is terug met de {1}!",
+  "Regulars": "Vaste klanten",
+  "+{0}% tips": "+{0}% fooi",
+  "Comes to {0}": "Komt naar {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Vaste klanten komen terug met hun eigen auto. Elk bezoek verhoogt het niveau: +10% fooi per niveau.",
 };

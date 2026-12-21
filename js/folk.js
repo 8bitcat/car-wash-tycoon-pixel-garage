@@ -2,6 +2,7 @@
 // hallarna ner till väntrummet och sätter sig (eller ställer sig när stolarna är fulla). Med kaffe- och snacksautomaten
 // går kunden dit och handlar. När bilen snart är klar (det som är kvar av tvätten tar ungefär lika lång tid som
 // promenaden) går föraren ut till upphämtningen vid kassan, kliver in och betalar, och bilen kör iväg. Allt räknas i kartans bildpunkter och körs i fabrikens takt (även i window.__sim).
+import { stamFro } from './stam.js';
 import { K, L, F } from './fabrik.js';
 import { omr, hallSek } from './lager.js';
 import { BILAR } from './data.js';
@@ -62,7 +63,7 @@ function vagTill(p, x, y, utDorr = false) {
 }
 export function nyForare(b) {
   const bx = b.bana >= 0 ? K.BANA[b.bana] : K.BANA[0];
-  const p = { id: ++nr, bil: b, fro: b.id * 7 + b.modell, x: bx - 13, y: L.lamna + 6, vag: [], fas: 'gar', t: 0, dx: -1, dy: 0, gar: false, rast: 1 + Math.random() * 4 };
+  const p = { id: ++nr, bil: b, fro: b.stam != null ? stamFro(b.stam) : b.id * 7 + b.modell, x: bx - 13, y: L.lamna + 6, vag: [], fas: 'gar', t: 0, dx: -1, dy: 0, gar: false, rast: 1 + Math.random() * 4 };
   p.plats = ledigPlats(p);
   const [x, y] = platsPos(p);
   vagTill(p, x, y);

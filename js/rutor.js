@@ -12,6 +12,7 @@ import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 import { guideAktiv } from './guide.js';
 import { uppdragIdag, ftgNamn, LINJENAMN } from './uppdrag.js';
+import { STAM, STAM_NIVA, STAM_DRICKS, stamNiva, stamBesokt, stamKanda, stamFro } from './stam.js';
 
 // ---------- arkens kö ----------
 export const R = { namn: null, data: null, ko: [], t0: 0, ner: null };
@@ -533,7 +534,42 @@ const RUTA = {
   // Bilboken: sex bilar per sida
   bok(d) {
     const r = ark(236, 304, T(['Car Book', 'Bilboken']));
-    const nr = d.sida || 0, sida = SIDOR[nr], spalt = Math.floor((r.iw - 4) / 2), guld = !!sida.guld;
+    const nr = d.sida || 0, sidor = SIDOR.length + 1;
+    const bladdra = () => {
+      const tred = Math.floor((r.iw - 8) / 3), by = r.y + r.h - 32;
+      knapp('bok_bak', r.ix, by, tred, 22, '<', () => { d.sida = (nr + sidor - 1) % sidor; }, { farg: 'papp' });
+      skriv(`${nr + 1}/${sidor}`, V.W / 2, by + 7, { align: 'c', color: ink2 });
+      knapp('bok_fram', r.ix + r.iw - tred, by, tred, 22, '>', () => { d.sida = (nr + 1) % sidor; }, { farg: 'papp' });
+    };
+    // sista sidan: stamkunderna (rapporten ns4), med förare, bil, nivå och besök
+    if (nr === SIDOR.length) {
+      const spalt = Math.floor((r.iw - 4) / 2), kh = 34;
+      skriv(T(['Regulars', 'Stamkunder']), V.W / 2, r.iy, { align: 'c', color: ink });
+      skriv(`${stamKanda()}/${STAM.length}`, V.W / 2, r.iy + 11, { align: 'c', color: ink2 });
+      STAM.forEach((sk, i) => {
+        const fx = r.ix + (i % 2) * (spalt + 4), fy = r.iy + 24 + (i >> 1) * (kh + 3), ja = stamBesokt(i) > 0, n = stamNiva(i);
+        rect(fx, fy, spalt, kh, PAL.kontur);
+        rect(fx + 1, fy + 1, spalt - 2, kh - 2, ja ? (n >= 5 ? PAL.gul0 : PAL.vit) : PAL.gr2);
+        if (ja) {
+          g.save(); g.beginPath(); g.rect(fx + 1, fy + 1, 20, kh - 2); g.clip();
+          bild(figur(utseende(stamFro(i), 'kund'), 0, 0), fx + 3, fy + 5); g.restore();
+          skriv(sk.namn, fx + 22, fy + 3, { color: ink });
+          skriv('×' + stamBesokt(i), fx + spalt - 3, fy + 3, { align: 'r', color: ink2 });
+          lampor(fx + 22, fy + 13, n, STAM_NIVA.length);
+          if (n) { const p = Math.round(STAM_DRICKS * n * 100), ts = T(['+{0}% tips', '+{0} % dricks'], p); skriv(textW(ts) <= spalt - 57 ? ts : `+${p} %`, fx + 54, fy + 13, { color: PAL.filt3 }); }
+          skriv(T(BILAR[sk.modell].namn), fx + 22, fy + 24, { color: ink2 });
+        } else {
+          skriv('?', fx + 11, fy + 14, { align: 'c', color: PAL.gr4 });
+          skriv('???', fx + 22, fy + 3, { color: PAL.ink3 });
+          stycke(T(['Comes to {0}', 'Kommer till {0}'], T(PLATSER[sk.plats].namn)), fx + 22, fy + 14, spalt - 26, { color: PAL.ink3 });
+        }
+      });
+      const fot = T(['Regulars come back with their own car. Every visit raises the level: +10% tips per level.', 'Stamkunder kommer tillbaka med sin egen bil. Varje besök höjer nivån: +10 % dricks per nivå.']);
+      stycke(fot, r.ix, r.y + r.h - 36 - wrap(fot, r.iw).length * LINE, r.iw, { color: PAL.ora3, align: 'c' });
+      bladdra();
+      return;
+    }
+    const sida = SIDOR[nr], spalt = Math.floor((r.iw - 4) / 2), guld = !!sida.guld;
     // guldsidorna: en per plats, med platsens bilar i guld (bara de som tvättats där räknas)
     const har = (m) => (guld ? iGuld(sida.plats, m) : iBoken(m)), antal = (m) => (guld ? S.guld[`${sida.plats}:${m}`] : S.bok[m]);
     const oppen = !guld || platsOppen(sida.plats);
@@ -565,10 +601,7 @@ const RUTA = {
       ? T(['Full page: the Golden Brush (+20% tips).', 'Full sida: Gyllene borsten (+20 % dricks).'])
       : T(['Full page: {0} coins.', 'Full sida: {0} mynt.'], tal(sida.pris.mynt));
     stycke(klar ? T(['Page complete! Reward collected.', 'Sidan är full! Belöningen är din.']) : belo, r.ix, r.y + r.h - 58, r.iw, { color: klar ? PAL.filt3 : guld && !oppen ? PAL.ink3 : PAL.ora3, align: 'c' });
-    const tred = Math.floor((r.iw - 8) / 3), by = r.y + r.h - 32;
-    knapp('bok_bak', r.ix, by, tred, 22, '<', () => { d.sida = (nr + SIDOR.length - 1) % SIDOR.length; }, { farg: 'papp' });
-    skriv(`${nr + 1}/${SIDOR.length}`, V.W / 2, by + 7, { align: 'c', color: ink2 });
-    knapp('bok_fram', r.ix + r.iw - tred, by, tred, 22, '>', () => { d.sida = (nr + 1) % SIDOR.length; }, { farg: 'papp' });
+    bladdra();
   },
 
   // butiken: köpen i App Store. Startpaketet först när klockan går, sedan det som gör mest för spelet; det köpta sist

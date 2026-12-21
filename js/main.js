@@ -25,6 +25,7 @@ import { vanner as kompisar } from './vanner.js';
 import * as uppd from './appupdate.js';
 import { T, tal } from './sprak.js';
 import * as uppdrag from './uppdrag.js';
+import { STAM, STAM_DRICKS, stamBesok, stamBesokt } from './stam.js';
 
 const { g, V, PAL, rect, px, bild, panel, skriv, textW, knapp, zon, stapel, prick } = skarm;
 const { S } = lager;
@@ -86,13 +87,15 @@ fabrik.fabrikHandelser({
   betalt(b) {
     const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special) * (b.guld ? 2 : 1);
     const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')) * (1 + D.LEK_DRICKS * lager.omr('lek')));
-    const summa = Math.round(pris) + dricks;
+    // stamkunden (rapporten ns4): besöket räknas och ger +10 % av priset i dricks per nivå
+    if (b.stam != null) { b.stamRes = stamBesok(b.stam); b.stamDricks = Math.round(pris * STAM_DRICKS * b.stamRes.niva); }
+    const summa = Math.round(pris) + dricks + (b.stamDricks || 0);
     b.pris = Math.round(pris);
     lager.geMynt(summa); lager.geStj(stj);
     ljud.spela('kassa');
     const kx = b.x, ky = fabrik.L.disk - 40;                                 // ovanför bilen, fritt från kiosken och väntrummets lapp
     siffra(kx, ky, '+' + tal(summa));
-    if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
+    if (dricks || b.stamDricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks + (b.stamDricks || 0))), PAL.filt0);
     spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky + (dricks ? 22 : 11) };   // stjärnorna på en egen rad under beloppet
     const [sx, sy] = karta.tillSkarm(kx, ky);
     karta.kassaBetalt(summa, stj);
@@ -115,6 +118,12 @@ fabrik.fabrikHandelser({
     if (S.tvattade === 3) mat('tre_bilar');
     guide.guideHandelse('bil_klar');
     efterBil(b);
+  },
+  // en stamkund som varit här förut svänger in (rapporten ns4)
+  stamKommer(b) {
+    if (!stamBesokt(b.stam) || oppen()) return;
+    mat('stam_kom'); ljud.spela('horn', { ton: 1.3 });
+    meddela(T(['{0} is back with the {1}!', '{0} är tillbaka med sin {1}!'], STAM[b.stam].namn, T(D.BILAR[b.modell].namn)), PAL.gul0, { d: 3 });
   },
   gick() {
     ljud.spela('horn'); mat('kund_gick');
@@ -204,6 +213,12 @@ function efterBil(bilen) {
   if (!guide.guideAktiv() && !S.sett.kalkTips && !lager.kalkyl() && kk != null && lager.hallar().length > 1 && S.mynt >= kk) {
     S.sett.kalkTips = true; lager.spara(); mat('kalk_tips');
     att.push(['info', { titel: T(['From Bengt', 'Från Bengt']), text: T(['Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.', 'Vilken hall bromsar? Anställ Kalkyleraren under Runtom för {0} mynt så räknar hon ut det.'], tal(kk)), knapp: T(['Show me', 'Visa']), sedan: () => visa('omraden', { markera: 'kalk' }) }]);
+  }
+  // stamkunden (rapporten ns4): första besöket ger en egen sida i Bilboken, och en ny nivå sägs till
+  if (bilen.stamRes) {
+    const sk = STAM[bilen.stam], r = bilen.stamRes;
+    if (r.forsta) { mat('stam_ny'); att.push(['info', { titel: T(['A new regular!', 'En ny stamkund!']), text: T(['{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.', '{0} gillade tvätten och kommer tillbaka med sin {1}. Varje besök ger mer dricks. {0} har nu en sida i Bilboken.'], sk.namn, T(D.BILAR[sk.modell].namn)), knapp: T(['Show me', 'Visa']), sedan: () => visa('bok', { sida: D.SIDOR.length }) }]); }
+    else if (r.upp) { mat('stam_niva_' + r.niva); ljud.spela('levelup'); meddela(T(['{0} is a level {1} regular: +{2}% tips!', '{0} är stamkund nivå {1}: +{2} % dricks!'], sk.namn, r.niva, Math.round(STAM_DRICKS * r.niva * 100)), PAL.gul0, { d: 4 }); }
   }
   // dagens uppdrag (rapporten ns1): framsteget över bilen, och ett klart uppdrag betalar och firas
   const upp = uppdrag.raknaUppdrag(bilen);

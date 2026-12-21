@@ -511,4 +511,12 @@ export default {
   "It's snowing in Glimmersby and the roads are salted. Every car is white with salt, {0}% more customers come and they all pay 50% more. In winter it snows two days a week.": "Salju turun di Glimmersby dan jalanan diberi garam. Semua mobil putih karena garam, pelanggan datang {0}% lebih banyak dan semuanya membayar 50% lebih. Di musim dingin salju turun dua hari seminggu.",
   "Salt day! It's snowing and every salty car pays 50% more today.": "Hari garam! Salju turun dan setiap mobil bergaram membayar 50% lebih hari ini.",
   "It's snowing in Glimmersby! The roads are salted, more cars are coming and they pay 50% more today.": "Salju turun di Glimmersby! Jalanan diberi garam, lebih banyak mobil datang dan membayar 50% lebih hari ini.",
+  "A new regular!": "Pelanggan tetap baru!",
+  "{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.": "{0} suka cuciannya dan akan kembali dengan {1}. Setiap kunjungan memberi lebih banyak tip. {0} sekarang punya halaman di Buku Mobil.",
+  "{0} is a level {1} regular: +{2}% tips!": "{0} pelanggan tetap level {1}: +{2}% tip!",
+  "{0} is back with the {1}!": "{0} kembali dengan {1}!",
+  "Regulars": "Pelanggan tetap",
+  "+{0}% tips": "+{0}% tip",
+  "Comes to {0}": "Datang ke {0}",
+  "Regulars come back with their own car. Every visit raises the level: +10% tips per level.": "Pelanggan tetap kembali dengan mobil sendiri. Setiap kunjungan menaikkan level: +10% tip per level.",
 };

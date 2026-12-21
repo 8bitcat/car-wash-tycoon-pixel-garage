@@ -10,6 +10,7 @@ import { BILAR, HALLAR, OMR, LINJER, LINJEID } from './data.js';
 import { S, bastaKop, stjarnFolk, lerdagNu, saltdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusLage, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
+import { stamBesokt } from './stam.js';
 import { KIOSK, LEK, KORV, kioskBak, vantrumBild, lekBild, korvBild, ritaKassa, ritaVantrum, ritaForare, ritaLek, ritaGatan, korvHandelse, rensaMiljo } from './miljo.js';
 import { VR, GANG_X, hamtY } from './folk.js';
 import { SL, BL, BAT, LIN } from './stor.js';
@@ -429,6 +430,8 @@ function ritaBil(b, t) {
   if (b.lera > 0.02) bild(overlag(b.modell, b.rikt, b.salt ? 'salt' : 'lera', steg6(b.lera / 0.8)), sx, sy);
   if (b.skum > 0.05) bild(overlag(b.modell, b.rikt, 'skum', steg6(b.skum)), sx, sy);
   if (b.vat > 0.05) bild(overlag(b.modell, b.rikt, 'vat', steg6(b.vat)), sx, sy);
+  // stamkunden (rapporten ns4): ett litet hjärta som guppar över bilen
+  if (b.stam != null && stamBesokt(b.stam) && !b.onskan) bild(ikon('hjarta'), Math.round(sx + sp.w / 2 - 6), sy - 12 - (Math.floor(t * 2) % 2));
   if (b.guld) {
     // guldbilen blänker hela tiden: ett vitt kors som vandrar över taket
     const a = (t * 0.9 + b.id * 0.31) % 1;

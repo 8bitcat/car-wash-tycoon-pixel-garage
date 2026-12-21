@@ -5,6 +5,7 @@
 // vid kassan längst bak (kiosken mellan banorna vid upphämtningen). Där kliver föraren in, betalar och kör ut.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
 import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS, TID_F, MC, MOPED, TRAKTOR, SMA_CHANS, LINJEID } from './data.js';
+import { STAM, stamKommer } from './stam.js';
 import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, saltdagNu, vaderdagNu, omr } from './lager.js';
 import { nyForare, uppdateraFolk, forareFramme, forareSlapp } from './folk.js';
 import { uppdateraStor } from './stor.js';
@@ -158,6 +159,9 @@ export function uppdatera(dt, o = {}) {
       F.nasta = (PLATSER[S.plats].takt * TID_F / kundFaktor()) * (0.7 + Math.random() * 0.6);
       const sp = specialIdag(), harSp = F.bilar.some((b) => b.special);
       const b = nyBil(!sp.klar && !harSp && S.tvattade >= 3 && Math.random() < 0.25);
+      // ibland en stamkund med sin egen bil (rapporten ns4)
+      const si = b.special ? null : stamKommer(F.bilar);
+      if (si != null) { b.modell = STAM[si].modell; b.stam = si; b.guld = false; b.lera = vaderdagNu() ? Math.max(BILAR[b.modell].lera, 0.8) : BILAR[b.modell].lera; H.stamKommer?.(b); }
       // var sjätte kund ungefär har ett önskemål om en av de byggda hallarna (från bil 8 och två hallar)
       const byggda = hallar();
       if (!b.special && S.tvattade >= 8 && byggda.length >= 2 && Math.random() < 0.17) { b.onskan = byggda[Math.floor(Math.random() * byggda.length)]; H.nyOnskan?.(b); }

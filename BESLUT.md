@@ -162,3 +162,9 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   (även linjernas fordon) får ett vitt saltdamm i stället för lera, marken får snödrivor (i kartans cache), snöflingor
   singlar ner med ett ljust dis, listen får en blå snöflinga med förklaring, en lapp första gången på dagen och en
   morgonnotis (id 407) dagen före. Prov: tools/saltprov.mjs (klockan ställd på en saltdag i januari), lerprov oförändrat.
+- **ns4 Stamkunder:** tio namngivna stamkunder (`js/stam.js`), två per plats med en egen bil ur platsens modeller och
+  alltid samma förare. Från tvättad bil 12 är 8 % av de nya kunderna en stamkund som inte redan varit där samma speldag.
+  Varje betalning räknas: nivå 1–5 vid 1/4/10/20/35 besök och +10 % av priset i dricks per nivå. Första besöket ger rutan
+  «En ny stamkund!» med Visa till hennes/hans sida, sedan kommer «Doris är tillbaka med sin Familjekombi!», ett hjärta
+  över bilen och en lapp vid ny nivå. Bilboken har en sista sida «Stamkunder» (okända visar vilken plats de kommer till).
+  Prov: tools/stamprov.mjs (sv, de).

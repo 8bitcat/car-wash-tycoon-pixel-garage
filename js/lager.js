@@ -19,6 +19,7 @@ function ny() {
     guld: {},                                // guldbilarna: 'plats:modell' → antal
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
     franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
+    stam: {},                                // stamkunderna (rapporten ns4): index → { besok, dag }
     uppdrag: null,                           // dagens uppdrag från företagen (rapporten ns1): { dag, plats, lista, sedd }
     rusning: 0,                              // när rusningen senast startade (ms), rapporten s8
     pokaler: [], pottKoll: '',              // veckopottens pokaler [{ vecka, plats }] och senast kollade vecka (rapporten s7)
@@ -39,7 +40,7 @@ function lasIn() {
     if (s && s.v === 1) {
       const b = ny();
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
-      for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett', 'franchise']) s[k] = { ...b[k], ...(s[k] || {}) };
+      for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett', 'franchise', 'stam']) s[k] = { ...b[k], ...(s[k] || {}) };
       // Storlinjen delades upp i en linje per fordonsslag (1.0.8): nivå 1 = bussar, 2 = lastbilar, 3 = spårvagnar, 4 = flyg
       for (const f of Object.values(s.fab)) {
         const n = f && f.o && f.o.stor;
