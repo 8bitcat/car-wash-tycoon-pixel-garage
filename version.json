@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "title": "Storlinjen: bussar, lastbilar och spårvagnar, kassan längst bak, trefärgat rödljus, kunder som sitter i väntrummet och längre tvätt",
-  "zip": "app-paket/carwash-1.0.5.zip",
-  "sha256": "be63bafccb9b94fe58e394813c0682a2bb25dc58241cbaa352af1cbfe9493b62"
+  "version": "1.0.6",
+  "title": "Kalkyleraren visar flaskhalsen, och tvätten tar längre tid",
+  "zip": "app-paket/carwash-1.0.6.zip",
+  "sha256": "27cb9435775266c5a65caf552b3d75b5643bb31ea8af2111195b6e00b154aee3"
 }
