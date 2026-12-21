@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Veneet, junat ja koneet",
   "Rush ready!": "Ruuhka valmis!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Ruuhka! Kaksi kertaa enemmän asiakkaita {0} minuutin ajan. Napauta autoja ja auta!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Mikä halli jarruttaa? Palkkaa laskija kohdasta Ympäristö {0} kolikolla, niin hän selvittää sen.",
+  "Show me": "Näytä",
 };

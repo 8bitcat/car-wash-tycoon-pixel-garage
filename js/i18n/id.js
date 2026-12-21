@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Kapal, kereta dan pesawat",
   "Rush ready!": "Jam sibuk siap!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Jam sibuk! Dua kali lipat pelanggan selama {0} menit. Ketuk mobil dan bantu!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Aula mana yang memperlambat? Rekrut penghitung di Sekitar seharga {0} koin dan dia akan menghitungnya.",
+  "Show me": "Tunjukkan",
 };

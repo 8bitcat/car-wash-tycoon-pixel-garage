@@ -10,6 +10,7 @@ import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, K
 import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
+import { guideAktiv } from './guide.js';
 
 // ---------- arkens kö ----------
 export const R = { namn: null, data: null, ko: [], t0: 0, ner: null };
@@ -211,7 +212,8 @@ const RUTA = {
       // utan kalkylerare: ett tips om att anställa en (i Runtom), så att man ser vilken hall som är långsammast
       // (rapporten 21 dec, nu1: en gul ruta med knappen direkt, i stället för en grå text som skickar till Runtom)
       const kk = omrKost('kalk');
-      if (!kalkyl() && kk != null && S.tvattade > 0 && byggdaHallar().length > 1) {
+      // (nm3: inte under guiden, där Bengt ber spelaren anställa en tvättare)
+      if (!kalkyl() && kk != null && S.tvattade > 0 && byggdaHallar().length > 1 && !guideAktiv()) {
         const s = T(['Which hall is slowing you down? The Calculator works it out.', 'Vilken hall bromsar? Kalkyleraren räknar ut det.']);
         const rad = wrap(s, r.iw - 6).length, bh = 8 + rad * LINE + 24;
         bricka(r.ix - 2, y, r.iw + 4, bh, true);

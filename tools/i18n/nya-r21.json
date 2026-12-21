@@ -298,5 +298,35 @@
   "tr": "Yoğun saat! {0} dakika boyunca iki kat müşteri. Arabalara dokun ve yardım et!",
   "id": "Jam sibuk! Dua kali lipat pelanggan selama {0} menit. Ketuk mobil dan bantu!",
   "ms": "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!"
+ },
+ "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": {
+  "de": "Welche Halle bremst dich? Stelle unter Umgebung die Kalkulatorin für {0} Münzen ein, dann rechnet sie es aus.",
+  "fr": "Quel hall te ralentit ? Engage la calculatrice dans Autour pour {0} pièces et elle le trouve.",
+  "es": "¿Qué nave te frena? Contrata a la calculadora en Alrededor por {0} monedas y ella lo averigua.",
+  "it": "Quale capannone ti rallenta? Assumi la calcolatrice in Intorno per {0} monete e lo scopre lei.",
+  "pt": "Qual galpão está te atrasando? Contrate a calculista em Arredores por {0} moedas e ela descobre.",
+  "nl": "Welke hal remt je af? Neem de calculator aan onder Rondom voor {0} munten en zij rekent het uit.",
+  "da": "Hvilken hal bremser dig? Ansæt kalkulatøren under Omkring for {0} mønter, så regner hun det ud.",
+  "nb": "Hvilken hall bremser deg? Ansett kalkulatøren under Rundt for {0} mynter, så regner hun det ut.",
+  "fi": "Mikä halli jarruttaa? Palkkaa laskija kohdasta Ympäristö {0} kolikolla, niin hän selvittää sen.",
+  "pl": "Która hala cię spowalnia? Zatrudnij kalkulatorkę w zakładce Wokół za {0} monet, a ona to wyliczy.",
+  "tr": "Hangi salon seni yavaşlatıyor? Çevre bölümünden {0} jetona hesapçıyı işe al, o bulsun.",
+  "id": "Aula mana yang memperlambat? Rekrut penghitung di Sekitar seharga {0} koin dan dia akan menghitungnya.",
+  "ms": "Dewan mana yang melambatkan anda? Upah pengira di Sekitar dengan {0} syiling dan dia akan mengiranya."
+ },
+ "Show me": {
+  "de": "Zeig mal",
+  "fr": "Montre-moi",
+  "es": "Muéstrame",
+  "it": "Fammi vedere",
+  "pt": "Mostre",
+  "nl": "Laat zien",
+  "da": "Vis mig",
+  "nb": "Vis meg",
+  "fi": "Näytä",
+  "pl": "Pokaż",
+  "tr": "Göster",
+  "id": "Tunjukkan",
+  "ms": "Tunjukkan"
  }
 }

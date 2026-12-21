@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Bot, kereta api dan kapal terbang",
   "Rush ready!": "Waktu sibuk sedia!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Dewan mana yang melambatkan anda? Upah pengira di Sekitar dengan {0} syiling dan dia akan mengiranya.",
+  "Show me": "Tunjukkan",
 };

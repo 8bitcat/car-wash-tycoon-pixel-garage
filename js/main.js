@@ -195,6 +195,12 @@ function efterBil(bilen) {
   } else if (bok.ny && S.tvattade > 1 && !guide.guideAktiv()) {
     att.push(['nybil', { modell: bilen.modell, titel: T(['New in the Car Book!', 'Ny i Bilboken!']), text: T(['{0}: {1} of {2} cars collected.', '{0}: {1} av {2} bilar samlade.'], namn, lager.bokAntal(), D.BILAR.length) }]);
   }
+  // Bengt nämner Kalkyleraren en gång efter guiden, när det finns två hallar och spelaren har råd (rapporten nm3)
+  const kk = lager.omrKost('kalk');
+  if (!guide.guideAktiv() && !S.sett.kalkTips && !lager.kalkyl() && kk != null && lager.hallar().length > 1 && S.mynt >= kk) {
+    S.sett.kalkTips = true; lager.spara(); mat('kalk_tips');
+    att.push(['info', { titel: T(['From Bengt', 'Från Bengt']), text: T(['Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.', 'Vilken hall bromsar? Anställ Kalkyleraren under Runtom för {0} mynt så räknar hon ut det.'], tal(kk)), knapp: T(['Show me', 'Visa']), sedan: () => visa('omraden', { markera: 'kalk' }) }]);
+  }
   // guldbilen: i guldsidan för platsen, och en full guldsida ger en dekoration vid fabriken
   if (bilen.guld) {
     const gb = lager.laggIGuld(bilen.modell);

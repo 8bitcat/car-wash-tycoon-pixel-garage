@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Boote, Züge und Flugzeuge",
   "Rush ready!": "Ansturm bereit!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Ansturm! Doppelt so viele Kunden für {0} Minuten. Tippe auf die Autos und hilf mit!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Welche Halle bremst dich? Stelle unter Umgebung die Kalkulatorin für {0} Münzen ein, dann rechnet sie es aus.",
+  "Show me": "Zeig mal",
 };

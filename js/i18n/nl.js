@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Boten, treinen en vliegtuigen",
   "Rush ready!": "Spits klaar!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Spits! Twee keer zoveel klanten gedurende {0} minuten. Tik op de auto's en help mee!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Welke hal remt je af? Neem de calculator aan onder Rondom voor {0} munten en zij rekent het uit.",
+  "Show me": "Laat zien",
 };

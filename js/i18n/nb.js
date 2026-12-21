@@ -465,4 +465,6 @@ export default {
   "Boats, trains and planes": "Båter, tog og fly",
   "Rush ready!": "Rushtid klar!",
   "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Rushtid! Dobbelt så mange kunder i {0} minutter. Trykk på bilene og hjelp til!",
+  "Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": "Hvilken hall bremser deg? Ansett kalkulatøren under Rundt for {0} mynter, så regner hun det ut.",
+  "Show me": "Vis meg",
 };

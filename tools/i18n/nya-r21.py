@@ -133,6 +133,22 @@ T = {
  "Yoğun saat! {0} dakika boyunca iki kat müşteri. Arabalara dokun ve yardım et!",
  "Jam sibuk! Dua kali lipat pelanggan selama {0} menit. Ketuk mobil dan bantu!",
  "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!"],
+# nm3: Bengt nämner Kalkyleraren efter guiden
+"Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.": [
+ "Welche Halle bremst dich? Stelle unter Umgebung die Kalkulatorin für {0} Münzen ein, dann rechnet sie es aus.",
+ "Quel hall te ralentit ? Engage la calculatrice dans Autour pour {0} pièces et elle le trouve.",
+ "¿Qué nave te frena? Contrata a la calculadora en Alrededor por {0} monedas y ella lo averigua.",
+ "Quale capannone ti rallenta? Assumi la calcolatrice in Intorno per {0} monete e lo scopre lei.",
+ "Qual galpão está te atrasando? Contrate a calculista em Arredores por {0} moedas e ela descobre.",
+ "Welke hal remt je af? Neem de calculator aan onder Rondom voor {0} munten en zij rekent het uit.",
+ "Hvilken hal bremser dig? Ansæt kalkulatøren under Omkring for {0} mønter, så regner hun det ud.",
+ "Hvilken hall bremser deg? Ansett kalkulatøren under Rundt for {0} mynter, så regner hun det ut.",
+ "Mikä halli jarruttaa? Palkkaa laskija kohdasta Ympäristö {0} kolikolla, niin hän selvittää sen.",
+ "Która hala cię spowalnia? Zatrudnij kalkulatorkę w zakładce Wokół za {0} monet, a ona to wyliczy.",
+ "Hangi salon seni yavaşlatıyor? Çevre bölümünden {0} jetona hesapçıyı işe al, o bulsun.",
+ "Aula mana yang memperlambat? Rekrut penghitung di Sekitar seharga {0} koin dan dia akan menghitungnya.",
+ "Dewan mana yang melambatkan anda? Upah pengira di Sekitar dengan {0} syiling dan dia akan mengiranya."],
+"Show me": ["Zeig mal", "Montre-moi", "Muéstrame", "Fammi vedere", "Mostre", "Laat zien", "Vis mig", "Vis meg", "Näytä", "Pokaż", "Göster", "Tunjukkan", "Tunjukkan"],
 }
 ut = {en: dict(zip(K, v)) for en, v in T.items()}
 for en, v in T.items(): assert len(v) == 13, en
