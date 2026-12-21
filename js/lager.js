@@ -315,6 +315,34 @@ export function fabrikPerMin() {
   return kapacitet() * 60 * snitt;
 }
 export const spannMynt = () => Math.max(3000, Math.round(fabrikPerMin() * 10 / 100) * 100);
+// Kalkyleraren nivå 2 (rapporten ns2): köpet i hallarna som ger flest bilar i timmen per mynt. Räknas genom att lägga
+// till en person eller en maskinnivå på prov och se hur fabrikens takt ändras.
+export function bastaKop() {
+  if (omr('kalk') < 2 || !S.tvattade) return null;
+  const fore = kapacitet();
+  let bast = null;
+  const prova = (id, typ, kost, gor, angra) => {
+    if (kost == null) return;
+    gor(); const mer = (kapacitet() - fore) * 3600; angra();
+    if (mer > 0.05 && (!bast || mer / kost > bast.mer / bast.kost)) bast = { id, typ, kost, mer };
+  };
+  for (const id of hallar()) {
+    const h = fab().h[id];
+    prova(id, 'folk', folkKost(id), () => h.folk.push('?'), () => h.folk.pop());
+    prova(id, 'maskin', maskinKost(id), () => { h.m = (h.m || 0) + 1; }, () => { h.m--; });
+  }
+  return bast;
+}
+// Kalkyleraren nivå 3: hur många timmar borta det tar innan förmannen i hallen har tjänat in sin lön. Förmannen höjer
+// tvätten när spelaren är borta med BORTA_F delat på antalet hallar (bortaF), räknat på platsens snittbil.
+export function formanTimmar(id) {
+  const c = formanKost(id), hs = hallar();
+  if (omr('kalk') < 3 || c == null || !hs.length) return null;
+  const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
+  const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
+  const perH = Math.min(3600 * kapacitet(f), 3600 / (PLATSER[S.plats].takt * TID_F / kundFaktor())) * snitt * BORTA_F / hs.length;
+  return perH > 0 ? c / perH : null;
+}
 
 // ---------- dagens mål ----------
 export const dagensMal = () => dagMal(S.dag.n);

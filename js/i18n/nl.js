@@ -500,4 +500,11 @@ export default {
   "Tramways": "Trambedrijf",
   "Railways": "Spoorwegen",
   "Glimmersby Airport": "Luchthaven Glimmersby",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Neem een calculator aan die uitrekent welke hal de bottleneck is. Ze toont het op de kaart en in de hallen en loopt erheen met haar blocnote. Niveau 2: een pijl wijst de aankoop aan die de meeste auto's per munt oplevert. Niveau 3: ze rekent uit wanneer een voorman loont.",
+  "The Calculator now points at the best buy with an arrow.": "De calculator wijst nu met een pijl de beste aankoop aan.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "De calculator rekent nu uit wanneer een voorman loont. Kijk in de hallen.",
+  "Best buy: +{0} cars an hour": "Beste aankoop: +{0} auto's per uur",
+  "Calculator: the foreman pays for himself in under an hour away.": "Calculator: de voorman verdient zichzelf terug in minder dan een uur weg.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Calculator: de voorman verdient zichzelf terug na ongeveer een uur weg.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Calculator: de voorman verdient zichzelf terug na ongeveer {0} uur weg.",
 };

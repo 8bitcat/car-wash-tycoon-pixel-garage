@@ -500,4 +500,11 @@ export default {
   "Tramways": "Raitiotiet",
   "Railways": "Rautatiet",
   "Glimmersby Airport": "Glimmersbyn lentokenttä",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Palkkaa laskija, joka selvittää, mikä halli on pullonkaula. Hän näyttää sen kartalla ja halleissa ja kävelee sinne lehtiönsä kanssa. Taso 2: nuoli osoittaa oston, joka tuo eniten autoja kolikkoa kohden. Taso 3: hän laskee, milloin työnjohtaja kannattaa.",
+  "The Calculator now points at the best buy with an arrow.": "Laskija osoittaa nyt parhaan oston nuolella.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "Laskija laskee nyt, milloin työnjohtaja kannattaa. Katso halleihin.",
+  "Best buy: +{0} cars an hour": "Paras osto: +{0} autoa tunnissa",
+  "Calculator: the foreman pays for himself in under an hour away.": "Laskija: työnjohtaja maksaa itsensä alle tunnin poissaolossa.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Laskija: työnjohtaja maksaa itsensä noin tunnin poissaolon jälkeen.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Laskija: työnjohtaja maksaa itsensä noin {0} tunnin poissaolon jälkeen.",
 };

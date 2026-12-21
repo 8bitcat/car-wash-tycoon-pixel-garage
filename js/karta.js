@@ -7,7 +7,7 @@ import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
 import { BILAR, HALLAR, OMR, LINJER, LINJEID } from './data.js';
-import { S, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
+import { S, bastaKop, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusLage, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 import { KIOSK, LEK, KORV, kioskBak, vantrumBild, lekBild, korvBild, ritaKassa, ritaVantrum, ritaForare, ritaLek, ritaGatan, korvHandelse, rensaMiljo } from './miljo.js';
@@ -1214,6 +1214,13 @@ function lapp(sx, sy, s, list, hoger = false) {
   skriv(s, x + 5, y + 2, { color: PAL.ink });
   return w;
 }
+// en liten pil som pekar åt höger (spetsen i x), med mörk kontur
+function pil(x, y, farg) {
+  for (let i = 0; i < 5; i++) { rect(x - 9 + i, y - 4 + i, 1, 9 - i * 2, PAL.kontur); }
+  rect(x - 13, y - 2, 5, 5, PAL.kontur);
+  for (let i = 0; i < 4; i++) rect(x - 8 + i, y - 3 + i, 1, 7 - i * 2, farg);
+  rect(x - 12, y - 1, 5, 3, farg);
+}
 // kundens önskemål: en pratbubbla med hallens ikon (eller en bock när önskan är uppfylld) ovanför bilen
 function pratbubbla(cx, botten, ik, t) {
   const c = ikon(ik), w = c.width + 6, h = c.height + 5, x = Math.round(cx - w / 2), y = botten - h - 3 - (Math.floor(t * 2) % 2);
@@ -1419,11 +1426,18 @@ function ritaBygge(synlig) {
 
 // flaskhalsen och köpen syns på hallarna, tomterna säger vad de är och kostar
 function lappar(synlig) {
-  const fl = S.tvattade > 0 && omr('kalk') ? flaskhals() : null;
+  const fl = S.tvattade > 0 && omr('kalk') ? flaskhals() : null, bast = bastaKop();
   for (const r of L.rader) {
     if (!r.byggd || !synlig(r.y, r.y + K.HALL_H)) continue;
     let [sx, sy] = tillSkarm(HX1 - 3, r.y + VAGG + 2);
     if (r.id === fl) { lapp(sx, sy, T(['Bottleneck · {0} s', 'Flaskhals · {0} s'], (Math.round(hallSek(r.id) * 10) / 10).toFixed(1)), PAL.rod2, true); sy += 13; }
+    // Kalkyleraren nivå 2 (rapporten ns2): det bästa köpet får lappen och en studsande pil, även när mynten inte räcker än
+    if (bast && r.id === bast.id) {
+      const s = bast.typ === 'folk' ? T(['Hire · {0}', 'Anställ · {0}'], tal(bast.kost)) : T(['Machine · {0}', 'Maskin · {0}'], tal(bast.kost));
+      const w = lapp(sx, sy, s, S.mynt >= bast.kost ? PAL.filt2 : PAL.gr4, true), studs = Math.floor(performance.now() / 160) % 4 < 2 ? 0 : 2;
+      pil(sx - w - 4 - studs, sy + 5, PAL.gul1);
+      continue;
+    }
     const fk = folkKost(r.id), mk = maskinKost(r.id);
     const kop = [fk != null && S.mynt >= fk ? [fk, T(['Hire · {0}', 'Anställ · {0}'], tal(fk))] : null, mk != null && S.mynt >= mk ? [mk, T(['Machine · {0}', 'Maskin · {0}'], tal(mk))] : null].filter(Boolean).sort((a, b) => a[0] - b[0])[0];
     // med kalkylerare pekar de gröna lapparna bara på flaskhalsen, där ett köp faktiskt ger fart

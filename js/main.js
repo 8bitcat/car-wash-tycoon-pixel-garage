@@ -340,7 +340,15 @@ rutor.handlingar({
     ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
     meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.OMR[k].namn), lager.omr(k)), PAL.gul0);
     if (k === 'bana') { F.banor = []; fabrik.L.nyckel = ''; }
-    if (k === 'kalk') { stang(); setTimeout(() => karta.kalkAnstalld(), 150); }
+    if (k === 'kalk' && lager.omr(k) === 1) { stang(); setTimeout(() => karta.kalkAnstalld(), 150); }
+    // Kalkyleraren nivå 2 och 3 (rapporten ns2): kameran till det bästa köpet, eller en lapp om förmannen
+    if (k === 'kalk' && lager.omr(k) === 2) {
+      stang();
+      const b = lager.bastaKop(), r = b && fabrik.L.rader.find((x) => x.id === b.id);
+      if (r) setTimeout(() => karta.visaRad(r.y + 20), 150);
+      meddela(T(['The Calculator now points at the best buy with an arrow.', 'Kalkyleraren pekar nu ut det bästa köpet med en pil.']), PAL.gul0, { d: 5 });
+    }
+    if (k === 'kalk' && lager.omr(k) === 3) meddela(T(['The Calculator now works out when a foreman pays off. Look in the halls.', 'Kalkyleraren räknar nu ut när en förman lönar sig. Titta i hallarna.']), PAL.gul0, { d: 5 });
     if (D.LINJEID.includes(k)) { stang(); setTimeout(() => karta.visaRad((fabrik.layout().lin[k] ?? fabrik.L.stor) + 30), 150); }
     if (k === 'bat') { stang(); setTimeout(() => karta.visaRad(fabrik.L.bat + 30), 150); }
   },

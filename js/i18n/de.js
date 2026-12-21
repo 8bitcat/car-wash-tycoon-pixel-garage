@@ -500,4 +500,11 @@ export default {
   "Tramways": "Straßenbahn",
   "Railways": "Eisenbahn",
   "Glimmersby Airport": "Flughafen Glimmersby",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Stelle eine Kalkulatorin ein, die ausrechnet, welche Halle der Engpass ist. Sie zeigt ihn auf der Karte und in den Hallen und geht mit ihrem Block hin. Stufe 2: Ein Pfeil zeigt auf den Kauf, der die meisten Autos pro Münze bringt. Stufe 3: Sie rechnet aus, wann sich ein Vorarbeiter lohnt.",
+  "The Calculator now points at the best buy with an arrow.": "Die Kalkulatorin zeigt jetzt mit einem Pfeil auf den besten Kauf.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "Die Kalkulatorin rechnet jetzt aus, wann sich ein Vorarbeiter lohnt. Schau in die Hallen.",
+  "Best buy: +{0} cars an hour": "Bester Kauf: +{0} Autos pro Stunde",
+  "Calculator: the foreman pays for himself in under an hour away.": "Kalkulatorin: Der Vorarbeiter hat seinen Lohn in unter einer Stunde Abwesenheit drin.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Kalkulatorin: Der Vorarbeiter hat seinen Lohn nach etwa einer Stunde Abwesenheit drin.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Kalkulatorin: Der Vorarbeiter hat seinen Lohn nach etwa {0} Stunden Abwesenheit drin.",
 };

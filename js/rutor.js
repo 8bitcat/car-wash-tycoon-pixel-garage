@@ -5,7 +5,7 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, omrKraver, kopOmr, kalkyl, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
+  omr, omrMax, omrKost, omrKraver, kopOmr, kalkyl, bastaKop, formanTimmar, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
 import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
@@ -259,8 +259,17 @@ const RUTA = {
     }
     y += 44;
     for (const sn of stjarnFolk(id)) { bild(GR.ikon('stjarna'), r.ix, y - 2); skriv(T(['{0} (star staff): +{1}% speed', '{0} (stjärnpersonal): +{1} % fart'], sn, Math.round(STJARN_F * 100)), r.ix + 15, y, { color: PAL.gul4 }); y += 13; }
+    // Kalkyleraren nivå 2 (rapporten ns2): en gul rad över knappen för det köp som ger flest bilar per mynt
+    const bk = bastaKop();
+    const bastRad = (typ) => {
+      if (!bk || bk.id !== id || bk.typ !== typ) return;
+      const s = T(['Best buy: +{0} cars an hour', 'Bästa köpet: +{0} bilar i timmen'], Math.max(1, Math.round(bk.mer)));
+      rect(r.ix - 2, y, textW(s) + 20, 13, PAL.kontur); rect(r.ix - 1, y + 1, textW(s) + 18, 11, PAL.gul1);
+      bild(GR.ikon('kalk'), r.ix, y + 1); skriv(s, r.ix + 14, y + 3, { color: ink }); y += 15;
+    };
     const fk = folkKost(id);
     if (fk != null) {
+      bastRad('folk');
       knapp('anst', r.ix, y, r.iw, 22, T(['Hire a {0} · {1}', 'Anställ en {0} · {1}'], T(roll), tal(fk)), () => (anstall(id) ? H.anstalld && H.anstalld(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
       y += 25; saknasRad(fk);
       efter(sek * FOLK_F[Math.max(1, namn.length)] / FOLK_F[Math.max(1, namn.length + 1)]);
@@ -276,6 +285,7 @@ const RUTA = {
     y += 27;
     if (nasta) {
       y += stycke(T(['Next: {0}, {1} times faster than by hand.', 'Nästa: {0}, {1} gånger snabbare än för hand.'], T(nasta.namn), dec(nasta.f)), r.ix + 4, y, r.iw - 8, { color: ink2 }) + 3;
+      bastRad('maskin');
       knapp('maskin', r.ix + 4, y, r.iw - 8, 22, T(['Buy · {0}', 'Köp · {0}'], tal(mk)), () => (kopMaskin(id) ? H.maskin && H.maskin(id) : H.saknas && H.saknas()), { farg: S.mynt >= mk ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
       y += 25; saknasRad(mk);
       const forut = m ? h.maskiner[m - 1].f : 1;
@@ -299,6 +309,15 @@ const RUTA = {
         y += stycke(T(['A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.', 'En förman anställer och köper maskiner i hallen själv, och dubblar tvätten här medan du är borta.']), r.ix + 4, y, r.iw - 8, { color: ink2 }) + 3;
         knapp('forman', r.ix + 4, y, r.iw - 8, 22, T(['Hire a foreman · {0}', 'Anställ en förman · {0}'], tal(fk2)), () => (anstallForman(id) ? H.forman && H.forman(id) : H.saknas && H.saknas()), { farg: S.mynt >= fk2 ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
         y += 25; saknasRad(fk2);
+        // Kalkyleraren nivå 3: när förmannen har tjänat in sin lön på tvätten medan spelaren är borta
+        const ft = formanTimmar(id);
+        if (ft != null) {
+          const s = ft < 1 ? T(['Calculator: the foreman pays for himself in under an hour away.', 'Kalkyleraren: förmannen tjänar in sin lön på mindre än en timme borta.'])
+            : ft < 1.5 ? T(['Calculator: the foreman pays for himself after about an hour away.', 'Kalkyleraren: förmannen tjänar in sin lön efter ungefär en timme borta.'])
+            : T(['Calculator: the foreman pays for himself after about {0} hours away.', 'Kalkyleraren: förmannen tjänar in sin lön efter ungefär {0} timmar borta.'], Math.round(ft));
+          bild(GR.ikon('kalk'), r.ix + 4, y);
+          y += Math.max(13, stycke(s, r.ix + 18, y + 1, r.iw - 22, { color: PAL.filt3 }) + 3);
+        }
       }
       rect(r.ix - 2, y1, 2, y - y1, PAL.bla1);
     }

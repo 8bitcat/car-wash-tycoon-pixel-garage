@@ -500,4 +500,11 @@ export default {
   "Tramways": "Tramvay İşletmesi",
   "Railways": "Demiryolları",
   "Glimmersby Airport": "Glimmersby Havalimanı",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Hangi holün darboğaz olduğunu hesaplayan bir hesapçı işe al. Haritada ve hollerde gösterir, not defteriyle oraya yürür. Seviye 2: bir ok, jeton başına en çok araba getiren alımı gösterir. Seviye 3: bir ustabaşının ne zaman kâra geçtiğini hesaplar.",
+  "The Calculator now points at the best buy with an arrow.": "Hesapçı artık en iyi alımı bir okla gösteriyor.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "Hesapçı artık bir ustabaşının ne zaman kâra geçtiğini hesaplıyor. Salonlara bak.",
+  "Best buy: +{0} cars an hour": "En iyi alım: saatte +{0} araba",
+  "Calculator: the foreman pays for himself in under an hour away.": "Hesapçı: ustabaşı bir saatten kısa sürede kendini amorti eder.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Hesapçı: ustabaşı yaklaşık bir saat sonra kendini amorti eder.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Hesapçı: ustabaşı yaklaşık {0} saat sonra kendini amorti eder.",
 };

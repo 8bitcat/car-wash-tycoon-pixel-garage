@@ -500,4 +500,11 @@ export default {
   "Tramways": "Trikken",
   "Railways": "Jernbanen",
   "Glimmersby Airport": "Glimmersby lufthavn",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Ansett en kalkulatør som regner ut hvilken hall som er flaskehalsen. Hun viser det på kartet og i hallene og går dit med blokken sin. Nivå 2: en pil peker på kjøpet som gir flest biler per mynt. Nivå 3: hun regner ut når en formann lønner seg.",
+  "The Calculator now points at the best buy with an arrow.": "Kalkulatøren peker nå på det beste kjøpet med en pil.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "Kalkulatøren regner nå ut når en formann lønner seg. Se i hallene.",
+  "Best buy: +{0} cars an hour": "Beste kjøp: +{0} biler i timen",
+  "Calculator: the foreman pays for himself in under an hour away.": "Kalkulatør: formannen tjener inn lønnen sin på under en time borte.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Kalkulatør: formannen tjener inn lønnen sin etter omtrent en time borte.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Kalkulatør: formannen tjener inn lønnen sin etter omtrent {0} timer borte.",
 };

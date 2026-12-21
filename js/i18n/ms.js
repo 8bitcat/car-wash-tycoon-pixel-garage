@@ -500,4 +500,11 @@ export default {
   "Tramways": "Trem Bandar",
   "Railways": "Keretapi",
   "Glimmersby Airport": "Lapangan Terbang Glimmersby",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad. Level 2: an arrow points at the purchase that gives the most cars per coin. Level 3: she works out when a foreman pays off.": "Ambil pengira yang mengira dewan mana yang menjadi kesesakan. Dia tunjukkan di peta dan di dewan, dan berjalan ke sana dengan bukunya. Tahap 2: anak panah menunjuk pembelian yang memberi kereta paling banyak bagi setiap syiling. Tahap 3: dia mengira bila mandur berbaloi.",
+  "The Calculator now points at the best buy with an arrow.": "Pengira kini menunjuk pembelian terbaik dengan anak panah.",
+  "The Calculator now works out when a foreman pays off. Look in the halls.": "Pengira kini mengira bila mandur berbaloi. Lihat di dewan.",
+  "Best buy: +{0} cars an hour": "Pembelian terbaik: +{0} kereta sejam",
+  "Calculator: the foreman pays for himself in under an hour away.": "Pengira: mandur pulang modal dalam masa kurang sejam anda tiada.",
+  "Calculator: the foreman pays for himself after about an hour away.": "Pengira: mandur pulang modal selepas kira-kira sejam anda tiada.",
+  "Calculator: the foreman pays for himself after about {0} hours away.": "Pengira: mandur pulang modal selepas kira-kira {0} jam anda tiada.",
 };

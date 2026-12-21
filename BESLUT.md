@@ -151,3 +151,9 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   allt) + 10 stjärnor (linje 15). Skrivplattan i listen (lampa tills den öppnats) visar korten med framsteg; «Uppdrag 2/4»
   stiger över bilen. Uppdragen byts vid midnatt och vid flytt. Plattan försvinner när allt är klart, och dagskylten
   kortas till «Dag 7: 3/10» när listen blir trång. Prov: tools/uppdragprov.mjs (sv, de; 390 och 430).
+- **ns2 Kalkyleraren i nivåer:** 500 / 4 000 / 15 000. Nivå 2: köpet (anställa eller maskin, alla hallar) som ger flest
+  bilar i timmen per mynt räknas fram genom att prova köpet i kapaciteten (`bastaKop`). Det får lappen på hallen med en
+  studsande gul pil (grå lapp när mynten inte räcker) och en gul rad «Bästa köpet: +N bilar i timmen» över knappen.
+  Köpet av nivå 2 åker till den hallen. Nivå 3: förmansdelen visar hur många timmar borta förmannen behöver för att
+  tjäna in sin lön (`formanTimmar`, samma räkning som bortaTvatt). Hennes moment på kartan visas bara vid nivå 1.
+  Prov: tools/kalkprov.mjs.
