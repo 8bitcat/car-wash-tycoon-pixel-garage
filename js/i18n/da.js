@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Bådvask",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Kun i Havnen: en kanal med en vaskebro. Niveau 1: motorbåde og sejlbåde. Niveau 2: fiskerbåde og en sprøjtebue over vandet.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "En lang vaskehal til store køretøjer, der betaler godt. Niveau 1: busser (og mejetærskere på Landevejen). Niveau 2: lastbiler og en børsteportal. Niveau 3: sporvognsskinner og en skyllebue. Niveau 4: en hangar til fly. Hvert niveau vasker hurtigere.",
+  "Which hall is slowing you down? The Calculator works it out.": "Hvilken hal bremser dig? Kalkulatøren regner det ud.",
+  "The whole wash goes as fast as the slowest hall.": "Hele vaskeriet går lige så hurtigt som den langsomste hal.",
 };

@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Cuci kapal",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Hanya di Pelabuhan: kanal dengan dermaga cuci. Level 1: perahu motor dan perahu layar. Level 2: kapal nelayan dan lengkung semprot di atas air.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Aula cuci panjang untuk kendaraan besar yang bayar mahal. Level 1: bus (dan mesin panen di Jalan Desa). Level 2: truk dan gerbang sikat. Level 3: rel trem dan lengkung bilas. Level 4: hanggar untuk pesawat. Tiap level mencuci lebih cepat.",
+  "Which hall is slowing you down? The Calculator works it out.": "Aula mana yang memperlambat? Penghitung akan menghitungnya.",
+  "The whole wash goes as fast as the slowest hall.": "Seluruh cucian berjalan secepat aula paling lambat.",
 };

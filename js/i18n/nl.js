@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Botenwas",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Alleen in de Haven: een kanaal met een wassteiger. Niveau 1: motorboten en zeilboten. Niveau 2: vissersboten en een sproeiboog boven het water.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Een lange washal voor grote voertuigen die veel betalen. Niveau 1: bussen (en maaidorsers op de Landweg). Niveau 2: vrachtwagens en een borstelportaal. Niveau 3: tramrails en een spoelboog. Niveau 4: een hangar voor vliegtuigen. Elk niveau wast sneller.",
+  "Which hall is slowing you down? The Calculator works it out.": "Welke hal remt je af? De calculator rekent het uit.",
+  "The whole wash goes as fast as the slowest hall.": "De hele wasstraat gaat zo snel als de traagste hal.",
 };

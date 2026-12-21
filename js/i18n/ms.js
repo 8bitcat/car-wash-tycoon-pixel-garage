@@ -318,7 +318,7 @@ export default {
   "Sign": "Papan",
   "Break room": "Rehat",
   "Bottleneck · {0} s": "Sesak · {0} saat",
-  "Hire · {0}": "Ambil · {0}",
+  "Hire · {0}": "Upah · {0}",
   "Machine · {0}": "Mesin · {0}",
   "Cash desk": "Kaunter",
   "Gift": "Hadiah",
@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Cuci bot",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Hanya di Pelabuhan: terusan dengan jeti cuci. Tahap 1: bot laju dan bot layar. Tahap 2: bot nelayan dan gerbang semburan di atas air.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Dewan cuci panjang untuk kenderaan besar yang bayar mahal. Tahap 1: bas (dan mesin tuai di Jalan Kampung). Tahap 2: lori dan gerbang berus. Tahap 3: landasan trem dan gerbang bilas. Tahap 4: hangar untuk kapal terbang. Setiap tahap mencuci lebih cepat.",
+  "Which hall is slowing you down? The Calculator works it out.": "Dewan mana yang melambatkan anda? Pengira akan mengiranya.",
+  "The whole wash goes as fast as the slowest hall.": "Seluruh cucian bergerak sepantas dewan paling perlahan.",
 };

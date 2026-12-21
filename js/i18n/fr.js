@@ -318,7 +318,7 @@ export default {
   "Sign": "Panneau",
   "Break room": "Pause",
   "Bottleneck · {0} s": "Goulot · {0} s",
-  "Hire · {0}": "Embaucher · {0}",
+  "Hire · {0}": "Engager · {0}",
   "Machine · {0}": "Machine · {0}",
   "Cash desk": "Caisse",
   "Gift": "Cadeau",
@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Lavage bateaux",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Seulement au Port : un canal avec un ponton de lavage. Niveau 1 : bateaux à moteur et voiliers. Niveau 2 : bateaux de pêche et une arche d'eau.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Un long hall de lavage pour les gros véhicules qui paient bien. Niveau 1 : bus (et moissonneuses sur la Route de campagne). Niveau 2 : camions et un portique à brosses. Niveau 3 : rails de tram et une arche de rinçage. Niveau 4 : un hangar pour avions. Chaque niveau lave plus vite.",
+  "Which hall is slowing you down? The Calculator works it out.": "Quel hall te ralentit ? La calculatrice le trouve.",
+  "The whole wash goes as fast as the slowest hall.": "Tout le lavage va aussi vite que le hall le plus lent.",
 };

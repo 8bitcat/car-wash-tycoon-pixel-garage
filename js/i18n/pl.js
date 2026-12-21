@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Myjnia łodzi",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Tylko w Porcie: kanał z pomostem do mycia. Poziom 1: motorówki i żaglówki. Poziom 2: kutry rybackie i łuk zraszający nad wodą.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Długa hala myjni dla dużych pojazdów, które dużo płacą. Poziom 1: autobusy (i kombajny na Wiejskiej drodze). Poziom 2: ciężarówki i bramownica ze szczotkami. Poziom 3: szyny tramwajowe i łuk płuczący. Poziom 4: hangar dla samolotów. Każdy poziom myje szybciej.",
+  "Which hall is slowing you down? The Calculator works it out.": "Która hala cię spowalnia? Kalkulatorka to wyliczy.",
+  "The whole wash goes as fast as the slowest hall.": "Cała myjnia działa tak szybko jak najwolniejsza hala.",
 };

@@ -1383,7 +1383,8 @@ function lappar(synlig) {
     if (r.id === fl) { lapp(sx, sy, T(['Bottleneck · {0} s', 'Flaskhals · {0} s'], (Math.round(hallSek(r.id) * 10) / 10).toFixed(1)), PAL.rod2, true); sy += 13; }
     const fk = folkKost(r.id), mk = maskinKost(r.id);
     const kop = [fk != null && S.mynt >= fk ? [fk, T(['Hire · {0}', 'Anställ · {0}'], tal(fk))] : null, mk != null && S.mynt >= mk ? [mk, T(['Machine · {0}', 'Maskin · {0}'], tal(mk))] : null].filter(Boolean).sort((a, b) => a[0] - b[0])[0];
-    if (kop) lapp(sx, sy, kop[1], PAL.filt2, true);
+    // med kalkylerare pekar de gröna lapparna bara på flaskhalsen, där ett köp faktiskt ger fart
+    if (kop && (!fl || r.id === fl)) lapp(sx, sy, kop[1], PAL.filt2, true);
   }
   for (const [k, [x, y, bw]] of Object.entries(OMR_PLATS())) {
     if (omr(k) || !synlig(y, y + 44)) continue;

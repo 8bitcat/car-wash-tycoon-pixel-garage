@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Lavagem de barcos",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Só no Porto: um canal com um píer de lavagem. Nível 1: lanchas e veleiros. Nível 2: barcos de pesca e um arco de jatos sobre a água.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Um galpão de lavagem comprido para veículos grandes que pagam muito. Nível 1: ônibus (e colheitadeiras na Estrada Rural). Nível 2: caminhões e um pórtico de escovas. Nível 3: trilhos de bonde e um arco de enxágue. Nível 4: um hangar para aviões. Cada nível lava mais rápido.",
+  "Which hall is slowing you down? The Calculator works it out.": "Qual galpão está te atrasando? A calculista descobre.",
+  "The whole wash goes as fast as the slowest hall.": "Toda a lavagem anda na velocidade do galpão mais lento.",
 };

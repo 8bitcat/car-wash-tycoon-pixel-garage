@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Tekne yıkama",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Sadece Liman'da: yıkama iskelesi olan bir kanal. Seviye 1: sürat tekneleri ve yelkenliler. Seviye 2: balıkçı tekneleri ve su üstünde püskürtme kemeri.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Çok para ödeyen büyük araçlar için uzun bir yıkama holü. Seviye 1: otobüsler (ve Köy Yolu'nda biçerdöverler). Seviye 2: kamyonlar ve fırçalı portal. Seviye 3: tramvay rayları ve durulama kemeri. Seviye 4: uçaklar için hangar. Her seviye daha hızlı yıkar.",
+  "Which hall is slowing you down? The Calculator works it out.": "Hangi salon seni yavaşlatıyor? Hesapçı bulur.",
+  "The whole wash goes as fast as the slowest hall.": "Tüm yıkama en yavaş salon kadar hızlı ilerler.",
 };

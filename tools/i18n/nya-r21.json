@@ -1,0 +1,47 @@
+{
+ "Which hall is slowing you down? The Calculator works it out.": {
+  "de": "Welche Halle bremst dich? Die Kalkulatorin rechnet es aus.",
+  "fr": "Quel hall te ralentit ? La calculatrice le trouve.",
+  "es": "¿Qué nave te frena? La calculadora lo averigua.",
+  "it": "Quale capannone ti rallenta? La calcolatrice lo scopre.",
+  "pt": "Qual galpão está te atrasando? A calculista descobre.",
+  "nl": "Welke hal remt je af? De calculator rekent het uit.",
+  "da": "Hvilken hal bremser dig? Kalkulatøren regner det ud.",
+  "nb": "Hvilken hall bremser deg? Kalkulatøren regner det ut.",
+  "fi": "Mikä halli jarruttaa? Laskija selvittää sen.",
+  "pl": "Która hala cię spowalnia? Kalkulatorka to wyliczy.",
+  "tr": "Hangi salon seni yavaşlatıyor? Hesapçı bulur.",
+  "id": "Aula mana yang memperlambat? Penghitung akan menghitungnya.",
+  "ms": "Dewan mana yang melambatkan anda? Pengira akan mengiranya."
+ },
+ "Hire · {0}": {
+  "de": "Einstellen · {0}",
+  "fr": "Engager · {0}",
+  "es": "Contratar · {0}",
+  "it": "Assumi · {0}",
+  "pt": "Contratar · {0}",
+  "nl": "Aannemen · {0}",
+  "da": "Ansæt · {0}",
+  "nb": "Ansett · {0}",
+  "fi": "Palkkaa · {0}",
+  "pl": "Zatrudnij · {0}",
+  "tr": "İşe al · {0}",
+  "id": "Rekrut · {0}",
+  "ms": "Upah · {0}"
+ },
+ "The whole wash goes as fast as the slowest hall.": {
+  "de": "Die ganze Wäsche läuft so schnell wie die langsamste Halle.",
+  "fr": "Tout le lavage va aussi vite que le hall le plus lent.",
+  "es": "Todo el lavado va tan rápido como la nave más lenta.",
+  "it": "Tutto il lavaggio va veloce quanto il capannone più lento.",
+  "pt": "Toda a lavagem anda na velocidade do galpão mais lento.",
+  "nl": "De hele wasstraat gaat zo snel als de traagste hal.",
+  "da": "Hele vaskeriet går lige så hurtigt som den langsomste hal.",
+  "nb": "Hele vaskeriet går like fort som den tregeste hallen.",
+  "fi": "Koko pesula kulkee yhtä nopeasti kuin hitain halli.",
+  "pl": "Cała myjnia działa tak szybko jak najwolniejsza hala.",
+  "tr": "Tüm yıkama en yavaş salon kadar hızlı ilerler.",
+  "id": "Seluruh cucian berjalan secepat aula paling lambat.",
+  "ms": "Seluruh cucian bergerak sepantas dewan paling perlahan."
+ }
+}

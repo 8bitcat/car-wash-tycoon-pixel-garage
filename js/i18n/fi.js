@@ -446,4 +446,6 @@ export default {
   "Boat wash": "Venepesu",
   "Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.": "Vain Satamassa: kanava ja pesulaituri. Taso 1: moottoriveneet ja purjeveneet. Taso 2: kalastusveneet ja suihkukaari veden yllä.",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.": "Pitkä pesuhalli isoille ajoneuvoille, jotka maksavat paljon. Taso 1: bussit (ja puimurit Maantiellä). Taso 2: rekat ja harjaportaali. Taso 3: raitiovaunukiskot ja huuhtelukaari. Taso 4: halli lentokoneille. Jokainen taso pesee nopeammin.",
+  "Which hall is slowing you down? The Calculator works it out.": "Mikä halli jarruttaa? Laskija selvittää sen.",
+  "The whole wash goes as fast as the slowest hall.": "Koko pesula kulkee yhtä nopeasti kuin hitain halli.",
 };

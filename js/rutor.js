@@ -209,8 +209,15 @@ const RUTA = {
       skriv(T(['{0} s per car', '{0} s per bil'], dec(sek)), r.ix, y, { color: ink }); y += 13;
       const flId = kalkyl() && S.tvattade > 0 && flaskhals();
       // utan kalkylerare: ett tips om att anställa en (i Runtom), så att man ser vilken hall som är långsammast
-      if (!kalkyl() && S.tvattade > 0 && byggdaHallar().length > 1) {
-        y += stycke(T(['Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.', 'Vilken hall är långsammast? Anställ en Kalkylerare under Runtom så visar hon flaskhalsen.']), r.ix, y, r.iw, { color: PAL.ink3 }) + 3;
+      // (rapporten 21 dec, nu1: en gul ruta med knappen direkt, i stället för en grå text som skickar till Runtom)
+      const kk = omrKost('kalk');
+      if (!kalkyl() && kk != null && S.tvattade > 0 && byggdaHallar().length > 1) {
+        const s = T(['Which hall is slowing you down? The Calculator works it out.', 'Vilken hall bromsar? Kalkyleraren räknar ut det.']);
+        const rad = wrap(s, r.iw - 6).length, bh = 8 + rad * LINE + 24;
+        bricka(r.ix - 2, y, r.iw + 4, bh, true);
+        stycke(s, r.ix + 3, y + 3, r.iw - 6, { color: ink });
+        knapp('kalk_anst', r.ix + 3, y + bh - 25, r.iw - 6, 20, T(['Hire · {0}', 'Anställ · {0}'], tal(kk)), () => (kopOmr('kalk') ? H.omrKopt && H.omrKopt('kalk') : H.saknas && H.saknas()), { farg: S.mynt >= kk ? 'gron' : 'gra', tryckAv: true, ikon: GR.ikon('personal'), ljud: null });
+        y += bh + 4;
       }
       if (flId && flId !== id) {
         const s1 = T(['The {0} sets the pace', '{0} bestämmer takten'], T(hallDef(flId).namn));
@@ -224,10 +231,11 @@ const RUTA = {
       }
     }
     // vad ett köp ger: ny tid per bil, och vilken hall som blir flaskhals efteråt
-    let y0m = false;
+    let y0m = false, sagt = 0;
     const efter = (ny) => {
       let s = T(['After buying: {0} s per car.', 'Efter köpet: {0} s per bil.'], dec(ny));
       if (fl && andra && andra[1] > ny) s += ' ' + T(['The {0} becomes the bottleneck ({1} s).', '{0} blir flaskhals ({1} s).'], T(hallDef(andra[0]).namn), dec(andra[1]));
+      else if (!kalkyl() && byggdaHallar().length > 1 && !(sagt++)) s += ' ' + T(['The whole wash goes as fast as the slowest hall.', 'Hela fabriken går så fort som den långsammaste hallen.']);
       y += stycke(s, r.ix + (y0m ? 4 : 0), y, r.iw - (y0m ? 8 : 0), { color: PAL.filt3 }) + 2;
     };
     // personalen: en ruta per gubbe, och en knapp som säger vad den gör
