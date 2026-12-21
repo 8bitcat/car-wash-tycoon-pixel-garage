@@ -1,6 +1,6 @@
 {
-  "version": "1.0.9",
-  "title": "Runtom på en skärm, kassan och rusningen i en remsa, och butiken får plats på stora telefoner",
-  "zip": "app-paket/carwash-1.0.9.zip",
-  "sha256": "43f751beedf4dcd3977a2fc2a07072b50db1ad31b2d8c5830b616ddff3ea5c5c"
+  "version": "1.0.10",
+  "title": "Kortare dagar, längre rusning, och Kalkyleraren visar flaskhalsen när hon anställs",
+  "zip": "app-paket/carwash-1.0.10.zip",
+  "sha256": "93ca86521ca4fe3c262316025f716f2fad4a7880c20952a898292c19ded43560"
 }
