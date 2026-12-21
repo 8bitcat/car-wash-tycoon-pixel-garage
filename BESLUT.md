@@ -174,3 +174,7 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   skrivplattans ruta (plattan syns tills veckans märke är vunnet), varje klart mål ger en lapp, och veckans topplista har
   en rad «Veckans utmaning · 1/3» med Visa. Ordet för märket följer spelets befintliga översättning i alla språk.
   Prov: tools/utmprov.mjs, uppdragprov uppdaterat.
+- **np1 Mätning:** händelserna skickar värdet som en hink i namnet. `dag_klar_sek:<180` (+ `dag_klar_sek_d<n>`) räknar
+  bara dagar som började i samma session, `rusning_bilar:<9` räknar bilarna som betalade medan rusningen pågick, och
+  `kalk_kopt_min:<20` (`kalk_kopt_min2/3` för nivåerna) räknar speltid. Speltiden sparas nu i `S.spelSek`, och 1.0.14
+  är första versionen som räknar den. Prov: tools/matprov.mjs.

@@ -91,6 +91,7 @@ fabrik.fabrikHandelser({
     // stamkunden (rapporten ns4): besöket räknas och ger +10 % av priset i dricks per nivå
     if (b.stam != null) { b.stamRes = stamBesok(b.stam); b.stamDricks = Math.round(pris * STAM_DRICKS * b.stamRes.niva); }
     const summa = Math.round(pris) + dricks + (b.stamDricks || 0);
+    if (MAT.rus) MAT.rus.bilar++;
     b.pris = Math.round(pris);
     lager.geMynt(summa); lager.geStj(stj);
     ljud.spela('kassa');
@@ -270,6 +271,7 @@ function utmaningRakna(typ) {
 function dagenKlar() {
   utmaningRakna('dag');
   const n = S.dag.n, mynt = Math.round(D.dagBelonning(n, S.plats) * lager.myntFaktor());
+  matDagKlar(n);
   spel.dagVisad = true;
   lager.geMynt(mynt); lager.geStj(D.DAG_STJARNOR);
   ljud.spela('levelup'); mat('dag_klar_' + Math.min(n, 30));
@@ -278,7 +280,7 @@ function dagenKlar() {
   setTimeout(() => visa('dagklar', {
     n, bilar: S.dag.bilar, mynt, stj: D.DAG_STJARNOR, nasta: D.dagMal(n + 1),
     sedan() {
-      lager.nastaDag(); spel.dagVisad = false;
+      lager.nastaDag(); spel.dagVisad = false; matDagBorjar();
       gladStund('dag', lager.speldagar());
       if (notiser.canAsk() && !S.sett.notisFragad) { S.sett.notisFragad = true; lager.spara(); visa('notis'); }
       skickaVecka();
@@ -370,6 +372,7 @@ rutor.handlingar({
   maskin(id) { ljud.spela('levelup'); mat(`maskin_${id}_${lager.maskin(id)}`); meddela(T(['{0} is in place. The hall is much faster now!', '{0} är på plats. Hallen går mycket fortare nu!'], T(lager.hallDef(id).maskiner[lager.maskin(id) - 1].namn)), PAL.gul0); },
   omrKopt(k) {
     ljud.spela('build'); mat(`omr_${k}_${lager.omr(k)}`); rensaCache();
+    if (k === 'kalk') matKalk(lager.omr(k));
     meddela(T(['{0} level {1}!', '{0} nivå {1}!'], T(D.OMR[k].namn), lager.omr(k)), PAL.gul0);
     if (k === 'bana') { F.banor = []; fabrik.L.nyckel = ''; }
     if (k === 'kalk' && lager.omr(k) === 1) { stang(); setTimeout(() => karta.kalkAnstalld(), 150); }
@@ -811,6 +814,27 @@ function formanBorta(res) {
   if (n) { res.formanKop = n; mat('forman_borta'); }
   return res;
 }
+// ---------- mätningen (rapporten np1): dagens längd, rusningens bilar och tiden till Kalkyleraren ----------
+// Värdena skickas som hinkar i händelsens namn, t.ex. dag_klar_sek:<180 = dagen tog 150–180 sekunder.
+const hink = (v, steg) => { for (const g of steg) if (v < g) return '<' + g; return steg[steg.length - 1] + '+'; };
+const MAT = { dagStart: null, rus: null };
+function matning(dt) {
+  S.spelSek = (S.spelSek || 0) + dt;                       // speltid medan appen är öppen (sparas med nästa sparning)
+  // rusningen: bilarna som betalar medan den pågår, skickas när den är slut
+  const rus = lager.rusningKvar() > 0;
+  if (rus && !MAT.rus) MAT.rus = { bilar: 0 };
+  if (!rus && MAT.rus) { mat('rusning_bilar:' + hink(MAT.rus.bilar, [3, 6, 9, 12, 15, 20, 30])); MAT.rus = null; }
+}
+// en dag har börjat i den här sessionen (dagar som började förut räknas inte, de hade en paus i mitten)
+function matDagBorjar() { MAT.dagStart = performance.now(); }
+function matDagKlar(n) {
+  if (MAT.dagStart == null) return;
+  const sek = (performance.now() - MAT.dagStart) / 1000;
+  mat('dag_klar_sek:' + hink(sek, [60, 90, 120, 150, 180, 240, 300, 450, 600]));
+  mat(`dag_klar_sek_d${Math.min(n, 10)}:` + hink(sek, [90, 150, 240, 450]));
+  MAT.dagStart = null;
+}
+const matKalk = (niva) => mat(`kalk_kopt_min${niva > 1 ? niva : ''}:` + hink((S.spelSek || 0) / 60, [5, 10, 20, 30, 60, 120, 240]));
 function ruta(nu) {
   const dt = Math.min(0.1, (nu - sistaRuta) / 1000), t = nu / 1000;
   sistaRuta = nu;
@@ -830,6 +854,7 @@ function ruta(nu) {
     if (behov && S.mynt < behov) S.mynt = behov;
   }
   if (!pausad) fabrik.uppdatera(dt);
+  matning(dt);
   // förmännen köper en sak var femte sekund när det finns mynt för det
   formanT += pausad || steg ? 0 : dt;
   if (formanT > 5) { formanT = 0; const k = lager.formanKop(); if (k) formanGjorde(k); }
@@ -840,6 +865,7 @@ function ruta(nu) {
   skarm.zonerKlara();
   requestAnimationFrame(ruta);
 }
+if (S.dag.bilar === 0) matDagBorjar();                     // dagen börjar nu (rapporten np1)
 skarm.anpassa();
 window.addEventListener('resize', skarm.anpassa);
 spelaMusik();
