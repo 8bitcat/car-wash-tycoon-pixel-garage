@@ -1,59 +1,60 @@
-# Car Wash Tycoon: Pixel Garage – överlämning (2026-12-21)
+# Car Wash Tycoon: Pixel Garage – överlämning (2026-12-21 kväll)
 
-Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arbete pågår, inga bakgrundsjobb, ingen vakt.
+Fönstret stängs för att spara minne. Inget arbete pågår: inga bakgrundsskal, ingen vakt, inget i byggkön eller
+grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 
 ## Läget nu
-- **21 dec kväll: 1.0 ute i App Store** (alla 7 köp APPROVED). **1.0.1 (4) hos App Review** (inskick `0227cba6`, AFTER_APPROVAL)
-  med det nya köpet `bussdepa` $2.99 och 180 nya bilder. Självuppdateringen står på 1.0.15. Bussdepån syns i spelet först när
-  App Store svarar med produkten (`KOP.bussdepa.ny`). Rapporten 21 dec: 21/21 klara. Nästa: godkänd → inget att göra
-  (AFTER_APPROVAL); avslag → APPLE-FEL.md, rätta, nytt bygge (`MSYS_NO_PATHCONV=1` före `jobb.mjs kor` i Git Bash).
-- **1.0 (3) ligger hos App Review**: inskick `7f97340d`, släpps efter godkännande (AFTER_APPROVAL). Kina avstängt, 174 länder.
-- **7 köp i samma inskick**, alla READY_TO_SUBMIT med granskningsbild och 15 språk: `startpaket` 1.99, `myntficka` 0.99,
-  `lyxbox` 2.99, `extragata` 3.99, `gyllene` 4.99, `allt` 24.99, `personalpaket` 1.99 (Stjärnpersonal, ny).
-- **TestFlight:** bygge 3 VALID och IN_BETA_TESTING, Carl INSTALLED.
-- **Självuppdateringen** står på **1.0.7 «Alla»** (21 dec kväll): motorcyklar, mopeder och traktorer på banorna, skördetröska och
-  flygplanshangar (Storlinjen nivå 4), båttvätt i Hamnen (prov `tools/allaprov.mjs`). 1.0.6: Kalkylerare och `TID_F` 3.
-- Före det **1.0.5 «Storlinjen»** (21 dec kväll): bussar, lastbilar och spårvagnar på en egen linje under
-  utfarten (`js/stor.js`, prov `tools/storprov.mjs`), kassan längst bak, trefärgat ljus, förare som sitter, tvätten 1,5× längre (`TID_F`).
-- Före det 1.0.4 «Levande biltvätt» (21 dec): kassan längst fram med kassör,
-  förare som går till väntrummet (kaffe- och snacksautomat, TV), lekplats, korvkiosk, högtryckstvätt som sprutar, borstar med skum,
-  tvättare som hämtar vatten i hink. App Review-bygget 3 har 1.0.3-koden; 1.0.4 når appen via självuppdateringen.
-- **Rapporten** (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/): Carls 31 val byggda, framsteg 31/31.
-- **Servern** `carwash.8bitcat.io` (Worker + Durable Object): topplistan, vänner, push och veckopotten (`/pott`), version 1fb07a2a.
+- **1.0 är ute i App Store** sedan 21 dec (READY_FOR_SALE, 174 länder, Kina avstängt). Alla 7 köp APPROVED.
+- **1.0.1 (bygge 4) ligger hos App Review**: inskick `0227cba6`, släpps efter godkännande (AFTER_APPROVAL).
+  Med i inskicket: det nya köpet `bussdepa` (Bussdepå, $2.99, id 6850329519, 15 språk, granskningsbild), 180 nya
+  skärmbilder (15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk och granskningsnoter som nämner Bussdepån.
+- **TestFlight:** bygge 4 VALID och IN_BETA_TESTING, Carl INSTALLED.
+- **Självuppdateringen** står på **1.0.15** (tagg v1.0.15). Bussdepå-koden finns redan där, men köpet syns bara när
+  App Store svarar med produkten (`KOP.bussdepa.ny` → `shop.finns`). Appen 1.0 visar alltså inget köp som inte går att göra.
+- **Rapporten 21 dec** (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/): 21/21 klara i framsteg.
 
-## Klart
-- Spelet ombyggt till biltvättsfabrik uppifrån i Drömgårdens stil: kö vid rödljus, hallar, tvättare/putsare, maskiner, platser.
-- Rapportens delar: UX u1–u5, spelmoment m3/m8/m9/m11, försäljning p1–p7, animationer a1/a2/a4/a6–a9, utbyggnad s1–s8
-  (kundönskemål, lerdag, förmän, personalens egenskaper och nivåer, guldsidor och dekorationer, franchise med Glansmärken,
-  veckopott med Guldborste-pokal, rusning vid kassan). Släppta som 1.0.2 och 1.0.3 + Stjärnpersonal i bygge 3.
-- Guiden i 15 språk, likhetskollen mot TCG 13–14 % (gräns 30 %), syntljud (AI-ljudet följer inte med, ej godkänt av Carl).
+## Klart (21 dec)
+- Självuppdateringar 1.0.8–1.0.15: fem egna linjer (nu1), UX nu2–nu5, dagmål/rusning/Kalkylerare nm1–nm4, animationer
+  na1–na3, uppdrag från företag (ns1), Kalkyleraren i tre nivåer (ns2), saltdagar med snö (ns3), stamkunder (ns4), veckans
+  utmaning (ns5), mätning (np1), köpknapp vid linjerna (np2), Bussdepån (np4, kod).
+- 1.0.1 med Bussdepå-köpet och nya bilder (np3) inskickad.
 
 ## Väntar på
-- **Apple** (App Review för 1.0 + 7 köp). Inget i byggkön eller grafikkortets kö.
+- **Apple:** App Review för 1.0.1 + köpet `bussdepa`. Inget i byggkön eller grafikkortets kö.
 
 ## Nästa steg när tornet väcker
-1. **Godkänd:** inget att göra för att släppa (AFTER_APPROVAL). Kolla `node app/tools/asc-app.mjs koll`, skriv en rad i BESLUT.md,
-   `python fas.py slappt "1.0 ute i App Store <datum>"` och `klart.mjs --typ slappt`. Spara release-memory.
-2. **Frågor eller avslag:** svara i Resolution Center. Läs `D:\GamesProjects\APPLE-FEL.md`, rätta, nytt bygge via byggkön
-   (`jobb.mjs ny --ko bygg …` + `jobb.mjs kor bygg:<nr> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/car-wash-tycoon-pixel-garage/ios-linux/bygg.sh carwash 1.0`),
-   sedan `asc-testflight.mjs --bundle io.eightbitcat.carwashtycoonpixelgarage`, `asc-app.mjs bygge`, `koll`, `skicka`.
-   Vid 4.3 (likhet): visa likhetskollen mot TCG (13–14 %) och beskriv det egna: fabriken med rödljus, hallar, förmän, lerdag,
-   franchise och veckopokal.
-3. **Ändra aldrig priset** på köpen efter godkännande.
+1. **1.0.1 godkänd:** inget att göra för att släppa (AFTER_APPROVAL). Kolla `node app/tools/asc-app.mjs koll` och
+   `node app/tools/asc-iap.mjs lista` (bussdepa APPROVED), skriv en rad i BESLUT.md, `python fas.py slappt "1.0.1 ute <datum>"`,
+   `klart.mjs --typ slappt`, spara release-memory. Bussdepån syns då av sig själv i alla appar med 1.0.15 eller senare.
+2. **Frågor eller avslag:** svara i Resolution Center. Läs `D:\GamesProjects\APPLE-FEL.md`, rätta, nytt bygge via byggkön:
+   `jobb.mjs ny --ko bygg …`, sedan i Git Bash
+   `MSYS_NO_PATHCONV=1 node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs kor <jobb> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/car-wash-tycoon-pixel-garage/ios-linux/bygg.sh carwash 1.0.1`
+   (utan `MSYS_NO_PATHCONV=1` blir sökvägen `C:/Program Files/Git/mnt/d/…` och jobbet faller med exit 127).
+   Därefter `node app/tools/asc-testflight.mjs --bundle io.eightbitcat.carwashtycoonpixelgarage`, `asc-app.mjs bygge`, `koll`, `skicka`.
+   Avslag bara på köpet: rätta det med `asc-iap.mjs` och skicka om.
+3. **Ändra aldrig priset** på köp som är ute.
 
 ## Öppna frågor (Carls)
-- AI-ljudet (job-000303, ligger i `audio/`) väntar på Carls godkännande. Släpps med självuppdatering om han säger ja
-  (build.mjs tar bara med det när det är godkänt).
+- AI-ljudet (job-000303, i `audio/`) väntar fortfarande på Carls godkännande (build.mjs tar bara med det när `audio/GODKANT` finns).
+- De sju första köpen godkändes med TCG Card Shops granskningsnoter (fel text kopierad i asc-iap.mjs). Nu rättat för nya köp;
+  de godkända köpen är inte ändrade.
 
 ## Var bevisen finns
-- `BESLUT.md`: en rad per del och de rekommenderade valen vid inskicket. `KÖRLOGG.md` för tidigare steg.
-- `bygg-1.0-3.log`: bygget (inskickskoll 0 fel, VALID 19:11). Skärmbilder från proven i `shots/`, prov i `tools/*prov.mjs`.
-- Git: 39df372 (1.0.5, tagg v1.0.5), 9d3d9f0 (Storlinjen), d77d734 (1.0.4, tagg v1.0.4), ded3cb7 (levande biltvätt), 41ffc5a (inskick), 8184118 (Stjärnpersonal), d360be1 (1.0.3), 3be3c55 (1.0.2).
+- `BESLUT.md`: en rad per del och de rekommenderade valen vid varje inskick.
+- `bygg-1.0.1.log` (git-ignorerad, ligger i mappen): bygget, inskickskoll 0 fel, VALID 17:48.
+- Prov: `tools/depaprov.mjs` (Bussdepån), `tools/linjekopprov.mjs`, `tools/matprov.mjs`, `tools/utmprov.mjs`, `tools/stamprov.mjs`,
+  `tools/saltprov.mjs`, `tools/kalkprov.mjs`, `tools/uppdragprov.mjs`, `tools/guideprov.mjs`. Skärmbilder i `shots/`.
+- Butiksbilder: `app/store/skarmbilder/<språk>/` (`node tools/storebilder.mjs alla`), granskningsbilden `app/store/iap/granskning.jpg`
+  (`node tools/storebilder.mjs iap`).
+- Git: 11ccda0 (inskick 1.0.1), 86d1d5c (1.0.1 förbereds), 7a3fc4e (1.0.15), 7149579 (Bussdepån), b0cc83d (1.0.14).
 
 ## Verktyg och kod (kort)
-- Kod: `js/fabrik.js` (simulering), `js/folk.js` (förarna i väntrummet), `js/miljo.js` (kassa, väntrum, lekplats, korvkiosk, gatan),
-  `js/karta.js` (kartan), `js/lager.js` (spelläget), `js/rutor.js` (paneler), `js/data.js`.
-- Prov: `node tools/guideprov.mjs <sprak>`, `node tools/livprov.mjs` (skärmbilder av livet på tomten), `window.__sim(sek)` spolar fram fabriken, `?testkop=1` testar köp i webbläsaren.
-- Självuppdatering: `node tools/slapp.mjs <ver> "<text>"`; pushen misslyckas med standardkontot – kör `bash tools/push.sh origin master` och `bash tools/push.sh origin v<ver>`.
-- Språk: `tools/i18n/nya-rapport.py` → `node tools/i18n-lagg.mjs tools/i18n/nya-rapport.json` → `node tools/i18n.mjs koll`.
-- Server: `bash tools/server-deploy.sh` (läser själv Cloudflare-token).
+- Kod: `js/fabrik.js` (simulering), `js/stor.js` (linjerna och båttvätten), `js/folk.js`, `js/miljo.js`, `js/karta.js`,
+  `js/lager.js` (spelläget), `js/rutor.js` (paneler), `js/data.js` (KOP, OMR, LINJER), `js/shop.js` (StoreKit),
+  `js/uppdrag.js`, `js/stam.js`, `js/utmaning.js`.
+- Självuppdatering: `node tools/slapp.mjs <ver> "<text>"`, sedan `bash tools/push.sh origin master` och `bash tools/push.sh origin v<ver>`.
+- Språk: `tools/i18n/nya-<id>.py` → `node tools/i18n-lagg.mjs tools/i18n/nya-<id>.json` → `node tools/i18n.mjs koll` (13 ✓).
+  Köpens namn i ASC: `tools/i18n/butik-<id>.json` (`iap`), Nyheter: `store.whatsNew` (`tools/i18n/nytt-1.0.1.py`).
+- App Store Connect: `app/tools/asc-app.mjs` (koll, version, bilder --om, granskning, nyversion, bygge, skicka),
+  `app/tools/asc-iap.mjs` (lista, allt), `app/tools/asc-testflight.mjs`.
+- Server: `bash tools/server-deploy.sh`.
