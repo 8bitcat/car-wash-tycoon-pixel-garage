@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Yük treni",
   "Boats, trains and planes": "Tekneler, trenler ve uçaklar",
   "Rush ready!": "Yoğun saat hazır!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Yoğun saat! {0} dakika boyunca iki kat müşteri. Arabalara dokun ve yardım et!",
 };

@@ -283,5 +283,20 @@
   "tr": "Yoğun saat hazır!",
   "id": "Jam sibuk siap!",
   "ms": "Waktu sibuk sedia!"
+ },
+ "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": {
+  "de": "Ansturm! Doppelt so viele Kunden für {0} Minuten. Tippe auf die Autos und hilf mit!",
+  "fr": "Heure de pointe ! Deux fois plus de clients pendant {0} minutes. Touche les voitures pour aider !",
+  "es": "¡Hora punta! El doble de clientes durante {0} minutos. ¡Toca los coches y ayuda!",
+  "it": "Ora di punta! Il doppio dei clienti per {0} minuti. Tocca le auto e dai una mano!",
+  "pt": "Hora do rush! O dobro de clientes por {0} minutos. Toque nos carros e ajude!",
+  "nl": "Spits! Twee keer zoveel klanten gedurende {0} minuten. Tik op de auto's en help mee!",
+  "da": "Myldretid! Dobbelt så mange kunder i {0} minutter. Tryk på bilerne og hjælp til!",
+  "nb": "Rushtid! Dobbelt så mange kunder i {0} minutter. Trykk på bilene og hjelp til!",
+  "fi": "Ruuhka! Kaksi kertaa enemmän asiakkaita {0} minuutin ajan. Napauta autoja ja auta!",
+  "pl": "Godzina szczytu! Dwa razy więcej klientów przez {0} minuty. Stukaj w auta i pomagaj!",
+  "tr": "Yoğun saat! {0} dakika boyunca iki kat müşteri. Arabalara dokun ve yardım et!",
+  "id": "Jam sibuk! Dua kali lipat pelanggan selama {0} menit. Ketuk mobil dan bantu!",
+  "ms": "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!"
  }
 }

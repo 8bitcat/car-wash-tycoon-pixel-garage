@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Kereta barang",
   "Boats, trains and planes": "Bot, kereta api dan kapal terbang",
   "Rush ready!": "Waktu sibuk sedia!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!",
 };

@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Goederentrein",
   "Boats, trains and planes": "Boten, treinen en vliegtuigen",
   "Rush ready!": "Spits klaar!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Spits! Twee keer zoveel klanten gedurende {0} minuten. Tik op de auto's en help mee!",
 };

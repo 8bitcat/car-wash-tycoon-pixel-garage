@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Treno merci",
   "Boats, trains and planes": "Barche, treni e aerei",
   "Rush ready!": "Ora di punta pronta!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Ora di punta! Il doppio dei clienti per {0} minuti. Tocca le auto e dai una mano!",
 };

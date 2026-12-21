@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Godstog",
   "Boats, trains and planes": "Båter, tog og fly",
   "Rush ready!": "Rushtid klar!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Rushtid! Dobbelt så mange kunder i {0} minutter. Trykk på bilene og hjelp til!",
 };

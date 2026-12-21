@@ -118,6 +118,21 @@ T = {
 "Boats, trains and planes": ["Boote, Züge und Flugzeuge", "Bateaux, trains et avions", "Barcos, trenes y aviones", "Barche, treni e aerei", "Barcos, trens e aviões", "Boten, treinen en vliegtuigen", "Både, tog og fly", "Båter, tog og fly", "Veneet, junat ja koneet", "Łodzie, pociągi i samoloty", "Tekneler, trenler ve uçaklar", "Kapal, kereta dan pesawat", "Bot, kereta api dan kapal terbang"],
 # nu4: rusningen i kassaremsan
 "Rush ready!": ["Ansturm bereit!", "Rush prêt !", "¡Hora punta lista!", "Ora di punta pronta!", "Hora do rush pronta!", "Spits klaar!", "Myldretid klar!", "Rushtid klar!", "Ruuhka valmis!", "Godzina szczytu gotowa!", "Yoğun saat hazır!", "Jam sibuk siap!", "Waktu sibuk sedia!"],
+# nm2: rusningen i minuter
+"Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": [
+ "Ansturm! Doppelt so viele Kunden für {0} Minuten. Tippe auf die Autos und hilf mit!",
+ "Heure de pointe ! Deux fois plus de clients pendant {0} minutes. Touche les voitures pour aider !",
+ "¡Hora punta! El doble de clientes durante {0} minutos. ¡Toca los coches y ayuda!",
+ "Ora di punta! Il doppio dei clienti per {0} minuti. Tocca le auto e dai una mano!",
+ "Hora do rush! O dobro de clientes por {0} minutos. Toque nos carros e ajude!",
+ "Spits! Twee keer zoveel klanten gedurende {0} minuten. Tik op de auto's en help mee!",
+ "Myldretid! Dobbelt så mange kunder i {0} minutter. Tryk på bilerne og hjælp til!",
+ "Rushtid! Dobbelt så mange kunder i {0} minutter. Trykk på bilene og hjelp til!",
+ "Ruuhka! Kaksi kertaa enemmän asiakkaita {0} minuutin ajan. Napauta autoja ja auta!",
+ "Godzina szczytu! Dwa razy więcej klientów przez {0} minuty. Stukaj w auta i pomagaj!",
+ "Yoğun saat! {0} dakika boyunca iki kat müşteri. Arabalara dokun ve yardım et!",
+ "Jam sibuk! Dua kali lipat pelanggan selama {0} menit. Ketuk mobil dan bantu!",
+ "Waktu sibuk! Dua kali ganda pelanggan selama {0} minit. Ketik kereta dan bantu!"],
 }
 ut = {en: dict(zip(K, v)) for en, v in T.items()}
 for en, v in T.items(): assert len(v) == 13, en

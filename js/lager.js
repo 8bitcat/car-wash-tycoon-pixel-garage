@@ -246,8 +246,9 @@ export function kopOmr(k) {
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
 export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (lerdagNu() ? LERDAG_KUNDER : 1) * (rusningKvar() > 0 ? 2 : 1);
-// rusning (rapporten s8): ett tryck på kassan ger 60 sekunder med dubbelt så många kunder, en gång i timmen
-export const RUSNING_S = 60, RUSNING_PAUS = 3600e3, RUSNING_FRAN = 10;
+// rusning (rapporten s8): ett tryck på kassan ger 3 minuter (60 s × TID_F, rapporten nm2) med dubbelt så många kunder,
+// en gång i timmen, så att den ger lika många extra bilar som innan tvätten blev långsammare
+export const RUSNING_S = 60 * TID_F, RUSNING_PAUS = 3600e3, RUSNING_FRAN = 10;
 export const rusningKvar = (nu = Date.now()) => Math.max(0, (S.rusning || 0) + RUSNING_S * 1000 - nu) / 1000;
 export const rusningOm = (nu = Date.now()) => Math.max(0, (S.rusning || 0) + RUSNING_PAUS - nu) / 1000;      // sekunder till nästa
 export const rusningOppen = () => S.tvattade >= RUSNING_FRAN;

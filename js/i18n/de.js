@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Güterzug",
   "Boats, trains and planes": "Boote, Züge und Flugzeuge",
   "Rush ready!": "Ansturm bereit!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Ansturm! Doppelt so viele Kunden für {0} Minuten. Tippe auf die Autos und hilf mit!",
 };

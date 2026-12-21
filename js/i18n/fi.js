@@ -464,4 +464,5 @@ export default {
   "Freight Train": "Tavarajuna",
   "Boats, trains and planes": "Veneet, junat ja koneet",
   "Rush ready!": "Ruuhka valmis!",
+  "Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!": "Ruuhka! Kaksi kertaa enemmän asiakkaita {0} minuutin ajan. Napauta autoja ja auta!",
 };
