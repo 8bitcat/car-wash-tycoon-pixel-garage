@@ -7,7 +7,9 @@ Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arb
 - **7 köp i samma inskick**, alla READY_TO_SUBMIT med granskningsbild och 15 språk: `startpaket` 1.99, `myntficka` 0.99,
   `lyxbox` 2.99, `extragata` 3.99, `gyllene` 4.99, `allt` 24.99, `personalpaket` 1.99 (Stjärnpersonal, ny).
 - **TestFlight:** bygge 3 VALID och IN_BETA_TESTING, Carl INSTALLED.
-- **Självuppdateringen** står på **1.0.5 «Storlinjen»** (21 dec kväll): bussar, lastbilar och spårvagnar på en egen linje under
+- **Självuppdateringen** står på **1.0.7 «Alla»** (21 dec kväll): motorcyklar, mopeder och traktorer på banorna, skördetröska och
+  flygplanshangar (Storlinjen nivå 4), båttvätt i Hamnen (prov `tools/allaprov.mjs`). 1.0.6: Kalkylerare och `TID_F` 3.
+- Före det **1.0.5 «Storlinjen»** (21 dec kväll): bussar, lastbilar och spårvagnar på en egen linje under
   utfarten (`js/stor.js`, prov `tools/storprov.mjs`), kassan längst bak, trefärgat ljus, förare som sitter, tvätten 1,5× längre (`TID_F`).
 - Före det 1.0.4 «Levande biltvätt» (21 dec): kassan längst fram med kassör,
   förare som går till väntrummet (kaffe- och snacksautomat, TV), lekplats, korvkiosk, högtryckstvätt som sprutar, borstar med skum,
