@@ -1502,15 +1502,20 @@ function zoner(o) {
 // ---------- rusningen (rapporten s8): en skylt över kassan och en röd banderoll överst medan den pågår ----------
 function ritaRusning(t) {
   if (!rusningOppen()) return;
-  const kvar = rusningKvar(), om = rusningOm(), [kx, ky] = tillSkarm(KIOSK.x + KIOSK.w / 2, L.disk - 28);
+  // skylten står på en stång ovanför kioskens markis (rapporten na2: förut satt den på kassörens huvud)
+  const kvar = rusningKvar(), om = rusningOm(), [kx, ky] = tillSkarm(KIOSK.x + KIOSK.w / 2, L.disk - 44);
   let s, farg;
   if (kvar > 0) { s = `${Math.floor(kvar / 60)}:${String(Math.ceil(kvar) % 60).padStart(2, '0')}`; farg = PAL.rod2; }
   else if (om <= 0) { s = T(['Rush!', 'Rusning!']); farg = PAL.ora2; }
   else { s = T(['{0} min', '{0} min'], Math.ceil(om / 60)); farg = PAL.gr4; }
   const w = textW(s) + 8, hopp = om <= 0 && kvar <= 0 ? Math.round(Math.abs(Math.sin(t * 4)) * -2) : 0, x = Math.round(kx - w / 2), y = ky - 4 + hopp;
+  // en gång: när remsan redan säger «Rusning redo!» ritas inte skylten
+  const iRemsan = remsa.id && remsa.rw;
+  if (!iRemsan) {
   rect(x, y, w, 11, PAL.kontur); rect(x + 1, y + 1, w - 2, 9, farg); rect(x + 1, y + 1, w - 2, 1, kvar > 0 ? PAL.rod1 : om <= 0 ? PAL.ora1 : PAL.gr3);
   skriv(s, x + 4, y + 2, { color: PAL.vit });
-  rect(kx, y + 11, 1, 3, PAL.kontur);
+  rect(kx, y + 11, 1, 10 - hopp, PAL.kontur); rect(kx + 1, y + 11, 1, 10 - hopp, PAL.sten3);
+  }
   // banderollen överst: syns var kameran än är
   if (kvar > 0) {
     const b = T(['RUSH HOUR · double customers · {0} s', 'RUSNING · dubbla kunder · {0} s'], Math.ceil(kvar)), bw = textW(b) + 12, bx = Math.round(V.W / 2 - bw / 2), by = KAM.top + 3;
