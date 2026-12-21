@@ -1,6 +1,6 @@
 {
-  "version": "1.0.6",
-  "title": "Kalkyleraren visar flaskhalsen, och tvätten tar längre tid",
-  "zip": "app-paket/carwash-1.0.6.zip",
-  "sha256": "27cb9435775266c5a65caf552b3d75b5643bb31ea8af2111195b6e00b154aee3"
+  "version": "1.0.7",
+  "title": "Tvätta motorcyklar, traktorer, skördetröskor, båtar och flygplan",
+  "zip": "app-paket/carwash-1.0.7.zip",
+  "sha256": "fcfa8575c30a966b6f6dc2f410e2ee3c66dcb42fd8f98f058c120fccf6041437"
 }
