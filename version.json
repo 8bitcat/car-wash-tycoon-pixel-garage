@@ -1,6 +1,6 @@
 {
-  "version": "1.0.14",
-  "title": "Köpknapp vid linjerna när mynten inte räcker, och mätning av dagens längd och rusningen",
-  "zip": "app-paket/carwash-1.0.14.zip",
-  "sha256": "b0891df463bb03a0398bfb10fc95085bda357305cf5b788b937104e33ebe4ec8"
+  "version": "1.0.15",
+  "title": "Bussdepån förbereds (syns när App Store har köpet), och tacket efter ett köp syns direkt",
+  "zip": "app-paket/carwash-1.0.15.zip",
+  "sha256": "3dc2e50646372172f7582b7229aed0bbbe0abee2f357f8811a9ad2d61f40127e"
 }
