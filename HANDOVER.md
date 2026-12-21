@@ -7,7 +7,9 @@ Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arb
 - **7 köp i samma inskick**, alla READY_TO_SUBMIT med granskningsbild och 15 språk: `startpaket` 1.99, `myntficka` 0.99,
   `lyxbox` 2.99, `extragata` 3.99, `gyllene` 4.99, `allt` 24.99, `personalpaket` 1.99 (Stjärnpersonal, ny).
 - **TestFlight:** bygge 3 VALID och IN_BETA_TESTING, Carl INSTALLED.
-- **Självuppdateringen** (Pages, `version.json`) står på **1.0.4 «Levande biltvätt»** (21 dec): kassan längst fram med kassör,
+- **Självuppdateringen** står på **1.0.5 «Storlinjen»** (21 dec kväll): bussar, lastbilar och spårvagnar på en egen linje under
+  utfarten (`js/stor.js`, prov `tools/storprov.mjs`), kassan längst bak, trefärgat ljus, förare som sitter, tvätten 1,5× längre (`TID_F`).
+- Före det 1.0.4 «Levande biltvätt» (21 dec): kassan längst fram med kassör,
   förare som går till väntrummet (kaffe- och snacksautomat, TV), lekplats, korvkiosk, högtryckstvätt som sprutar, borstar med skum,
   tvättare som hämtar vatten i hink. App Review-bygget 3 har 1.0.3-koden; 1.0.4 når appen via självuppdateringen.
 - **Rapporten** (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/): Carls 31 val byggda, framsteg 31/31.
@@ -40,7 +42,7 @@ Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arb
 ## Var bevisen finns
 - `BESLUT.md`: en rad per del och de rekommenderade valen vid inskicket. `KÖRLOGG.md` för tidigare steg.
 - `bygg-1.0-3.log`: bygget (inskickskoll 0 fel, VALID 19:11). Skärmbilder från proven i `shots/`, prov i `tools/*prov.mjs`.
-- Git: d77d734 (1.0.4, tagg v1.0.4), ded3cb7 (levande biltvätt), 41ffc5a (inskick), 8184118 (Stjärnpersonal), d360be1 (1.0.3), 3be3c55 (1.0.2).
+- Git: 39df372 (1.0.5, tagg v1.0.5), 9d3d9f0 (Storlinjen), d77d734 (1.0.4, tagg v1.0.4), ded3cb7 (levande biltvätt), 41ffc5a (inskick), 8184118 (Stjärnpersonal), d360be1 (1.0.3), 3be3c55 (1.0.2).
 
 ## Verktyg och kod (kort)
 - Kod: `js/fabrik.js` (simulering), `js/folk.js` (förarna i väntrummet), `js/miljo.js` (kassa, väntrum, lekplats, korvkiosk, gatan),
