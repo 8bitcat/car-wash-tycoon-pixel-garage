@@ -239,6 +239,9 @@ Object.assign(RUT, {
   flyg: [ // ett flygplan uppifrån
     '.....ww.....', '.....wc.....', '.....wc.....', '....wwcc....', '.wwwwwcccCC.', 'wwwwwbbcccCC',
     '.CCCCwcCCCC.', '.....wc.....', '.....wc.....', '....wwcc....', '...CCCCCC...', '............'],
+  uppdrag: [ // en skrivplatta med en bockad lista (rapporten ns1)
+    '....SSSS....', '.TTTSssSTTT.', '.TwwwwwwwwTu', '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu',
+    '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu', '.TwwwwkkkwTu', '.TTTTTTTTTTu', '..uuuuuuuuuu'],
   korv: [ // varmkorv i bröd
     '............', '............', '...tttttt...', '..tRRRRRRt..', '.tRrrrrrRRt.', 'tYYYYYYYYYYt',
     'tRRRRRRRRRRT', '.TRRRRRRRRT.', '..TTTTTTTT..', '............', '............', '............'],

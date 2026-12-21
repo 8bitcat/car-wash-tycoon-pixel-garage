@@ -11,6 +11,7 @@ import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 import { guideAktiv } from './guide.js';
+import { uppdragIdag, ftgNamn, LINJENAMN } from './uppdrag.js';
 
 // ---------- arkens kö ----------
 export const R = { namn: null, data: null, ko: [], t0: 0, ner: null };
@@ -817,6 +818,35 @@ const RUTA = {
     stycke(T(['Want a note when the till is full and today\'s special car is waiting? Friends can also cheer you on.', 'Vill du få veta när kassan är full och dagens specialbil väntar? Kompisar kan också heja på dig.']), r.ix, r.iy + 2, r.iw, { color: ink2, align: 'c' });
     knapp('notis_ja', r.ix, r.y + r.h - 58, r.iw, 24, T(['Yes please', 'Ja tack']), () => { stang(); if (H.notisJa) H.notisJa(); }, { farg: 'gron' });
     knapp('notis_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), () => { stang(); if (H.notisNej) H.notisNej(); }, { farg: 'papp' });
+  },
+  // dagens uppdrag från företagen (rapporten ns1): ett kort per uppdrag med framsteg och belöning
+  uppdrag(d) {
+    const lista = uppdragIdag(), kortH = 52;
+    const fot = T(['New orders come tomorrow. A finished order pays three times the price.', 'Nya uppdrag kommer i morgon. Ett klart uppdrag betalar tre gånger så mycket.']);
+    const r = ark(222, 72 + lista.length * (kortH + 4) + wrap(fot, 196).length * LINE, T(['Today\'s orders', 'Dagens uppdrag']));
+    let y = r.iy + 2;
+    for (const u of lista) {
+      bricka(r.ix, y, r.iw, kortH, false, u.klar ? PAL.filt1 : PAL.ora2);
+      skriv(T(ftgNamn(u)), r.ix + 6, y + 4, { color: ink });
+      const uppg = u.typ === 'linje' ? T(['Wash {0} vehicles on the {1}', 'Tvätta {0} fordon på {1}'], u.mal, T(LINJENAMN[u.k])) : T(['Wash {0} × {1}', 'Tvätta {0} × {1}'], u.mal, T(BILAR[u.k].namn));
+      stycke(uppg, r.ix + 6, y + 14, r.iw - 12, { color: ink2 });
+      if (u.klar) {
+        bild(GR.ikon('bock'), r.ix + 6, y + 34);
+        skriv(T(['Done! Paid {0}', 'Klart! Betalade {0}'], tal(u.mynt)), r.ix + 20, y + 37, { color: PAL.filt3 });
+      } else {
+        stapel(r.ix + 6, y + 37, 54, 6, u.n / u.mal, PAL.filt1, PAL.pap3);
+        skriv(`${u.n}/${u.mal}`, r.ix + 64, y + 36, { color: ink });
+        const mi = myntIkon(), sik = GR.ikon('stjarna'), sw = textW('+' + u.stj), mw = textW(tal(u.mynt));
+        let x = r.ix + r.iw - 6 - sw - sik.width - 4 - mw - mi.width - 2;
+        bild(mi, x, y + 33); x += mi.width + 2;
+        skriv(tal(u.mynt), x, y + 36, { color: PAL.gul4 }); x += mw + 4;
+        bild(sik, x, y + 33); x += sik.width;
+        skriv('+' + u.stj, x, y + 36, { color: PAL.gul4 });
+      }
+      y += kortH + 4;
+    }
+    stycke(fot, r.ix, y + 2, r.iw, { color: ink2, align: 'c' });
+    okKnapp('ok_uppdrag', r, 'OK', stang);
   },
   beloning(d, t) {
     const ik = d.bild || GR.ikon(d.ikon || 'mynt'), txt = d.text || '';

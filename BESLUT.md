@@ -145,3 +145,9 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   alls när kassaremsan redan säger «Rusning redo!».
 - **na3 Rusningen syns direkt:** trycket på kiosken skickar genast in 4 bilar i kön (upp till köns gräns), kameran åker
   till gatan och bilarna tutar en i taget. Prov rusprov: 5 bilar i kön direkt efter trycket, kameran mot gatan.
+- **ns1 Uppdrag från företag:** från dag 3 (efter guiden) ringer varje dag (telefonens datum) ett företag om en bilmodell på
+  platsen («Taxibolaget: Tvätta 4 × Stadstaxi»), och ett till om en linje är byggd («Stadsbussarna: Tvätta 3 fordon på
+  busslinjen»; utan linje från dag 6 ett andra bilföretag). Klart uppdrag = 2 × bilarnas pris extra (3 gånger allt som
+  allt) + 10 stjärnor (linje 15). Skrivplattan i listen (lampa tills den öppnats) visar korten med framsteg; «Uppdrag 2/4»
+  stiger över bilen. Uppdragen byts vid midnatt och vid flytt. Plattan försvinner när allt är klart, och dagskylten
+  kortas till «Dag 7: 3/10» när listen blir trång. Prov: tools/uppdragprov.mjs (sv, de; 390 och 430).

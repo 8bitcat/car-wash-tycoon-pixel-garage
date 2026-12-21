@@ -19,6 +19,7 @@ function ny() {
     guld: {},                                // guldbilarna: 'plats:modell' → antal
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
     franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
+    uppdrag: null,                           // dagens uppdrag från företagen (rapporten ns1): { dag, plats, lista, sedd }
     rusning: 0,                              // när rusningen senast startade (ms), rapporten s8
     pokaler: [], pottKoll: '',              // veckopottens pokaler [{ vecka, plats }] och senast kollade vecka (rapporten s7)
     borste: false,                           // den gyllene borsten (första sidan)

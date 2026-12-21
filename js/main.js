@@ -24,6 +24,7 @@ import { shareInvite as delaKod } from './share.js';
 import { vanner as kompisar } from './vanner.js';
 import * as uppd from './appupdate.js';
 import { T, tal } from './sprak.js';
+import * as uppdrag from './uppdrag.js';
 
 const { g, V, PAL, rect, px, bild, panel, skriv, textW, knapp, zon, stapel, prick } = skarm;
 const { S } = lager;
@@ -203,6 +204,14 @@ function efterBil(bilen) {
   if (!guide.guideAktiv() && !S.sett.kalkTips && !lager.kalkyl() && kk != null && lager.hallar().length > 1 && S.mynt >= kk) {
     S.sett.kalkTips = true; lager.spara(); mat('kalk_tips');
     att.push(['info', { titel: T(['From Bengt', 'Från Bengt']), text: T(['Which hall is slowing you down? Hire the Calculator under Around for {0} coins and she works it out.', 'Vilken hall bromsar? Anställ Kalkyleraren under Runtom för {0} mynt så räknar hon ut det.'], tal(kk)), knapp: T(['Show me', 'Visa']), sedan: () => visa('omraden', { markera: 'kalk' }) }]);
+  }
+  // dagens uppdrag (rapporten ns1): framsteget över bilen, och ett klart uppdrag betalar och firas
+  const upp = uppdrag.raknaUppdrag(bilen);
+  for (const u of upp.traff) if (!u.klar) siffra(bilen.x, bilen.y - 34, T(['Order {0}/{1}', 'Uppdrag {0}/{1}'], u.n, u.mal), PAL.ora0);
+  for (const u of upp.klara) {
+    lager.geMynt(u.mynt); lager.geStj(u.stj);
+    mat('uppdrag_klart'); mat('uppdrag_klart_' + u.typ); ljud.spela('cheer');
+    att.push(['beloning', { titel: T(['Order complete!', 'Uppdraget är klart!']), ikon: 'uppdrag', text: T(['{0} says thanks! +{1} coins and +{2} stars.', '{0} tackar! +{1} mynt och +{2} stjärnor.'], T(uppdrag.ftgNamn(u)), tal(u.mynt), u.stj) }]);
   }
   // guldbilen: i guldsidan för platsen, och en full guldsida ger en dekoration vid fabriken
   if (bilen.guld) {
@@ -476,6 +485,7 @@ function ritaAllt(t, dt) {
   karta.vy(sy, bordY);
   karta.rita(t, dt, { las: oppen() || (guide.guideAktiv() && guide.guideSteg() !== 'mal' && false) });
   kollaLerdag();
+  kollaUppdrag();
   ritaSiffror(dt);
   ritaKvitto();
   ritaAutomat(t);
@@ -570,11 +580,14 @@ function ritaVagskylt(t) {
   const y = V.top + AUTOMAT_H, h = SKYLT_H;
   const etik = { tb_gava: T(['Gift', 'Gåva']), tb_vanner: T(['Friends', 'Vänner']) };
   const bredd = (id) => Math.max(22, etik[id] ? textW(etik[id]) + 6 : 22);
-  const ids = ['tb_gava', ...(specialenVantar() ? ['tb_special'] : []), ...(lager.lerdagNu() ? ['tb_regn'] : []), 'tb_vanner'];
+  const uppOppna = uppdrag.uppdragOppna().length > 0;
+  const ids = ['tb_gava', ...(uppOppna ? ['tb_uppdrag'] : []), ...(specialenVantar() ? ['tb_special'] : []), ...(lager.lerdagNu() ? ['tb_regn'] : []), 'tb_vanner'];
   const skyltW = V.W - 8 - ids.reduce((a, id) => a + bredd(id) + 3, 0);
   const mal = lager.dagensMal(), del = Math.min(1, S.dag.bilar / mal);
   panel(4, y, skyltW, h - 3);
-  skriv(T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 5, { align: 'c', color: PAL.ink });
+  // med många skyltar i listen blir rutan smal: då står bara dagen och siffrorna
+  const dagS = T(['Day {0}: {1}/{2} cars', 'Dag {0}: {1}/{2} bilar'], S.dag.n, Math.min(S.dag.bilar, mal), mal);
+  skriv(textW(dagS) <= skyltW - 6 ? dagS : T(['Day {0}: {1}/{2}', 'Dag {0}: {1}/{2}'], S.dag.n, Math.min(S.dag.bilar, mal), mal), 4 + skyltW / 2, y + 5, { align: 'c', color: PAL.ink });
   stapel(9, y + 14, skyltW - 10, 5, del, PAL.filt1, PAL.pap3);
   zon('dag_mal', 4, y, skyltW, h - 2, () => visa('info', { titel: T(['Today\'s goal', 'Dagens mål']), text: T(['Wash {0} cars to finish day {1}. Each day gives coins and stars, and stars open the next place.', 'Tvätta {0} bilar för att klara dag {1}. Varje dag ger mynt och stjärnor, och stjärnor öppnar nästa plats.'], mal, S.dag.n) }));
   let x = 4 + skyltW + 3;
@@ -591,6 +604,7 @@ function ritaVagskylt(t) {
     x += mw + 3;
   };
   marke('tb_gava', 'gava', lager.gavaKlar() ? 'gul' : 'papp', () => visa('gava'), lager.gavaKlar());
+  if (uppOppna) marke('tb_uppdrag', 'uppdrag', 'papp', () => { mat('uppdrag_visa'); uppdrag.uppdragSedda(); if (spel.meddelande?.uppdrag) spel.meddelande = null; visa('uppdrag'); }, uppdrag.uppdragNya());
   if (specialenVantar()) {
     const sp = lager.specialIdag();
     marke('tb_special', 'bil', 'ora', () => visa('info', { titel: T(['Today\'s special car', 'Dagens specialbil']), text: T(['Today a {0} comes to wash. It pays three times the price!', 'I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!'], T(D.BILAR[sp.modell].namn)) }));
@@ -607,6 +621,13 @@ function kollaLerdag() {
   if (S.sett.lerdag === lerdagSedd) return;
   S.sett.lerdag = lerdagSedd; lager.spara(); mat('lerdag_visad');
   meddela(T(['Mud day! It\'s raining and every car pays 50% more today.', 'Lerdag! Det regnar och alla bilar betalar 50 % mer i dag.']), PAL.bla1, { d: 6 });
+}
+// nya uppdrag: en lapp första gången spelet visas en ny dag (rapporten ns1)
+function kollaUppdrag() {
+  if (guide.guideAktiv() || oppen() || !uppdrag.uppdragNya() || S.sett.uppdragDag === lager.idag()) return;
+  S.sett.uppdragDag = lager.idag(); lager.spara(); mat('uppdrag_nya');
+  const n = uppdrag.uppdragIdag().length;
+  meddela(n > 1 ? T(['{0} new orders from companies in town today! Tap the clipboard at the top.', '{0} nya uppdrag från företag i stan i dag! Tryck på skrivplattan uppe.'], n) : T(['A new order from a company in town today! Tap the clipboard at the top.', 'Ett nytt uppdrag från ett företag i stan i dag! Tryck på skrivplattan uppe.']), PAL.ora1, { d: 6, uppdrag: true });
 }
 function specialenVantar() { return !lager.specialIdag().klar; }
 
