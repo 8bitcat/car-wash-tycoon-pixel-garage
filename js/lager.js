@@ -1,6 +1,6 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
-import { TID_F, STORA, BATAR, STOR_SEK, STOR_FART, STOR_TAKT, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
+import { TID_F, LINJER, BATAR, STOR_SEK, STOR_FART, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
   KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
@@ -39,6 +39,13 @@ function lasIn() {
       const b = ny();
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
       for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett', 'franchise']) s[k] = { ...b[k], ...(s[k] || {}) };
+      // Storlinjen delades upp i en linje per fordonsslag (1.0.8): nivå 1 = bussar, 2 = lastbilar, 3 = spårvagnar, 4 = flyg
+      for (const f of Object.values(s.fab)) {
+        const n = f && f.o && f.o.stor;
+        if (!n) continue;
+        for (const [k, min] of [['buss', 1], ['last', 2], ['sparv', 3], ['tag', 4], ['flyg', 4]]) if (n >= min && !f.o[k]) f.o[k] = 1;
+        delete f.o.stor;
+      }
       return s;
     }
   } catch { /* trasig sparning: börja om */ }
@@ -228,9 +235,11 @@ export const omrMax = (k) => OMR[k].kost.length;
 // kalkyleraren (Carl 21 dec): flaskhalstipset syns bara när hon är anställd
 export const kalkyl = () => omr('kalk') > 0;
 export const omrKost = (k) => { const c = OMR[k].kost[omr(k)]; return c == null ? null : Math.round(c * platsF()); };
+// linjerna öppnas i tur och ordning: Lastbilslinjen kräver Busslinjen osv. (null = går att köpa)
+export const omrKraver = (k) => (OMR[k].kraver && !omr(OMR[k].kraver) ? OMR[k].kraver : null);
 export function kopOmr(k) {
   const c = omrKost(k);
-  if (c == null || S.mynt < c) return false;
+  if (c == null || S.mynt < c || omrKraver(k)) return false;
   S.mynt -= c; fab().o[k] = omr(k) + 1; spara(true);
   return true;
 }
@@ -375,7 +384,7 @@ export function bortaTvatt(nu = Date.now()) {
     const tid = Math.max(ms.reduce((a, m) => a + bas * BILAR[m].f * TID_F / fart[n - 1], 0) / ms.length + 6, takt * TID_F / Math.sqrt(kundFaktor()));
     return Math.round(sek / tid * per * bortaF());
   };
-  stor += linje('stor', STORA, STOR_SEK, STOR_FART, STOR_TAKT);
+  for (const l of LINJER) stor += linje(l.k, l.modeller, STOR_SEK, STOR_FART, l.takt);
   if (S.plats === 2) stor += linje('bat', BATAR, 5, [1, 1.6], 18);
   const summa = Math.round(antal * snitt) + kedja + stor;
   if (!summa) return { sek, antal: 0, summa: 0, kedja: 0, folk: 1 };

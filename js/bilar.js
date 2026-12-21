@@ -69,6 +69,14 @@ const FORM = {
       [[0.08, 0.3], [0.22, 0.3], [0.22, 0.6], [0.08, 0.6]], [[0.25, 0.3], [0.31, 0.3], [0.31, 0.84], [0.25, 0.84]], [[0.34, 0.3], [0.5, 0.3], [0.5, 0.6], [0.34, 0.6]],
       [[0.53, 0.3], [0.66, 0.3], [0.66, 0.6], [0.53, 0.6]], [[0.69, 0.3], [0.75, 0.3], [0.75, 0.84], [0.69, 0.84]], [[0.78, 0.3], [0.92, 0.3], [0.92, 0.6], [0.78, 0.6]]],
     hjul: [[0.16, 0.08], [0.24, 0.08], [0.76, 0.08], [0.84, 0.08]], rand: [0.68, 0.74], pant: true },
+  // Tåglinjen (Carl 21 dec: «och tåg har en egen»): ett pendeltåg i två vagnar och ett godståg med lok och containrar
+  pendel: { hR: 0.19, kropp: [[[0.01, 0.22], [0.49, 0.22], [0.49, 0.9], [0.01, 0.9]], [[0.51, 0.22], [0.94, 0.22], [0.995, 0.42], [0.995, 0.9], [0.51, 0.9]]],
+    glas: [[[0.95, 0.3], [0.985, 0.42], [0.99, 0.58], [0.95, 0.58]], [[0.03, 0.32], [0.14, 0.32], [0.14, 0.58], [0.03, 0.58]], [[0.17, 0.32], [0.21, 0.32], [0.21, 0.84], [0.17, 0.84]],
+      [[0.24, 0.32], [0.46, 0.32], [0.46, 0.58], [0.24, 0.58]], [[0.54, 0.32], [0.7, 0.32], [0.7, 0.58], [0.54, 0.58]], [[0.73, 0.32], [0.77, 0.32], [0.77, 0.84], [0.73, 0.84]], [[0.8, 0.32], [0.92, 0.32], [0.92, 0.58], [0.8, 0.58]]],
+    hjul: [[0.08, 0.07], [0.14, 0.07], [0.36, 0.07], [0.42, 0.07], [0.58, 0.07], [0.64, 0.07], [0.86, 0.07], [0.92, 0.07]], rand: [0.66, 0.72], balg: [0.49, 0.51], pant: true },
+  godstag: { hR: 0.2, kropp: [[[0.72, 0.18], [0.94, 0.18], [0.995, 0.34], [0.995, 0.88], [0.72, 0.88]], [[0.01, 0.78], [0.7, 0.78], [0.7, 0.88], [0.01, 0.88]]],
+    glas: [[[0.92, 0.26], [0.975, 0.3], [0.985, 0.5], [0.92, 0.5]], [[0.76, 0.26], [0.84, 0.26], [0.84, 0.48], [0.76, 0.48]]],
+    hjul: [[0.06, 0.07], [0.14, 0.07], [0.26, 0.07], [0.34, 0.07], [0.42, 0.07], [0.5, 0.07], [0.6, 0.07], [0.66, 0.07], [0.78, 0.07], [0.86, 0.07], [0.94, 0.07]], lada: [0.02, 0.3, 0.68, 0.78], rand: [0.62, 0.68] },
   // motorcyklar, lantbruk, båtar och flyg (Carl 21 dec: «alla»); ren = inga stötfångare eller billyktor
   mc: { hR: 0.62, kropp: [[[0.28, 0.5], [0.55, 0.42], [0.72, 0.46], [0.8, 0.58], [0.62, 0.66], [0.3, 0.66]]], glas: [], hjul: [[0.16, 0.2], [0.84, 0.2]], ren: true, forare: 'mc' },
   moped: { hR: 0.62, kropp: [[[0.22, 0.52], [0.52, 0.52], [0.58, 0.66], [0.2, 0.66]], [[0.6, 0.3], [0.7, 0.3], [0.78, 0.66], [0.62, 0.66]]], glas: [], hjul: [[0.18, 0.17], [0.84, 0.17]], ren: true, forare: 'moped' },
@@ -156,11 +164,11 @@ export const langdLiten = (modell) => Math.round(34 * Math.sqrt(BILAR[modell].f)
 // motorhuven och bagaget. mask: 1 kaross/tak, 2 glas, 3 hjul (leran, skummet och glansen läggs bara på 1).
 const ljusare = (r) => [r[0], r[0], r[1], r[2]];
 // Storlinjens fordon: hjulens lägen längs fordonet (spårvagnens boggier syns knappt under korgen)
-const STORA_TYP = ['stadsbuss', 'turist', 'ledbuss', 'trailer', 'tank', 'sparvagn'];
+const STORA_TYP = ['stadsbuss', 'turist', 'ledbuss', 'trailer', 'tank', 'sparvagn', 'pendel', 'godstag'];
 // egna former uppifrån (bredd tvärs över i bildpunkter): motorcyklar, lantbruk, båtar och flygplanet
 const EGEN_BR = { mc: 8, moped: 8, traktor: 20, trosk: 36, motorbat: 14, segel: 14, fiske: 18, flyg: 52 };
 export const formHR = (m) => FORM[BILAR[m].typ].hR;
-const HJUL_OVAN = { stadsbuss: [0.15, 0.74], turist: [0.14, 0.7, 0.8], ledbuss: [0.12, 0.42, 0.86], trailer: [0.07, 0.16, 0.6, 0.68, 0.9], tank: [0.1, 0.22, 0.6, 0.88], sparvagn: [0.2, 0.8] };
+const HJUL_OVAN = { stadsbuss: [0.15, 0.74], turist: [0.14, 0.7, 0.8], ledbuss: [0.12, 0.42, 0.86], trailer: [0.07, 0.16, 0.6, 0.68, 0.9], tank: [0.1, 0.22, 0.6, 0.88], sparvagn: [0.2, 0.8], pendel: [0.11, 0.39, 0.61, 0.89], godstag: [0.1, 0.3, 0.46, 0.63, 0.82, 0.9] };
 // 45° i svängarna (snett ner åt höger): bilen åt höger vriden ett åttondels varv, punkt för punkt utan utjämning
 function vrid45(src) {
   const { w, h } = src, ut = Math.ceil((w + h) / Math.SQRT2) + 2, c = Math.SQRT1_2;
@@ -254,6 +262,13 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
       case 'sparvagn': glas(0.015, 0.05, 0.14, 0.86); glas(0.95, 0.985, 0.14, 0.86); tak(0.05, 0.95, 0.1, 0.9);
         for (const u of [0.22, 0.5, 0.78]) R(u - 0.03, u + 0.03, 0.3, 0.7, KR);
         R(0.42, 0.58, 0.46, 0.54, SVART); R(0.45, 0.47, 0.24, 0.76, SVART); R(0.53, 0.55, 0.24, 0.76, SVART); break;
+      case 'pendel': glas(0.015, 0.04, 0.14, 0.86); glas(0.96, 0.985, 0.14, 0.86); tak(0.04, 0.485, 0.1, 0.9); tak(0.515, 0.96, 0.1, 0.9);
+        for (let u = 0.485; u < 0.515; u += 0.01) R(u, u + 0.005, 0.12, 0.88, SVART);
+        for (const u of [0.2, 0.74]) R(u - 0.03, u + 0.03, 0.3, 0.7, KR); R(0.7, 0.8, 0.46, 0.54, SVART); R(0.72, 0.73, 0.24, 0.76, SVART); R(0.77, 0.78, 0.24, 0.76, SVART); break;
+      case 'godstag': { const CONT = [S.M(['#ffc890', '#f6a04a', '#d07428', '#a85a20'], { z: 3 }), S.M(['#ff9a84', '#e8604c', '#c23e3a', '#8e2a2a'], { z: 3 })];
+        R(0.01, 0.7, 0.3, 0.7, SVART); k0 = 0.72;
+        for (const [i, [u0, u1]] of [[0.02, 0.34], [0.36, 0.68]].entries()) { R(u0, u1, 0.1, 0.9, CONT[i]); for (let u = u0 + 0.03; u < u1 - 0.01; u += 0.04) R(u, u + 0.006, 0.12, 0.88, S.M(['#a85a20'], { flat: true })); }
+        tak(0.72, 0.92, 0.1, 0.9); glas(0.92, 0.97, 0.14, 0.86); R(0.76, 0.86, 0.36, 0.64, KR); R(0.7, 0.72, 0.4, 0.6, SVART); break; }
       case 'mc': case 'moped': {
         const moped = typ === 'moped';
         R(0, 0.2, 0.3, 0.7, DK); R(0.8, 1, 0.3, 0.7, DK);

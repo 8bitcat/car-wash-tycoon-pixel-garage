@@ -226,6 +226,19 @@ Object.assign(RUT, {
   buss: [ // en röd buss från sidan
     '............', '.SRRRRRRRRR.', 'RRRRRRRRRRRd', 'RbbRbbRbbRBd', 'RBBRBBRBBRBd', 'RRRRRRRRRRRd',
     'RwwwwwwwwwRd', 'RRRRRRRRRRRd', 'dddddddddddd', '.kSk....kSk.', '..k......k..', '............'],
+  // linjerna (Carl 21 dec: «stor linjen ska vara uppdelad över alla olika»): lastbil, spårvagn, tåg och flygplan
+  last: [ // en lastbil med släp från sidan
+    '............', '............', 'wwwwwwww....', 'wcccccccRRR.', 'wcccccccRbbR', 'wcccccccRbBR',
+    'wcccccccRRRd', 'CCCCCCCCRRRd', 'kkkkkkkkkkkk', '.kSk.kSk.kSk', '..k...k...k.', '............'],
+  sparv: [ // en gul spårvagn med strömavtagare
+    '.....SS.....', '....S..S....', '.yyyyyyyyyy.', 'yYbbYbbYbbYo', 'yYBBYBBYBBYo', 'yYYYYYYYYYYo',
+    'yRRRRRRRRRRo', 'yYYYYYYYYYYo', 'oooooooooooo', '.kk......kk.', 'SSSSSSSSSSSS', '............'],
+  tag: [ // ett grönt tåg på räls
+    '............', '............', '.gggggggggg.', 'gGbbGbbGbbGG', 'gGBBGBBGBBGh', 'gGGGGGGGGGGh',
+    'gwwwwwwwwwwh', 'gGGGGGGGGGGh', 'hhhhhhhhhhhh', '.kk.kk.kk.kk', 'TSTSTSTSTSTS', '............'],
+  flyg: [ // ett flygplan uppifrån
+    '.....ww.....', '.....wc.....', '.....wc.....', '....wwcc....', '.wwwwwcccCC.', 'wwwwwbbcccCC',
+    '.CCCCwcCCCC.', '.....wc.....', '.....wc.....', '....wwcc....', '...CCCCCC...', '............'],
   korv: [ // varmkorv i bröd
     '............', '............', '...tttttt...', '..tRRRRRRt..', '.tRrrrrrRRt.', 'tYYYYYYYYYYt',
     'tRRRRRRRRRRT', '.TRRRRRRRRT.', '..TTTTTTTT..', '............', '............', '............'],

@@ -35,30 +35,43 @@ export const BILAR = [
   { namn: ['Ice Cream Van', 'Glassbil'], typ: 'glass', farg: 'ljusbla', f: 1.2, lera: 0.5, special: true },
   { namn: ['Vintage Car', 'Veteranbil'], typ: 'veteran', farg: 'gradde', f: 1.0, lera: 0.55, special: true },
   { namn: ['Fire Engine', 'Brandbil'], typ: 'brand', farg: 'rod', f: 1.6, lera: 0.55, special: true },
-  // Storlinjen (Carl 21 dec: «en ny bana som kan ta emot bussar, sen lastbilar och spårvagnar»): stor = nivån som krävs
-  { namn: ['City Bus', 'Stadsbuss'], typ: 'stadsbuss', farg: 'rod', f: 4.0, lera: 0.45, stor: 1 },
-  { namn: ['Coach', 'Turistbuss'], typ: 'turist', farg: 'bla', f: 4.4, lera: 0.5, stor: 1 },
-  { namn: ['Bendy Bus', 'Ledbuss'], typ: 'ledbuss', farg: 'gron', f: 5.2, lera: 0.45, stor: 1 },
-  { namn: ['Truck and Trailer', 'Lastbil med släp'], typ: 'trailer', farg: 'rod', f: 5.6, lera: 0.65, stor: 2 },
-  { namn: ['Tanker', 'Tankbil'], typ: 'tank', farg: 'ora', f: 4.8, lera: 0.6, stor: 2 },
-  { namn: ['Tram', 'Spårvagn'], typ: 'sparvagn', farg: 'gul', f: 6.6, lera: 0.35, stor: 3 },
+  // linjerna (Carl 21 dec: «stor linjen ska vara uppdelad över alla olika»): fältet med linjens namn = nivån som krävs
+  { namn: ['City Bus', 'Stadsbuss'], typ: 'stadsbuss', farg: 'rod', f: 4.0, lera: 0.45, buss: 1 },
+  { namn: ['Coach', 'Turistbuss'], typ: 'turist', farg: 'bla', f: 4.4, lera: 0.5, buss: 1 },
+  { namn: ['Bendy Bus', 'Ledbuss'], typ: 'ledbuss', farg: 'gron', f: 5.2, lera: 0.45, buss: 2 },
+  { namn: ['Truck and Trailer', 'Lastbil med släp'], typ: 'trailer', farg: 'rod', f: 5.6, lera: 0.65, last: 1 },
+  { namn: ['Tanker', 'Tankbil'], typ: 'tank', farg: 'ora', f: 4.8, lera: 0.6, last: 2 },
+  { namn: ['Tram', 'Spårvagn'], typ: 'sparvagn', farg: 'gul', f: 6.6, lera: 0.35, sparv: 1 },
   // Carl 21 dec: «alla» – motorcyklar och mopeder på banorna, lantbruk på Landsvägen (bara = platsen), båtar i Hamnens
   // båttvätt (bat = nivån som krävs) och flygplanet i Storlinjens hangar (nivå 4)
   { namn: ['Motorbike', 'Motorcykel'], typ: 'mc', farg: 'svart', f: 0.5, lera: 0.5 },
   { namn: ['Moped', 'Moped'], typ: 'moped', farg: 'turkos', f: 0.4, lera: 0.35 },
   { namn: ['Tractor', 'Traktor'], typ: 'traktor', farg: 'gron', f: 1.3, lera: 0.95, bara: 0 },
-  { namn: ['Combine Harvester', 'Skördetröska'], typ: 'trosk', farg: 'gul', f: 5.0, lera: 0.95, stor: 1, bara: 0 },
+  { namn: ['Combine Harvester', 'Skördetröska'], typ: 'trosk', farg: 'gul', f: 5.0, lera: 0.95, buss: 1, bara: 0 },
   { namn: ['Motorboat', 'Motorbåt'], typ: 'motorbat', farg: 'vit', f: 1.6, lera: 0.4, bat: 1 },
   { namn: ['Sailboat', 'Segelbåt'], typ: 'segel', farg: 'ljusbla', f: 2.0, lera: 0.35, bat: 1 },
   { namn: ['Fishing Boat', 'Fiskebåt'], typ: 'fiske', farg: 'rod', f: 2.6, lera: 0.7, bat: 2 },
-  { namn: ['Airplane', 'Flygplan'], typ: 'flyg', farg: 'vit', f: 9.0, lera: 0.3, stor: 4 },
+  { namn: ['Airplane', 'Flygplan'], typ: 'flyg', farg: 'vit', f: 9.0, lera: 0.3, flyg: 1 },
+  // Tåglinjen (Carl 21 dec: «och tåg har en egen»)
+  { namn: ['Commuter Train', 'Pendeltåg'], typ: 'pendel', farg: 'gron', f: 7.4, lera: 0.4, tag: 1 },
+  { namn: ['Freight Train', 'Godståg'], typ: 'godstag', farg: 'bla', f: 8.6, lera: 0.7, tag: 2 },
 ];
-export const STORA = [15, 16, 17, 18, 19, 20, 24, 28];
+// linjerna under utfarten, i den ordning de öppnas; varje linje är ett eget köp i Runtom (OMR) med två nivåer.
+// tema styr hallens utseende: portal = borstportal redan på nivå 1, bage = sköljbåge redan på nivå 1, rals, hangar
+export const LINJER = [
+  { k: 'buss', modeller: [15, 16, 17, 24], takt: 22, tema: {} },
+  { k: 'last', modeller: [18, 19], takt: 24, tema: { portal: true } },
+  { k: 'sparv', modeller: [20], takt: 26, tema: { bage: true, rals: true } },
+  { k: 'tag', modeller: [29, 30], takt: 30, tema: { portal: true, bage: true, rals: true } },
+  { k: 'flyg', modeller: [28], takt: 34, tema: { hangar: true } },
+];
+export const LINJEID = LINJER.map((l) => l.k);
+export const STORA = LINJER.flatMap((l) => l.modeller);
 export const BATAR = [25, 26, 27];
 // små kunder på banorna: så ofta en kund kommer på motorcykel, moped eller (på Landsvägen) traktor
 export const MC = 21, MOPED = 22, TRAKTOR = 23, SMA_CHANS = [0.07, 0.06, 0.12];
 // Storlinjen: sekunder per tvätt = STOR_SEK × fordonets storlek / nivåns fart, och ett nytt fordon ungefär så här ofta
-export const STOR_SEK = 4.5, STOR_FART = [1, 1.5, 2.1, 2.6], STOR_TAKT = 22;
+export const STOR_SEK = 4.5, STOR_FART = [1, 1.7], STOR_TAKT = 22;
 export const SPECIAL = [12, 13, 14];
 // Bilbokens sidor: en full sida ger en belöning en gång
 export const SIDOR = [
@@ -73,7 +86,7 @@ export const SIDOR = [
   { guld: true, plats: 4, bilar: [10, 11, 3], pris: { typ: 'dekor', dekor: 'guldbil' } },
   { namn: ['Buses, trucks and trams', 'Bussar, lastbilar och spårvagnar'], bilar: [15, 16, 17, 18, 19, 20], pris: { typ: 'mynt', mynt: 150000 } },
   { namn: ['Bikes and farm', 'Motorcyklar och lantbruk'], bilar: [21, 22, 23, 24], pris: { typ: 'mynt', mynt: 40000 } },
-  { namn: ['Boats and planes', 'Båtar och flyg'], bilar: [25, 26, 27, 28], pris: { typ: 'mynt', mynt: 250000 } },
+  { namn: ['Boats, trains and planes', 'Båtar, tåg och flyg'], bilar: [25, 26, 27, 29, 30, 28], pris: { typ: 'mynt', mynt: 250000 } },
 ];
 export const GULD_CHANS = 0.05;      // var tjugonde vanliga bil är guldfärgad (från 30 tvättade bilar) och betalar dubbelt
 export const DEKOR = {
@@ -147,11 +160,15 @@ export const OMR = {
   rast: { kort: ['Break room', 'Rast'], namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
   lek: { kort: ['Playground', 'Lekplats'], namn: ['Playground', 'Lekplats'], text: ['Kids play while the car is washed: +10% tips per level.', 'Barnen leker medan bilen tvättas: +10 % dricks per nivå.'], kost: [4000, 20000, 90000], ikon: 'lek' },
   kalk: { kort: ['Calculator', 'Kalkylerare'], namn: ['Calculator', 'Kalkylerare'], text: ['Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.', 'Anställ en kalkylerare som räknar ut vilken hall som är flaskhalsen. Hon visar det på kartan och i hallarna och går dit med sitt block.'], kost: [500], ikon: 'kalk' },
-  stor: { kort: ['Big line', 'Storlinjen'], namn: ['Big vehicle line', 'Storlinjen'], text: ['A long wash hall for big vehicles that pay a lot. Level 1: buses (and combines on the Country Road). Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Level 4: a hangar for airplanes. Each level washes faster.', 'En lång tvätthall för stora fordon som betalar mycket. Nivå 1: bussar (och skördetröskor på Landsvägen). Nivå 2: lastbilar och en borstportal. Nivå 3: spårvagnsräls och en sköljbåge. Nivå 4: en hangar för flygplan. Varje nivå tvättar fortare.'], kost: [12000, 60000, 200000, 600000], ikon: 'buss' },
+  buss: { kort: ['Bus line', 'Busslinjen'], namn: ['Bus line', 'Busslinjen'], text: ['A long wash hall for city buses and coaches (and combines on the Country Road). Level 2: bendy buses, a brush gantry and a rinse arch, and it washes faster.', 'En lång tvätthall för stadsbussar och turistbussar (och skördetröskor på Landsvägen). Nivå 2: ledbussar, en borstportal och en sköljbåge, och den tvättar fortare.'], kost: [12000, 50000], ikon: 'buss' },
+  last: { kort: ['Truck line', 'Lastbilslinjen'], namn: ['Truck line', 'Lastbilslinjen'], text: ['A truck wash with a brush gantry for trucks with trailers. Level 2: tankers and a rinse arch, and it washes faster.', 'En lastbilstvätt med borstportal för lastbilar med släp. Nivå 2: tankbilar och en sköljbåge, och den tvättar fortare.'], kost: [40000, 120000], ikon: 'last', kraver: 'buss' },
+  sparv: { kort: ['Tram line', 'Spårvagnslinjen'], namn: ['Tram line', 'Spårvagnslinjen'], text: ['Tram rails through a wash hall with a rinse arch. Level 2: a brush gantry, and it washes faster.', 'Spårvagnsräls genom en tvätthall med sköljbåge. Nivå 2: en borstportal, och den tvättar fortare.'], kost: [120000, 320000], ikon: 'sparv', kraver: 'last' },
+  tag: { kort: ['Train line', 'Tåglinjen'], namn: ['Train line', 'Tåglinjen'], text: ['A railway through a long wash hall for commuter trains. Level 2: freight trains, and it washes faster.', 'En järnväg genom en lång tvätthall för pendeltåg. Nivå 2: godståg, och den tvättar fortare.'], kost: [300000, 750000], ikon: 'tag', kraver: 'sparv' },
+  flyg: { kort: ['Hangar', 'Flyghangaren'], namn: ['Airplane hangar', 'Flyghangaren'], text: ['A hangar where airplanes are washed. Level 2: a brush gantry and a rinse arch, and it washes faster.', 'En hangar där flygplan tvättas. Nivå 2: en borstportal och en sköljbåge, och den tvättar fortare.'], kost: [600000, 1500000], ikon: 'flyg', kraver: 'tag' },
   bat: { kort: ['Boat wash', 'Båttvätt'], namn: ['Boat wash', 'Båttvätt'], text: ['Only in the Harbour: a canal with a wash pier. Level 1: motorboats and sailboats. Level 2: fishing boats and a spray arch over the water.', 'Bara i Hamnen: en kanal med en tvättbrygga. Nivå 1: motorbåtar och segelbåtar. Nivå 2: fiskebåtar och en sprutbåge över vattnet.'], kost: [15000, 70000], ikon: 'bat', plats: 2 },
   bana: { kort: ['Lane 2', 'Bana 2'], namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
 };
-export const OMRORDNING = ['kalk', 'skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'stor', 'bat'];
+export const OMRORDNING = ['kalk', 'skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'buss', 'last', 'sparv', 'tag', 'flyg', 'bat'];
 // väntrummets automater och korvkiosken: vad ett köp ger (gånger platsens pris)
 export const KAFFE_F = 0.25, SNACKS_F = 0.35, KORV_F = 0.4, LEK_DRICKS = 0.1;
 

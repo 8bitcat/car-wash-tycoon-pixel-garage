@@ -4,8 +4,8 @@
 // taget (varje hall tar en bil per bana), stannar vid rödljuset framför nästa hall om den är upptagen och ställer sig
 // vid kassan längst bak (kiosken mellan banorna vid upphämtningen). Där kliver föraren in, betalar och kör ut.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
-import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS, TID_F, MC, MOPED, TRAKTOR, SMA_CHANS } from './data.js';
-import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu } from './lager.js';
+import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS, TID_F, MC, MOPED, TRAKTOR, SMA_CHANS, LINJEID } from './data.js';
+import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu, omr } from './lager.js';
 import { nyForare, uppdateraFolk, forareFramme, forareSlapp } from './folk.js';
 import { uppdateraStor } from './stor.js';
 
@@ -15,12 +15,14 @@ export const K = {
 };
 // var allt ligger: räknas om när en hall byggs eller bana 2 öppnas
 // lamna = avlämningen längst fram där föraren kliver ur, kassa = ytan längst ner med väntrummet, upphämtningen och
-// kassakiosken, disk = kassan (bilens mitt vid upphämtningen), stor = Storlinjen för bussar, lastbilar och spårvagnar
-export const L = { h0: 0, lamna: 0, disk: 0, rader: [], kassa: 0, utfart: 0, stor: 0, bat: 0, H: 0, nyckel: '' };
+// kassakiosken, disk = kassan (bilens mitt vid upphämtningen), linjer = de byggda linjerna under utfarten och nästa att
+// köpa ({ k, y, byggd }, Carl 21 dec: en egen linje för bussar, lastbilar, spårvagnar, tåg och flyg), lin = y per linje
+export const L = { h0: 0, lamna: 0, disk: 0, rader: [], kassa: 0, utfart: 0, stor: 0, linjer: [], lin: {}, bat: 0, H: 0, nyckel: '' };
 export const STOR_H = 92, BAT_H = 72;
 export function layout() {
   const byggda = hallar(), nasta = nastaHall(), rader = byggda.length + (nasta ? 1 : 0);
-  const nyckel = `${byggda.join(',')}|${nasta}|${banor()}|${S.plats}`;
+  const lin = LINJEID.map((k) => omr(k) ? 1 : 0).join('');
+  const nyckel = `${byggda.join(',')}|${nasta}|${banor()}|${S.plats}|${lin}`;
   if (nyckel === L.nyckel) return L;
   L.nyckel = nyckel;
   L.h0 = K.VAG + 4 * K.KO_STEG + 6;                       // Tvätthallens överkant
@@ -33,8 +35,12 @@ export function layout() {
   L.kassa = L.h0 + rader * K.BLOCK;
   L.disk = L.kassa + 30;                                  // kassan längst bak, vid upphämtningen
   L.utfart = L.kassa + K.KASSA_H;
-  L.stor = L.utfart + 34;                                 // Storlinjen under utfarten
-  L.bat = L.stor + STOR_H;                                // Båttvättens kanal under Storlinjen (bara i Hamnen)
+  L.stor = L.utfart + 34;                                 // linjerna under utfarten, en rad per linje
+  // de byggda linjerna och den första som inte är byggd (som byggplats); resten syns inte än
+  const visa = LINJEID.filter((k, i) => omr(k) || LINJEID.slice(0, i).every((x) => omr(x)));
+  L.linjer = visa.map((k, i) => ({ k, y: L.stor + i * STOR_H, byggd: !!omr(k) }));
+  L.lin = Object.fromEntries(L.linjer.map((r) => [r.k, r.y]));
+  L.bat = L.stor + L.linjer.length * STOR_H;              // Båttvättens kanal under linjerna (bara i Hamnen)
   L.H = L.bat + (S.plats === 2 ? BAT_H : 0);
   // stationerna per bana: avlämningen, väntplatsen vid första ljuset, sedan hall och väntplats om vartannat, sist upphämtningen
   F.banor = [0, 1].slice(0, banor()).map((b) => {
@@ -56,7 +62,7 @@ export function layout() {
 }
 
 // ---------- tillståndet medan appen är öppen ----------
-export const F = { bilar: [], ko: [], banor: [], folk: [], stor: [], bat: [], nasta: 1.2, paus: false, gick: 0, tid: 0 };
+export const F = { bilar: [], ko: [], banor: [], folk: [], buss: [], last: [], sparv: [], tag: [], flyg: [], bat: [], nasta: 1.2, paus: false, gick: 0, tid: 0 };
 let H = {};
 export const fabrikHandelser = (h) => { H = h; };
 let nr = 0;

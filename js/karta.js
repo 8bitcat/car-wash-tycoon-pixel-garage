@@ -6,13 +6,13 @@ import { g, V, PAL, rect, px, bild, skriv, textW, zon, pek, stapel, skugga } fro
 import { bilOvan, bil } from './bilar.js';
 import { figur, utseende, FOLK } from './figurer.js';
 import { ikon } from './grafik.js';
-import { BILAR, HALLAR, OMR } from './data.js';
+import { BILAR, HALLAR, OMR, LINJER, LINJEID } from './data.js';
 import { S, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusLage, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
 import { KIOSK, LEK, KORV, kioskBak, vantrumBild, lekBild, korvBild, ritaKassa, ritaVantrum, ritaForare, ritaLek, ritaGatan, korvHandelse, rensaMiljo } from './miljo.js';
 import { VR, GANG_X, hamtY } from './folk.js';
-import { SL, BL, BAT, storLjus, hjalpStor } from './stor.js';
+import { SL, BL, BAT, LIN } from './stor.js';
 
 const A = () => window.ARK;
 const cache = new Map();
@@ -281,7 +281,7 @@ function omrBild(k, niva) {
 // ---------- hela kartan som står still ----------
 const statisk = { c: null, nyckel: '' };
 function ritaStatisk() {
-  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'stor', 'kalk', 'bat'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
+  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'kalk', 'bat', ...LINJEID].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
   if (statisk.nyckel === nyckel) return statisk.c;
   statisk.nyckel = nyckel;
   const W = K.W, Hm = L.H, P = A().Pix(W, Hm), typ = S.plats, b2 = banor() > 1, lyx = ager('lyxbox');
@@ -332,7 +332,7 @@ function ritaStatisk() {
   // parkeringen till höger om kassan: två rutor med en parkerad personalbil
   if (!b2) for (let i = 0; i < 3; i++) P.rect(132 + i * 22, L.kassa + 30, 1, 40, 0xfff8ec);
   for (const b of b2 ? [0, 1] : [0]) asfalt(P, K.BANA[b] - 16, L.h0 - 12, 32, 12, 10);
-  storMark(P);
+  for (const rr of L.linjer) if (rr.byggd) storMark(P, rr.k, rr.y);
   batMark(P);
   // hallarna och byggplatsen
   const c = P.canvas(), x = c.getContext('2d');
@@ -356,14 +356,14 @@ function ritaStatisk() {
   x.drawImage(omrBild('rast', omr('rast')), W - 46, L.h0 + 74);
   x.drawImage(omr('lek') ? lekBild(omr('lek')) : omrBild('lek', 0), LEK.x, LEK.y);
   x.drawImage(omr('korv') ? korvBild(omr('korv')) : omrBild('korv', 0), KORV.x, KORV.y);
-  x.drawImage(omr('stor') ? storHall(omr('stor')) : storPlats(), SL.x0, L.stor + 8);
+  for (const rr of L.linjer) x.drawImage(rr.byggd ? storHall(rr.k, omr(rr.k)) : storPlats(), SL.x0, rr.y + 8);
   x.drawImage(omr('kalk') ? kalkKontor() : omrBild('kalk', 0), KALK.x, KALK.y);
   if (S.plats === 2) x.drawImage(batBrygga(omr('bat')), BL.x0, L.bat);
   statisk.c = c;
   return c;
 }
 // områdenas tryckytor och lappar: [x, y, bredd, höjd] (4 in från kanten: 430-skärmen visar 215 av 224)
-export const OMR_PLATS = () => ({ skylt: [4, 42, 44, 44], korv: [KORV.x - 1, KORV.y, 44, 44], lek: [LEK.x, LEK.y, omr('lek') ? LEK.w : 44, omr('lek') ? LEK.h : 44], kafe: [VR().x, VR().y, VR().w, VR().h], rast: [K.W - 47, L.h0 + 74, 44, 44], kalk: [KALK.x, KALK.y, 44, 44], stor: [SL.x0, L.stor + 8, SL.x1 - SL.x0, 76], ...(S.plats === 2 ? { bat: [BL.x0, L.bat + 2, BL.x1 - BL.x0, 60] } : {}) });
+export const OMR_PLATS = () => ({ skylt: [4, 42, 44, 44], korv: [KORV.x - 1, KORV.y, 44, 44], lek: [LEK.x, LEK.y, omr('lek') ? LEK.w : 44, omr('lek') ? LEK.h : 44], kafe: [VR().x, VR().y, VR().w, VR().h], rast: [K.W - 47, L.h0 + 74, 44, 44], kalk: [KALK.x, KALK.y, 44, 44], ...Object.fromEntries(L.linjer.map((rr) => [rr.k, [SL.x0, rr.y + 8, SL.x1 - SL.x0, 76]])), ...(S.plats === 2 ? { bat: [BL.x0, L.bat + 2, BL.x1 - BL.x0, 60] } : {}) });
 
 // ---------- lera, skum, vatten och glans på bilen ----------
 // en mask per bil och nivå (0–6): leran är fläckar i jordtoner, skummet vita bubblor, vattnet blå glimtar
@@ -871,28 +871,35 @@ function ritaBat(t, dt, lista, synlig) {
 // ---------- Storlinjen: bussar, lastbilar och spårvagnar (Carl 21 dec) ----------
 // Vägen tvärs över kartan under utfarten, med räls från nivå 3. Hallen står mitt på (x 44–180, y +8 … +84) med
 // bakvägg överst, öppna portar i båda ändarna och en låg framvägg; fordonen kör igenom i y = stor + 48.
-function storMark(P) {
-  const n = omr('stor'), Y0 = L.stor;
-  if (!n) return;
-  asfalt(P, 0, Y0 + 34, K.W, 28, 11);
+const TEMA = (k) => (LINJER.find((l) => l.k === k) || LINJER[0]).tema;
+// linjernas färger (list på bakväggen): bussen orange, lastbilen röd, spårvagnen gul, tåget grönt, hangaren blå
+const LIN_AC = { buss: [0xffc890, 0xf6a04a, 0xd07428], last: [0xff9a84, 0xe8604c, 0xc23e3a], sparv: [0xfff0a0, 0xf6d050, 0xd8a030], tag: [0x9ad67e, 0x62ac5e, 0x448a4c], flyg: [0x9cc8f4, 0x5a90dc, 0x3d6cb8] };
+function storMark(P, k, Y0) {
+  const tm = TEMA(k);
+  if (k === 'tag') {
+    // järnvägen: grå makadam med prickar under rälsen
+    const hash = A().hash;
+    for (let y = Y0 + 36; y < Y0 + 60; y++) for (let x = 0; x < K.W; x++) { const v = hash(x, y, 41); P.px(x, y, v < 0.2 ? 0x8a8278 : v > 0.85 ? 0xc8c0b0 : 0xa8a090); }
+    P.rect(0, Y0 + 35, K.W, 1, 0x8a8278); P.rect(0, Y0 + 60, K.W, 1, 0x645e58);
+  } else asfalt(P, 0, Y0 + 34, K.W, 28, 11);
   P.rect(0, Y0 + 34, K.W, 1, 0x8a8278); P.rect(0, Y0 + 61, K.W, 1, 0x4e4844);
   P.rect(SL.ljusX, Y0 + 36, 2, 24, 0xfff8ec);                                  // stopplinjen vid ljuset
-  if (n < 3) {
+  if (!tm.rals) {
     for (let x = 2; x < SL.ljusX - 6; x += 14) P.rect(x, Y0 + 47, 7, 2, 0xfff8ec);
     for (let x = SL.x1 + 6; x < K.W; x += 14) P.rect(x, Y0 + 47, 7, 2, 0xfff8ec);
   }
-  if (n >= 3) {
-    // spårvagnsrälsen: syllar i trä och två skenor
-    for (let x = 0; x < K.W; x += 6) { P.rect(x, Y0 + 41, 3, 15, 0x7c4a2a); P.px(x, Y0 + 41, 0xa46a3a); }
+  if (tm.rals) {
+    // rälsen: syllar i trä (tåget: mörkare och tätare) och två skenor
+    for (let x = 0; x < K.W; x += k === 'tag' ? 5 : 6) { P.rect(x, Y0 + 41, 3, 15, k === 'tag' ? 0x5e4a3a : 0x7c4a2a); P.px(x, Y0 + 41, k === 'tag' ? 0x7c6450 : 0xa46a3a); }
     for (const ry of [Y0 + 43, Y0 + 52]) { P.rect(0, ry, K.W, 2, 0x8a8278); P.rect(0, ry, K.W, 1, 0xe8e4dc); }
   }
 }
-function storHall(n) {
-  return minns('storhall' + n, () => {
-    const W = SL.x1 - SL.x0, Hh = 76, P = A().Pix(W, Hh), hash = A().hash;
-    // nivå 4 är en hangar: plåtväggar i grått, blå list och ett flygplan på skylten
-    const hangar = n >= 4;
-    const vit = hangar ? [0xe8e4dc, 0xd8d0c0, 0xb0a898, 0x8a8278] : [0xfff8ec, 0xf0e4cc, 0xd8c8ac, 0xb8a88c], ac = hangar ? [0x9cc8f4, 0x5a90dc, 0x3d6cb8] : [0xffc890, 0xf6a04a, 0xd07428];
+function storHall(k, n) {
+  return minns('storhall' + k + n, () => {
+    const W = SL.x1 - SL.x0, Hh = 76, P = A().Pix(W, Hh), hash = A().hash, tm = TEMA(k);
+    // hangaren: plåtväggar i grått, blå list och ett flygplan på skylten
+    const hangar = !!tm.hangar;
+    const vit = hangar ? [0xe8e4dc, 0xd8d0c0, 0xb0a898, 0x8a8278] : [0xfff8ec, 0xf0e4cc, 0xd8c8ac, 0xb8a88c], ac = LIN_AC[k] || LIN_AC.buss;
     const gy0 = 10, gy1 = Hh - 4, ly0 = 26, ly1 = 54;                         // golvet och körbanan (lokala y)
     for (let y = gy0; y < gy1; y++) for (let x = 4; x < W - 4; x++) {
       const fog = (x - 4) % 8 === 0 || (y - gy0) % 8 === 0, tx = (x - 4) >> 3, ty = (y - gy0) >> 3;
@@ -907,9 +914,9 @@ function storHall(n) {
     for (const y of [ly0 + 1, ly1 - 3]) { P.rect(0, y, W, 2, 0xf6d050); P.rect(0, y, W, 1, 0xfff0a0); }
     for (const bx of [34, 68, 102]) { P.rect(bx - 5, ly0 + 12, 10, 5, 0x443e3c); for (let i = 0; i < 5; i++) P.rect(bx - 4 + i * 2, ly0 + 13, 1, 3, 0x8a8278); }
     for (let i = 0; i < 9; i++) { const x = 6 + ((hash(i, 3, 21) * (W - 12)) | 0), y = ly0 + 4 + ((hash(3, i, 23) * 20) | 0); P.px(x, y, 0xa8e4f0); P.px(x + 1, y, 0xd8f2ff); }
-    if (n >= 3) for (const ry of [35, 44]) { P.rect(0, ry, W, 2, 0x8a8278); P.rect(0, ry, W, 1, 0xe8e4dc); }
-    // borstportalens skenor längs golvet (nivå 2)
-    if (n >= 2) for (const ry of [gy0 + 4, gy1 - 5]) { P.rect(6, ry, W - 12, 2, 0x8a8278); P.rect(6, ry, W - 12, 1, 0xd8d0c0); }
+    if (tm.rals) for (const ry of [35, 44]) { P.rect(0, ry, W, 2, 0x8a8278); P.rect(0, ry, W, 1, 0xe8e4dc); }
+    // borstportalens skenor längs golvet
+    if (tm.portal || n >= 2) for (const ry of [gy0 + 4, gy1 - 5]) { P.rect(6, ry, W - 12, 2, 0x8a8278); P.rect(6, ry, W - 12, 1, 0xd8d0c0); }
     // bakväggen: ljus överkant, vit framsida med orange list, fönster och en skylt med en buss
     P.rect(0, 0, W, 3, vit[1]); P.rect(0, 0, W, 1, vit[0]);
     P.rect(0, 3, W, gy0 - 3, vit[0]); P.rect(0, 5, W, 2, ac[1]); P.rect(0, 5, W, 1, ac[0]); P.rect(0, gy0 - 1, W, 1, vit[2]);
@@ -918,6 +925,19 @@ function storHall(n) {
     P.rect(W / 2 - 14, 2, 28, 7, 0x2f80b0); P.rect(W / 2 - 14, 2, 28, 1, 0x4fb3d9);
     if (hangar) {
       P.rect(W / 2 - 9, 5, 18, 1, 0xfff8ec); P.rect(W / 2 - 2, 3, 3, 5, 0xfff8ec); P.rect(W / 2 - 8, 4, 2, 3, 0xfff8ec); P.px(W / 2 + 8, 5, 0xfff0a0);
+    } else if (k === 'last') {
+      // en lastbil med släp
+      P.rect(W / 2 - 10, 4, 12, 3, 0xfff8ec); P.rect(W / 2 + 3, 4, 6, 3, 0xe8604c); P.rect(W / 2 + 7, 4, 2, 1, 0xc4ecf8);
+      for (const hx of [-8, -4, 5]) P.px(W / 2 + hx, 7, 0x2a1c1e);
+    } else if (k === 'sparv') {
+      // en gul spårvagn med strömavtagare
+      P.rect(W / 2 - 10, 4, 20, 3, 0xf6d050); for (let i = 0; i < 4; i++) P.rect(W / 2 - 8 + i * 5, 4, 3, 1, 0xc4ecf8);
+      P.px(W / 2 - 1, 3, 0xd8d0c0); P.px(W / 2, 2, 0xd8d0c0); P.px(W / 2 + 1, 3, 0xd8d0c0);
+    } else if (k === 'tag') {
+      // ett grönt tåg på räls
+      P.rect(W / 2 - 11, 4, 10, 3, 0x62ac5e); P.rect(W / 2, 4, 10, 3, 0x62ac5e); P.rect(W / 2 + 8, 4, 3, 2, 0xc4ecf8);
+      for (let i = 0; i < 3; i++) { P.rect(W / 2 - 10 + i * 3, 4, 2, 1, 0xc4ecf8); P.rect(W / 2 + 1 + i * 3, 4, 2, 1, 0xc4ecf8); }
+      P.rect(W / 2 - 12, 8, 24, 1, 0xd8d0c0);
     } else {
       P.rect(W / 2 - 9, 4, 18, 3, 0xe8604c); P.rect(W / 2 - 8, 4, 3, 1, 0xc4ecf8); P.rect(W / 2 - 4, 4, 3, 1, 0xc4ecf8); P.rect(W / 2, 4, 3, 1, 0xc4ecf8); P.rect(W / 2 + 4, 4, 4, 2, 0xc4ecf8);
       P.px(W / 2 - 6, 7, 0x2a1c1e); P.px(W / 2 + 5, 7, 0x2a1c1e);
@@ -964,16 +984,19 @@ function storBorste(fas) {
     return P.canvas();
   });
 }
-const STOR_FOLK = [{ namn: 'Vasa', k: 0 }, { namn: 'Bosse', k: 1 }, { namn: 'Tindra', k: 2 }];
-const STOR_ARB = new Map();
-function ritaStor(t, dt, lista, synlig) {
-  const n = omr('stor'), Y0 = L.stor;
+// personalen per linje: två skrubbar och den tredje sköljer eller putsar
+const STOR_NAMN = { buss: ['Vasa', 'Bosse', 'Tindra'], last: ['Rolf', 'Gun', 'Kenta'], sparv: ['Siv', 'Tage', 'Lill'], tag: ['Gösta', 'Britt', 'Nisse'], flyg: ['Ronja', 'Leif', 'Pia'] };
+const STOR_ARB = {};
+function ritaStor(t, dt, lista, synlig) { for (const rr of L.linjer) if (rr.byggd) ritaLinje(rr.k, rr.y, t, dt, lista, synlig); }
+function ritaLinje(lk, Y0, t, dt, lista, synlig) {
+  const n = omr(lk), tm = TEMA(lk), LI = LIN[lk], ARB = STOR_ARB[lk] || (STOR_ARB[lk] = new Map());
   if (!n || !synlig(Y0, Y0 + 92)) return;
-  const b = F.stor.find((x) => x.fas === 'jobb'), p = b ? b.arbete : 0;
+  const harPortal = tm.portal || n >= 2, harBage = tm.bage || n >= 2;
+  const b = F[lk].find((x) => x.fas === 'jobb'), p = b ? b.arbete : 0;
   // ljuset vid infarten
-  lista.push({ y: Y0 + 30, rita: () => ritaLjus(SL.ljusX - 9, Y0 + 16, storLjus(), t) });
+  lista.push({ y: Y0 + 30, rita: () => ritaLjus(SL.ljusX - 9, Y0 + 16, LI.ljus(), t) });
   // fordonen
-  for (const f of F.stor) {
+  for (const f of F[lk]) {
     if (f.x + f.l / 2 < -4 || f.x - f.l / 2 > K.W + 4) continue;
     lista.push({ y: f.y + 14, rita: () => {
       const rr = ritaBil(f, t);
@@ -982,9 +1005,9 @@ function ritaStor(t, dt, lista, synlig) {
   }
   // borstportalen (nivå 2): åker fram och tillbaka längs fordonet medan det skummas, annars står den vid väggen
   const fram = b ? b.x + b.l / 2 - 4 : 0, bak = b ? b.x - b.l / 2 + 4 : 0;
-  const portal = STOR_ARB.get('portal') || { x: SL.x0 + 12 };
-  STOR_ARB.set('portal', portal);
-  if (n >= 2) {
+  const portal = ARB.get('portal') || { x: SL.x0 + 12 };
+  ARB.set('portal', portal);
+  if (harPortal) {
     const borstar = b && p < 0.55, mal = borstar ? bak + (fram - bak) * (0.5 - 0.5 * Math.cos(t * 0.9)) : SL.x0 + 12;
     portal.x += Math.max(-40 * dt, Math.min(40 * dt, mal - portal.x));
     if (borstar && Math.random() < dt * 10) partikel('skumklick', portal.x + (Math.random() - 0.5) * 6, Y0 + (Math.random() < 0.5 ? 36 : 60));
@@ -998,7 +1021,7 @@ function ritaStor(t, dt, lista, synlig) {
     } });
   }
   // sköljbågen (nivå 3): fast vid utgången, sprutar under sköljningen
-  if (n >= 3) {
+  if (harBage) {
     const skoljer = b && p >= 0.55 && p < 0.85, ax = SL.x1 - 16;
     if (skoljer) for (let i = 0; i < 2; i++) { partikel('droppe', ax + (Math.random() - 0.5) * 4, Y0 + 36 + Math.random() * 24); if (Math.random() < 0.3) partikel('regnbage', ax, Y0 + 30); }
     lista.push({ y: Y0 + 83, rita: () => {
@@ -1008,9 +1031,9 @@ function ritaStor(t, dt, lista, synlig) {
     } });
   }
   // personalen: två skrubbar med långa borstar (en ovanför och en under fordonet), den tredje sköljer med lans
-  for (const { namn, k } of STOR_FOLK) {
-    let a = STOR_ARB.get(k);
-    if (!a) { a = { x: SL.x0 + 20 + k * 40, y: k === 1 ? Y0 + 76 : Y0 + 32 }; STOR_ARB.set(k, a); }
+  for (const [k, namn] of STOR_NAMN[lk].entries()) {
+    let a = ARB.get(k);
+    if (!a) { a = { x: SL.x0 + 20 + k * 40, y: k === 1 ? Y0 + 76 : Y0 + 32 }; ARB.set(k, a); }
     let mx, my, dir = k === 1 ? 1 : 0, spegel = false, jobbar = false, lans = false;
     if (k < 2) {
       my = k === 0 ? Y0 + 32 : Y0 + 76;
@@ -1018,8 +1041,8 @@ function ritaStor(t, dt, lista, synlig) {
       else mx = k === 0 ? SL.x0 + 30 : SL.x0 + 52;
     } else {
       // utan sköljbåge sköljer hon med lans framför fordonet; med bågen (nivå 3) putsar hon blankt på slutet
-      if (n < 3 && b && p >= 0.5 && p < 0.88) { mx = fram + 16; my = Y0 + 52; jobbar = true; lans = true; dir = 2; spegel = true; }
-      else if (n >= 3 && b && p >= 0.84) { mx = bak + 6 + (fram - bak - 12) * (0.5 + 0.5 * Math.sin(t * 1.4)); my = Y0 + 32; jobbar = true; }
+      if (!harBage && b && p >= 0.5 && p < 0.88) { mx = fram + 16; my = Y0 + 52; jobbar = true; lans = true; dir = 2; spegel = true; }
+      else if (harBage && b && p >= 0.84) { mx = bak + 6 + (fram - bak - 12) * (0.5 + 0.5 * Math.sin(t * 1.4)); my = Y0 + 32; jobbar = true; }
       else { mx = SL.x1 - 26; my = Y0 + 32; }
     }
     const dx = mx - a.x, dy = my - a.y, d = Math.hypot(dx, dy), gar = d > 1.5;
@@ -1437,10 +1460,12 @@ function zoner(o) {
     }
   }
   // Storlinjen: ett tryck på fordonet som tvättas hjälper till
-  const sb = F.stor.find((x) => x.fas === 'jobb');
   const bb = S.plats === 2 && F.bat.find((x) => x.fas === 'jobb');
   if (bb) { const [bx, by] = tillSkarm(bb.x - bb.l / 2, bb.y - 12); if (inne(by, 24)) klipp('hjalp_bat', bx, by, bb.l, 24, () => { if (BAT.hjalp(bb)) { H.hjalp && H.hjalp(bb, 'skolj'); for (let i = 0; i < 4; i++) partikel('bubbla', bb.x + (Math.random() - 0.5) * bb.l * 0.8, bb.y + (Math.random() - 0.5) * 10); } }); }
-  if (sb) { const [bx, by] = tillSkarm(sb.x - sb.l / 2, sb.y - 16); if (inne(by, 32)) klipp('hjalp_stor', bx, by, sb.l, 32, () => { if (hjalpStor(sb)) { H.hjalp && H.hjalp(sb, 'stor'); for (let i = 0; i < 4; i++) partikel('skumklick', sb.x + (Math.random() - 0.5) * sb.l * 0.8, sb.y + (Math.random() - 0.5) * 16); } }); }
+  for (const rr of L.linjer) {
+    const sb = rr.byggd && F[rr.k].find((x) => x.fas === 'jobb');
+    if (sb) { const [bx, by] = tillSkarm(sb.x - sb.l / 2, sb.y - 16); if (inne(by, 32)) klipp('hjalp_' + rr.k, bx, by, sb.l, 32, () => { if (LIN[rr.k].hjalp(sb)) { H.hjalp && H.hjalp(sb, 'stor'); for (let i = 0; i < 4; i++) partikel('skumklick', sb.x + (Math.random() - 0.5) * sb.l * 0.8, sb.y + (Math.random() - 0.5) * 16); } }); }
+  }
   if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.disk), { nyp: 1 });
   // kassans kiosk: ett tryck startar rusningen
   if (rusningOppen()) { const [kx, ky] = tillSkarm(KIOSK.x - 2, L.disk - 34); if (inne(ky, 62)) klipp('rusning', kx, ky, KIOSK.w + 4, 62, () => H.rusning && H.rusning()); }

@@ -5,7 +5,7 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, kopOmr, kalkyl, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
+  omr, omrMax, omrKost, omrKraver, kopOmr, kalkyl, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
 import { bil, langdLiten, formHR } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
@@ -402,8 +402,13 @@ const RUTA = {
       lampor(r.ix + 18, y + 15, fri ? 1 : omr(k), omrMax(k));
       stycke(T(u.text), r.ix + 4, y + 23, textB, { color: ink2 });
       const kx = r.ix + r.iw - 70;
+      const kr = omrKraver(k);
       if (kost == null || fri) skriv(fri ? T(['Owned', 'Köpt']) : T(['Max', 'Max']), kx + 36, y + 16, { align: 'c', color: PAL.filt3 });
-      else {
+      else if (kr) {
+        // linjerna öppnas i tur och ordning: ett lås och vilken linje som behövs först
+        bild(GR.ikon('las'), kx + 30, y + 6);
+        stycke(T(['Build the {0} first', 'Bygg {0} först'], T(OMR[kr].namn)), kx - 4, y + 20, 78, { color: PAL.ora3, align: 'c' });
+      } else {
         const kop = () => { if (kopOmr(k)) return H.omrKopt && H.omrKopt(k); if (H.saknas) H.saknas(); if (k === 'bana' && H.banaLas) H.banaLas(); };
         knapp('omr_' + k, kx, y + 10, 70, 22, tal(kost), kop, { farg: S.mynt >= kost ? 'gron' : 'gra', tryckAv: true, ikon: myntIkon(), ljud: null });
       }

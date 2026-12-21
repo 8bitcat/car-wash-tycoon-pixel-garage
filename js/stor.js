@@ -4,7 +4,7 @@
 // bryggan, tvättas (skum, skrubb, sköljning, glans) och åker ut åt höger. Allt körs i fabrikens takt (även i __sim).
 import { L, F, K } from './fabrik.js';
 import { S, omr, kundFaktor } from './lager.js';
-import { BILAR, STORA, BATAR, STOR_SEK, STOR_FART, STOR_TAKT, TID_F } from './data.js';
+import { BILAR, LINJER, BATAR, STOR_SEK, STOR_FART, TID_F } from './data.js';
 import { bilOvan } from './bilar.js';
 
 let H = {};
@@ -78,19 +78,17 @@ function mot(b, x, fart, dt) {
   return false;
 }
 
-// Storlinjen: hallen från x 44 till 180, fordonen kör i y = stor + 48
-export const SL = { x0: 44, x1: 180, mitt: 112, y: () => L.stor + 48, ljusX: 38 };
-export const STOR = linje({ nyckel: 'stor', niva: 'stor', modeller: STORA, y: SL.y, mitt: SL.mitt, ljusX: SL.ljusX, bas: STOR_SEK, fartNiva: STOR_FART, takt: STOR_TAKT,
-  fart: (typ) => (typ === 'sparvagn' ? 30 : typ === 'flyg' ? 26 : typ === 'trosk' ? 24 : 38) });
+// linjerna (Carl 21 dec: «stor linjen ska vara uppdelad över alla olika»): en egen rad per fordonsslag under
+// utfarten, alla med hallen från x 44 till 180; fordonen kör i y = linjens y + 48
+export const SL = { x0: 44, x1: 180, mitt: 112, ljusX: 38 };
+const FART = { sparvagn: 30, pendel: 30, godstag: 28, flyg: 26, trosk: 24 };
+export const LIN = Object.fromEntries(LINJER.map((l) => [l.k, linje({ nyckel: l.k, niva: l.k, modeller: l.modeller, y: () => (L.lin[l.k] ?? L.stor) + 48, mitt: SL.mitt, ljusX: SL.ljusX,
+  bas: STOR_SEK, fartNiva: STOR_FART, takt: l.takt, fart: (typ) => FART[typ] || 38 })]));
 // Båttvätten: kanalen i Hamnen, båtarna glider i y = bat + 38 och stannar vid bryggan mitt på
 export const BL = { x0: 56, x1: 172, mitt: 114, y: () => L.bat + 38, ljusX: 40 };
 export const BAT = linje({ nyckel: 'bat', niva: 'bat', plats: 2, modeller: BATAR, y: BL.y, mitt: BL.mitt, ljusX: BL.ljusX, bas: 5, fartNiva: [1, 1.6], takt: 18,
   fart: () => 20 });
 
-export function uppdateraStor(dt) { STOR.uppdatera(dt); BAT.uppdatera(dt); }
-// för ritningen och tryckytorna
-export const storLjus = () => STOR.ljus();
-export const hjalpStor = (b) => STOR.hjalp(b);
-export const iHallen = () => STOR.iHallen();
-export const storSek = (m, n) => STOR.sek(m, n);
+export function uppdateraStor(dt) { for (const l of Object.values(LIN)) l.uppdatera(dt); BAT.uppdatera(dt); }
+// för ritningen: fordonets bild åt höger
 export const storBild = (b) => bilOvan(b.modell, 'hoger');

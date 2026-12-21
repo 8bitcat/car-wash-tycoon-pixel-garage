@@ -102,3 +102,21 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 
 ## 2026-12-21 (kväll) – apprapport för 1.0.6
 - Ny apprapport i tornet (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/), 21 förslag med nya id (nu1–nu5, nm1–nm4, na1–na3, ns1–ns5, np1–np4) så att de inte krockar med 19 dec-rapportens 31 byggda delar. Den gamla rapporten ligger kvar under rapport/car-wash-tycoon-pixel-garage/2026-12-19/. Granskad på en ren kopia av HEAD 1.0.6 (1418599), eftersom 1.0.7 byggdes samtidigt i arbetskopian. Ingen kod i appen ändrad. Största fynden: utan Kalkylerare lockar hallrutan till köp i fel hall, dagens mål och rusningen följde inte med TID_F = 3, och tomterna kapas vid 430.
+
+## 2026-12-21 (natt) – Carls 21 val ur rapporten, och Storlinjen uppdelad
+- **nu1 Kalkyleraren som knapp i hallrutan:** utan kalkylerare står en gul ruta «Vilken hall bromsar? Kalkyleraren räknar ut
+  det.» med «Anställ · 500» direkt, i stället för den grå texten som skickade till Runtom. «Efter köpet»-raden säger en gång
+  att hela fabriken går så fort som den långsammaste hallen. Med kalkylerare syns de gröna köplapparna på kartan bara på
+  flaskhalsen. Prov: köpet i rutan ger kalk 1 och rutan visar direkt att Torkhallen bromsar (28,6 s).
+- **Storlinjen uppdelad (Carl: «stor linjen ska vara uppdelad över alla olika», «så spårvagnar har en egen», «bussar har en
+  egen», «lastbilar har en egen», «flygplan har en egen», «och tåg har en egen»):** fem egna linjer under utfarten, var och
+  en med eget köp i Runtom och två nivåer (nivå 2 tvättar 1,7 gånger fortare och ger det som saknas av borstportal och
+  sköljbåge). Busslinjen 12 000 / 50 000 (stadsbuss, turistbuss, skördetröska på Landsvägen; nivå 2 ledbuss),
+  Lastbilslinjen 40 000 / 120 000 (lastbil med släp; nivå 2 tankbil), Spårvagnslinjen 120 000 / 320 000, Tåglinjen
+  300 000 / 750 000 (nytt: pendeltåg; nivå 2 godståg) och Flyghangaren 600 000 / 1 500 000.
+  Rekommenderade val: linjerna öppnas i tur och ordning (buss → lastbil → spårvagn → tåg → flyg), och bara nästa linje
+  syns som byggplats på kartan, så att kartan inte fylls med fem tomma tomter. Skördetröskan stannar på Busslinjen så att
+  den finns kvar tidigt på Landsvägen. Egna färger per linje (orange, röd, gul, grön, blå), egen skylt och egen personal.
+  En gammal sparfil flyttas över: Storlinjen nivå 1 → buss, 2 → + lastbil, 3 → + spårvagn, 4 → + tåg och flyg.
+  Bilbokens sida «Båtar, tåg och flyg» har nu sex fordon (31 totalt). Prov: tools/linjeprov.mjs (alla fem i gång,
+  flytten av en nivå 3-sparfil, Runtom med Flyghangaren låst) och allaprov i Hamnen, «inga fel».
