@@ -551,9 +551,14 @@ const RUTA = {
 
   // butiken: köpen i App Store. Startpaketet först när klockan går, sedan det som gör mest för spelet; det köpta sist
   butik(d) {
-    const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 92;
+    // två rader per köp (rapporten nu5): namn och pris överst, texten (eller chippen med namnen) över hela bredden under,
+    // så att allt inklusive Återställ köp får plats vid 430 och inget namn hamnar under prisknappen
+    const bredd = Math.min(236, V.W - 18), inre = bredd - 8, textB = inre - 22;
     const klocka = (H.startKvar && H.startKvar()) || 0;
-    const radH = (k) => (CHIPS[k] ? 46 : Math.max(46, wrap(kopText(k), textB).length * LINE + 24));
+    const lappAv = (k) => (ager(k) ? null : k === 'startpaket' && klocka ? T(['{0} left', '{0} kvar'], timmar(klocka).replace(/ \d+ min$/, '')) : KOP[k].basta ? T(['Best value', 'Bäst värde']) : KOP[k].popular ? T(['Popular', 'Populärast']) : k === 'lyxbox' && S.dag.n >= 3 ? T(['New', 'Nytt']) : null);
+    // ryms lappen efter namnet? annars får den en egen rad under namnet
+    const ryms = (k) => { const l = lappAv(k); return !l || 24 + textW(T(KOP[k].namn)) + textW(l) + 6 <= inre - 66; };
+    const radH = (k) => 20 + (ryms(k) ? 0 : 12) + (CHIPS[k] ? 17 : wrap(kopText(k), textB).length * LINE) + 4;
     const bas = klocka ? ['startpaket', 'gyllene', 'extragata', 'personalpaket', 'allt', 'lyxbox', 'myntficka'] : ['gyllene', 'extragata', 'personalpaket', 'allt', 'startpaket', 'lyxbox', 'myntficka'];
     const ordning = bas.filter((k) => KOP[k]).sort((a, b) => Number(ager(a)) - Number(ager(b)));
     const fot = T(['No subscriptions and no ads. Everything can be earned with coins from normal play; purchases only make the road shorter.', 'Inga prenumerationer och ingen reklam. Allt går att tjäna ihop med mynt från vanligt spel; köpen gör bara vägen kortare.']);
@@ -569,15 +574,12 @@ const RUTA = {
       rect(r.ix - 1, y + 1, 3, h - 2, lyft ? PAL.gul2 : PAL.tra2);
       bild(kopIkon(k), r.ix + 4, y + 4);
       skriv(T(p.namn), r.ix + 20, y + 4, { color: ink });
-      let lapp = null;
-      if (k === 'startpaket' && klocka) lapp = T(['{0} left', '{0} kvar'], timmar(klocka).replace(/ \d+ min$/, ''));
-      else if (p.basta) lapp = T(['Best value', 'Bäst värde']);
-      else if (p.popular) lapp = T(['Popular', 'Populärast']);
-      else if (k === 'lyxbox' && S.dag.n >= 3) lapp = T(['New', 'Nytt']);
-      if (lapp && !ag) { const lw = textW(lapp) + 6, lx = r.ix + r.iw - lw; rect(lx, y + 3, lw, 10, PAL.rod2); skriv(lapp, lx + lw / 2, y + 4, { align: 'c', color: PAL.vit }); }
-      if (CHIPS[k]) CHIPS[k]().reduce((cx, [ik, s]) => cx + chip(cx, y + 18, ik, s) + 3, r.ix + 20);
-      else stycke(kopText(k), r.ix + 20, y + 16, textB, { color: ink2 });
-      knapp('kop_' + k, r.ix + r.iw - 66, y + h - 26, 66, 22, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k, 'butik'), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
+      // lappen (Bäst värde, Populärast …) direkt efter namnet, eller på en egen rad under det om namnet är långt
+      const lapp = lappAv(k), inne = ryms(k), ty = y + 20 + (inne ? 0 : 12);
+      if (lapp) { const lw = textW(lapp) + 6, lx = inne ? r.ix + 24 + textW(T(p.namn)) : r.ix + 20, ly = inne ? y + 3 : y + 18; rect(lx, ly, lw, 10, PAL.rod2); skriv(lapp, lx + lw / 2, ly + 1, { align: 'c', color: PAL.vit }); }
+      if (CHIPS[k]) CHIPS[k]().reduce((cx, [ik, s]) => cx + chip(cx, ty, ik, s) + 3, r.ix + 20);
+      else stycke(kopText(k), r.ix + 20, ty, textB, { color: ink2 });
+      knapp('kop_' + k, r.ix + r.iw - 62, y + 2, 62, 17, ag ? T(['Owned', 'Köpt']) : pris(k), () => H.kop && H.kop(k, 'butik'), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
       y += h + 4;
     }
     knapp('aterstall', r.ix, y + 2, r.iw, 22, T(['Restore purchases', 'Återställ köp']), () => H.aterstall && H.aterstall(), { farg: 'papp' });
@@ -794,16 +796,18 @@ const RUTA = {
   // ett erbjudande på ett köp
   erbjudande(d) {
     const p = KOP[d.k];
-    const r = ark(220, 216, T(['Special offer', 'Erbjudande']));
+    // arket är lika högt som innehållet (rapporten nu5): höjden från förra bildrutan
+    const r = ark(220, d._h || 216, T(['Special offer', 'Erbjudande']));
     rect(r.ix + r.iw / 2 - 11, r.iy - 2, 22, 18, PAL.gul0);
     bild(kopIkon(d.k), V.W / 2 - 6, r.iy);
     skriv(T(p.namn), V.W / 2, r.iy + 19, { align: 'c', color: ink });
     let y = r.iy + 31;
     if (d.skal) y += stycke(d.skal, r.ix, y, r.iw, { color: PAL.ora3, align: 'c' }) + 3;
-    stycke(kopText(d.k), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    if (d.kvar) skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, r.y + r.h - 70, { align: 'c', color: PAL.rod2 });
-    knapp('erbj_kop', r.ix, r.y + r.h - 58, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k, 'erbjudande'), { farg: 'gron', ljud: null });
-    knapp('erbj_nej', r.ix, r.y + r.h - 30, r.iw, 20, T(['Not now', 'Inte nu']), stang, { farg: 'papp' });
+    y += stycke(kopText(d.k), r.ix, y, r.iw, { color: ink2, align: 'c' }) + 6;
+    if (d.kvar) { skriv(T(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], timmar(d.kvar())), V.W / 2, y, { align: 'c', color: PAL.rod2 }); y += 12; }
+    knapp('erbj_kop', r.ix, y, r.iw, 24, pris(d.k), () => H.kop && H.kop(d.k, 'erbjudande'), { farg: 'gron', ljud: null });
+    knapp('erbj_nej', r.ix, y + 28, r.iw, 20, T(['Not now', 'Inte nu']), stang, { farg: 'papp' });
+    d._h = y + 28 + 20 + 10 - r.y;
   },
   // spelets egen fråga före Apples notisfråga
   notis() {
