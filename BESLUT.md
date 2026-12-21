@@ -99,3 +99,6 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 - Bilboken: två nya sidor, «Motorcyklar och lantbruk» (40 000) och «Båtar och flyg» (250 000).
 - 13 nya texter i 15 språk (tools/i18n/nya-alla.py). Prov: guideprov sv «inga fel», banprov 8+8 bilar på 3 min, kolla.mjs exit 0,
   i18n koll 446 texter i alla språk, allaprov (tools/allaprov.mjs) med båtar, flyg och tröska i hallen.
+
+## 2026-12-21 (kväll) – apprapport för 1.0.6
+- Ny apprapport i tornet (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/), 21 förslag med nya id (nu1–nu5, nm1–nm4, na1–na3, ns1–ns5, np1–np4) så att de inte krockar med 19 dec-rapportens 31 byggda delar. Den gamla rapporten ligger kvar under rapport/car-wash-tycoon-pixel-garage/2026-12-19/. Granskad på en ren kopia av HEAD 1.0.6 (1418599), eftersom 1.0.7 byggdes samtidigt i arbetskopian. Ingen kod i appen ändrad. Största fynden: utan Kalkylerare lockar hallrutan till köp i fel hall, dagens mål och rusningen följde inte med TID_F = 3, och tomterna kapas vid 430.
