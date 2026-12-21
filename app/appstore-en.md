@@ -60,7 +60,7 @@ car wash,factory,idle,simulator,tycoon,business,manager,cars,clean,wash,machines
 
 **What's New**
 ```
-The car wash is open! Welcome to Glimmersby.
+A living car wash: a cashier, a waiting room with coffee and TV, a playground and a hot dog stand. Five new wash lines for buses, trucks, trams, trains and airplanes, and a boat wash in the Harbour. New: orders from companies, the Calculator, salt days with snow in winter, regulars who come back and a weekly challenge. And the Bus Depot in the shop.
 ```
 
 **Support URL**
@@ -86,7 +86,7 @@ https://8bitcat.github.io/car-wash-tycoon-pixel-garage/
 
 3) Purpose and audience: a cosy car wash tycoon game for all ages. No violence, no chat, no user generated content, no gambling, no random rewards bought with money and no ads.
 
-4) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top also opens it). Starter Pack (non-consumable: 5,000 coins, an extra washer and a pressure arch in the Wash Hall; always in the shop, and offered once after day 1 is finished from the third session, valid 72 hours). Golden Foam (non-consumable: double coins from every car). Extra Wash Lane (non-consumable: Lane 2 through every hall at every place). Deluxe Bay (non-consumable, cosmetic: neon signs, checkered floor and rally music). Car Wash King (non-consumable bundle: Golden Foam, Extra Wash Lane, Deluxe Bay and 100,000 coins). Coin Bucket (consumable: 10 minutes of the factory's income, at least 3,000 coins). "Restore purchases" is in the Shop and in the Menu.
+4) In-app purchases: the "Shop" button (far right at the bottom; the coin counter at the top also opens it). Starter Pack (non-consumable: 5,000 coins, an extra washer and a pressure arch in the Wash Hall; always in the shop, and offered once after day 1 is finished from the third session, valid 72 hours). Golden Foam (non-consumable: double coins from every car). Extra Wash Lane (non-consumable: Lane 2 through every hall at every place). Deluxe Bay (non-consumable, cosmetic: neon signs, checkered floor and rally music). Car Wash King (non-consumable bundle: Golden Foam, Extra Wash Lane, Deluxe Bay and 100,000 coins). Coin Bucket (consumable: 10 minutes of the factory's income, at least 3,000 coins). Star Staff (non-consumable: three employees who work 50% faster). NEW in 1.0.1: Bus Depot (non-consumable, $2.99: the Bus line under the exit at level 2 at every place plus a fourth bus washer, so buses are washed 50% faster); it is in the Shop and is also offered on the Bus line row under "Around" when the player lacks coins for it. "Restore purchases" is in the Shop and in the Menu.
 
 5) Friends (optional, "Friends" button at the top right of the day goal bar): no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code shows the friend's place and cars washed this week. The weekly top list shows the built-in nicknames only. Data is stored on the game's own server carwash.8bitcat.io.
 

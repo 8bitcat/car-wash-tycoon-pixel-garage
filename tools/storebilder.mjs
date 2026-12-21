@@ -3,8 +3,9 @@
 //   → app/store/skarmbilder/<språk>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken med köpen, 1242×2208)
 //   node tools/storebilder.mjs alla → alla 15 språk
-// Bilderna (fabriken på Hamnen med fem hallar och bana 2): 1 fabriken med bilar i båda banorna, 2 putsen och vaxet längre ner,
-// 3 Tvätthallen med personal och maskin, 4 hallarna, 5 runt biltvätten, 6 Bilboken.
+// Bilderna (fabriken på Hamnen med fem hallar och bana 2; rapporten np3 21 dec: kassan, väntrummet med folk, linjerna och
+// Kalkyleraren): 1 kassan, väntrummet och rödljusen, 2 putsen och vaxet med Kalkyleraren, 3 Busslinjen och Lastbilslinjen med
+// fordon, 4 Tvätthallen med personal och maskin, 5 runt biltvätten, 6 Bilboken.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,11 +22,12 @@ const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69
 // en spelare som kommit en bit: Hamnen med fem hallar, personal, maskiner, alla områden och bana 2, halva Bilboken
 function spar(p = 2) {
   const nu = Date.now(), d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const bok = { 0: 14, 1: 11, 2: 9, 3: 8, 4: 6, 5: 5, 6: 4, 7: 2, 8: 3, 12: 1 };
+  // linjernas och båtarnas fordon finns redan i Bilboken, så att «Nytt i Bilboken» inte täcker bilderna
+  const bok = { 0: 14, 1: 11, 2: 9, 3: 8, 4: 6, 5: 5, 6: 4, 7: 2, 8: 3, 12: 1, ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [15 + i, 2])) };
   const hamnen = { h: { tvatt: { folk: ['Majken', 'Bengt', 'Sigge'], m: 2 }, skolj: { folk: ['Kalle', 'Ada'], m: 2 }, tork: { folk: ['Nils'], m: 1 },
-    puts: { folk: ['Greta', 'Olle'], m: 0 }, vax: { folk: ['Saga'], m: 0 } }, o: { skylt: 3, kafe: 2, rast: 1, bana: 1 } };
+    puts: { folk: ['Greta', 'Olle'], m: 0 }, vax: { folk: ['Saga'], m: 0 }, inne: { folk: ['Vera', 'Otto'], m: 1 } }, o: { skylt: 3, kafe: 3, rast: 1, bana: 1, kalk: 2, korv: 1, lek: 1, buss: 2, last: 1 } };
   return {
-    v: 1, skapad: nu - 9 * 864e5, mynt: 18450, namnNr: 12,
+    v: 1, skapad: nu - 9 * 864e5, mynt: 362450, namnNr: 12,
     plats: p, platser: [0, 1, 2, 3].filter((i) => i <= Math.max(p, 2)), stj: [160, 140, 96, 40, 0],
     fab: { [p]: hamnen, 0: { h: { tvatt: { folk: ['Majken', 'Bengt'], m: 3 }, skolj: { folk: ['Sigge'], m: 2 }, tork: { folk: ['Kalle'], m: 2 } }, o: { skylt: 2 } } },
     dag: { n: 9, bilar: 11 }, bok, sidor: { 0: nu - 3e8 }, borste: true,
@@ -34,7 +36,7 @@ function spar(p = 2) {
     gava: { i: 5, sista: idag }, svit: { n: 6, sista: idag, bast: 6, forlat: '' }, borta: nu,
     kop: { own: {}, tx: [] }, erbj: { start: nu - 4e8, startSedd: true, gata: true, gyllene: true },
     guide: { steg: 6, del: 0, klar: true }, dagar: [idag], sessioner: 30, nick: 'Sudsy Racer 42',
-    ljud: { musik: 0, ljud: 0 }, sett: { notisFragad: true }, ab: 'a',
+    ljud: { musik: 0, ljud: 0 }, sett: { notisFragad: true, uppdragDag: idag, lerdag: idag, omr: ['kafe', 'skylt', 'korv', 'rast', 'lek', 'kalk', 'bana', 'buss', 'last', 'sparv', 'tag', 'flyg', 'bat'] }, ab: 'a',
   };
 }
 
@@ -50,15 +52,17 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   await pg.route('**/carwash.8bitcat.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"kod":"482915","vanner":[]}' }));
   const plats = process.env.PLATS ? +process.env.PLATS : 2;
   await pg.addInitScript((s) => { if (!sessionStorage.getItem('lagd')) { localStorage.setItem('carwash.spar', JSON.stringify(s)); sessionStorage.setItem('lagd', '1'); } }, spar(plats));
-  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch=1' : ''}`);
+  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch=1' : ''}${IAP ? '&testkop=1' : ''}`);
   await pg.waitForFunction(() => !!window.__G && !!window.__zon, null, { timeout: 20000 });
   const ev = (f, a) => pg.evaluate(f, a);
   const stang = () => ev(() => { while (window.__R.namn) window.__stang(); });
-  await pg.waitForTimeout(600); await stang();
+  // dagens mål räknas inte under bilderna (annars öppnas «Dag 9 klar» mitt i en bild)
+  await pg.waitForTimeout(600); await stang(); await ev(() => { window.__G.dagVisad = true; });
   const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', 'skarmbilder', lang);
   fs.mkdirSync(mapp, { recursive: true });
   if (IAP) {
-    await ev(() => window.__visa('butik', {}));
+    // granskningsbilden visar butiken med det nya köpet (Bussdepån, 1.0.1) markerat
+    await ev(() => window.__visa('butik', { markera: 'bussdepa' }));
     await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(mapp, 'granskning.jpg'), type: 'jpeg', quality: 92 });
     console.log('✓ app/store/iap/granskning.jpg'); await pg.close(); continue;
   }
@@ -69,14 +73,16 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   await ev(() => window.__sim(70)); await stang();
   // 1. fabriken: rödljusen och hallarna uppifrån med bilar i båda banorna (rapporten p6: första bilden visar fabriken)
   await ev(() => { const y = Math.max(0, window.__FL.rader[0].y - 34); window.__K.mal = y; window.__K.y = y; }); await bild(1500, 1); await stang();
-  // 2. putsen och vaxet längre ner
+  // 2. vaxet med Kalkylerarens lapp, kassan längst bak och väntrummet där förarna sitter (rapporten np3)
   await ev(() => window.__sim(6)); await stang();
-  await kamera(2); await bild(1800, 2); await stang();
-  // 3. Tvätthallen med personal och maskin
+  await ev(() => { window.__K.mal = Math.max(0, window.__FL.kassa - 200); }); await bild(1800, 2); await stang();
+  // 4. Tvätthallen med personal och maskin
   await ev(() => { window.__K.mal = 0; }); await pg.waitForTimeout(800);
-  await ev(() => window.__visa('hall', { id: 'tvatt' })); await bild(700, 3); await stang();
-  // 4. hallarna
-  await ev(() => window.__visa('hallar', {})); await bild(700, 4); await stang();
+  await ev(() => window.__visa('hall', { id: 'tvatt' })); await bild(700, 4); await stang();
+  // linjerna under utfarten: Busslinjen och Lastbilslinjen med fordon som tvättas (bild 3; Tvätthallen ovan blir bild 4)
+  await ev(() => { const y = Math.max(0, (window.__FL.lin.buss ?? window.__FL.stor) - 40); window.__K.mal = y; window.__K.y = y; });
+  await ev(() => { for (let i = 0; i < 30 * 40; i++) { while (window.__R.namn) window.__stang(); window.__sim(1 / 30); if (window.__F.buss.some((b) => b.fas === 'jobb' && b.arbete > 0.25) && window.__F.last.some((b) => b.fas === 'jobb')) break; } });
+  await stang(); await bild(1500, 3); await stang();
   // 5. runt biltvätten
   await ev(() => window.__visa('omraden', {})); await bild(700, 5); await stang();
   // 6. Bilboken

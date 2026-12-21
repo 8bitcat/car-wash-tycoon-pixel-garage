@@ -59,7 +59,7 @@ biltvätt,fabrik,tvätta bil,bilar,idle,simulator,företag,tycoon,maskiner,perso
 
 **What's New**
 ```
-Biltvätten är öppen! Välkommen till Glimmersby.
+En levande biltvätt: kassör, väntrum med kaffe och tv, lekplats och korvkiosk. Fem nya tvättlinjer för bussar, lastbilar, spårvagnar, tåg och flygplan, och båttvätt i Hamnen. Nytt: uppdrag från företag, Kalkyleraren, saltdagar med snö på vintern, stamkunder som kommer tillbaka och veckans utmaning. Och Bussdepån i butiken.
 ```
 
 **Support URL**
