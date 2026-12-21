@@ -185,7 +185,8 @@ export const HJALP = 0.12;           // ett tryck på bilen i en hall: så stor 
 export const DRICKS_PER_STJARNA = 0.08;
 
 // ---------- dagens mål ----------
-export const dagMal = (n) => Math.min(60, 4 + n * 3);
+// dagens mål i bilar (rapporten nm1): en tredjedel av förut, eftersom tvätten tar TID_F = 3 gånger längre; en dag tar 2–3 minuter
+export const dagMal = (n) => Math.min(20, 3 + n);
 export const dagBelonning = (n, plats) => Math.round((60 + n * 40) * (1 + plats * 0.6));
 export const DAG_STJARNOR = 5;
 
