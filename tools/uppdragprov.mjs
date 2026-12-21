@@ -55,6 +55,10 @@ for (const [w, h, linje] of [[390, 844, false], [430, 932, true]]) {
     koll(l, `${w}: linjeuppdraget räknar bussarna`);
     await pg.evaluate(() => { while (window.__R.namn) window.__stang(); });
     await pg.waitForTimeout(300);
+    // plattan står kvar för veckans utmaning (ns5), och försvinner när den också är klar
+    koll(await pg.evaluate(() => !!window.__zon('tb_uppdrag')), `${w}: plattan står kvar för veckans utmaning`);
+    await pg.evaluate(() => { window.__S.utmaning.pris = true; });
+    await pg.waitForTimeout(300);
     koll(await pg.evaluate(() => !window.__zon('tb_uppdrag')), `${w}: plattan försvinner när allt är klart`);
   }
   await pg.close();

@@ -12,6 +12,7 @@ import { figur, FOLK, utseende } from './figurer.js';
 import { T, tal, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 import { guideAktiv } from './guide.js';
 import { uppdragIdag, ftgNamn, LINJENAMN } from './uppdrag.js';
+import { utmaningen, utmaningKlara, UTMANING_TEXT } from './utmaning.js';
 import { STAM, STAM_NIVA, STAM_DRICKS, stamNiva, stamBesokt, stamKanda, stamFro } from './stam.js';
 
 // ---------- arkens kö ----------
@@ -766,7 +767,7 @@ const RUTA = {
   },
   // veckans topplista
   topp() {
-    const r = ark(230, 294, T(['Weekly top list', 'Veckans topplista']));
+    const r = ark(230, 316, T(['Weekly top list', 'Veckans topplista']));
     const lista = H.topp && H.topp();
     let y = r.iy;
     y += stycke(T(['Most cars washed this week.', 'Flest tvättade bilar den här veckan.']), r.ix + 4, y, r.iw - 8, { color: ink2, align: 'c' }) + 2;
@@ -774,6 +775,14 @@ const RUTA = {
     bild(GR.ikon('topp'), r.ix, y);
     const potH = stycke(T(['Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.', 'Veckans pris: de tre bästa när veckan är slut får Guldborste-pokalen till fabriken.']) + (S.pokaler.length ? ' ' + T(['You have {0}.', 'Du har {0}.'], S.pokaler.length) : ''), r.ix + 15, y, r.iw - 15, { color: PAL.gul4 });
     y += Math.max(14, potH) + 4;
+    // veckans utmaning bredvid topplistan (rapporten ns5)
+    const ut = utmaningen();
+    if (ut) {
+      bricka(r.ix - 2, y, r.iw + 4, 20, false, PAL.gul2);
+      skriv(T(['Weekly challenge · {0}/3', 'Veckans utmaning · {0}/3'], utmaningKlara()), r.ix + 4, y + 6, { color: ink });
+      knapp('topp_utm', r.ix + r.iw - 40, y + 1, 40, 16, T(['Show', 'Visa']), () => ovanpa('uppdrag'), { farg: 'papp' });
+      y += 23;
+    }
     if (!lista) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.gr4 }); return; }
     const rader = (lista.topp || []).slice(0, 10);
     for (const e of rader) {
@@ -873,9 +882,9 @@ const RUTA = {
   },
   // dagens uppdrag från företagen (rapporten ns1): ett kort per uppdrag med framsteg och belöning
   uppdrag(d) {
-    const lista = uppdragIdag(), kortH = 52;
+    const lista = uppdragIdag(), kortH = 52, ut = utmaningen(), utH = ut ? 30 + ut.mal.length * 20 : 0;
     const fot = T(['New orders come tomorrow. A finished order pays three times the price.', 'Nya uppdrag kommer i morgon. Ett klart uppdrag betalar tre gånger så mycket.']);
-    const r = ark(222, 72 + lista.length * (kortH + 4) + wrap(fot, 196).length * LINE, T(['Today\'s orders', 'Dagens uppdrag']));
+    const r = ark(222, 72 + lista.length * (kortH + 4) + wrap(fot, 196).length * LINE + utH, T(['Today\'s orders', 'Dagens uppdrag']));
     let y = r.iy + 2;
     for (const u of lista) {
       bricka(r.ix, y, r.iw, kortH, false, u.klar ? PAL.filt1 : PAL.ora2);
@@ -897,7 +906,23 @@ const RUTA = {
       }
       y += kortH + 4;
     }
-    stycke(fot, r.ix, y + 2, r.iw, { color: ink2, align: 'c' });
+    y += stycke(fot, r.ix, y + 2, r.iw, { color: ink2, align: 'c' }) + 6;
+    // veckans utmaning (rapporten ns5): tre mål med staplar, och priset
+    if (ut) {
+      rect(r.ix, y, r.iw, 1, PAL.pap2); y += 4;
+      bild(GR.ikon('glans'), r.ix, y - 1);
+      skriv(T(['Weekly challenge · {0}/3', 'Veckans utmaning · {0}/3'], utmaningKlara()), r.ix + 15, y + 1, { color: ink });
+      skriv(ut.pris ? T(['Badge won!', 'Märket vunnet!']) : T(['Prize: 1 Shine Badge', 'Pris: 1 Glansmärke']), r.ix + r.iw, y + 1, { align: 'r', color: ut.pris ? PAL.filt3 : PAL.gul4 });
+      y += 15;
+      for (const m of ut.mal) {
+        const s2 = T(UTMANING_TEXT[m.typ], m.mal);
+        if (m.klar) bild(GR.ikon('bock'), r.ix, y - 2);
+        skriv(s2, r.ix + 14, y + 1, { color: m.klar ? PAL.filt3 : ink });
+        skriv(`${m.n}/${m.mal}`, r.ix + r.iw, y + 1, { align: 'r', color: ink2 });
+        if (!m.klar) stapel(r.ix + 14, y + 11, r.iw - 14, 3, m.n / m.mal, PAL.filt1, PAL.pap3);
+        y += 20;
+      }
+    }
     okKnapp('ok_uppdrag', r, 'OK', stang);
   },
   beloning(d, t) {

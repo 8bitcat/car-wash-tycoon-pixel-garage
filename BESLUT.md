@@ -168,3 +168,9 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   «En ny stamkund!» med Visa till hennes/hans sida, sedan kommer «Doris är tillbaka med sin Familjekombi!», ett hjärta
   över bilen och en lapp vid ny nivå. Bilboken har en sista sida «Stamkunder» (okända visar vilken plats de kommer till).
   Prov: tools/stamprov.mjs (sv, de).
+- **ns5 Veckans utmaning:** tre mål per vecka (måndag–söndag, `js/utmaning.js`): alltid «Tvätta 150 bilar» och två till
+  bland det som går nu (7 dagar, 4 uppdrag, 3 rusningar, 3 guldbilar, 5 stamkundsbesök, 15 fordon på linjerna). Alla tre
+  ger ett Glansmärke (+10 % mynt för alltid, samma märke som franchisen). Målen står under dagens uppdrag i
+  skrivplattans ruta (plattan syns tills veckans märke är vunnet), varje klart mål ger en lapp, och veckans topplista har
+  en rad «Veckans utmaning · 1/3» med Visa. Ordet för märket följer spelets befintliga översättning i alla språk.
+  Prov: tools/utmprov.mjs, uppdragprov uppdaterat.

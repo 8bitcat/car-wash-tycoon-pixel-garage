@@ -25,6 +25,7 @@ import { vanner as kompisar } from './vanner.js';
 import * as uppd from './appupdate.js';
 import { T, tal } from './sprak.js';
 import * as uppdrag from './uppdrag.js';
+import * as utm from './utmaning.js';
 import { STAM, STAM_DRICKS, stamBesok, stamBesokt } from './stam.js';
 
 const { g, V, PAL, rect, px, bild, panel, skriv, textW, knapp, zon, stapel, prick } = skarm;
@@ -141,6 +142,7 @@ function rusningTryck() {
   if (lager.startaRusning()) {
     // en kolonn bilar kör in på en gång och tutar, och kameran glider upp till gatan (rapporten na3)
     const n = fabrik.rusningsKunder(4);
+    utmaningRakna('rusning');
     karta.visaRad(0);
     mat('rusning_start'); ljud.spela('horn');
     for (let i = 1; i < Math.max(2, n); i++) setTimeout(() => ljud.spela('horn', { ton: 1 + i * 0.15 }), i * 280);
@@ -220,12 +222,17 @@ function efterBil(bilen) {
     if (r.forsta) { mat('stam_ny'); att.push(['info', { titel: T(['A new regular!', 'En ny stamkund!']), text: T(['{0} liked the wash and will come back with the {1}. Every visit gives more tips. {0} now has a page in the Car Book.', '{0} gillade tvätten och kommer tillbaka med sin {1}. Varje besök ger mer dricks. {0} har nu en sida i Bilboken.'], sk.namn, T(D.BILAR[sk.modell].namn)), knapp: T(['Show me', 'Visa']), sedan: () => visa('bok', { sida: D.SIDOR.length }) }]); }
     else if (r.upp) { mat('stam_niva_' + r.niva); ljud.spela('levelup'); meddela(T(['{0} is a level {1} regular: +{2}% tips!', '{0} är stamkund nivå {1}: +{2} % dricks!'], sk.namn, r.niva, Math.round(STAM_DRICKS * r.niva * 100)), PAL.gul0, { d: 4 }); }
   }
+  // veckans utmaning (rapporten ns5)
+  utmaningRakna('bilar');
+  if (bilen.linje) utmaningRakna('linje');
+  if (bilen.guld) utmaningRakna('guld');
+  if (bilen.stamRes) utmaningRakna('stam');
   // dagens uppdrag (rapporten ns1): framsteget över bilen, och ett klart uppdrag betalar och firas
   const upp = uppdrag.raknaUppdrag(bilen);
   for (const u of upp.traff) if (!u.klar) siffra(bilen.x, bilen.y - 34, T(['Order {0}/{1}', 'Uppdrag {0}/{1}'], u.n, u.mal), PAL.ora0);
   for (const u of upp.klara) {
     lager.geMynt(u.mynt); lager.geStj(u.stj);
-    mat('uppdrag_klart'); mat('uppdrag_klart_' + u.typ); ljud.spela('cheer');
+    mat('uppdrag_klart'); mat('uppdrag_klart_' + u.typ); ljud.spela('cheer'); utmaningRakna('uppdrag');
     att.push(['beloning', { titel: T(['Order complete!', 'Uppdraget är klart!']), ikon: 'uppdrag', text: T(['{0} says thanks! +{1} coins and +{2} stars.', '{0} tackar! +{1} mynt och +{2} stjärnor.'], T(uppdrag.ftgNamn(u)), tal(u.mynt), u.stj) }]);
   }
   // guldbilen: i guldsidan för platsen, och en full guldsida ger en dekoration vid fabriken
@@ -251,7 +258,17 @@ function efterBil(bilen) {
   if (lager.raknaBil() && !spel.dagVisad) dagenKlar();
   att.forEach(([n, d]) => visa(n, d));
 }
+// veckans utmaning: ett mål klart ger en lapp, alla tre ger Glansmärket (rapporten ns5)
+function utmaningRakna(typ) {
+  const r = utm.raknaUtmaning(typ);
+  for (const m of r.klara) { mat('utmaning_mal_' + m.typ); if (!r.allt) meddela(T(['Weekly challenge: «{0}» done! {1} of 3.', 'Veckans utmaning: «{0}» klart! {1} av 3.'], T(utm.UTMANING_TEXT[m.typ], m.mal), utm.utmaningKlara()), PAL.gul0, { d: 4 }); }
+  if (r.allt) {
+    mat('utmaning_klar'); ljud.spela('cheer');
+    visa('beloning', { titel: T(['Weekly challenge complete!', 'Veckans utmaning är klar!']), ikon: 'glans', text: T(['All three goals done. You earned a Shine Badge: +10% coins forever.', 'Alla tre målen är klara. Du fick ett Glansmärke: +10 % mynt för alltid.']) });
+  }
+}
 function dagenKlar() {
+  utmaningRakna('dag');
   const n = S.dag.n, mynt = Math.round(D.dagBelonning(n, S.plats) * lager.myntFaktor());
   spel.dagVisad = true;
   lager.geMynt(mynt); lager.geStj(D.DAG_STJARNOR);
@@ -603,7 +620,7 @@ function ritaVagskylt(t) {
   const y = V.top + AUTOMAT_H, h = SKYLT_H;
   const etik = { tb_gava: T(['Gift', 'Gåva']), tb_vanner: T(['Friends', 'Vänner']) };
   const bredd = (id) => Math.max(22, etik[id] ? textW(etik[id]) + 6 : 22);
-  const uppOppna = uppdrag.uppdragOppna().length > 0;
+  const uppOppna = uppdrag.uppdragOppna().length > 0 || utm.utmaningKvar();
   const ids = ['tb_gava', ...(uppOppna ? ['tb_uppdrag'] : []), ...(specialenVantar() ? ['tb_special'] : []), ...(lager.lerdagNu() ? ['tb_regn'] : []), ...(lager.saltdagNu() ? ['tb_sno'] : []), 'tb_vanner'];
   const skyltW = V.W - 8 - ids.reduce((a, id) => a + bredd(id) + 3, 0);
   const mal = lager.dagensMal(), del = Math.min(1, S.dag.bilar / mal);

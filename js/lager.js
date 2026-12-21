@@ -20,7 +20,8 @@ function ny() {
     dekor: {},                               // dekorationerna vid fabriken: namn → tid
     franchise: { marken: 0, intaktVid: 0, ggr: 0, t: 0 },   // Glansmärken från sålda kedjor (rapporten s6)
     stam: {},                                // stamkunderna (rapporten ns4): index → { besok, dag }
-    uppdrag: null,                           // dagens uppdrag från företagen (rapporten ns1): { dag, plats, lista, sedd }
+    uppdrag: null,
+    utmaning: null,                          // veckans utmaning (rapporten ns5): { vecka, mal: [{ typ, mal, n, klar }], pris }                           // dagens uppdrag från företagen (rapporten ns1): { dag, plats, lista, sedd }
     rusning: 0,                              // när rusningen senast startade (ms), rapporten s8
     pokaler: [], pottKoll: '',              // veckopottens pokaler [{ vecka, plats }] och senast kollade vecka (rapporten s7)
     borste: false,                           // den gyllene borsten (första sidan)
