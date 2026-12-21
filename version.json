@@ -1,6 +1,6 @@
 {
-  "version": "1.0.10",
-  "title": "Kortare dagar, längre rusning, och Kalkyleraren visar flaskhalsen när hon anställs",
-  "zip": "app-paket/carwash-1.0.10.zip",
-  "sha256": "93ca86521ca4fe3c262316025f716f2fad4a7880c20952a898292c19ded43560"
+  "version": "1.0.11",
+  "title": "Rusningen syns direkt, rusningsskylten ovanför kiosken och en träbro för linjerna i Hamnen",
+  "zip": "app-paket/carwash-1.0.11.zip",
+  "sha256": "e23ff358d0bd838ddca273b0160f8f3782be7358260751c9b04d8564edefa9ae"
 }
