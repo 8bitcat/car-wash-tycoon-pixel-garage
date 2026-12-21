@@ -225,6 +225,8 @@ export const bortaF = () => { const h = hallar(); return BORTA_F * (1 + (h.lengt
 // områdena runt fabriken
 export const omr = (k) => fab().o[k] || 0;
 export const omrMax = (k) => OMR[k].kost.length;
+// kalkyleraren (Carl 21 dec): flaskhalstipset syns bara när hon är anställd
+export const kalkyl = () => omr('kalk') > 0;
 export const omrKost = (k) => { const c = OMR[k].kost[omr(k)]; return c == null ? null : Math.round(c * platsF()); };
 export function kopOmr(k) {
   const c = omrKost(k);
@@ -357,7 +359,7 @@ export function bortaTvatt(nu = Date.now()) {
   S.borta = nu;
   if (sek < 60) return null;
   const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
-  const kunder = sek / (PLATSER[S.plats].takt / kundFaktor());
+  const kunder = sek / (PLATSER[S.plats].takt * TID_F / kundFaktor());
   const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * bortaF());     // personalen hinner mindre utan dig
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
   const kedja = Math.round(kedjaPerMin() * sek / 60);

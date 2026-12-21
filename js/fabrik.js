@@ -4,7 +4,7 @@
 // taget (varje hall tar en bil per bana), stannar vid rödljuset framför nästa hall om den är upptagen och ställer sig
 // vid kassan längst bak (kiosken mellan banorna vid upphämtningen). Där kliver föraren in, betalar och kör ut.
 // Allt mäts i bildpunkter. En ruta = 16. Kartan är 224 bred; banan 1 går i x = 84 och bana 2 i x = 140.
-import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS } from './data.js';
+import { BILAR, PLATSER, HALLAR, KO_MAX, HJALP, GULD_CHANS, TID_F } from './data.js';
 import { S, hallar, nastaHall, banor, kundFaktor, talamod, hallSek, specialIdag, lerdagNu } from './lager.js';
 import { nyForare, uppdateraFolk, forareFramme, forareSlapp } from './folk.js';
 import { uppdateraStor } from './stor.js';
@@ -139,7 +139,7 @@ export function uppdatera(dt, o = {}) {
   if (!F.paus) {
     F.nasta -= dt;
     if (F.nasta <= 0) {
-      F.nasta = (PLATSER[S.plats].takt / kundFaktor()) * (0.7 + Math.random() * 0.6);
+      F.nasta = (PLATSER[S.plats].takt * TID_F / kundFaktor()) * (0.7 + Math.random() * 0.6);
       const sp = specialIdag(), harSp = F.bilar.some((b) => b.special);
       const b = nyBil(!sp.klar && !harSp && S.tvattade >= 3 && Math.random() < 0.25);
       // var sjätte kund ungefär har ett önskemål om en av de byggda hallarna (från bil 8 och två hallar)

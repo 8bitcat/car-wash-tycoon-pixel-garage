@@ -430,4 +430,7 @@ export default {
   "Big line": "Grote lijn",
   "Big vehicle line": "Lijn voor grote voertuigen",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "Een lange wasstraat voor grote voertuigen die veel betalen. Niveau 1: bussen. Niveau 2: vrachtwagens en een borstelportaal. Niveau 3: tramrails en een spoelboog. Elk niveau wast sneller.",
+  "Calculator": "Calculator",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Neem een calculator aan die uitrekent welke hal de bottleneck is. Ze toont het op de kaart en in de hallen en loopt erheen met haar blocnote.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "Welke hal is het traagst? Neem bij Rondom een Calculator aan en ze toont de bottleneck.",
 };

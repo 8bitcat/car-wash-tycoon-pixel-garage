@@ -75,3 +75,15 @@ Ljussignalerna byter aldrig färg … folk sätter sig aldrig i fikarummet. Det 
 - **Längre tvätt:** `TID_F = 1.5` – hallarna tar 1,5 gånger längre tid, kunderna kommer i samma takt och varje bil betalar 1,5 gånger
   mer, så intäkten per minut är densamma. Tålamodet 45 → 65 s och stjärngränserna följer med. banprov: 17+17 bilar på 3 min (förut 25+25).
 - Prov: guideprov sv «inga fel», kolla.mjs utan fel, i18n koll 13 språk × 430 texter.
+
+## 2026-12-21 (sent) – 1.0.6 långsammare tvätt och kalkyleraren
+Carl: «Nej det ska gå långsammare. Och flaskhals tippset då får man anställa en kalkylerare.»
+- `TID_F` 1,5 → **3** (tre gånger originalet): hallarna, kunderna (`takt × TID_F` i koden, takten i PLATSER är tillbaka på
+  originalvärdena), tålamodet (`45 × TID_F`) och betalningen följer med, så intäkten per minut är oförändrad. Storlinjen
+  `STOR_SEK` 6 → 4,5 (en stadsbuss tar 54 s på nivå 1). banprov: 8+7 bilar på 3 min (25+25 i 1.0.4, 17+17 i 1.0.5).
+- **Kalkylerare** (ny plats i Runtom, först i listan, 500 mynt, en nivå): utan henne syns ingen flaskhals – inte lappen på
+  hallen, inte den röda rutan i hallens ruta och inte den röda raden i Hallar. I stället står ett grått tips i hallrutan
+  (från två hallar) om att anställa en kalkylerare. Med henne syns allt som förut. Hon sitter i ett litet kontor till höger
+  under korvkiosken och räknar, och var tionde sekund går hon ner längs hallarnas högra sida till flaskhalsen med sitt block
+  och en klocka i pratbubblan. Rekommenderat val: billig (500), så att nya spelare kan ta den tidigt.
+- 15 språk (tools/i18n/nya-kalk.py). Prov: guideprov sv «inga fel», kolla.mjs utan fel.

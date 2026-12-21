@@ -430,4 +430,7 @@ export default {
   "Big line": "Büyük hat",
   "Big vehicle line": "Büyük araç hattı",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "Çok para ödeyen büyük araçlar için uzun bir yıkama holü. Seviye 1: otobüsler. Seviye 2: kamyonlar ve fırça portalı. Seviye 3: tramvay rayları ve durulama kemeri. Her seviye daha hızlı yıkar.",
+  "Calculator": "Hesapçı",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Hangi holün darboğaz olduğunu hesaplayan bir hesapçı işe al. Haritada ve hollerde gösterir, not defteriyle oraya yürür.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "En yavaş hol hangisi? Çevre bölümünden bir Hesapçı işe al, darboğazı göstersin.",
 };

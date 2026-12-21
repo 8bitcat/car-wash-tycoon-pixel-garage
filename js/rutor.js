@@ -5,7 +5,7 @@ import { g, V, PAL, rect, px, panel, band, knapp, zon, skriv, stycke, textW, wra
 import * as GR from './grafik.js';
 import { S, stjarnFolk, STJARN_F, glansMarken, nyaMarken, nastaMarkeKvar, franchiseOppen, GLANS_PER, iGuld, EGENSKAP, egenskap, niva, xpAv, NIVA_XP, bonus, forman, formanKost, anstallForman, FORMAN_DAG, ager, nastaPlats, platsOppen, kanFlytta, flytta, bytPlats, kedjaPerMin, gavaKlar, svitNu, iBoken,
   byggd, nastaHall, hallKost, hallDag, bygg, folk, folkKost, anstall, maskin, maskinKost, kopMaskin, hallSek, flaskhals, hallDef,
-  omr, omrMax, omrKost, kopOmr, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
+  omr, omrMax, omrKost, kopOmr, kalkyl, bilPris, andel, banor, hallar as byggdaHallar, spannMynt, idag, spara } from './lager.js';
 import { PLATSER, BILAR, HALLAR, FOLK_MAX, FOLK_F, ROLL, OMR, OMRORDNING, KOP, KOPORDNING, GAVOR, SIDOR, DEKOR, STJARNOR } from './data.js';
 import { bil, langdLiten } from './bilar.js';
 import { figur, FOLK, utseende } from './figurer.js';
@@ -199,7 +199,7 @@ const RUTA = {
       return;
     }
     // siffrorna: tid per bil, och om hallen är flaskhalsen: att den bestämmer takten
-    const sek = hallSek(id), fl = flaskhals() === id && S.tvattade > 0;
+    const sek = hallSek(id), fl = kalkyl() && flaskhals() === id && S.tvattade > 0;
     const andra = byggdaHallar().filter((x) => x !== id).map((x) => [x, hallSek(x)]).sort((a, b) => b[1] - a[1])[0];
     if (fl) {
       const s = T(['Bottleneck: {0} s per car', 'Flaskhals: {0} s per bil'], dec(sek));
@@ -207,7 +207,11 @@ const RUTA = {
       y += stycke(T(['This hall sets the pace. Speed it up first.', 'Den här hallen bestämmer takten. Snabba upp den först.']), r.ix, y, r.iw, { color: ink2 }) + 3;
     } else {
       skriv(T(['{0} s per car', '{0} s per bil'], dec(sek)), r.ix, y, { color: ink }); y += 13;
-      const flId = S.tvattade > 0 && flaskhals();
+      const flId = kalkyl() && S.tvattade > 0 && flaskhals();
+      // utan kalkylerare: ett tips om att anställa en (i Runtom), så att man ser vilken hall som är långsammast
+      if (!kalkyl() && S.tvattade > 0 && byggdaHallar().length > 1) {
+        y += stycke(T(['Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.', 'Vilken hall är långsammast? Anställ en Kalkylerare under Runtom så visar hon flaskhalsen.']), r.ix, y, r.iw, { color: PAL.ink3 }) + 3;
+      }
       if (flId && flId !== id) {
         const s1 = T(['The {0} sets the pace', '{0} bestämmer takten'], T(hallDef(flId).namn));
         const s2 = T(['It takes {0} s per car. This hall is already fast.', 'Den tar {0} s per bil. Här går det redan fort.'], dec(hallSek(flId)));
@@ -352,7 +356,7 @@ const RUTA = {
     skriv(T(['A car pays {0} now', 'En bil betalar {0} nu'], tal(bilPris(PLATSER[S.plats].bilar[0]))), V.W / 2, y, { align: 'c', color: PAL.filt3 }); y += 14;
     d._h = y - r.y + HALLAR.length * 40 + 12;
     const rr = rulla(r.ix - 2, y, r.iw + 4, r.y + r.h - y - 10, HALLAR.length * 40);
-    const fl = flaskhals();
+    const fl = kalkyl() ? flaskhals() : null;
     HALLAR.forEach((h, i) => {
       const ry = y + rr.dy + i * 40, har = byggd(h.id), nasta = nastaHall() === h.id;
       bricka(r.ix - 2, ry, r.iw + 4, 36, false, har ? PAL.tra2 : nasta ? PAL.filt2 : PAL.gr3);

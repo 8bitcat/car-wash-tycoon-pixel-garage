@@ -430,4 +430,7 @@ export default {
   "Big line": "Jalur besar",
   "Big vehicle line": "Jalur kendaraan besar",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "Aula cuci panjang untuk kendaraan besar yang membayar mahal. Level 1: bus. Level 2: truk dan portal sikat. Level 3: rel trem dan lengkung bilas. Setiap level mencuci lebih cepat.",
+  "Calculator": "Penghitung",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Pekerjakan penghitung yang mencari aula mana yang jadi penghambat. Dia menunjukkannya di peta dan di aula, lalu berjalan ke sana dengan bukunya.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "Aula mana yang paling lambat? Pekerjakan Penghitung di Sekitar dan dia menunjukkan penghambatnya.",
 };

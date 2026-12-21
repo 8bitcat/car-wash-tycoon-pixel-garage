@@ -430,4 +430,7 @@ export default {
   "Big line": "Isolinja",
   "Big vehicle line": "Isojen ajoneuvojen linja",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "Pitkä pesuhalli isoille ajoneuvoille, jotka maksavat paljon. Taso 1: bussit. Taso 2: rekat ja harjaportaali. Taso 3: raitiovaunukiskot ja huuhtelukaari. Jokainen taso pesee nopeammin.",
+  "Calculator": "Laskija",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Palkkaa laskija, joka selvittää, mikä halli on pullonkaula. Hän näyttää sen kartalla ja halleissa ja kävelee sinne lehtiönsä kanssa.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "Mikä halli on hitain? Palkkaa Laskija kohdasta Ympäristö, niin hän näyttää pullonkaulan.",
 };

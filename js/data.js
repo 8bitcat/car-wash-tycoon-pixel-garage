@@ -9,11 +9,11 @@
 // pris = vad en bil betalar för Tvätthallen (de andra hallarna lägger till sin del), stj = stjärnor som krävs på förra
 // platsen, kost = mynt för att öppna fabriken där, bilar = modellerna som kommer dit, takt = sekunder mellan kunderna
 export const PLATSER = [
-  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 13.5, mark: 0 },
-  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 60, kost: 6000, bilar: [3, 4, 5], takt: 12, mark: 1 },
-  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 160, kost: 30000, bilar: [6, 7, 4], takt: 11, mark: 2 },
-  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 340, kost: 110000, bilar: [8, 9, 1], takt: 10.5, mark: 3 },
-  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 640, kost: 350000, bilar: [10, 11, 3], takt: 10, mark: 4 },
+  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 9, mark: 0 },
+  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 60, kost: 6000, bilar: [3, 4, 5], takt: 8, mark: 1 },
+  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 160, kost: 30000, bilar: [6, 7, 4], takt: 7.5, mark: 2 },
+  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 340, kost: 110000, bilar: [8, 9, 1], takt: 7, mark: 3 },
+  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 640, kost: 350000, bilar: [10, 11, 3], takt: 6.5, mark: 4 },
 ];
 
 // ---------- bilmodellerna (Bilboken) ----------
@@ -45,7 +45,7 @@ export const BILAR = [
 ];
 export const STORA = [15, 16, 17, 18, 19, 20];
 // Storlinjen: sekunder per tvätt = STOR_SEK × fordonets storlek / nivåns fart, och ett nytt fordon ungefär så här ofta
-export const STOR_SEK = 6, STOR_FART = [1, 1.5, 2.1], STOR_TAKT = 22;
+export const STOR_SEK = 4.5, STOR_FART = [1, 1.5, 2.1], STOR_TAKT = 22;
 export const SPECIAL = [12, 13, 14];
 // Bilbokens sidor: en full sida ger en belöning en gång
 export const SIDOR = [
@@ -131,18 +131,20 @@ export const OMR = {
   korv: { kort: ['Hot dogs', 'Korvkiosk'], namn: ['Hot dog stand', 'Korvkiosk'], text: ['People walking by stop for a hot dog. Each level sells more.', 'Folk som går förbi stannar och köper varmkorv. Varje nivå säljer mer.'], kost: [1200, 8000, 40000], ikon: 'korv' },
   rast: { kort: ['Break room', 'Rast'], namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
   lek: { kort: ['Playground', 'Lekplats'], namn: ['Playground', 'Lekplats'], text: ['Kids play while the car is washed: +10% tips per level.', 'Barnen leker medan bilen tvättas: +10 % dricks per nivå.'], kost: [4000, 20000, 90000], ikon: 'lek' },
+  kalk: { kort: ['Calculator', 'Kalkylerare'], namn: ['Calculator', 'Kalkylerare'], text: ['Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.', 'Anställ en kalkylerare som räknar ut vilken hall som är flaskhalsen. Hon visar det på kartan och i hallarna och går dit med sitt block.'], kost: [500], ikon: 'kalk' },
   stor: { kort: ['Big line', 'Storlinjen'], namn: ['Big vehicle line', 'Storlinjen'], text: ['A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.', 'En lång tvätthall för stora fordon som betalar mycket. Nivå 1: bussar. Nivå 2: lastbilar och en borstportal. Nivå 3: spårvagnsräls och en sköljbåge. Varje nivå tvättar fortare.'], kost: [12000, 60000, 200000], ikon: 'buss' },
   bana: { kort: ['Lane 2', 'Bana 2'], namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
 };
-export const OMRORDNING = ['skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'stor'];
+export const OMRORDNING = ['kalk', 'skylt', 'kafe', 'korv', 'rast', 'lek', 'bana', 'stor'];
 // väntrummets automater och korvkiosken: vad ett köp ger (gånger platsens pris)
 export const KAFFE_F = 0.25, SNACKS_F = 0.35, KORV_F = 0.4, LEK_DRICKS = 0.1;
 
 // tvätten tar längre tid (Carl 21 dec: «det ska ta längre tid att tvätta en bil»): hallarna arbetar och kunderna kommer
-// i den här takten, och bilarna betalar lika mycket mer, så att intäkten per minut blir densamma
-export const TID_F = 1.5;
+// i den här takten (takt × TID_F), och bilarna betalar lika mycket mer, så att intäkten per minut blir densamma.
+// 1,5 räckte inte (Carl 21 dec kväll: «nej det ska gå långsammare»), så nu 3.
+export const TID_F = 3;
 export const KO_MAX = 6;             // så många bilar får vänta (infarten och gatan)
-export const TALAMOD = 65;           // sekunder en kund väntar i kön (45 före TID_F)
+export const TALAMOD = 45 * TID_F;   // sekunder en kund väntar i kön (följer tvättens takt)
 export const BORTA_MAX_H = 8;        // fabriken tjänar högst så här länge medan spelaren är borta
 export const BORTA_F = 0.4;          // utan spelaren går det lite långsammare
 export const KEDJA_PER_MIN = 1.5;    // en tidigare plats tjänar grundpris × detta per minut (kedjan)

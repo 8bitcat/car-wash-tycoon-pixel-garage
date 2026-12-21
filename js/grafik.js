@@ -217,6 +217,9 @@ Object.assign(RUT, {
   lek: [ // en gunga i en röd ställning
     '............', 'RRRRRRRRRRRd', '.S.S....S.S.', '.S..S..S..S.', '.S..S..S..S.', '.S...SS...S.',
     'S....SS....S', 'S...tttt...S', 'S...TTTT...S', 'S..........S', 'S..........S', '............'],
+  kalk: [ // en miniräknare
+    '..SSSSSSSS..', '.SkkkkkkkkS.', '.SkggggggkS.', '.SkkkkkkkkS.', '.SwwCwwCwwS.', '.SCCSCCSCCS.',
+    '.SwwCwwCwwS.', '.SCCSCCSCCS.', '.SwwCwwCRRS.', '.SCCSCCSddS.', '..SSSSSSSS..', '............'],
   buss: [ // en röd buss från sidan
     '............', '.SRRRRRRRRR.', 'RRRRRRRRRRRd', 'RbbRbbRbbRBd', 'RBBRBBRBBRBd', 'RRRRRRRRRRRd',
     'RwwwwwwwwwRd', 'RRRRRRRRRRRd', 'dddddddddddd', '.kSk....kSk.', '..k......k..', '............'],

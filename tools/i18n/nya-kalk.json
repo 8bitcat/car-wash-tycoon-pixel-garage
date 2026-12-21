@@ -1,0 +1,47 @@
+{
+ "Calculator": {
+  "de": "Kalkulatorin",
+  "fr": "Calculatrice",
+  "es": "Calculadora",
+  "it": "Calcolatrice",
+  "pt": "Calculista",
+  "nl": "Calculator",
+  "da": "Kalkulatør",
+  "nb": "Kalkulatør",
+  "fi": "Laskija",
+  "pl": "Kalkulatorka",
+  "tr": "Hesapçı",
+  "id": "Penghitung",
+  "ms": "Pengira"
+ },
+ "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": {
+  "de": "Stelle eine Kalkulatorin ein, die ausrechnet, welche Halle der Engpass ist. Sie zeigt ihn auf der Karte und in den Hallen und geht mit ihrem Block hin.",
+  "fr": "Engage une calculatrice qui trouve quel hall est le goulot. Elle le montre sur la carte et dans les halls, et y va avec son bloc-notes.",
+  "es": "Contrata a una calculadora que averigua qué nave es el cuello de botella. Lo muestra en el mapa y en las naves, y va allí con su libreta.",
+  "it": "Assumi una calcolatrice che scopre quale capannone è il collo di bottiglia. Lo mostra sulla mappa e nei capannoni e ci va col suo blocco.",
+  "pt": "Contrate uma calculista que descobre qual galpão é o gargalo. Ela mostra no mapa e nos galpões e vai até lá com seu bloco.",
+  "nl": "Neem een calculator aan die uitrekent welke hal de bottleneck is. Ze toont het op de kaart en in de hallen en loopt erheen met haar blocnote.",
+  "da": "Ansæt en kalkulatør, der regner ud, hvilken hal der er flaskehalsen. Hun viser det på kortet og i hallerne og går derhen med sin blok.",
+  "nb": "Ansett en kalkulatør som regner ut hvilken hall som er flaskehalsen. Hun viser det på kartet og i hallene og går dit med blokken sin.",
+  "fi": "Palkkaa laskija, joka selvittää, mikä halli on pullonkaula. Hän näyttää sen kartalla ja halleissa ja kävelee sinne lehtiönsä kanssa.",
+  "pl": "Zatrudnij kalkulatorkę, która wylicza, która hala jest wąskim gardłem. Pokazuje to na mapie i w halach i idzie tam z notesem.",
+  "tr": "Hangi holün darboğaz olduğunu hesaplayan bir hesapçı işe al. Haritada ve hollerde gösterir, not defteriyle oraya yürür.",
+  "id": "Pekerjakan penghitung yang mencari aula mana yang jadi penghambat. Dia menunjukkannya di peta dan di aula, lalu berjalan ke sana dengan bukunya.",
+  "ms": "Ambil pengira yang mengira dewan mana yang menjadi kesesakan. Dia tunjukkan di peta dan di dewan, dan berjalan ke sana dengan bukunya."
+ },
+ "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": {
+  "de": "Welche Halle ist am langsamsten? Stelle unter Umgebung eine Kalkulatorin ein, dann zeigt sie den Engpass.",
+  "fr": "Quel hall est le plus lent ? Engage une Calculatrice dans Autour et elle montre le goulot.",
+  "es": "¿Qué nave es la más lenta? Contrata una Calculadora en Alrededor y te muestra el cuello de botella.",
+  "it": "Qual è il capannone più lento? Assumi una Calcolatrice in Intorno e ti mostra il collo di bottiglia.",
+  "pt": "Qual galpão é o mais lento? Contrate uma Calculista em Arredores e ela mostra o gargalo.",
+  "nl": "Welke hal is het traagst? Neem bij Rondom een Calculator aan en ze toont de bottleneck.",
+  "da": "Hvilken hal er langsomst? Ansæt en Kalkulatør under Omkring, så viser hun flaskehalsen.",
+  "nb": "Hvilken hall er tregest? Ansett en Kalkulatør under Rundt, så viser hun flaskehalsen.",
+  "fi": "Mikä halli on hitain? Palkkaa Laskija kohdasta Ympäristö, niin hän näyttää pullonkaulan.",
+  "pl": "Która hala jest najwolniejsza? Zatrudnij Kalkulatorkę w Wokół, a pokaże wąskie gardło.",
+  "tr": "En yavaş hol hangisi? Çevre bölümünden bir Hesapçı işe al, darboğazı göstersin.",
+  "id": "Aula mana yang paling lambat? Pekerjakan Penghitung di Sekitar dan dia menunjukkan penghambatnya.",
+  "ms": "Dewan mana paling perlahan? Ambil Pengira di Sekitar dan dia tunjukkan kesesakannya."
+ }
+}

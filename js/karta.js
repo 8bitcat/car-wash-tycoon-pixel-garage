@@ -281,7 +281,7 @@ function omrBild(k, niva) {
 // ---------- hela kartan som står still ----------
 const statisk = { c: null, nyckel: '' };
 function ritaStatisk() {
-  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'stor'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
+  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv', 'stor', 'kalk'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
   if (statisk.nyckel === nyckel) return statisk.c;
   statisk.nyckel = nyckel;
   const W = K.W, Hm = L.H, P = A().Pix(W, Hm), typ = S.plats, b2 = banor() > 1, lyx = ager('lyxbox');
@@ -347,7 +347,7 @@ function ritaStatisk() {
     // vänster: bakom gångvägen, inte vid skylten, lekplatsen eller väntrummet
     if (typ !== 2 && y > LEK.y + LEK.h - 10 && y < L.kassa - 28 && !(y > L.h0 - 34 && y < L.h0 + 4)) x.drawImage(v < 0.6 ? trad(v < 0.2 ? 1 : 0) : buske(), 2 + ((hash(y, 1, 2) * 4) | 0), y);
     // höger: inte vid korvkiosken eller personalrummet
-    if (y + 10 > KORV.y + KORV.h + 4 && y + 10 < L.utfart - 30 && !(y + 10 > L.h0 + 50 && y + 10 < L.h0 + 124)) x.drawImage(v < 0.5 ? trad(0) : buske(), W - 30 + ((hash(y, 2, 2) * 6) | 0), y + 10);
+    if (y + 10 > KALK.y + 48 && y + 10 < L.utfart - 30 && !(y + 10 > L.h0 + 50 && y + 10 < L.h0 + 124)) x.drawImage(v < 0.5 ? trad(0) : buske(), W - 30 + ((hash(y, 2, 2) * 6) | 0), y + 10);
   }
   for (const yy of [44, L.utfart - 30]) x.drawImage(lykta(), K.BANA[0] + 20, yy);
   // områdena
@@ -356,11 +356,12 @@ function ritaStatisk() {
   x.drawImage(omr('lek') ? lekBild(omr('lek')) : omrBild('lek', 0), LEK.x, LEK.y);
   x.drawImage(omr('korv') ? korvBild(omr('korv')) : omrBild('korv', 0), KORV.x, KORV.y);
   x.drawImage(omr('stor') ? storHall(omr('stor')) : storPlats(), SL.x0, L.stor + 8);
+  x.drawImage(omr('kalk') ? kalkKontor() : omrBild('kalk', 0), KALK.x, KALK.y);
   statisk.c = c;
   return c;
 }
 // områdenas tryckytor och lappar: [x, y, bredd, höjd] (4 in från kanten: 430-skärmen visar 215 av 224)
-export const OMR_PLATS = () => ({ skylt: [4, 42, 44, 44], korv: [KORV.x - 1, KORV.y, 44, 44], lek: [LEK.x, LEK.y, omr('lek') ? LEK.w : 44, omr('lek') ? LEK.h : 44], kafe: [VR().x, VR().y, VR().w, VR().h], rast: [K.W - 47, L.h0 + 74, 44, 44], stor: [SL.x0, L.stor + 8, SL.x1 - SL.x0, 76] });
+export const OMR_PLATS = () => ({ skylt: [4, 42, 44, 44], korv: [KORV.x - 1, KORV.y, 44, 44], lek: [LEK.x, LEK.y, omr('lek') ? LEK.w : 44, omr('lek') ? LEK.h : 44], kafe: [VR().x, VR().y, VR().w, VR().h], rast: [K.W - 47, L.h0 + 74, 44, 44], kalk: [KALK.x, KALK.y, 44, 44], stor: [SL.x0, L.stor + 8, SL.x1 - SL.x0, 76] });
 
 // ---------- lera, skum, vatten och glans på bilen ----------
 // en mask per bil och nivå (0–6): leran är fläckar i jordtoner, skummet vita bubblor, vattnet blå glimtar
@@ -705,6 +706,82 @@ function maskiner(rad, bana, bil, t, lista) {
   } });
 }
 
+// ---------- kalkyleraren (Carl 21 dec: «flaskhalstipset, då får man anställa en kalkylerare») ----------
+// Ett litet kontor till höger under korvkiosken: hon sitter vid skrivbordet och räknar på miniräknaren, och då och då
+// går hon ner längs hallarnas högra sida till flaskhalsen med sitt block och pekar på den.
+const KALK = { x: K.W - 47, y: 98 };
+const KALK_GANG = HX1 + 8;                      // gången mellan hallarna och träden
+function kalkKontor() {
+  return minns('kalkkontor', () => {
+    const P = A().Pix(44, 44);
+    P.skugga(22, 41, 20, 3, 0.3);
+    // golvet i trä och bakväggen med fönster och en tavla med staplar
+    for (let y = 14; y < 40; y++) P.rect(3, y, 38, 1, (y >> 2) % 2 ? 0xe8b878 : 0xdcaa6c);
+    P.rect(2, 2, 40, 12, 0xfff8ec); P.rect(2, 2, 40, 2, 0xf0e4cc); P.rect(2, 13, 40, 1, 0xd8c8ac);
+    P.rect(5, 5, 9, 6, 0x7ccbe6); P.rect(5, 5, 9, 1, 0xc4ecf8); P.rect(9, 5, 1, 6, 0xfff8ec);
+    P.rect(18, 4, 20, 9, 0xfff8ec); P.ram(18, 4, 20, 9, 0x8a8278);
+    [[21, 3], [25, 5], [29, 2], [33, 6]].forEach(([x, h], i) => P.rect(x, 11 - h, 3, h, [0x7cc05a, 0xf6d050, 0xe8604c, 0x5a90dc][i]));
+    // sidoväggar och en krukväxt och en pärm-hylla
+    for (const x of [2, 40]) { P.rect(x, 2, 2, 38, 0xf0e4cc); P.rect(x, 2, 1, 38, 0xfff8ec); }
+    P.rect(5, 30, 6, 6, 0xc8503e); P.ellips(8, 27, 4, 3, 0x67a63e); P.px(7, 26, 0xa8d65a);
+    P.rect(33, 16, 6, 12, 0xa46a3a); for (let i = 0; i < 3; i++) P.rect(34, 17 + i * 4, 4, 3, [0x5a90dc, 0xe8604c, 0x7cc05a][i]);
+    // stolen bakom bordet
+    P.rect(17, 18, 10, 4, 0x3d6cb8); P.rect(17, 18, 10, 1, 0x5a90dc);
+    P.kontur();
+    return P.canvas();
+  });
+}
+// skrivbordet (ritas efter henne, så att det döljer benen): papper, miniräknare och en kaffekopp
+function kalkBord() {
+  return minns('kalkbord', () => {
+    const P = A().Pix(26, 9);
+    P.rect(0, 0, 26, 7, 0xc98e52); P.rect(0, 0, 26, 1, 0xe8b878); P.rect(0, 6, 26, 2, 0xa46a3a);
+    P.rect(3, 1, 7, 4, 0xfff8ec); P.rect(4, 2, 5, 1, 0xb0a898); P.rect(4, 3, 4, 1, 0xb0a898);
+    P.rect(13, 1, 5, 5, 0x5e5658); P.rect(14, 2, 3, 1, 0x9ad67e); P.px(14, 4, 0xd8d0c0); P.px(16, 4, 0xd8d0c0);
+    P.rect(21, 2, 3, 3, 0xfff8ec); P.px(24, 3, 0xfff8ec); P.px(22, 2, 0x7c4a2a);
+    P.kontur();
+    return P.canvas();
+  });
+}
+const KALKYLERARE = { ...utseende(31, 'kund'), troja: 2 };
+const KA = { x: KALK.x + 22, y: KALK.y + 30, fas: 'sitter', t: 0, mal: null };
+function ritaKalk(t, dt, lista, synlig) {
+  if (!omr('kalk')) return;
+  const fl = S.tvattade > 0 ? flaskhals() : null, rad = fl && L.rader.find((r) => r.id === fl);
+  const hem = [KALK.x + 22, KALK.y + 30];
+  KA.t += dt;
+  // vägen ner till flaskhalsen: ut ur kontoret, längs gången till hallens högra vägg
+  const ga = (pts, fart) => {
+    const m = pts[0]; if (!m) return true;
+    const dx = m[0] - KA.x, dy = m[1] - KA.y, d = Math.hypot(dx, dy), v = fart * dt;
+    KA.dx = dx; KA.dy = dy;
+    if (d <= v) { KA.x = m[0]; KA.y = m[1]; pts.shift(); return !pts.length; }
+    KA.x += dx / d * v; KA.y += dy / d * v; return false;
+  };
+  if (KA.fas === 'sitter' && KA.t > 9 && rad) { KA.fas = 'gar'; KA.vag = [[KALK.x + 22, KALK.y + 44], [KALK_GANG, KALK.y + 46], [KALK_GANG, rad.y + 52]]; KA.hall = rad.id; }
+  else if (KA.fas === 'gar') { if (!rad || rad.id !== KA.hall) { KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; } else if (ga(KA.vag, 28)) { KA.fas = 'pekar'; KA.t = 0; } }
+  else if (KA.fas === 'pekar' && KA.t > 4.5) { KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; }
+  else if (KA.fas === 'hem' && ga(KA.vag, 28)) { KA.fas = 'sitter'; KA.t = 0; }
+  if (!synlig(Math.min(KA.y, KALK.y) - 30, Math.max(KA.y, KALK.y + 44) + 10)) return;
+  const sitter = KA.fas === 'sitter';
+  lista.push({ y: sitter ? KALK.y + 30 : KA.y, rita: () => {
+    const [sx, sy] = tillSkarm(Math.round(KA.x - 8), Math.round(KA.y - 26));
+    if (sitter) {
+      bild(figur(KALKYLERARE, 0, 3), sx, sy);
+      if (Math.floor(t * 5) % 4 !== 0) px(sx + 9, sy + 16 + (Math.floor(t * 5) % 2), '#f4c098');   // fingrarna på miniräknaren
+      return;
+    }
+    skugga(sx + 8, sy + 25, 6, 2);
+    const gar = KA.fas !== 'pekar', dir = !gar ? 2 : Math.abs(KA.dx || 0) > Math.abs(KA.dy || 0) ? 2 : (KA.dy || 0) > 0 ? 0 : 1;
+    const spegel = !gar || (dir === 2 && (KA.dx || 0) < 0);
+    bild(figur(KALKYLERARE, dir, gar ? 1 + (Math.floor(t * 8) % 2) : 0), sx, sy, spegel);
+    // blocket i handen, och vid hallen en pratbubbla med klockan (den här hallen tar längst tid)
+    rect(spegel ? sx + 1 : sx + 11, sy + 14, 4, 5, PAL.kontur); rect(spegel ? sx + 2 : sx + 12, sy + 15, 2, 3, PAL.vit);
+    if (KA.fas === 'pekar') pratbubbla(sx + 8, sy - 1, 'klocka', t);
+  } });
+  lista.push({ y: KALK.y + 31, rita: () => { const [sx, sy] = tillSkarm(KALK.x + 9, KALK.y + 26); bild(kalkBord(), sx, sy); } });
+}
+
 // ---------- Storlinjen: bussar, lastbilar och spårvagnar (Carl 21 dec) ----------
 // Vägen tvärs över kartan under utfarten, med räls från nivå 3. Hallen står mitt på (x 44–180, y +8 … +84) med
 // bakvägg överst, öppna portar i båda ändarna och en låg framvägg; fordonen kör igenom i y = stor + 48.
@@ -967,6 +1044,7 @@ export function rita(t, dt, o = {}) {
   ritaLek(t, lista, synlig);
   ritaGatan(t, dt, lista, synlig);
   ritaStor(t, dt, lista, synlig);
+  ritaKalk(t, dt, lista, synlig);
   lista.sort((a, b) => a.y - b.y);
   for (const d of lista) d.rita();
   ritaPartiklar(dt);
@@ -1202,7 +1280,7 @@ function ritaBygge(synlig) {
 
 // flaskhalsen och köpen syns på hallarna, tomterna säger vad de är och kostar
 function lappar(synlig) {
-  const fl = S.tvattade > 0 ? flaskhals() : null;
+  const fl = S.tvattade > 0 && omr('kalk') ? flaskhals() : null;
   for (const r of L.rader) {
     if (!r.byggd || !synlig(r.y, r.y + K.HALL_H)) continue;
     let [sx, sy] = tillSkarm(HX1 - 3, r.y + VAGG + 2);

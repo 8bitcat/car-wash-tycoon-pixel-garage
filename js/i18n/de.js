@@ -430,4 +430,7 @@ export default {
   "Big line": "Großlinie",
   "Big vehicle line": "Großfahrzeug-Linie",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "Eine lange Waschhalle für große Fahrzeuge, die viel zahlen. Stufe 1: Busse. Stufe 2: Lkw und ein Bürstenportal. Stufe 3: Straßenbahnschienen und ein Spülbogen. Jede Stufe wäscht schneller.",
+  "Calculator": "Kalkulatorin",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Stelle eine Kalkulatorin ein, die ausrechnet, welche Halle der Engpass ist. Sie zeigt ihn auf der Karte und in den Hallen und geht mit ihrem Block hin.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "Welche Halle ist am langsamsten? Stelle unter Umgebung eine Kalkulatorin ein, dann zeigt sie den Engpass.",
 };

@@ -430,4 +430,7 @@ export default {
   "Big line": "Storlinjen",
   "Big vehicle line": "Linje for store kjøretøy",
   "A long wash hall for big vehicles that pay a lot. Level 1: buses. Level 2: trucks and a brush gantry. Level 3: tram rails and a rinse arch. Each level washes faster.": "En lang vaskehall for store kjøretøy som betaler mye. Nivå 1: busser. Nivå 2: lastebiler og en børsteportal. Nivå 3: trikkeskinner og en skyllebue. Hvert nivå vasker raskere.",
+  "Calculator": "Kalkulatør",
+  "Hire a calculator who works out which hall is the bottleneck. She shows it on the map and in the halls, and walks over with her notepad.": "Ansett en kalkulatør som regner ut hvilken hall som er flaskehalsen. Hun viser det på kartet og i hallene og går dit med blokken sin.",
+  "Which hall is slowest? Hire a Calculator under Around and she shows the bottleneck.": "Hvilken hall er tregest? Ansett en Kalkulatør under Rundt, så viser hun flaskehalsen.",
 };
