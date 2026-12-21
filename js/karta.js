@@ -747,6 +747,9 @@ function kalkBord() {
 }
 const KALKYLERARE = { ...utseende(31, 'kund'), troja: 2 };
 const KA = { x: KALK.x + 22, y: KALK.y + 30, fas: 'sitter', t: 0, mal: null };
+// rapporten nm4: när hon anställs åker kameran till kontoret, hon reser sig direkt, går till flaskhalsen och säger vilken
+// hall som bestämmer takten, och kameran följer henne dit (tills spelaren själv drar i kartan)
+export function kalkAnstalld() { Object.assign(KA, { x: KALK.x + 22, y: KALK.y + 30, fas: 'sitter', t: 7.8, moment: true }); visaRad(KALK.y + 20); }
 function ritaKalk(t, dt, lista, synlig) {
   if (!omr('kalk')) return;
   const fl = S.tvattade > 0 ? flaskhals() : null, rad = fl && L.rader.find((r) => r.id === fl);
@@ -761,9 +764,13 @@ function ritaKalk(t, dt, lista, synlig) {
     KA.x += dx / d * v; KA.y += dy / d * v; return false;
   };
   if (KA.fas === 'sitter' && KA.t > 9 && rad) { KA.fas = 'gar'; KA.vag = [[KALK.x + 22, KALK.y + 44], [KALK_GANG, KALK.y + 46], [KALK_GANG, rad.y + 52]]; KA.hall = rad.id; }
-  else if (KA.fas === 'gar') { if (!rad || rad.id !== KA.hall) { KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; } else if (ga(KA.vag, 28)) { KA.fas = 'pekar'; KA.t = 0; } }
-  else if (KA.fas === 'pekar' && KA.t > 4.5) { KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; }
+  else if (KA.fas === 'gar') { if (!rad || rad.id !== KA.hall) { KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; } else if (ga(KA.vag, KA.moment ? 64 : 28)) { KA.fas = 'pekar'; KA.t = 0; } }
+  else if (KA.fas === 'pekar' && KA.t > (KA.moment ? 6 : 4.5)) { KA.moment = false; KA.fas = 'hem'; KA.vag = [[KALK_GANG, KALK.y + 46], [KALK.x + 22, KALK.y + 44], hem]; }
   else if (KA.fas === 'hem' && ga(KA.vag, 28)) { KA.fas = 'sitter'; KA.t = 0; }
+  if (KA.moment) {
+    if (pek.ner || (KA.fas === 'sitter' && !rad)) KA.moment = false;          // ingen flaskhals än, eller spelaren tar över
+    else if (KA.fas === 'gar' || KA.fas === 'pekar') visaRad(KA.y - 10);
+  }
   if (!synlig(Math.min(KA.y, KALK.y) - 30, Math.max(KA.y, KALK.y + 44) + 10)) return;
   const sitter = KA.fas === 'sitter';
   lista.push({ y: sitter ? KALK.y + 30 : KA.y, rita: () => {
@@ -779,7 +786,13 @@ function ritaKalk(t, dt, lista, synlig) {
     bild(figur(KALKYLERARE, dir, gar ? 1 + (Math.floor(t * 8) % 2) : 0), sx, sy, spegel);
     // blocket i handen, och vid hallen en pratbubbla med klockan (den här hallen tar längst tid)
     rect(spegel ? sx + 1 : sx + 11, sy + 14, 4, 5, PAL.kontur); rect(spegel ? sx + 2 : sx + 12, sy + 15, 2, 3, PAL.vit);
-    if (KA.fas === 'pekar') pratbubbla(sx + 8, sy - 1, 'klocka', t);
+    if (KA.fas === 'pekar' && KA.moment && rad) {
+      // första gången: en pratbubbla med hallens namn i stället för klockan
+      const s = T(['The {0} sets the pace', '{0} bestämmer takten'], T(HALLAR.find((h) => h.id === rad.id).namn)) + '!', w = textW(s) + 8, bx = Math.max(2, Math.min(V.W - w - 2, sx + 12 - w)), by = sy + 30;
+      // under fötterna, i gången mellan hallarna, så att den inte hamnar under hallens lappar
+      rect(bx, by, w, 13, PAL.kontur); rect(bx + 1, by + 1, w - 2, 11, PAL.vit); rect(sx + 7, by - 2, 3, 2, PAL.kontur);
+      skriv(s, bx + 4, by + 3, { color: PAL.rod2 });
+    } else if (KA.fas === 'pekar') pratbubbla(sx + 8, sy - 1, 'klocka', t);
   } });
   lista.push({ y: KALK.y + 31, rita: () => { const [sx, sy] = tillSkarm(KALK.x + 9, KALK.y + 26); bild(kalkBord(), sx, sy); } });
 }
