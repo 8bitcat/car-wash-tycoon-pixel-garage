@@ -1412,9 +1412,10 @@ function lappar(synlig) {
   for (const [k, [x, y, bw]] of Object.entries(OMR_PLATS())) {
     if (omr(k) || !synlig(y, y + 44)) continue;
     const c = omrKost(k), [sx, sy] = tillSkarm(x, y), mx = sx + Math.round(bw / 2);
-    const s = T(OMR[k].kort), w = Math.max(textW(s), textW(tal(c)) + 15) + 6, lx = Math.round(mx - w / 2);
+    // lappen hålls inom skärmen (rapporten nu2: vid 430 kapades Korvkiosk, Kalkylerare, Skylt och Rast vid kanten)
+    const s = T(OMR[k].kort), w = Math.max(textW(s), textW(tal(c)) + 15) + 6, lx = Math.max(2, Math.min(V.W - w - 2, Math.round(mx - w / 2)));
     rect(lx, sy + 8, w, 22, PAL.kontur); rect(lx + 1, sy + 9, w - 2, 20, PAL.pap0); rect(lx + 1, sy + 27, w - 2, 1, PAL.pap2);
-    skriv(s, mx, sy + 10, { align: 'c', color: PAL.ink });
+    skriv(s, lx + Math.round(w / 2), sy + 10, { align: 'c', color: PAL.ink });
     bild(ikon('mynt'), lx + 2, sy + 18);
     skriv(tal(c), lx + w - 3, sy + 20, { align: 'r', color: S.mynt >= c ? PAL.filt3 : PAL.ink2 });
   }
