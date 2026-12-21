@@ -78,6 +78,13 @@ function nyBil(special = false) {
   return { id: ++nr, modell, special, guld, x: -30, y: KOFIL, rikt: 'hoger', vag: [], fas: 'ko', bana: -1, st: -1, arbete: 0, klar: false,
     lera: lerdagNu() ? Math.max(m.lera, 0.8) : m.lera, skum: 0, vat: 0, glans: 0, vantat: 0, talamod: talamod() * (0.85 + Math.random() * 0.3), arg: false, t: 0, hjalp: 0 };
 }
+// rusningen (rapporten na3): 3–4 bilar kör in på gatan på en gång, en kolonn som syns direkt
+export function rusningsKunder(n = 4) {
+  let k = 0;
+  for (let i = 0; i < n && F.ko.length < KO_MAX; i++) { const b = nyBil(); b.x = -30 - i * 34; F.ko.push(b); F.bilar.push(b); k++; }
+  F.nasta = (PLATSER[S.plats].takt * TID_F / kundFaktor()) * 0.7;
+  return k;
+}
 // guiden: en bestämd första bil (den leriga pickupen) som inte tröttnar
 export function forstaKund() { const b = nyBil(); b.modell = 0; b.lera = BILAR[0].lera; b.talamod = 1e9; F.ko.push(b); F.bilar.push(b); return b; }
 export const koLangd = () => F.ko.length;

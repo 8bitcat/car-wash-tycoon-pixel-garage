@@ -25,7 +25,10 @@ const tryck = async (id) => {
   const p = await pg.evaluate((id) => { const z = window.__zon(id); if (!z) return null; const v = window.__V, r = document.getElementById('spel').getBoundingClientRect(); return [(z.x + z.w / 2) * r.width / v.W, (z.y + z.h / 2) * r.height / v.H]; }, id);
   if (p) { await pg.mouse.click(p[0], p[1]); await pg.waitForTimeout(400); } else console.log('saknas', id);
 };
+await pg.evaluate(() => { while (window.__R.namn) window.__stang(); });      // t.ex. Bengts kalkylerartips
+await pg.waitForTimeout(900);
 await tryck('rusning');
+console.log('köbilar direkt efter trycket:', await pg.evaluate(() => window.__F.ko.length), 'kamera mot', await pg.evaluate(() => window.__K.mal));
 await pg.waitForTimeout(800);
 await pg.screenshot({ path: `shots/rus-pagar-${lang}.png` });
 const r = await pg.evaluate(async () => {
@@ -38,7 +41,8 @@ const r = await pg.evaluate(async () => {
   return { med, utan, om: Math.round(l.rusningOm() / 60) };
 });
 console.log(JSON.stringify(r));
-await tryck('rusning');
-await pg.waitForTimeout(300);
+await pg.evaluate(() => { while (window.__R.namn) window.__stang(); });
+await pg.waitForTimeout(900);
+console.log('under pausen går kiosken inte att trycka:', await pg.evaluate(() => !window.__zon('rusning')));
 await pg.screenshot({ path: `shots/rus-paus-${lang}.png` });
 process.exit(0);

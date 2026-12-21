@@ -139,3 +139,9 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 - **nm4 Kalkylerarens ögonblick:** köpet stänger rutan, kameran åker till kontoret, hon reser sig efter ~1 s, går dubbelt så
   fort som vanligt till flaskhalsen och kameran följer (tills spelaren drar i kartan). Där står i 6 s en pratbubbla
   «Torkhallen bestämmer takten!» under hennes fötter, så att den inte hamnar under hallens lappar.
+- **na1 Linjerna i Hamnen:** linjens väg går över en träbro (30 punkter) över vattnet, och nästa fordon rullar in först
+  när det i hallen är halvvägs klart, så att kön inte står och väntar ute vid kanten.
+- **na2 Rusningsskylten:** står på en stolpe ovanför korvkioskens markis i stället för på kassörens huvud, och ritas inte
+  alls när kassaremsan redan säger «Rusning redo!».
+- **na3 Rusningen syns direkt:** trycket på kiosken skickar genast in 4 bilar i kön (upp till köns gräns), kameran åker
+  till gatan och bilarna tutar en i taget. Prov rusprov: 5 bilar i kön direkt efter trycket, kameran mot gatan.

@@ -129,8 +129,11 @@ fabrik.fabrikHandelser({
 // rusningen: ett tryck på kassan när den är redo, annars en lapp om hur länge det är kvar
 function rusningTryck() {
   if (lager.startaRusning()) {
-    F.nasta = Math.min(F.nasta || 0, 0.4);
-    mat('rusning_start'); ljud.spela('horn'); setTimeout(() => ljud.spela('horn', { ton: 1.25 }), 300);
+    // en kolonn bilar kör in på en gång och tutar, och kameran glider upp till gatan (rapporten na3)
+    const n = fabrik.rusningsKunder(4);
+    karta.visaRad(0);
+    mat('rusning_start'); ljud.spela('horn');
+    for (let i = 1; i < Math.max(2, n); i++) setTimeout(() => ljud.spela('horn', { ton: 1 + i * 0.15 }), i * 280);
     meddela(T(['Rush hour! Twice as many customers for {0} minutes. Tap the cars to help!', 'Rusning! Dubbelt så många kunder i {0} minuter. Tryck på bilarna och hjälp till!'], Math.round(lager.RUSNING_S / 60)), PAL.ora1, { d: 4 });
   } else if (lager.rusningKvar() > 0) meddela(T(['The rush is on! Help in the halls.', 'Rusningen pågår! Hjälp till i hallarna.']), PAL.ora1);
   else meddela(T(['The next rush is ready in {0} minutes.', 'Nästa rusning är redo om {0} minuter.'], Math.ceil(lager.rusningOm() / 60)), PAL.gul0);
