@@ -411,4 +411,13 @@ export default {
   "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Drie sterwerknemers die 50% sneller werken: Stella, Rocco en Mio.",
   "{0} (star staff): +{1}% speed": "{0} (sterpersoneel): +{1}% snelheid",
   "Star staff": "Sterpersoneel",
+  "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": "Klanten wachten 30% langer per niveau. Niveau 2 voegt een koffieautomaat toe en niveau 3 een snackautomaat, waar klanten kopen terwijl ze wachten. Niveau 4: een tv-hoek.",
+  "Hot dogs": "Hotdogs",
+  "Hot dog stand": "Hotdogkraam",
+  "People walking by stop for a hot dog. Each level sells more.": "Voorbijgangers stoppen voor een hotdog. Elk niveau verkoopt meer.",
+  "Playground": "Speeltuin",
+  "Kids play while the car is washed: +10% tips per level.": "De kinderen spelen terwijl de auto gewassen wordt: +10% fooi per niveau.",
+  "5,000 coins, an extra washer and a pressure washer in the Wash Hall.": "5.000 munten, een extra wasser en een hogedrukspuit in de washal.",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure washer!": "Machines zijn veel sneller dan handen. Deze trakteer ik ook: koop een hogedrukspuit!",
+  "Wish +{0}": "Wens +{0}",
 };

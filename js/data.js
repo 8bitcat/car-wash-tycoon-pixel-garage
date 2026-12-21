@@ -64,7 +64,7 @@ export const HALLAR = [
   { id: 'tvatt', namn: ['Wash Hall', 'Tvätthallen'], andel: 1.0, sek: 13, kost: 0, dag: 1, folk: 'tvattare', ikon: 'skum',
     text: ['Foam and scrub off the mud.', 'Skum och skrubba bort leran.'],
     maskiner: [
-      { namn: ['Pressure arch', 'Högtrycksbåge'], kost: 450, f: 1.8 },
+      { namn: ['Pressure washer', 'Högtryckstvätt'], kost: 450, f: 1.8 },
       { namn: ['Rotating brushes', 'Roterande borstar'], kost: 3500, f: 2.9 },
       { namn: ['Brush tunnel', 'Borsttunnel'], kost: 24000, f: 4.6 }] },
   { id: 'skolj', namn: ['Rinse Hall', 'Sköljhallen'], andel: 0.45, sek: 8, kost: 700, dag: 1, folk: 'tvattare', ikon: 'skolj',
@@ -115,12 +115,16 @@ export const NAMN = ['Majken', 'Bengt', 'Sigge', 'Kalle', 'Ines', 'Omar', 'Lova'
 
 // ---------- områdena runt fabriken ----------
 export const OMR = {
-  kafe: { kort: ['Café', 'Kafé'], namn: ['Waiting room', 'Väntrum och kafé'], text: ['Customers wait 30% longer per level.', 'Kunderna väntar 30 % längre per nivå.'], kost: [350, 2500, 14000], ikon: 'kaffe' },
+  kafe: { kort: ['Waiting room', 'Väntrum'], namn: ['Waiting room', 'Väntrum'], text: ['Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.', 'Kunderna väntar 30 % längre per nivå. Nivå 2 ger en kaffeautomat och nivå 3 en snacksautomat, där kunderna handlar medan de väntar. Nivå 4: en tv-hörna.'], kost: [350, 2500, 14000, 60000], ikon: 'kaffe' },
   skylt: { kort: ['Sign', 'Skylt'], namn: ['Big sign', 'Reklamskylt'], text: ['+20% more customers per level.', '+20 % fler kunder per nivå.'], kost: [300, 1800, 9000, 40000], ikon: 'skylt' },
+  korv: { kort: ['Hot dogs', 'Korvkiosk'], namn: ['Hot dog stand', 'Korvkiosk'], text: ['People walking by stop for a hot dog. Each level sells more.', 'Folk som går förbi stannar och köper varmkorv. Varje nivå säljer mer.'], kost: [1200, 8000, 40000], ikon: 'korv' },
   rast: { kort: ['Break room', 'Rast'], namn: ['Staff room', 'Personalrum'], text: ['All staff work 10% faster per level.', 'All personal jobbar 10 % snabbare per nivå.'], kost: [1500, 9000, 45000], ikon: 'personal' },
+  lek: { kort: ['Playground', 'Lekplats'], namn: ['Playground', 'Lekplats'], text: ['Kids play while the car is washed: +10% tips per level.', 'Barnen leker medan bilen tvättas: +10 % dricks per nivå.'], kost: [4000, 20000, 90000], ikon: 'lek' },
   bana: { kort: ['Lane 2', 'Bana 2'], namn: ['Lane 2', 'Bana 2'], text: ['A second lane through every hall: twice as many cars.', 'En andra bana genom alla hallar: dubbelt så många bilar.'], kost: [25000], ikon: 'gata' },
 };
-export const OMRORDNING = ['skylt', 'kafe', 'rast', 'bana'];
+export const OMRORDNING = ['skylt', 'kafe', 'korv', 'rast', 'lek', 'bana'];
+// väntrummets automater och korvkiosken: vad ett köp ger (gånger platsens pris)
+export const KAFFE_F = 0.25, SNACKS_F = 0.35, KORV_F = 0.4, LEK_DRICKS = 0.1;
 
 export const KO_MAX = 6;             // så många bilar får vänta (infarten och gatan)
 export const TALAMOD = 45;           // sekunder en kund väntar i kön
@@ -142,7 +146,7 @@ export const GAVOR = [
 
 // ---------- köpen i App Store (usd = reservpris när App Store inte svarar) ----------
 export const KOP = {
-  startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, an extra washer and a pressure arch in the Wash Hall.', '5 000 mynt, en extra tvättare och en högtrycksbåge i Tvätthallen.'], usd: '$1.99', mynt: 5000 },
+  startpaket: { namn: ['Starter Pack', 'Startpaket'], text: ['5,000 coins, an extra washer and a pressure washer in the Wash Hall.', '5 000 mynt, en extra tvättare och en högtryckstvätt i Tvätthallen.'], usd: '$1.99', mynt: 5000 },
   personalpaket: { namn: ['Star Staff', 'Stjärnpersonal'], text: ['Three star employees who work 50% faster: Stella, Rocco and Mio.', 'Tre stjärnanställda som jobbar 50 % snabbare: Stella, Rocco och Mio.'], usd: '$1.99' },
   myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['10 minutes of your factory\'s income (now {0} coins).', '10 minuter av fabrikens intäkt (nu {0} mynt).'], usd: '$0.99', forbruk: true, mynt: 3000 },
   lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, checkered floors and rally music in every hall.', 'Neonskyltar, rutiga golv och rallymusik i alla hallar.'], usd: '$2.99' },

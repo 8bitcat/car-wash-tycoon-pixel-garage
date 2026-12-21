@@ -411,4 +411,13 @@ export default {
   "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Tiga staf bintang yang bekerja 50% lebih cepat: Stella, Rocco, dan Mio.",
   "{0} (star staff): +{1}% speed": "{0} (staf bintang): +{1}% kecepatan",
   "Star staff": "Staf bintang",
+  "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": "Pelanggan menunggu 30% lebih lama per level. Level 2 menambah mesin kopi dan level 3 mesin camilan, tempat pelanggan belanja sambil menunggu. Level 4: pojok TV.",
+  "Hot dogs": "Hotdog",
+  "Hot dog stand": "Kios hotdog",
+  "People walking by stop for a hot dog. Each level sells more.": "Orang yang lewat mampir beli hotdog. Setiap level menjual lebih banyak.",
+  "Playground": "Taman bermain",
+  "Kids play while the car is washed: +10% tips per level.": "Anak-anak bermain saat mobil dicuci: +10% tip per level.",
+  "5,000 coins, an extra washer and a pressure washer in the Wash Hall.": "5.000 koin, satu pencuci tambahan dan mesin semprot tekanan di Ruang Cuci.",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure washer!": "Mesin jauh lebih cepat dari tangan. Yang ini juga aku traktir: beli semprotan tekanan!",
+  "Wish +{0}": "Permintaan +{0}",
 };

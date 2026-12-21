@@ -92,6 +92,26 @@
   "sv": "Specialbilar"
  },
  {
+  "en": "Flower beds",
+  "sv": "Blomsterrabatter"
+ },
+ {
+  "en": "Flag pole",
+  "sv": "Flaggstång"
+ },
+ {
+  "en": "Fountain",
+  "sv": "Fontän"
+ },
+ {
+  "en": "Washer statue",
+  "sv": "Tvättarstaty"
+ },
+ {
+  "en": "Golden car on a pedestal",
+  "sv": "Guldbil på sockel"
+ },
+ {
   "en": "Wash Hall",
   "sv": "Tvätthallen"
  },
@@ -100,8 +120,8 @@
   "sv": "Skum och skrubba bort leran."
  },
  {
-  "en": "Pressure arch",
-  "sv": "Högtrycksbåge"
+  "en": "Pressure washer",
+  "sv": "Högtryckstvätt"
  },
  {
   "en": "Rotating brushes",
@@ -224,16 +244,12 @@
   "sv": "städare"
  },
  {
-  "en": "Café",
-  "sv": "Kafé"
- },
- {
   "en": "Waiting room",
-  "sv": "Väntrum och kafé"
+  "sv": "Väntrum"
  },
  {
-  "en": "Customers wait 30% longer per level.",
-  "sv": "Kunderna väntar 30 % längre per nivå."
+  "en": "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.",
+  "sv": "Kunderna väntar 30 % längre per nivå. Nivå 2 ger en kaffeautomat och nivå 3 en snacksautomat, där kunderna handlar medan de väntar. Nivå 4: en tv-hörna."
  },
  {
   "en": "Sign",
@@ -248,6 +264,18 @@
   "sv": "+20 % fler kunder per nivå."
  },
  {
+  "en": "Hot dogs",
+  "sv": "Korvkiosk"
+ },
+ {
+  "en": "Hot dog stand",
+  "sv": "Korvkiosk"
+ },
+ {
+  "en": "People walking by stop for a hot dog. Each level sells more.",
+  "sv": "Folk som går förbi stannar och köper varmkorv. Varje nivå säljer mer."
+ },
+ {
   "en": "Break room",
   "sv": "Rast"
  },
@@ -258,6 +286,14 @@
  {
   "en": "All staff work 10% faster per level.",
   "sv": "All personal jobbar 10 % snabbare per nivå."
+ },
+ {
+  "en": "Playground",
+  "sv": "Lekplats"
+ },
+ {
+  "en": "Kids play while the car is washed: +10% tips per level.",
+  "sv": "Barnen leker medan bilen tvättas: +10 % dricks per nivå."
  },
  {
   "en": "Lane 2",
@@ -272,16 +308,24 @@
   "sv": "Startpaket"
  },
  {
-  "en": "5,000 coins, an extra washer and a pressure arch in the Wash Hall.",
-  "sv": "5 000 mynt, en extra tvättare och en högtrycksbåge i Tvätthallen."
+  "en": "5,000 coins, an extra washer and a pressure washer in the Wash Hall.",
+  "sv": "5 000 mynt, en extra tvättare och en högtryckstvätt i Tvätthallen."
+ },
+ {
+  "en": "Star Staff",
+  "sv": "Stjärnpersonal"
+ },
+ {
+  "en": "Three star employees who work 50% faster: Stella, Rocco and Mio.",
+  "sv": "Tre stjärnanställda som jobbar 50 % snabbare: Stella, Rocco och Mio."
  },
  {
   "en": "Coin Bucket",
   "sv": "Myntspann"
  },
  {
-  "en": "3,000 coins for new halls and machines.",
-  "sv": "3 000 mynt till nya hallar och maskiner."
+  "en": "10 minutes of your factory's income (now {0} coins).",
+  "sv": "10 minuter av fabrikens intäkt (nu {0} mynt)."
  },
  {
   "en": "Deluxe Bay",
@@ -320,16 +364,16 @@
   "sv": "Bilarna väntar vid rödljuset och kör in när hallen är ledig. Tryck på bilen i Tvätthallen och hjälp Majken att skrubba!"
  },
  {
-  "en": "Nice! Build a Rinse Hall below. Every hall makes the cars pay more.",
-  "sv": "Snyggt! Bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer."
+  "en": "Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.",
+  "sv": "Snyggt! Mynten får du av mig: bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer."
  },
  {
-  "en": "Tap the Wash Hall and hire one more washer. Two scrub faster than one!",
-  "sv": "Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!"
+  "en": "Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!",
+  "sv": "Här är mynt från mig. Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!"
  },
  {
-  "en": "Machines are much faster than hands. Buy a Pressure arch!",
-  "sv": "Maskiner är mycket snabbare än händer. Köp en Högtrycksbåge!"
+  "en": "Machines are much faster than hands. This one is on me too: buy a Pressure washer!",
+  "sv": "Maskiner är mycket snabbare än händer. Den här bjuder jag också på: köp en Högtryckstvätt!"
  },
  {
   "en": "Reach today's goal to finish the day. Stars from happy customers open the next place: Town Square!",
@@ -364,8 +408,52 @@
   "sv": "Kassan"
  },
  {
+  "en": "Rush!",
+  "sv": "Rusning!"
+ },
+ {
+  "en": "{0} min",
+  "sv": "{0} min"
+ },
+ {
+  "en": "RUSH HOUR · double customers · {0} s",
+  "sv": "RUSNING · dubbla kunder · {0} s"
+ },
+ {
+  "en": "Fast",
+  "sv": "Snabb"
+ },
+ {
+  "en": "+{0}% speed in the hall",
+  "sv": "+{0} % fart i hallen"
+ },
+ {
+  "en": "Cheerful",
+  "sv": "Glad"
+ },
+ {
+  "en": "+{0}% tips from every car",
+  "sv": "+{0} % dricks från varje bil"
+ },
+ {
+  "en": "Thorough",
+  "sv": "Noggrann"
+ },
+ {
+  "en": "+{0}% pay from every car",
+  "sv": "+{0} % betalt för varje bil"
+ },
+ {
+  "en": "{0} reached level {1}! {2}: {3}",
+  "sv": "{0} nådde nivå {1}! {2}: {3}"
+ },
+ {
   "en": "Tip +{0}",
   "sv": "Dricks +{0}"
+ },
+ {
+  "en": "Wish +{0}",
+  "sv": "Önskan +{0}"
  },
  {
   "en": "A customer got tired of waiting and drove off!",
@@ -374,6 +462,26 @@
  {
   "en": "The queue is full and customers are leaving! Lane 2 washes twice as many cars.",
   "sv": "Kön är full och kunderna åker iväg! Bana 2 tvättar dubbelt så många bilar."
+ },
+ {
+  "en": "Rush hour! Twice as many customers for 60 seconds. Tap the cars to help!",
+  "sv": "Rusning! Dubbelt så många kunder i 60 sekunder. Tryck på bilarna och hjälp till!"
+ },
+ {
+  "en": "The rush is on! Help in the halls.",
+  "sv": "Rusningen pågår! Hjälp till i hallarna."
+ },
+ {
+  "en": "The next rush is ready in {0} minutes.",
+  "sv": "Nästa rusning är redo om {0} minuter."
+ },
+ {
+  "en": "A customer with a speech bubble wants extra care in the {0}. Tap the car there and it pays double!",
+  "sv": "En kund med pratbubbla vill ha extra omsorg i {0}. Tryck på bilen där så betalar den dubbelt!"
+ },
+ {
+  "en": "Wish granted! This car pays double.",
+  "sv": "Önskan uppfylld! Bilen betalar dubbelt."
  },
  {
   "en": "Today's special car!",
@@ -390,6 +498,18 @@
  {
   "en": "{0}: {1} of {2} cars collected.",
   "sv": "{0}: {1} av {2} bilar samlade."
+ },
+ {
+  "en": "Golden car! {0} paid double and is now on the gold page of the Car Book.",
+  "sv": "Guldbil! {0} betalade dubbelt och finns nu på guldsidan i Bilboken."
+ },
+ {
+  "en": "Gold page complete!",
+  "sv": "En guldsida är full!"
+ },
+ {
+  "en": "All golden cars from {0} are collected. A new decoration stands by your factory: {1}.",
+  "sv": "Alla gyllene bilar från {0} är samlade. En ny dekoration står vid fabriken: {1}."
  },
  {
   "en": "Car Book page complete!",
@@ -442,6 +562,10 @@
  {
   "en": "{0} is hired and gets to work!",
   "sv": "{0} är anställd och börjar jobba!"
+ },
+ {
+  "en": "Foreman {0} takes charge of the {1}!",
+  "sv": "Förman {0} tar hand om {1}!"
  },
  {
   "en": "{0} is in place. The hall is much faster now!",
@@ -516,8 +640,20 @@
   "sv": "Kompislistan är full."
  },
  {
-  "en": "Your car wash is open. Good luck!",
-  "sv": "Din biltvätt är öppen. Lycka till!"
+  "en": "From Bengt",
+  "sv": "Från Bengt"
+ },
+ {
+  "en": "Your car wash is open! Here are {0} coins to start with. Open the Gift every day for more.",
+  "sv": "Din biltvätt är öppen! Här är {0} mynt att börja med. Öppna Gåvan varje dag för fler."
+ },
+ {
+  "en": "The Golden Brush Trophy!",
+  "sv": "Guldborste-pokalen!"
+ },
+ {
+  "en": "You finished in place {0} on last week's top list with {1} cars. The trophy now stands by your factory!",
+  "sv": "Du kom på plats {0} på förra veckans topplista med {1} bilar. Pokalen står nu vid fabriken!"
  },
  {
   "en": "Halls",
@@ -564,6 +700,18 @@
   "sv": "I dag kommer en {0} och vill bli tvättad. Den betalar tre gånger så mycket!"
  },
  {
+  "en": "Mud day",
+  "sv": "Lerdag"
+ },
+ {
+  "en": "It's raining in Glimmersby today. Every car is muddy, {0}% more customers come and they all pay 50% more. One day a week is a mud day.",
+  "sv": "Det regnar i Glimmersby i dag. Alla bilar är leriga, det kommer {0} % fler kunder och alla betalar 50 % mer. En dag i veckan är lerdag."
+ },
+ {
+  "en": "Mud day! It's raining and every car pays 50% more today.",
+  "sv": "Lerdag! Det regnar och alla bilar betalar 50 % mer i dag."
+ },
+ {
   "en": "Shop",
   "sv": "Butik"
  },
@@ -578,6 +726,22 @@
  {
   "en": "The muddy cars missed you! A welcome-back gift: {0} coins.",
   "sv": "De leriga bilarna har saknat dig! En välkommen-tillbaka-gåva: {0} mynt."
+ },
+ {
+  "en": "A new start!",
+  "sv": "En ny start!"
+ },
+ {
+  "en": "You sold the chain and got {0} Shine Badges. All your coins are now worth +{1}%. Build it up again, faster this time!",
+  "sv": "Du sålde kedjan och fick {0} Glansmärken. Alla dina mynt är nu värda +{1} %. Bygg upp den igen, fortare den här gången!"
+ },
+ {
+  "en": "Foreman {0} hired {1} for the {2}.",
+  "sv": "Förman {0} anställde {1} till {2}."
+ },
+ {
+  "en": "Foreman {0} bought a {1} for the {2}.",
+  "sv": "Förman {0} köpte {1} till {2}."
  },
  {
   "en": "Today's special car is waiting outside your car wash. It pays triple!",
@@ -604,12 +768,28 @@
   "sv": "Kassan är full! {0} och gänget har tvättat {1} bilar åt dig."
  },
  {
+  "en": "It's raining in Glimmersby! Every car is muddy today, more are coming and they pay 50% more.",
+  "sv": "Det regnar i Glimmersby! Alla bilar är leriga i dag, fler kommer och de betalar 50 % mer."
+ },
+ {
   "en": "The queue outside your car wash is getting long. A welcome-back gift is waiting!",
   "sv": "Kön utanför biltvätten börjar bli lång. En välkommen-tillbaka-gåva väntar!"
  },
  {
   "en": "Muddy cars all over Glimmersby! Time to open the car wash again?",
   "sv": "Leriga bilar i hela Glimmersby! Dags att öppna biltvätten igen?"
+ },
+ {
+  "en": "Washer",
+  "sv": "Tvättare"
+ },
+ {
+  "en": "Arch",
+  "sv": "Båge"
+ },
+ {
+  "en": "You need {0} more coins.",
+  "sv": "Du saknar {0} mynt."
  },
  {
   "en": "Every car pays about {0} more when the {1} is built.",
@@ -632,28 +812,52 @@
   "sv": "Öppnar dag {0}"
  },
  {
+  "en": "Bottleneck: {0} s per car",
+  "sv": "Flaskhals: {0} s per bil"
+ },
+ {
+  "en": "This hall sets the pace. Speed it up first.",
+  "sv": "Den här hallen bestämmer takten. Snabba upp den först."
+ },
+ {
   "en": "{0} s per car",
   "sv": "{0} s per bil"
  },
  {
-  "en": "Bottleneck!",
-  "sv": "Flaskhals!"
+  "en": "The {0} sets the pace",
+  "sv": "{0} bestämmer takten"
+ },
+ {
+  "en": "It takes {0} s per car. This hall is already fast.",
+  "sv": "Den tar {0} s per bil. Här går det redan fort."
+ },
+ {
+  "en": "Go >",
+  "sv": "Dit >"
+ },
+ {
+  "en": "After buying: {0} s per car.",
+  "sv": "Efter köpet: {0} s per bil."
+ },
+ {
+  "en": "The {0} becomes the bottleneck ({1} s).",
+  "sv": "{0} blir flaskhals ({1} s)."
  },
  {
   "en": "Staff {0}/{1}",
   "sv": "Personal {0}/{1}"
  },
  {
-  "en": "Full",
-  "sv": "Fullt"
+  "en": "{0} (star staff): +{1}% speed",
+  "sv": "{0} (stjärnpersonal): +{1} % fart"
  },
  {
-  "en": "Hire a {0}: the hall gets faster.",
-  "sv": "Anställ en {0}: hallen går fortare."
+  "en": "Hire a {0} · {1}",
+  "sv": "Anställ en {0} · {1}"
  },
  {
-  "en": "Next: {0}, {1} times faster than by hand.",
-  "sv": "Nästa: {0}, {1} gånger snabbare än för hand."
+  "en": "The hall is fully staffed.",
+  "sv": "Hallen har full personal."
  },
  {
   "en": "Machine",
@@ -664,8 +868,60 @@
   "sv": "För hand"
  },
  {
+  "en": "Next: {0}, {1} times faster than by hand.",
+  "sv": "Nästa: {0}, {1} gånger snabbare än för hand."
+ },
+ {
+  "en": "Buy · {0}",
+  "sv": "Köp · {0}"
+ },
+ {
   "en": "The best machine there is!",
   "sv": "Den bästa maskinen som finns!"
+ },
+ {
+  "en": "Foreman",
+  "sv": "Förman"
+ },
+ {
+  "en": "{0} hires staff and buys machines here by themselves, always keeping half your coins. Away washing is faster.",
+  "sv": "{0} anställer och köper maskiner här själv, och lämnar alltid hälften av dina mynt. Tvätten när du är borta går fortare."
+ },
+ {
+  "en": "A foreman hires staff and buys machines in this hall by themselves, and doubles the washing here while you are away.",
+  "sv": "En förman anställer och köper maskiner i hallen själv, och dubblar tvätten här medan du är borta."
+ },
+ {
+  "en": "Hire a foreman · {0}",
+  "sv": "Anställ en förman · {0}"
+ },
+ {
+  "en": "Staff cards",
+  "sv": "Personalkort"
+ },
+ {
+  "en": "Every employee has a trait and levels up by washing cars. The higher the level, the bigger the bonus.",
+  "sv": "Varje anställd har en egenskap och går upp i nivå av bilarna den tvättar. Ju högre nivå, desto större bonus."
+ },
+ {
+  "en": "All together: ",
+  "sv": "Tillsammans: "
+ },
+ {
+  "en": "Star staff",
+  "sv": "Stjärnpersonal"
+ },
+ {
+  "en": "Level {0}",
+  "sv": "Nivå {0}"
+ },
+ {
+  "en": "{0} cars to level {1}",
+  "sv": "{0} bilar till nivå {1}"
+ },
+ {
+  "en": "Highest level!",
+  "sv": "Högsta nivån!"
  },
  {
   "en": "Cars drive through the halls in order. Every hall makes them pay more; the slowest hall decides how many cars you wash.",
@@ -700,6 +956,10 @@
   "sv": "Glimmersby"
  },
  {
+  "en": "{0} Shine Badges: +{1}% coins",
+  "sv": "{0} Glansmärken: +{1} % mynt"
+ },
+ {
   "en": "Your other car washes earn {0} coins a minute.",
   "sv": "Dina andra biltvättar tjänar {0} mynt i minuten."
  },
@@ -718,6 +978,74 @@
  {
   "en": "Earn {0} more stars first.",
   "sv": "Samla {0} stjärnor till först."
+ },
+ {
+  "en": "You need {0} more coins",
+  "sv": "Du saknar {0} mynt"
+ },
+ {
+  "en": "Franchise",
+  "sv": "Franchise"
+ },
+ {
+  "en": "Sell the chain for {0} Shine Badges: +{1}% coins forever.",
+  "sv": "Sälj kedjan för {0} Glansmärken: +{1} % mynt för alltid."
+ },
+ {
+  "en": "Earn {0} more coins for your first Shine Badge.",
+  "sv": "Tjäna {0} mynt till för ditt första Glansmärke."
+ },
+ {
+  "en": "Read more",
+  "sv": "Läs mer"
+ },
+ {
+  "en": "Sell your chain of car washes to a big company and start over on the Country Road. You get Shine Badges, and every badge gives +10% coins forever.",
+  "sv": "Sälj din kedja av biltvättar till ett stort företag och börja om på Landsvägen. Du får Glansmärken, och varje märke ger +10 % mynt för alltid."
+ },
+ {
+  "en": "+{0} Shine Badges",
+  "sv": "+{0} Glansmärken"
+ },
+ {
+  "en": "Coins: +{0}% now, +{1}% after",
+  "sv": "Mynt: +{0} % nu, +{1} % efteråt"
+ },
+ {
+  "en": "Next badge: {0} more coins earned",
+  "sv": "Nästa märke: {0} mynt till"
+ },
+ {
+  "en": "You keep: everything you bought, the Car Book, the gold pages and the decorations.",
+  "sv": "Du behåller: allt du har köpt, Bilboken, guldsidorna och dekorationerna."
+ },
+ {
+  "en": "You start over: places, halls, staff and coins (you get 1,000 to start with).",
+  "sv": "Du börjar om: platser, hallar, personal och mynt (du får 1 000 att börja med)."
+ },
+ {
+  "en": "No badges yet",
+  "sv": "Inga märken än"
+ },
+ {
+  "en": "Tap again to sell",
+  "sv": "Tryck igen för att sälja"
+ },
+ {
+  "en": "Sell the chain",
+  "sv": "Sälj kedjan"
+ },
+ {
+  "en": "Gold: {0}",
+  "sv": "Guld: {0}"
+ },
+ {
+  "en": "Opens when you move to {0}.",
+  "sv": "Öppnas när du flyttar till {0}."
+ },
+ {
+  "en": "Golden cars are rare and pay double. Full page: {0} for your factory.",
+  "sv": "Guldbilar är sällsynta och betalar dubbelt. Full sida: {0} till fabriken."
  },
  {
   "en": "Full page: the Golden Brush (+20% tips).",
@@ -788,12 +1116,20 @@
   "sv": "Dina andra biltvättar tjänade {0}."
  },
  {
+  "en": "Your foremen bought {0} things for the halls.",
+  "sv": "Förmännen köpte {0} saker till hallarna."
+ },
+ {
   "en": "The till is full!",
   "sv": "Kassan är full!"
  },
  {
   "en": "Collect",
   "sv": "Ta emot"
+ },
+ {
+  "en": "With Golden Foam it would have been +{0}",
+  "sv": "Med Gyllene skum hade det blivit +{0}"
  },
  {
   "en": "Day {0} done!",
@@ -866,6 +1202,14 @@
  {
   "en": "Most cars washed this week.",
   "sv": "Flest tvättade bilar den här veckan."
+ },
+ {
+  "en": "Weekly prize: the top 3 when the week ends win the Golden Brush Trophy for their factory.",
+  "sv": "Veckans pris: de tre bästa när veckan är slut får Guldborste-pokalen till fabriken."
+ },
+ {
+  "en": "You have {0}.",
+  "sv": "Du har {0}."
  },
  {
   "en": "Loading…",

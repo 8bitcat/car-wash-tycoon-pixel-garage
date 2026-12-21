@@ -411,4 +411,13 @@ export default {
   "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Tre dipendenti stellari che lavorano il 50% più veloce: Stella, Rocco e Mio.",
   "{0} (star staff): +{1}% speed": "{0} (personale stellare): +{1}% di velocità",
   "Star staff": "Personale stellare",
+  "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": "I clienti aspettano il 30% in più per livello. Il livello 2 aggiunge una macchinetta del caffè e il livello 3 una di snack, dove i clienti comprano mentre aspettano. Livello 4: un angolo TV.",
+  "Hot dogs": "Hot dog",
+  "Hot dog stand": "Chiosco hot dog",
+  "People walking by stop for a hot dog. Each level sells more.": "Chi passa si ferma per un hot dog. Ogni livello vende di più.",
+  "Playground": "Parco giochi",
+  "Kids play while the car is washed: +10% tips per level.": "I bambini giocano mentre l'auto viene lavata: +10% di mancia per livello.",
+  "5,000 coins, an extra washer and a pressure washer in the Wash Hall.": "5.000 monete, un lavatore in più e un'idropulitrice nella sala lavaggio.",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure washer!": "Le macchine sono molto più veloci delle mani. Anche questa la offro io: compra un'idropulitrice!",
+  "Wish +{0}": "Desiderio +{0}",
 };

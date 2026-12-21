@@ -37,30 +37,35 @@ export const FOLK = {
 const HUVUD = [5, 7, 9, 11, 11, 11, 11, 11, 9, 7];
 const ritade = new Map();
 export function figur(L, dir = 0, bildNr = 0) {
-  const nyckel = `${L.hud}.${L.har}.${L.harTyp}.${L.troja}.${L.byxor}.${L.keps ? 1 : 0}.${L.typ}.${L.overall ? 1 : 0}.${L.mustasch ? 1 : 0}.${L.hjalm ? 1 : 0}|${dir}|${bildNr}`;
+  const nyckel = `${L.hud}.${L.har}.${L.harTyp}.${L.troja}.${L.byxor}.${L.keps ? 1 : 0}.${L.typ}.${L.overall ? 1 : 0}.${L.mustasch ? 1 : 0}.${L.hjalm ? 1 : 0}.${L.barn ? 1 : 0}|${dir}|${bildNr}`;
   if (ritade.has(nyckel)) return ritade.get(nyckel);
   const P = window.ARK.Pix(BREDD, HOJD);
   const hy = HY[L.hud], lugg = LUGG[L.har], jacka = JACKA[L.troja] || JACKA[0], ben = BEN[L.byxor];
   const personal = L.typ === 'personal', fram = dir === 0, bak = dir === 1, sida = dir === 2;
-  const steg = [0, 1, -1][bildNr] || 0, gung = bildNr ? 1 : 0;
-  const top = 2 - gung;                     // huvudets överkant
+  // bild 3 = sitter på en stol (framifrån): benen syns inte, bara skorna under jackan
+  const sitt = bildNr === 3, barn = !!L.barn;
+  const steg = sitt ? 0 : [0, 1, -1][bildNr] || 0, gung = bildNr && !sitt ? 1 : 0;
+  const top = 2 - gung + (sitt ? 3 : 0) + (barn ? 5 : 0);   // huvudets överkant (barnet är kortare, med lika stort huvud)
   const fot = personal ? STOVEL : SKO;
+  const kh = barn ? 6 : 8, bh = barn ? 2 : 3;               // kroppens och benens höjd
 
   // fötter och ben (kort och knubbigt)
-  const by = top + 17;
-  if (sida) {
-    P.rect(6 - steg, by, 3, 3, ben[2]); P.rect(5 - steg, by + 3, 5, 3, fot[2]);
-    P.rect(7 + steg, by, 3, 3, ben[1]); P.rect(7 + steg, by + 3, 5, 3, fot[1]); P.rect(7 + steg, by + 3, 4, 1, fot[0]);
+  const by = top + 9 + kh;
+  if (sitt) {
+    P.rect(3, by + 1, 4, 2, fot[1]); P.rect(3, by + 1, 4, 1, fot[0]); P.rect(9, by + 1, 4, 2, fot[2]);
+  } else if (sida) {
+    P.rect(6 - steg, by, 3, bh, ben[2]); P.rect(5 - steg, by + bh, 5, bh, fot[2]);
+    P.rect(7 + steg, by, 3, bh, ben[1]); P.rect(7 + steg, by + bh, 5, bh, fot[1]); P.rect(7 + steg, by + bh, 4, 1, fot[0]);
   } else {
     const v = steg > 0 ? -1 : 0, h = steg < 0 ? -1 : 0;
-    P.rect(4, by + v, 3, 3, ben[1]); P.rect(3, by + 3 + v, 4, 3, fot[1]); P.rect(3, by + 3 + v, 4, 1, fot[0]);
-    P.rect(9, by + h, 3, 3, ben[2]); P.rect(9, by + 3 + h, 4, 3, fot[2]);
+    P.rect(4, by + v, 3, bh, ben[1]); P.rect(3, by + bh + v, 4, bh, fot[1]); P.rect(3, by + bh + v, 4, 1, fot[0]);
+    P.rect(9, by + h, 3, bh, ben[2]); P.rect(9, by + bh + h, 4, bh, fot[2]);
   }
   // kroppen: en rundad tunna
-  const kx = sida ? 4 : 3, kb = sida ? 8 : 10, ky = top + 10;
-  P.rect(kx + 1, ky, kb - 2, 8, jacka[1]); P.rect(kx, ky + 1, kb, 6, jacka[1]);
-  P.rect(kx + 1, ky, kb - 3, 1, jacka[0]); P.rect(kx, ky + 1, 1, 5, jacka[0]);
-  P.rect(kx + kb - 1, ky + 2, 1, 5, jacka[2]); P.rect(kx + 1, ky + 7, kb - 2, 1, jacka[2]);
+  const kx = sida ? 4 : barn ? 4 : 3, kb = sida ? 8 : barn ? 8 : 10, ky = top + 10;
+  P.rect(kx + 1, ky, kb - 2, kh, jacka[1]); P.rect(kx, ky + 1, kb, kh - 2, jacka[1]);
+  P.rect(kx + 1, ky, kb - 3, 1, jacka[0]); P.rect(kx, ky + 1, 1, kh - 3, jacka[0]);
+  P.rect(kx + kb - 1, ky + 2, 1, kh - 3, jacka[2]); P.rect(kx + 1, ky + kh - 1, kb - 2, 1, jacka[2]);
   if (personal && !bak) {
     // förklädet eller overallen
     const f = L.overall ? ben : FORKLADE;
@@ -68,15 +73,17 @@ export function figur(L, dir = 0, bildNr = 0) {
     if (!sida) { P.px(kx + 2, ky, f[2]); P.px(kx + kb - 3, ky, f[2]); P.px(kx + 4, ky + 4, 0xf6d050); }
   } else if (!personal && fram) {
     P.px(kx + 3, ky, GRADDE); P.px(kx + kb - 4, ky, GRADDE);   // jackans krage
-    P.rect(kx + 4, ky + 1, 2, 6, jacka[2]);                     // dragkedjan
+    P.rect(kx + 4, ky + 1, 2, kh - 2, jacka[2]);                // dragkedjan
   }
   // armar
+  const ah = kh - 3;
   if (sida) {
-    P.rect(7 + steg, ky + 1, 2, 5, jacka[2]); P.rect(7 + steg, ky + 6, 2, 2, hy[1]);
+    P.rect(7 + steg, ky + 1, 2, ah, jacka[2]); P.rect(7 + steg, ky + 1 + ah, 2, 2, hy[1]);
     if (personal) { P.rect(9 + steg, ky + 4, 4, 3, SVAMP[1]); P.px(9 + steg, ky + 4, SVAMP[0]); P.rect(9 + steg, ky + 6, 4, 1, SVAMP[2]); }
   } else {
-    P.rect(1, ky + 1, 2, 5, jacka[1]); P.rect(1, ky + 6, 2, 2, hy[0]);
-    P.rect(13, ky + 1, 2, 5, jacka[2]); P.rect(13, ky + 6, 2, 2, hy[1]);
+    const ax0 = barn ? 2 : 1, ax1 = barn ? 12 : 13;
+    P.rect(ax0, ky + 1, 2, ah, jacka[1]); P.rect(ax0, ky + 1 + ah, 2, 2, hy[0]);
+    P.rect(ax1, ky + 1, 2, ah, jacka[2]); P.rect(ax1, ky + 1 + ah, 2, 2, hy[1]);
     if (personal && !bak) { P.rect(12, ky + 5, 4, 3, SVAMP[1]); P.px(12, ky + 5, SVAMP[0]); P.rect(12, ky + 7, 4, 1, SVAMP[2]); }
   }
   // huvudet: en cirkel med ljus kant uppe till vänster

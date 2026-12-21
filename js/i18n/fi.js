@@ -411,4 +411,13 @@ export default {
   "Three star employees who work 50% faster: Stella, Rocco and Mio.": "Kolme tähtityöntekijää, jotka työskentelevät 50 % nopeammin: Stella, Rocco ja Mio.",
   "{0} (star staff): +{1}% speed": "{0} (tähtihenkilöstö): +{1} % nopeutta",
   "Star staff": "Tähtihenkilöstö",
+  "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": "Asiakkaat odottavat 30 % pidempään joka tasolla. Taso 2 tuo kahviautomaatin ja taso 3 välipala-automaatin, joista asiakkaat ostavat odottaessaan. Taso 4: tv-nurkkaus.",
+  "Hot dogs": "Makkarat",
+  "Hot dog stand": "Makkarakoju",
+  "People walking by stop for a hot dog. Each level sells more.": "Ohikulkijat pysähtyvät ostamaan makkaran. Jokainen taso myy enemmän.",
+  "Playground": "Leikkipaikka",
+  "Kids play while the car is washed: +10% tips per level.": "Lapset leikkivät, kun auto pestään: +10 % tippiä joka tasolla.",
+  "5,000 coins, an extra washer and a pressure washer in the Wash Hall.": "5 000 kolikkoa, ylimääräinen pesijä ja painepesuri pesuhalliin.",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure washer!": "Koneet ovat paljon käsiä nopeampia. Tämänkin tarjoan minä: osta painepesuri!",
+  "Wish +{0}": "Toive +{0}",
 };

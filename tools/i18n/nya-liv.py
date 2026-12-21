@@ -1,0 +1,86 @@
+# Översättningar för det levande spelet (1.0.4, Carl 20 dec): väntrummet, korvkiosken, lekplatsen och högtryckstvätten.
+# Kör: python tools/i18n/nya-liv.py && node tools/i18n-lagg.mjs tools/i18n/nya-liv.json
+# Ordning: de fr es it pt nl da nb fi pl tr id ms
+import json, os
+K = ['de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms']
+T = {
+"Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": [
+ "Kunden warten pro Stufe 30 % länger. Stufe 2 bringt einen Kaffeeautomaten und Stufe 3 einen Snackautomaten, an denen die Kunden beim Warten kaufen. Stufe 4: eine TV-Ecke.",
+ "Les clients attendent 30 % plus longtemps par niveau. Le niveau 2 ajoute une machine à café et le niveau 3 un distributeur de snacks, où les clients achètent en attendant. Niveau 4 : un coin télé.",
+ "Los clientes esperan un 30 % más por nivel. El nivel 2 añade una máquina de café y el nivel 3 una de snacks, donde los clientes compran mientras esperan. Nivel 4: un rincón con tele.",
+ "I clienti aspettano il 30% in più per livello. Il livello 2 aggiunge una macchinetta del caffè e il livello 3 una di snack, dove i clienti comprano mentre aspettano. Livello 4: un angolo TV.",
+ "Os clientes esperam 30% mais por nível. O nível 2 traz uma máquina de café e o nível 3 uma de lanches, onde os clientes compram enquanto esperam. Nível 4: um cantinho com TV.",
+ "Klanten wachten 30% langer per niveau. Niveau 2 voegt een koffieautomaat toe en niveau 3 een snackautomaat, waar klanten kopen terwijl ze wachten. Niveau 4: een tv-hoek.",
+ "Kunderne venter 30 % længere pr. niveau. Niveau 2 giver en kaffeautomat og niveau 3 en snackautomat, hvor kunderne køber, mens de venter. Niveau 4: et tv-hjørne.",
+ "Kundene venter 30 % lenger per nivå. Nivå 2 gir en kaffeautomat og nivå 3 en snacksautomat, der kundene handler mens de venter. Nivå 4: et tv-hjørne.",
+ "Asiakkaat odottavat 30 % pidempään joka tasolla. Taso 2 tuo kahviautomaatin ja taso 3 välipala-automaatin, joista asiakkaat ostavat odottaessaan. Taso 4: tv-nurkkaus.",
+ "Klienci czekają o 30% dłużej na poziom. Poziom 2 dodaje automat z kawą, a poziom 3 automat z przekąskami, gdzie klienci kupują, czekając. Poziom 4: kącik z telewizorem.",
+ "Müşteriler her seviyede %30 daha uzun bekler. Seviye 2 kahve makinesi, seviye 3 atıştırmalık makinesi ekler; müşteriler beklerken alışveriş yapar. Seviye 4: TV köşesi.",
+ "Pelanggan menunggu 30% lebih lama per level. Level 2 menambah mesin kopi dan level 3 mesin camilan, tempat pelanggan belanja sambil menunggu. Level 4: pojok TV.",
+ "Pelanggan menunggu 30% lebih lama setiap tahap. Tahap 2 menambah mesin kopi dan tahap 3 mesin snek, tempat pelanggan membeli sambil menunggu. Tahap 4: sudut TV."],
+"Hot dogs": ["Würstchen", "Hot-dogs", "Perritos", "Hot dog", "Cachorro-quente", "Hotdogs", "Pølser", "Pølser", "Makkarat", "Hot dogi", "Sosisli", "Hotdog", "Hotdog"],
+"Hot dog stand": ["Würstchenbude", "Stand de hot-dogs", "Puesto de perritos", "Chiosco hot dog", "Barraca de cachorro-quente", "Hotdogkraam", "Pølsevogn", "Pølsebod", "Makkarakoju", "Budka z hot dogami", "Sosisli büfesi", "Kios hotdog", "Gerai hotdog"],
+"People walking by stop for a hot dog. Each level sells more.": [
+ "Passanten bleiben für ein Würstchen stehen. Jede Stufe verkauft mehr.",
+ "Les passants s'arrêtent pour un hot-dog. Chaque niveau vend plus.",
+ "La gente que pasa se para a por un perrito. Cada nivel vende más.",
+ "Chi passa si ferma per un hot dog. Ogni livello vende di più.",
+ "Quem passa para e compra um cachorro-quente. Cada nível vende mais.",
+ "Voorbijgangers stoppen voor een hotdog. Elk niveau verkoopt meer.",
+ "Folk, der går forbi, stopper og køber en pølse. Hvert niveau sælger mere.",
+ "Folk som går forbi stopper og kjøper en pølse. Hvert nivå selger mer.",
+ "Ohikulkijat pysähtyvät ostamaan makkaran. Jokainen taso myy enemmän.",
+ "Przechodnie zatrzymują się na hot doga. Każdy poziom sprzedaje więcej.",
+ "Yoldan geçenler sosisli almak için durur. Her seviye daha çok satar.",
+ "Orang yang lewat mampir beli hotdog. Setiap level menjual lebih banyak.",
+ "Orang yang lalu singgah beli hotdog. Setiap tahap menjual lebih banyak."],
+"Playground": ["Spielplatz", "Aire de jeux", "Parque infantil", "Parco giochi", "Parquinho", "Speeltuin", "Legeplads", "Lekeplass", "Leikkipaikka", "Plac zabaw", "Oyun parkı", "Taman bermain", "Taman permainan"],
+"Kids play while the car is washed: +10% tips per level.": [
+ "Die Kinder spielen, während das Auto gewaschen wird: +10 % Trinkgeld pro Stufe.",
+ "Les enfants jouent pendant le lavage : +10 % de pourboire par niveau.",
+ "Los niños juegan mientras lavan el coche: +10 % de propina por nivel.",
+ "I bambini giocano mentre l'auto viene lavata: +10% di mancia per livello.",
+ "As crianças brincam enquanto o carro é lavado: +10% de gorjeta por nível.",
+ "De kinderen spelen terwijl de auto gewassen wordt: +10% fooi per niveau.",
+ "Børnene leger, mens bilen bliver vasket: +10 % drikkepenge pr. niveau.",
+ "Barna leker mens bilen vaskes: +10 % tips per nivå.",
+ "Lapset leikkivät, kun auto pestään: +10 % tippiä joka tasolla.",
+ "Dzieci bawią się, gdy auto jest myte: +10% napiwków na poziom.",
+ "Araba yıkanırken çocuklar oynar: seviye başına +%10 bahşiş.",
+ "Anak-anak bermain saat mobil dicuci: +10% tip per level.",
+ "Kanak-kanak bermain semasa kereta dicuci: +10% tip setiap tahap."],
+"5,000 coins, an extra washer and a pressure washer in the Wash Hall.": [
+ "5.000 Münzen, ein zusätzlicher Wäscher und ein Hochdruckreiniger in der Waschhalle.",
+ "5 000 pièces, un laveur en plus et un nettoyeur haute pression dans le hall de lavage.",
+ "5000 monedas, un lavador extra y una hidrolimpiadora en la sala de lavado.",
+ "5.000 monete, un lavatore in più e un'idropulitrice nella sala lavaggio.",
+ "5.000 moedas, um lavador extra e uma lavadora de alta pressão na sala de lavagem.",
+ "5.000 munten, een extra wasser en een hogedrukspuit in de washal.",
+ "5.000 mønter, en ekstra vasker og en højtryksrenser i vaskehallen.",
+ "5 000 mynter, en ekstra vasker og en høytrykksspyler i vaskehallen.",
+ "5 000 kolikkoa, ylimääräinen pesijä ja painepesuri pesuhalliin.",
+ "5000 monet, dodatkowy myjący i myjka ciśnieniowa w hali mycia.",
+ "5.000 jeton, fazladan bir yıkayıcı ve yıkama salonuna bir basınçlı yıkama makinesi.",
+ "5.000 koin, satu pencuci tambahan dan mesin semprot tekanan di Ruang Cuci.",
+ "5,000 syiling, seorang pencuci tambahan dan mesin semburan tekanan di Dewan Basuh."],
+"Machines are much faster than hands. This one is on me too: buy a Pressure washer!": [
+ "Maschinen sind viel schneller als Hände. Den hier spendiere ich auch: Kauf einen Hochdruckreiniger!",
+ "Les machines vont bien plus vite que les mains. Celle-ci, je te l'offre aussi : achète un nettoyeur haute pression !",
+ "Las máquinas son mucho más rápidas que las manos. Esta también te la regalo: ¡compra una hidrolimpiadora!",
+ "Le macchine sono molto più veloci delle mani. Anche questa la offro io: compra un'idropulitrice!",
+ "Máquinas são muito mais rápidas que mãos. Essa também é por minha conta: compre uma lavadora de alta pressão!",
+ "Machines zijn veel sneller dan handen. Deze trakteer ik ook: koop een hogedrukspuit!",
+ "Maskiner er meget hurtigere end hænder. Den her giver jeg også: køb en højtryksrenser!",
+ "Maskiner er mye raskere enn hender. Denne spanderer jeg også: kjøp en høytrykksspyler!",
+ "Koneet ovat paljon käsiä nopeampia. Tämänkin tarjoan minä: osta painepesuri!",
+ "Maszyny są dużo szybsze niż ręce. Tę też funduję: kup myjkę ciśnieniową!",
+ "Makineler ellerden çok daha hızlı. Bu da benden: bir basınçlı yıkama makinesi al!",
+ "Mesin jauh lebih cepat dari tangan. Yang ini juga aku traktir: beli semprotan tekanan!",
+ "Mesin jauh lebih pantas daripada tangan. Yang ini pun saya belanja: beli semburan tekanan!"],
+"Pressure washer": ["Hochdruckreiniger", "Nettoyeur haute pression", "Hidrolimpiadora", "Idropulitrice", "Lavadora de pressão", "Hogedrukspuit", "Højtryksrenser", "Høytrykksspyler", "Painepesuri", "Myjka ciśnieniowa", "Basınçlı yıkama", "Semprotan tekanan", "Semburan tekanan"],
+"Wish +{0}": ["Wunsch +{0}", "Souhait +{0}", "Deseo +{0}", "Desiderio +{0}", "Desejo +{0}", "Wens +{0}", "Ønske +{0}", "Ønske +{0}", "Toive +{0}", "Życzenie +{0}", "Dilek +{0}", "Permintaan +{0}", "Hajat +{0}"],
+}
+ut = {en: dict(zip(K, v)) for en, v in T.items()}
+for en, v in T.items(): assert len(v) == 13, en
+json.dump(ut, open(os.path.join(os.path.dirname(__file__), 'nya-liv.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(len(ut), 'texter')

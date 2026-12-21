@@ -411,4 +411,13 @@ export default {
   "Three star employees who work 50% faster: Stella, Rocco and Mio.": "%50 daha hızlı çalışan üç yıldız çalışan: Stella, Rocco ve Mio.",
   "{0} (star staff): +{1}% speed": "{0} (yıldız personel): +%{1} hız",
   "Star staff": "Yıldız personel",
+  "Customers wait 30% longer per level. Level 2 adds a coffee machine and level 3 a snack machine, where customers buy while they wait. Level 4: a TV corner.": "Müşteriler her seviyede %30 daha uzun bekler. Seviye 2 kahve makinesi, seviye 3 atıştırmalık makinesi ekler; müşteriler beklerken alışveriş yapar. Seviye 4: TV köşesi.",
+  "Hot dogs": "Sosisli",
+  "Hot dog stand": "Sosisli büfesi",
+  "People walking by stop for a hot dog. Each level sells more.": "Yoldan geçenler sosisli almak için durur. Her seviye daha çok satar.",
+  "Playground": "Oyun parkı",
+  "Kids play while the car is washed: +10% tips per level.": "Araba yıkanırken çocuklar oynar: seviye başına +%10 bahşiş.",
+  "5,000 coins, an extra washer and a pressure washer in the Wash Hall.": "5.000 jeton, fazladan bir yıkayıcı ve yıkama salonuna bir basınçlı yıkama makinesi.",
+  "Machines are much faster than hands. This one is on me too: buy a Pressure washer!": "Makineler ellerden çok daha hızlı. Bu da benden: bir basınçlı yıkama makinesi al!",
+  "Wish +{0}": "Dilek +{0}",
 };

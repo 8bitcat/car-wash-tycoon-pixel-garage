@@ -10,6 +10,7 @@ import * as lager from './lager.js';
 import * as D from './data.js';
 import * as fabrik from './fabrik.js';
 import { F, forstaKund, koLangd } from './fabrik.js';
+import { folkHandelser } from './folk.js';
 import * as karta from './karta.js';
 import { KAM, rensaCache } from './karta.js';
 import * as rutor from './rutor.js';
@@ -79,25 +80,35 @@ fabrik.fabrikHandelser({
       meddela(T(['{0} reached level {1}! {2}: {3}', '{0} nådde nivå {1}! {2}: {3}'], u.namn, u.niva, T(eg.namn), T(eg.text, Math.round(eg.per * u.niva * 100))), PAL.gul0);
     }
   },
+  // kassan längst fram: kunden betalar tvätten och dricks innan bilen kör in (stjärnorna kommer av tiden i kön)
   betalt(b) {
     const stj = stjarnor(b), pris = lager.bilPris(b.modell, b.special) * (b.guld ? 2 : 1);
-    const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')));
-    const onsk = b.onskan && b.onskOk ? Math.round(pris) : 0;      // uppfyllt önskemål: dubbelt betalt
-    const summa = Math.round(pris) + dricks + onsk;
+    const dricks = Math.round(pris * Math.max(0, stj - 3) * D.DRICKS_PER_STJARNA * (S.borste ? 1.2 : 1) * (1 + lager.bonus('glad')) * (1 + D.LEK_DRICKS * lager.omr('lek')));
+    const summa = Math.round(pris) + dricks;
+    b.pris = Math.round(pris);
     lager.geMynt(summa); lager.geStj(stj);
-    if (b.onskan) mat(b.onskOk ? 'onskan_ok' : 'onskan_miss');
-    S.tvattade += 1; lager.spara();
     ljud.spela('kassa');
-    const kx = b.x, ky = fabrik.L.kassa + 6;
+    const kx = b.x + (b.bana === 1 ? 16 : -16), ky = fabrik.L.disk - 14;     // bort från kiosken, så att bana 1 och 2 inte krockar
     siffra(kx, ky, '+' + tal(summa));
     if (dricks) siffra(kx, ky + 11, T(['Tip +{0}', 'Dricks +{0}'], tal(dricks)), PAL.filt0);
     spel.kvitto = { n: stj, t: performance.now(), x: kx, y: ky + (dricks ? 22 : 11) };   // stjärnorna på en egen rad under beloppet
     const [sx, sy] = karta.tillSkarm(kx, ky);
     karta.kassaBetalt(summa, stj);
-    // första bilen efter guiden: kameran åker ner till kassan så att spelaren ser betalningen
-    if (spel.visaKassa) { spel.visaKassa = false; karta.visaRad(fabrik.L.kassa + 10); }
+    // första bilen efter guiden: kameran åker upp till kassan så att spelaren ser betalningen
+    if (spel.visaKassa) { spel.visaKassa = false; karta.visaRad(fabrik.L.disk); }
     const fran = sy > KAM.top && sy < KAM.bot ? [sx, sy] : karta.kassaremsaPunkt();
     if (fran) flygMynt(fran[0], fran[1], summa);
+  },
+  // bilen är tvättad och föraren har hämtat den: önskemålet betalas, och bilen räknas (Bilboken, dagens mål)
+  klar(b) {
+    if (b.onskan) mat(b.onskOk ? 'onskan_ok' : 'onskan_miss');
+    if (b.onskan && b.onskOk && b.pris) {
+      lager.geMynt(b.pris); ljud.spela('coins');
+      siffra(b.x, b.y - 24, T(['Wish +{0}', 'Önskan +{0}'], tal(b.pris)), PAL.gul0);
+      const [sx, sy] = karta.tillSkarm(b.x, b.y - 20);
+      if (sy > KAM.top && sy < KAM.bot) flygMynt(sx, sy, b.pris);
+    }
+    S.tvattade += 1; lager.spara();
     if (S.tvattade === 1) { mat('forsta_vinst'); mat('forsta_bil'); }
     if (S.tvattade === 3) mat('tre_bilar');
     guide.guideHandelse('bil_klar');
@@ -123,7 +134,23 @@ function rusningTryck() {
   } else if (lager.rusningKvar() > 0) meddela(T(['The rush is on! Help in the halls.', 'Rusningen pågår! Hjälp till i hallarna.']), PAL.ora1);
   else meddela(T(['The next rush is ready in {0} minutes.', 'Nästa rusning är redo om {0} minuter.'], Math.ceil(lager.rusningOm() / 60)), PAL.gul0);
 }
+// väntrummets automater: kunden köper kaffe eller snacks medan bilen tvättas
+folkHandelser({
+  kop(vad, x, y) {
+    const pris = Math.max(1, Math.round(lager.platsPris() * (vad === 'kaffe' ? D.KAFFE_F : D.SNACKS_F) * lager.myntFaktor()));
+    lager.geMynt(pris); mat(vad === 'kaffe' ? 'kop_kaffe' : 'kop_snacks');
+    ljud.spela('coins', { vol: 0.35 });
+    siffra(x, y, '+' + tal(pris), PAL.gul1);
+  },
+});
 karta.kartHandelser({
+  // korvkiosken: en förbipasserande köper en varmkorv
+  korv(x, y) {
+    const pris = Math.max(1, Math.round(lager.platsPris() * D.KORV_F * lager.omr('korv') * lager.myntFaktor()));
+    lager.geMynt(pris); mat('kop_korv');
+    ljud.spela('coins', { vol: 0.35 });
+    siffra(x, y, '+' + tal(pris), PAL.gul1);
+  },
   rusning: () => rusningTryck(),
   hall: (id) => visa('hall', { id }),
   omrade: (k) => visa('omraden', { markera: k }),
@@ -438,7 +465,7 @@ function ritaSiffror(dt) {
   });
   g.restore();
 }
-// kundens stjärnor stiger upp vid kassan när bilen kör ut, på en egen rad under beloppet och i samma takt som det
+// kundens stjärnor stiger upp vid kassan när bilen har betalat, på en egen rad under beloppet och i samma takt som det
 function ritaKvitto() {
   const k = spel.kvitto;
   if (!k) return;

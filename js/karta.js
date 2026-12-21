@@ -10,12 +10,14 @@ import { BILAR, HALLAR, OMR } from './data.js';
 import { S, stjarnFolk, lerdagNu, forman, rusningKvar, rusningOm, rusningOppen, ager, banor, folk, maskin, omr, omrKost, hallKost, hallDag, nastaHall, flaskhals, hallSek, folkKost, maskinKost } from './lager.js';
 import { K, L, F, layout, ljusRott, hjalp } from './fabrik.js';
 import { T, tal } from './sprak.js';
+import { KIOSK, LEK, KORV, kioskBak, vantrumBild, lekBild, korvBild, ritaKassa, ritaVantrum, ritaForare, ritaLek, ritaGatan, korvHandelse, rensaMiljo } from './miljo.js';
+import { VR, GANG_X, hamtY } from './folk.js';
 
 const A = () => window.ARK;
 const cache = new Map();
 const duk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
 const minns = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
-export function rensaCache() { cache.clear(); statisk.nyckel = ''; }
+export function rensaCache() { cache.clear(); rensaMiljo(); statisk.nyckel = ''; }
 const H2 = (s) => parseInt(s.slice(1), 16);
 
 // ---------- kameran ----------
@@ -130,7 +132,7 @@ function lykta() {
 }
 
 // ---------- hallen (det som står still) ----------
-const HX0 = 48, HX1 = 176, VAGG = 12;
+export const HX0 = 48, HX1 = 176, VAGG = 12;
 const ACCENT = { tvatt: ['#7ccbe6', '#4fb3d9', '#2f80b0'], skolj: ['#a8e4f0', '#6cc4e4', '#3e9ad0'], tork: ['#fff0a0', '#f6d050', '#d8a030'],
   puts: ['#e0b8f0', '#a874d0', '#7a4ca8'], vax: ['#ffc890', '#f6a04a', '#d07428'], inne: ['#b8e08a', '#7cc05a', '#4f9a44'] };
 function hallBild(id, bana2, lyx) {
@@ -189,6 +191,13 @@ function hallBild(id, bana2, lyx) {
     for (const x of [0, W - 4]) { P.rect(x, 0, 4, Hh, vit[1]); P.rect(x, 0, 1, Hh, vit[0]); P.rect(x + 3, VAGG, 1, Hh - VAGG, vit[2]); }
     P.rect(0, Hh - 4, W, 2, vit[1]); P.rect(0, Hh - 4, W, 1, vit[0]); P.rect(0, Hh - 2, W, 2, vit[2]);
     for (const b of bana2 ? [0, 1] : [0]) { const lx = K.BANA[b] - HX0; P.rect(lx - 14, Hh - 4, 28, 4, 0xa8aca4); }
+    // kranen på bakväggen vid varje bana (tvättarna hämtar vatten i hinken här)
+    if (id === 'tvatt') for (const b of bana2 ? [0, 1] : [0]) {
+      const kx = b ? W - 14 : 14;
+      P.rect(kx - 1, 3, 2, 7, 0x8a8278); P.px(kx - 1, 3, 0xd8d0c0); P.rect(kx - 3, 8, 6, 2, 0xb0a898); P.rect(kx - 3, 8, 6, 1, 0xe8e4dc);
+      P.rect(kx - 1, 10, 2, 2, 0x645e58); P.rect(kx + 2, 6, 2, 2, 0xe8604c);
+      P.rect(kx - 4, VAGG, 8, 3, 0xb4bcb8);
+    }
     // väggprydnader: en slangvinda och en hink i hörnet
     P.rect(6, VAGG + 1, 6, 6, 0x3d6cb8); P.ellips(9, VAGG + 4, 2, 2, 0x5a90dc); P.px(8, VAGG + 3, 0xb8d8ff);
     P.rect(7, Hh - 12, 6, 6, 0xe8604c); P.rect(7, Hh - 12, 6, 1, 0xff9a84); P.rect(8, Hh - 13, 4, 1, 0x645e58);
@@ -271,21 +280,34 @@ function omrBild(k, niva) {
 // ---------- hela kartan som står still ----------
 const statisk = { c: null, nyckel: '' };
 function ritaStatisk() {
-  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
+  const nyckel = `${L.nyckel}|${['kafe', 'skylt', 'rast', 'lek', 'korv'].map(omr).join('')}|${ager('lyxbox') ? 1 : 0}|${S.plats}`;
   if (statisk.nyckel === nyckel) return statisk.c;
   statisk.nyckel = nyckel;
   const W = K.W, Hm = L.H, P = A().Pix(W, Hm), typ = S.plats, b2 = banor() > 1, lyx = ager('lyxbox');
   for (let y = 0; y < Hm; y += 16) for (let x = 0; x < W; x += 16) markRuta(P, x, y, typ, x >> 4, y >> 4);
-  if (typ === 2) { for (let y = 0; y < Hm; y++) for (let x = 0; x < 30; x++) { const v = A().hash(x, y, 5); P.px(x, y, x > 26 ? 0xf2dca0 : v < 0.04 ? 0xa8e4f0 : 0x3e9ad0); } }
+  if (typ === 2) {
+    // hamnen: vatten längs vänsterkanten, och en träbrygga under lekplatsen och väntrummet
+    const vr = VR(), brygga = (y) => (y >= LEK.y - 4 && y < LEK.y + LEK.h + 4) || (y >= vr.y - 4 && y < vr.y + vr.h + 2);
+    for (let y = 0; y < Hm; y++) for (let x = 0; x < 30; x++) {
+      if (brygga(y)) { P.px(x, y, (y >> 2) % 2 ? 0xc98e52 : 0xb87e46); if ((y & 3) === 3 || (x + (y >> 2) * 7) % 23 === 0) P.px(x, y, 0x7c4a2a); continue; }
+      const v = A().hash(x, y, 5); P.px(x, y, x > 26 ? 0xf2dca0 : v < 0.04 ? 0xa8e4f0 : 0x3e9ad0);
+    }
+  }
   // gatan överst och utfarten längst ner
   trottoar(P, 0, 0, W, 6); asfalt(P, 0, 6, W, 28); trottoar(P, 0, 34, W, 6);
   for (let x = 4; x < W; x += 16) P.rect(x, 19, 8, 2, 0xfff8ec);
   trottoar(P, 0, L.utfart - 6, W, 6); asfalt(P, 0, L.utfart, W, 28, 3); trottoar(P, 0, L.utfart + 28, W, 6);
   for (let x = 4; x < W; x += 16) P.rect(x, L.utfart + 13, 8, 2, 0xfff8ec);
-  // infarten och ytan framför Tvätthallen
+  // infarten, kassan och ytan framför Tvätthallen
   asfalt(P, K.BANA[0] - 16, 34, 32, L.h0 - 34, 5);
-  if (b2) asfalt(P, K.BANA[0] - 16, L.h0 - 52, K.BANA[1] - K.BANA[0] + 32, 52, 6);
-  for (let y = 40; y < L.h0 - 8; y += 10) P.rect(K.BANA[0] - 1, y, 2, 5, 0xfff8ec);
+  if (b2) asfalt(P, K.BANA[0] - 16, L.disk - 46, K.BANA[1] - K.BANA[0] + 32, L.h0 - L.disk + 46, 6);
+  for (let y = 40; y < L.disk - 30; y += 10) P.rect(K.BANA[0] - 1, y, 2, 5, 0xfff8ec);
+  for (const b of b2 ? [0, 1] : [0]) P.rect(K.BANA[b] - 14, L.disk + 22, 28, 2, 0xfff8ec);       // stopplinjen vid kassan
+  // gångvägen: från kassan längs vänsterkanten ner till väntrummet
+  const gang = (x, y, w, h) => { P.rect(x, y, w, h, 0xd8d0c0); for (let yy = y; yy < y + h; yy += 6) P.rect(x, yy, w, 1, 0xc0b8a8); P.rect(x, y, 1, h, 0xe4dccc); P.rect(x + w - 1, y, 1, h, 0xb0a898); };
+  gang(GANG_X - 6, L.h0 - 9, 12, L.kassa - L.h0 + 13);
+  P.rect(GANG_X - 6, L.h0 - 9, K.BANA[0] - 16 - GANG_X + 6, 8, 0xd8d0c0); P.rect(GANG_X - 6, L.h0 - 9, K.BANA[0] - 16 - GANG_X + 6, 1, 0xe4dccc);
+  P.rect(52, L.disk + 4, 8, L.h0 - L.disk - 12, 0xd8d0c0);
   // gårdarna mellan hallarna och banorna
   L.rader.forEach((r, i) => {
     const y = r.y + K.HALL_H, h = K.BLOCK - K.HALL_H;
@@ -297,31 +319,44 @@ function ritaStatisk() {
     }
     if (!r.byggd) return;
   });
-  // kassans yta
+  // upphämtningen längst ner: plattor, banorna och en gul ruta där bilen väntar på föraren
   P.rect(HX0 - 4, L.kassa, HX1 - HX0 + 8, K.KASSA_H - 6, 0xd8d0c0);
-  for (const b of b2 ? [0, 1] : [0]) asfalt(P, K.BANA[b] - 16, L.kassa, 32, K.KASSA_H, 9);
+  for (let yy = L.kassa; yy < L.kassa + K.KASSA_H - 6; yy += 8) for (let xx = HX0 - 4 + ((yy >> 3) % 2) * 4; xx < HX1 + 4; xx += 8) { P.rect(xx, yy, 7, 7, 0xd0c8b8); P.px(xx, yy, 0xe4dccc); }
+  for (const b of b2 ? [0, 1] : [0]) {
+    asfalt(P, K.BANA[b] - 16, L.kassa, 32, K.KASSA_H, 9);
+    const hy = hamtY() - 2;
+    P.ram(K.BANA[b] - 14, hy - 22, 28, 46, 0xf6d050); P.ram(K.BANA[b] - 13, hy - 21, 26, 44, 0xd8a030);
+  }
+  // parkeringen till höger: två rutor med en parkerad personalbil
+  if (!b2) for (let i = 0; i < 3; i++) P.rect(112 + i * 22, L.kassa + 30, 1, 40, 0xfff8ec);
   for (const b of b2 ? [0, 1] : [0]) asfalt(P, K.BANA[b] - 16, L.h0 - 12, 32, 12, 10);
   // hallarna och byggplatsen
   const c = P.canvas(), x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
   for (const r of L.rader) x.drawImage(r.byggd ? hallBild(r.id, b2, lyx) : byggplats(r.id), HX0, r.y);
-  x.drawImage(kiosk(), K.BANA[0] - 16 - 31, L.kassa + 8);
+  x.drawImage(kioskBak(), KIOSK.x, L.disk - 18);
+  x.drawImage(vantrumBild(omr('kafe')), VR().x, VR().y);
+  if (!b2) x.drawImage(bilOvan(1, 'ner').c, 113, L.kassa + 30);
   // träd, buskar och lyktor längs kanterna (sidan där det finns plats)
   const hash = A().hash;
   for (let y = 44; y < Hm - 50; y += 30) {
     const v = hash(y, 3, 1);
-    if (y > L.h0 - 30 && y < L.h0 + 40) continue;
-    if (typ !== 2) x.drawImage(v < 0.6 ? trad(v < 0.2 ? 1 : 0) : buske(), 6 + ((hash(y, 1, 2) * 12) | 0), y);
-    x.drawImage(v < 0.5 ? trad(0) : buske(), W - 30 + ((hash(y, 2, 2) * 6) | 0), y + 10);
+    // vänster: bakom gångvägen, inte vid skylten, lekplatsen eller väntrummet
+    if (typ !== 2 && y > LEK.y + LEK.h - 10 && y < L.kassa - 28 && !(y > L.h0 - 34 && y < L.h0 + 4)) x.drawImage(v < 0.6 ? trad(v < 0.2 ? 1 : 0) : buske(), 2 + ((hash(y, 1, 2) * 4) | 0), y);
+    // höger: inte vid korvkiosken eller personalrummet
+    if (y + 10 > KORV.y + KORV.h + 4 && !(y + 10 > L.h0 + 50 && y + 10 < L.h0 + 124)) x.drawImage(v < 0.5 ? trad(0) : buske(), W - 30 + ((hash(y, 2, 2) * 6) | 0), y + 10);
   }
   for (const yy of [44, L.utfart - 30]) x.drawImage(lykta(), K.BANA[0] + 20, yy);
   // områdena
-  const omrPlats = { skylt: [2, 42], kafe: [2, L.h0 - 4], rast: [W - 46, L.h0 + 74] };
-  for (const [k, [ox, oy]] of Object.entries(omrPlats)) x.drawImage(omrBild(k, omr(k)), ox, oy);
+  x.drawImage(omrBild('skylt', omr('skylt')), 2, 42);
+  x.drawImage(omrBild('rast', omr('rast')), W - 46, L.h0 + 74);
+  x.drawImage(omr('lek') ? lekBild(omr('lek')) : omrBild('lek', 0), LEK.x, LEK.y);
+  x.drawImage(omr('korv') ? korvBild(omr('korv')) : omrBild('korv', 0), KORV.x, KORV.y);
   statisk.c = c;
   return c;
 }
-export const OMR_PLATS = () => ({ skylt: [4, 42], kafe: [4, L.h0 - 4], rast: [K.W - 47, L.h0 + 74] });     // 4 in från kanten: 430-skärmen visar 215 av 224
+// områdenas tryckytor och lappar: [x, y, bredd, höjd] (4 in från kanten: 430-skärmen visar 215 av 224)
+export const OMR_PLATS = () => ({ skylt: [4, 42, 44, 44], korv: [KORV.x - 1, KORV.y, 44, 44], lek: [LEK.x, LEK.y, omr('lek') ? LEK.w : 44, omr('lek') ? LEK.h : 44], kafe: [VR().x, VR().y, VR().w, VR().h], rast: [K.W - 47, L.h0 + 74, 44, 44] });
 
 // ---------- lera, skum, vatten och glans på bilen ----------
 // en mask per bil och nivå (0–6): leran är fläckar i jordtoner, skummet vita bubblor, vattnet blå glimtar
@@ -395,42 +430,133 @@ const VERKTYG = {
 };
 const PARTIKEL = { tvatt: 'bubbla', skolj: 'droppe', tork: 'luft', puts: 'glitter', vax: 'glitter', inne: 'damm' };
 function look(namn) { const k = namn.toLowerCase(); if (FOLK[k]) return FOLK[k]; let h = 0; for (const c of namn) h = (h * 31 + c.charCodeAt(0)) | 0; return utseende(h, 'personal'); }
+// var tvättaren står vid kranen (fötterna) och var högtryckstvättens vagn står, per bana
+const KRAN = (rad, bana) => [bana ? HX1 - 14 : HX0 + 14, rad.y + VAGG + 14];
+const VAGN = (rad, bana) => [bana ? HX1 - 13 : HX0 + 13, rad.y + K.HALL_H - 10];
+// hinken: röd plasthink med handtag; vattnet syns överst (fyll 0–1) och skummet när den står vid bilen
+function hinken(x, y, fyll, skum) {
+  const n = fyll > 0.15 ? (skum ? 2 : 1) : 0;
+  bild(minns('hink' + n, () => {
+    const P = A().Pix(8, 9);
+    P.rect(2, 1, 4, 1, 0x8a8278); P.px(1, 2, 0x8a8278); P.px(6, 2, 0x8a8278);                     // handtaget
+    P.rect(1, 3, 6, 5, 0xe8604c); P.rect(1, 3, 2, 5, 0xff9a84); P.rect(5, 4, 2, 4, 0xc23e3a); P.rect(2, 7, 4, 1, 0xc23e3a);
+    if (n) { P.rect(2, 3, 4, 1, 0x6cc4e4); P.px(2, 3, 0xa8e4f0); }
+    if (n === 2) { P.px(2, 2, 0xfff8ec); P.px(4, 2, 0xfff8ec); P.px(5, 3, 0xfff8ec); }
+    P.kontur();
+    return P.canvas();
+  }), x - 1, y - 2);
+}
+// vattenstrålen från lansen (eller slangen) till bilens sida: streckad i två blå toner som rör sig, med ett stänk där den träffar
+function strale(x0, x1, y, t, f0 = '#a8e4f0', f1 = PAL.vit) {
+  const steg = x1 > x0 ? 1 : -1, n = Math.abs(x1 - x0), o = Math.floor(t * 40);
+  for (let i = 0; i <= n; i++) { const x = x0 + i * steg; if ((i + o) % 3) px(x, y + (i > n - 3 ? ((i + o) % 2) - 0 : 0), (i + o) % 3 === 1 ? f0 : f1); }
+  for (let j = -2; j <= 2; j++) if ((o + j) % 2) px(x1 - steg, y + j, j ? f0 : f1);
+}
 // en uppsättning personal per hall: med två banor går de till bilen som tvättas, och är båda banorna igång delar de
-// upp sig (första och tredje i bana 1, andra i bana 2)
+// upp sig (första och tredje i bana 1, andra i bana 2). I Tvätthallen har tvättarna hink och svamp och går till kranen
+// och hämtar vatten när hinken är tom; med högtryckstvätten sprutar de två första på bilen med en lans.
 function gubbar(rad, bilar, t, dt, lista) {
   const egna = folk(rad.id), namn = [...egna, ...stjarnFolk(rad.id)], igang = bilar.map((b) => !!(b && b.fas === 'jobb'));
+  const m = maskin(rad.id);
   namn.forEach((n, k) => {
     const bana = igang[0] && igang[1] ? k % 2 : igang[1] ? 1 : 0, bil = bilar[bana], bx = K.BANA[bana];
     const nyckel = `${rad.id}:${k}`;
     let a = ARB.get(nyckel);
-    if (!a) { a = NYA.delete(nyckel) ? { x: -12, y: rad.y + K.HALL_H + 18 } : { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; ARB.set(nyckel, a); }
+    if (!a) { a = NYA.delete(nyckel) ? { x: -12, y: rad.y + K.HALL_H + 18 } : { x: bx + (k === 1 ? 22 : -22), y: rad.y + 28 + k * 10 }; a.vatten = 0.3 + Math.random() * 0.7; a.hamtar = 0; ARB.set(nyckel, a); }
     let mx, my, dir = 0, spegel = false;
     const jobb = bil && bil.fas === 'jobb';
+    const sprutar = (rad.id === 'tvatt' && m === 1 && k < 2) || (rad.id === 'skolj' && m === 0 && k < 2);
+    const hink = rad.id === 'tvatt' && m <= 1 && !sprutar;
     if (jobb) {
       const sp = bilOvan(bil.modell, 'ner'), halv = sp.h / 2, sv = Math.sin(t * 0.9 + k * 2.1);
       if (k === 0) { mx = bx - 17; my = bil.y + sv * (halv - 8) + 8; dir = 2; }
       else if (k === 1) { mx = bx + 17; my = bil.y - sv * (halv - 8) + 8; dir = 2; spegel = true; }
       else if (k === 2) { mx = bx + Math.sin(t * 1.3) * 5; my = bil.y - halv + 1; dir = 0; }
       else { mx = bx - Math.sin(t * 1.1) * 5; my = bil.y + halv + 10; dir = 1; }               // den fjärde (stjärnpersonal) bakom bilen
+      if (sprutar) { mx += k === 0 ? -5 : 5; }                                                    // lansen håller dem en bit ifrån bilen
     } else {
       mx = bx + (k === 1 ? 20 : k === 3 ? 20 : -20); my = rad.y + 30 + (k >= 2 ? 24 : 0);
     }
+    // hinken: töms medan tvättaren skrubbar, sedan går hen till kranen, fyller den och går tillbaka
+    if (hink) {
+      if (jobb && !a.hamtar) { a.vatten -= dt / 8; if (a.vatten <= 0) a.hamtar = 1; }
+      const [kx, ky] = KRAN(rad, bana);
+      if (a.hamtar === 1) { mx = kx; my = ky; if (Math.hypot(a.x - kx, a.y - ky) < 1.5) { a.hamtar = 2; a.ht = 1.6; } }
+      else if (a.hamtar === 2) { mx = kx; my = ky; a.ht -= dt; if (a.ht <= 0) { a.vatten = 1; a.hamtar = 3; } }
+      else if (a.hamtar === 3 && (!jobb || Math.hypot(a.x - mx, a.y - my) < 3)) a.hamtar = 0;
+    } else a.hamtar = 0;
+    const skrubbar = jobb && !a.hamtar;
     const dx = mx - a.x, dy = my - a.y, d = Math.hypot(dx, dy), fart = 34 * dt;
     const gar = d > 1.5;
-    if (gar) { a.x += dx / d * Math.min(d, fart); a.y += dy / d * Math.min(d, fart); if (!jobb) { dir = Math.abs(dx) > Math.abs(dy) ? 2 : dy > 0 ? 0 : 1; spegel = dx < 0; } }
-    const bildNr = gar ? 1 + (Math.floor(t * 8) % 2) : jobb ? Math.floor(t * 4) % 2 : 0;
+    if (gar) { a.x += dx / d * Math.min(d, fart); a.y += dy / d * Math.min(d, fart); if (!skrubbar) { dir = Math.abs(dx) > Math.abs(dy) ? 2 : dy > 0 ? 0 : 1; spegel = dx < 0; } }
+    if (a.hamtar === 2) { dir = 1; spegel = false; }
+    const bildNr = gar ? 1 + (Math.floor(t * 8) % 2) : skrubbar ? Math.floor(t * 4) % 2 : 0;
+    // hinken på golvet bredvid (ritas före gubben)
+    if (hink && !a.hamtar) {
+      const hx = Math.round(a.x + (k === 1 ? 6 : -12)), hy = Math.round(a.y - 6);
+      lista.push({ y: a.y - 1, rita: () => { const [sx, sy] = tillSkarm(hx, hy); hinken(sx, sy, a.vatten, true); } });
+    }
+    if (a.hamtar === 2) {
+      // vid kranen: hinken står under pipen och fylls, vattnet rinner
+      const [kx, ky] = KRAN(rad, bana);
+      lista.push({ y: ky - 20, rita: () => {
+        const [sx, sy] = tillSkarm(kx - 3, rad.y + VAGG + 2);
+        for (let y = sy - 1; y < sy + 3; y++) px(sx + 3, y, (y + Math.floor(t * 20)) % 2 ? '#6cc4e4' : '#c4ecf8');
+        hinken(sx, sy + 3, 1 - a.ht / 1.6, false);
+      } });
+    }
+    // högtryckstvättens slang: från vagnen vid väggen till lansen, med en båge som hänger
+    if (sprutar && rad.id === 'tvatt') {
+      const [vx, vy] = VAGN(rad, bana);
+      lista.push({ y: rad.y + VAGG + 2, rita: () => {
+        const [x0, y0] = tillSkarm(vx, vy - 4), [x1, y1] = tillSkarm(Math.round(a.x + (spegel ? -2 : 2)), Math.round(a.y - 8));
+        for (let i = 0; i <= 14; i++) { const u = i / 14, x = Math.round(x0 + (x1 - x0) * u), y = Math.round(y0 + (y1 - y0) * u + Math.sin(u * Math.PI) * 6); px(x, y, i % 4 ? '#284a88' : '#3d6cb8'); }
+      } });
+    }
     lista.push({ y: a.y, rita: () => {
       const [sx, sy] = tillSkarm(Math.round(a.x - 8), Math.round(a.y - 26));
       skugga(sx + 8, sy + 25, 6, 2);
       bild(figur(look(n), dir, bildNr), sx, sy, spegel);
       if (k >= egna.length) bild(ikon('stjarna'), sx + 2, sy - 11 + (Math.floor(t * 2) % 2));      // stjärnpersonalen har en stjärna över huvudet
-      if (jobb) {
+      if (hink && (a.hamtar === 1 || a.hamtar === 3)) hinken(spegel ? sx - 2 : sx + 11, sy + 16, a.hamtar === 3 ? 1 : 0, false);   // bär hinken
+      if (sprutar && skrubbar) {
+        // lansen och strålen mot bilens sida
+        const sp = bilOvan(bil.modell, 'ner'), hy = sy + 16, hx = spegel ? sx - 4 : sx + 13;
+        rect(hx, hy, 6, 1, PAL.sten3); rect(spegel ? hx + 4 : hx, hy + 1, 2, 2, PAL.kontur); px(spegel ? hx : hx + 5, hy, PAL.gul1);
+        const [kant] = tillSkarm(bx + (spegel ? sp.w / 2 - 2 : -sp.w / 2 + 2), 0);
+        strale(spegel ? hx - 1 : hx + 6, Math.round(kant), hy, t + k * 0.3, rad.id === 'skolj' ? '#6cc4e4' : '#a8e4f0');
+        if (Math.random() < dt * 14) partikel(Math.random() < 0.5 ? 'droppe' : 'bubbla', bx + (spegel ? sp.w / 2 - 3 : -sp.w / 2 + 3), a.y - 10 + (Math.random() - 0.5) * 4);
+      } else if (skrubbar) {
         const hx = spegel ? sx - 1 : dir === 2 ? sx + 13 : sx + 6, hy = sy + 15 + (Math.floor(t * 6) % 2);
         (VERKTYG[rad.id] || VERKTYG.tvatt)(hx, hy, t);
         if (Math.random() < dt * 5) partikel(PARTIKEL[rad.id], a.x + (spegel ? -8 : dir === 2 ? 8 : 0), a.y - 12);
+        if (hink && Math.random() < dt * 1.5) golvSkum(rad.id, bana, a.x + (spegel ? -6 : 6), a.y - 4, 2);
       }
     } });
   });
+}
+
+// ---------- skummet på golvet: pölar som växer där det skrubbas och borstas, och sakta försvinner ----------
+const GOLV = new Map();
+function golvSkum(hall, bana, x, y, r = 3) {
+  const k = hall + ':' + bana, l = GOLV.get(k) || [];
+  if (l.length > 18) l.shift();
+  l.push({ x: Math.round(x), y: Math.round(y), r, liv: 1 });
+  GOLV.set(k, l);
+}
+function ritaGolvSkum(rad, dt, lista) {
+  for (let b = 0; b < 2; b++) {
+    const l = GOLV.get(rad.id + ':' + b);
+    if (!l || !l.length) continue;
+    for (let i = l.length - 1; i >= 0; i--) { l[i].liv -= dt / 9; if (l[i].liv <= 0) l.splice(i, 1); }
+    lista.push({ y: rad.y + VAGG, rita: () => {
+      for (const s2 of l) {
+        const r = Math.max(1, Math.round(s2.r * Math.min(1, s2.liv * 1.6))), [cx, cy] = tillSkarm(s2.x, s2.y);
+        for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(Math.max(0, r * r - j * j * 2.2))); if (w > 0) rect(cx - w, cy + j, w * 2 + 1, 1, j > 0 ? '#c4ecf8' : PAL.vit); }
+        if (r > 1) px(cx - 1, cy - 1, '#ffffff');
+      }
+    } });
+  }
 }
 
 // förmannen: står mellan banorna nedanför sin hall med gul hjälm och skrivplatta, och tittar på bana 1 och bana 2 i tur och ordning
@@ -450,9 +576,103 @@ function formannen(rad, t, lista) {
 
 // ---------- maskinerna ----------
 const BAGE = { tvatt: ['#e8604c', '#c23e3a'], skolj: ['#5a90dc', '#3d6cb8'], tork: ['#f6d050', '#d8a030'], puts: ['#a874d0', '#7a4ca8'], vax: ['#f6a04a', '#d07428'], inne: ['#7cc05a', '#4f9a44'] };
+// högtryckstvättens vagn: en röd maskin på hjul med slangvinda och en mätare, som skakar när den går
+function tryckVagn(rad, bana, bil, t, lista) {
+  const [vx, vy] = VAGN(rad, bana), igang = bil && bil.fas === 'jobb';
+  lista.push({ y: vy, rita: () => {
+    const [sx, sy] = tillSkarm(vx - 7, vy - 11), s2 = igang ? Math.floor(t * 20) % 2 : 0;
+    skugga(sx + 7, sy + 12, 6, 2);
+    bild(minns('vagn' + (igang ? 1 : 0), () => {
+      const P = A().Pix(14, 13);
+      P.rect(2, 10, 3, 2, 0x443e3c); P.rect(9, 10, 3, 2, 0x443e3c);                                       // hjulen
+      P.rect(1, 1, 12, 9, 0xe8604c); P.rect(1, 1, 12, 2, 0xff9a84); P.rect(1, 1, 1, 9, 0xff9a84); P.rect(12, 2, 1, 8, 0xc23e3a); P.rect(2, 9, 10, 1, 0xc23e3a);
+      P.rect(3, 4, 4, 4, 0x3d6cb8); P.rect(3, 4, 4, 1, 0x7aaaee); P.px(5, 6, 0x284a88);                     // slangvindan
+      P.rect(8, 4, 3, 3, 0xfff8ec); P.px(9, 5, igang ? 0xc23e3a : 0x8a8278);                               // mätaren
+      P.kontur();
+      return P.canvas();
+    }), sx, sy + s2);
+    if (igang && Math.floor(t * 3) % 2) px(sx + 12, sy, 'rgba(255,248,236,0.7)');
+  } });
+}
+// en roterande borste uppifrån: en rund borste i två färger som snurrar, med nav i mitten (8 lägen, ritas en gång)
+function borstBild(f0, f1, fas) {
+  return minns(`borst${f0}${fas}`, () => {
+    const P = A().Pix(17, 17), c0 = H2(f0), c1 = H2(f1);
+    for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) {
+      const dx = x - 7, dy = y - 7, r = Math.hypot(dx, dy);
+      if (r > 7.2) continue;
+      const v = (Math.atan2(dy, dx) / (Math.PI * 2) + 1 + fas / 16) % 1, seg = Math.floor(v * 8) % 2;
+      P.px(x + 1, y + 1, r < 2 ? 0xb0a898 : seg ? c0 : c1);
+    }
+    P.px(7, 7, 0xe8e4dc); P.px(5, 4, 0xfff8ec); P.px(4, 5, 0xfff8ec);
+    P.kontur();
+    return P.canvas();
+  });
+}
+// rullborsten över taket: borst i ränder som rullar
+function rulleBild(f0, f1, fas) {
+  return minns(`rulle${f0}${fas}`, () => {
+    const P = A().Pix(34, 7), c0 = H2(f0), c1 = H2(f1);
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 34; x++) P.px(x, y, (y + fas) % 3 === 0 ? c1 : y === 0 ? 0xfff8ec : c0);
+    P.rect(0, 2, 2, 3, 0x645e58); P.rect(32, 2, 2, 3, 0x645e58);
+    P.kontur();
+    return P.canvas();
+  });
+}
+// borstarna i Tvätthallen (nivå 2) och borsttunneln (nivå 3): stora borstar på båda sidor och en rulle över taket,
+// massor av skum som yr, pölar på golvet, och i tunneln dessutom regnbågsskum som rinner ner från bågarna
+const BORST = { 2: ['#5a90dc', '#e8604c'], 3: ['#a874d0', '#f6d050'] };
+function borstMaskin(rad, bana, bil, t, lista, niva) {
+  const bx = K.BANA[bana], jobb = bil && bil.fas === 'jobb', [f0, f1] = BORST[niva];
+  const sp = bil ? bilOvan(bil.modell, 'ner') : null;
+  const gy = jobb ? Math.round(bil.y - sp.h / 2 + 6 + (sp.h - 12) * (0.5 + 0.5 * Math.sin(t * 1.4))) : rad.y + 24;
+  const ry = jobb ? Math.round(bil.y - sp.h / 2 + 4 + (sp.h - 8) * (0.5 - 0.5 * Math.sin(t * 1.1))) : rad.y + 40;
+  const fas = Math.floor(t * (jobb ? 24 : 3)) % 16;
+  // skenorna längs banan (under bilen)
+  lista.push({ y: rad.y + VAGG + 1, rita: () => {
+    const [x0, y0] = tillSkarm(bx - 25, rad.y + VAGG), [x1] = tillSkarm(bx + 23, 0);
+    rect(x0, y0, 2, K.HALL_H - VAGG - 4, PAL.sten3); rect(x1, y0, 2, K.HALL_H - VAGG - 4, PAL.sten3);
+    rect(x0, y0, 1, K.HALL_H - VAGG - 4, PAL.sten1); rect(x1, y0, 1, K.HALL_H - VAGG - 4, PAL.sten1);
+  } });
+  lista.push({ y: 9999, rita: () => {
+    // tunneln: tre bågar över banan med munstycken, och regnbågsskummet som rinner ner på bilen
+    if (niva >= 3) for (const yy of [rad.y + 17]) {
+      const [x0, y0] = tillSkarm(bx - 26, yy);
+      rect(x0, y0, 52, 4, PAL.kontur); rect(x0 + 1, y0 + 1, 50, 1, PAL.sten1); rect(x0 + 1, y0 + 2, 50, 1, PAL.sten2);
+      for (let i = 0; i < 6; i++) px(x0 + 8 + i * 7, y0 + 3, PAL.sten0);
+      if (jobb) for (let i = 0; i < 2; i++) partikel('regnbage', bx - 14 + Math.random() * 28, yy + 4);
+    }
+    // sidoborstarna (i tunneln två par, som går åt var sitt håll)
+    const par = [gy];
+    for (const yy of par) for (const sd of [-1, 1]) {
+      const [cx, cy] = tillSkarm(bx + sd * 17 - 8, yy - 8);
+      skugga(cx + 7, cy + 13, 6, 2);
+      bild(borstBild(f0, f1, sd > 0 ? fas : 15 - fas), cx, cy);
+      if (jobb && Math.random() < 0.3) partikel('skumklick', bx + sd * 11, yy + (Math.random() - 0.5) * 8);
+    }
+    // bommen som håller sidoborstarna
+    const [bx0, by0] = tillSkarm(bx - 28, gy - 3);
+    bild(minns('bom', () => { const P = A().Pix(56, 5); for (let x = 1; x < 55; x++) { P.px(x, 1, 0xb0a898); P.px(x, 2, (x >> 1) % 2 ? 0xf6d050 : 0x645e58); P.px(x, 3, 0x8a8278); } P.kontur(); return P.canvas(); }), bx0, by0);
+    // rullborsten över taket
+    const [rx, ryy] = tillSkarm(bx - 17, ry - 3);
+    rect(rx - 2, ryy - 1, 2, 9, PAL.sten3); rect(rx + 34, ryy - 1, 2, 9, PAL.sten3);
+    bild(rulleBild(f0, f1, fas % 3), rx, ryy);
+    if (jobb) {
+      if (Math.random() < 0.4) partikel('skumklick', bx - 12 + Math.random() * 24, ry + 2);
+      if (Math.random() < 0.25) golvSkum(rad.id, bana, bx + (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 9), rad.y + VAGG + 6 + Math.random() * (K.HALL_H - VAGG - 14), 2 + Math.floor(Math.random() * 3));
+    }
+    // plastgardinerna i dörrarna (tunneln)
+    if (niva >= 3) for (const yy of [rad.y + 6, rad.y + K.HALL_H - 6]) {
+      const [x0, y0] = tillSkarm(bx - 13, yy);
+      for (let i = 0; i < 13; i++) rect(x0 + i * 2, y0, 2, 6 + ((i + Math.floor(t * 3)) % 2), [PAL.rod1, PAL.bla2, PAL.gul1][i % 3]);
+    }
+  } });
+}
 function maskiner(rad, bana, bil, t, lista) {
   const niva = maskin(rad.id);
   if (!niva) return;
+  if (rad.id === 'tvatt' && niva === 1) return tryckVagn(rad, bana, bil, t, lista);
+  if (rad.id === 'tvatt') return borstMaskin(rad, bana, bil, t, lista, niva);
   const bx = K.BANA[bana], jobb = bil && bil.fas === 'jobb', [f0, f1] = BAGE[rad.id];
   const sp = bil ? bilOvan(bil.modell, 'ner') : null;
   const gy = jobb ? Math.round(bil.y - sp.h / 2 + 4 + (sp.h - 8) * (0.5 + 0.5 * Math.sin(t * 1.6))) : rad.y + 18;
@@ -495,27 +715,34 @@ function ritaLjus(x, y, rott) {
 // ---------- partiklarna ----------
 const PART = [];
 export function partikel(typ, x, y, n = 1) {
-  for (let i = 0; i < n; i++) PART.push({ typ, x: x + (Math.random() - 0.5) * 4, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 16, vy: -8 - Math.random() * 12, t: 0, d: 0.6 + Math.random() * 0.5 });
-  if (PART.length > 220) PART.splice(0, PART.length - 220);
+  for (let i = 0; i < n; i++) {
+    const q = { typ, x: x + (Math.random() - 0.5) * 4, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 16, vy: -8 - Math.random() * 12, t: 0, d: 0.6 + Math.random() * 0.5 };
+    if (typ === 'skumklick') { q.vx = (Math.random() - 0.5) * 26; q.vy = -14 - Math.random() * 14; q.d = 0.8 + Math.random() * 0.6; }
+    if (typ === 'regnbage') { q.vx = (Math.random() - 0.5) * 4; q.vy = 30 + Math.random() * 10; q.d = 0.45; q.f = ['#f6a0c0', '#7ccbe6', '#fff0a0'][(Math.random() * 3) | 0]; }
+    PART.push(q);
+  }
+  if (PART.length > 320) PART.splice(0, PART.length - 320);
 }
 function ritaPartiklar(dt) {
   for (let i = PART.length - 1; i >= 0; i--) {
     const p = PART[i];
     p.t += dt; if (p.t > p.d) { PART.splice(i, 1); continue; }
-    p.x += p.vx * dt; p.y += p.vy * dt; if (p.typ === 'droppe') p.vy += 60 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt; if (p.typ === 'droppe' || p.typ === 'skumklick') p.vy += (p.typ === 'droppe' ? 60 : 30) * dt;
     const [sx, sy] = tillSkarm(Math.round(p.x), Math.round(p.y));
     if (p.typ === 'bubbla') { const s = p.t < p.d * 0.6 ? 1 : 0; rect(sx - s, sy, 2 * s + 1, 1, PAL.vit); rect(sx, sy - s, 1, 2 * s + 1, PAL.vit); px(sx, sy, '#c4ecf8'); }
     else if (p.typ === 'droppe') { px(sx, sy, '#6cc4e4'); px(sx, sy - 1, '#a8e4f0'); }
     else if (p.typ === 'luft') rect(sx - 2, sy, 4, 1, 'rgba(255,248,236,0.8)');
     else if (p.typ === 'glitter') { const s = (p.t * 8 | 0) % 2 + 1; rect(sx - s, sy, s * 2 + 1, 1, PAL.gul0); rect(sx, sy - s, 1, s * 2 + 1, PAL.vit); }
     else if (p.typ === 'damm') px(sx, sy, PAL.gr3);
+    else if (p.typ === 'skumklick') { const s2 = p.t < p.d * 0.5 ? 2 : 1; rect(sx - s2 + 1, sy - s2, s2 * 2 - 1, s2 * 2 + 1, PAL.vit); rect(sx - s2, sy - s2 + 1, s2 * 2 + 1, s2 * 2 - 1, PAL.vit); px(sx - s2 + 1, sy - s2 + 1, '#ffffff'); px(sx + s2 - 1, sy + s2 - 1, '#c4ecf8'); }
+    else if (p.typ === 'regnbage') { rect(sx, sy, 2, 2, p.f || '#f6a0c0'); px(sx, sy, PAL.vit); }
     else if (p.typ === 'mynt') { bild(ikon('mynt'), sx - 6, sy - 6); }
   }
 }
 
 // ---------- ritningen ----------
 let H = {};
-export const kartHandelser = (h) => { H = h; };
+export const kartHandelser = (h) => { H = h; korvHandelse((x, y) => H.korv && H.korv(x, y)); };
 export function rita(t, dt, o = {}) {
   layout();
   styrKamera(dt, o.las);
@@ -537,6 +764,7 @@ export function rita(t, dt, o = {}) {
       lista.push({ y: r.y - 2, rita: () => ritaLjus(K.BANA[b] + 16, r.y - 14, ljusRott(b, r.id)) });
     }
     gubbar(r, bilar, t, dt, lista);
+    ritaGolvSkum(r, dt, lista);
     if (forman(r.id)) formannen(r, t, lista);
   });
   // bilarna
@@ -553,6 +781,11 @@ export function rita(t, dt, o = {}) {
   }
   liv(t, lista, synlig);
   dekorer(t, lista, synlig);
+  ritaKassa(t, lista, synlig);
+  ritaVantrum(t, lista, synlig);
+  ritaForare(t, lista, synlig);
+  ritaLek(t, lista, synlig);
+  ritaGatan(t, dt, lista, synlig);
   lista.sort((a, b) => a.y - b.y);
   for (const d of lista) d.rita();
   ritaPartiklar(dt);
@@ -595,19 +828,7 @@ function pratbubbla(cx, botten, ik, t) {
 // ---------- liv runt fabriken: gäster vid kaféet och personal på rast vid personalrummet ----------
 function anga(sx, sy, t, fas) { const f = Math.floor(t * 3 + fas) % 3; px(sx + (f === 1 ? 1 : 0), sy - 2 - f, 'rgba(255,248,236,0.8)'); px(sx, sy - 5 - f, 'rgba(255,248,236,0.5)'); }
 function liv(t, lista, synlig) {
-  const kafe = omr('kafe'), rast = omr('rast');
-  // kaféet: fler gäster ju högre nivå, med ryggen mot oss vid disken; en vänder sig om och dricker
-  if (kafe && synlig(L.h0 - 4, L.h0 + 56)) {
-    for (let i = 0; i < Math.min(2, kafe); i++) {
-      const x = 12 + i * 16, y = L.h0 + 54, vand = Math.floor(t / 3 + i * 1.7) % 4 === 0;
-      lista.push({ y, rita: () => {
-        const [sx, sy] = tillSkarm(x, y - 26), hopp = vand ? 0 : Math.floor(t * 1.5 + i) % 2;
-        skugga(sx + 8, sy + 25, 5, 2);
-        bild(figur(utseende(31 + i * 7 + S.plats, 'kund'), vand ? 0 : 1, 0), sx, sy - hopp);
-        if (vand) { rect(sx + 10, sy + 15, 3, 3, PAL.vit); anga(sx + 11, sy + 14, t, i); }
-      } });
-    }
-  }
+  const rast = omr('rast');
   // personalrummet: någon tar en kaffe framför dörren och vinkar ibland
   if (rast && synlig(L.h0 + 74, L.h0 + 124)) {
     const x = K.W - 46 + 21, y = L.h0 + 74 + 46;
@@ -809,12 +1030,12 @@ function lappar(synlig) {
     const kop = [fk != null && S.mynt >= fk ? [fk, T(['Hire · {0}', 'Anställ · {0}'], tal(fk))] : null, mk != null && S.mynt >= mk ? [mk, T(['Machine · {0}', 'Maskin · {0}'], tal(mk))] : null].filter(Boolean).sort((a, b) => a[0] - b[0])[0];
     if (kop) lapp(sx, sy, kop[1], PAL.filt2, true);
   }
-  for (const [k, [x, y]] of Object.entries(OMR_PLATS())) {
+  for (const [k, [x, y, bw]] of Object.entries(OMR_PLATS())) {
     if (omr(k) || !synlig(y, y + 44)) continue;
-    const c = omrKost(k), [sx, sy] = tillSkarm(x, y);
-    const s = T(OMR[k].kort), w = Math.max(textW(s), textW(tal(c)) + 15) + 6, lx = Math.round(sx + 22 - w / 2);
+    const c = omrKost(k), [sx, sy] = tillSkarm(x, y), mx = sx + Math.round(bw / 2);
+    const s = T(OMR[k].kort), w = Math.max(textW(s), textW(tal(c)) + 15) + 6, lx = Math.round(mx - w / 2);
     rect(lx, sy + 8, w, 22, PAL.kontur); rect(lx + 1, sy + 9, w - 2, 20, PAL.pap0); rect(lx + 1, sy + 27, w - 2, 1, PAL.pap2);
-    skriv(s, sx + 22, sy + 10, { align: 'c', color: PAL.ink });
+    skriv(s, mx, sy + 10, { align: 'c', color: PAL.ink });
     bild(ikon('mynt'), lx + 2, sy + 18);
     skriv(tal(c), lx + w - 3, sy + 20, { align: 'r', color: S.mynt >= c ? PAL.filt3 : PAL.ink2 });
   }
@@ -822,10 +1043,10 @@ function lappar(synlig) {
 // kassaremsan: när kassan är utanför bild syns vad senaste bilen betalade, och ett tryck åker dit
 const KASSA = { summa: 0, stj: 0, t: -9 };
 export function kassaBetalt(summa, stj) { KASSA.summa = summa; KASSA.stj = stj; KASSA.t = performance.now() / 1000; }
-export function kassaSyns() { const [, sy] = tillSkarm(0, L.kassa + 10); return sy > KAM.top + 6 && sy < KAM.bot - 6; }
+export function kassaSyns() { const [, sy] = tillSkarm(0, L.disk); return sy > KAM.top + 6 && sy < KAM.bot - 6; }
 function ritaKassaremsa(t) {
   if (!S.tvattade || kassaSyns()) { remsa.id = null; return; }
-  const [, ky] = tillSkarm(0, L.kassa + 10), ner = ky >= KAM.bot - 6, h = 13, y = ner ? KAM.bot - h : KAM.top;
+  const [, ky] = tillSkarm(0, L.disk), ner = ky >= KAM.bot - 6, h = 13, y = ner ? KAM.bot - h : KAM.top;
   const nu = performance.now() / 1000, blink = nu - KASSA.t < 0.7;
   const s = KASSA.summa ? `${T(['Cash desk', 'Kassan'])} · +${tal(KASSA.summa)}` : T(['Cash desk', 'Kassan']);
   // rusningen är redo: en orange lapp till höger om remsan, så att den syns var kameran än är
@@ -845,7 +1066,7 @@ export function kassaremsaPunkt() { return remsa.id ? [remsa.x + remsa.w / 2, re
 function zoner(o) {
   const inne = (y, h) => y + h > KAM.top && y < KAM.bot;
   const klipp = (id, x, y, w, h, f) => { const y0 = Math.max(KAM.top, y), y1 = Math.min(KAM.bot, y + h); if (y1 - y0 > 4) zon(id, x, y0, w, y1 - y0, f, { nyp: 1 }); };
-  for (const [k, [x, y]] of Object.entries(OMR_PLATS())) { const [sx, sy] = tillSkarm(x, y); if (inne(sy, 44)) klipp('omr_' + k, sx, sy, 44, 44, () => H.omrade && H.omrade(k)); }
+  for (const [k, [x, y, bw, bh]] of Object.entries(OMR_PLATS())) { const [sx, sy] = tillSkarm(x, y); if (inne(sy, bh)) klipp('omr_' + k, sx, sy, bw, bh, () => H.omrade && H.omrade(k)); }
   for (const r of L.rader) {
     const [sx, sy] = tillSkarm(HX0, r.y);
     if (!inne(sy, K.HALL_H)) continue;
@@ -859,14 +1080,14 @@ function zoner(o) {
       klipp(`hjalp_${r.id}_${b}`, bx, by, 30, sp.h + 8, () => { if (hjalp(bil)) { H.hjalp && H.hjalp(bil, r.id); for (let i = 0; i < 4; i++) partikel(PARTIKEL[r.id] || 'bubbla', K.BANA[b] - 8 + Math.random() * 16, bil.y - 6 + Math.random() * 12); } });
     }
   }
-  if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.kassa + 10), { nyp: 1 });
+  if (remsa.id) zon('kassa_remsa', remsa.x - 4, remsa.y - 2, remsa.w + 8, remsa.h + 4, () => visaRad(L.disk), { nyp: 1 });
   // kassans kiosk: ett tryck startar rusningen
-  if (rusningOppen()) { const [kx, ky] = tillSkarm(K.BANA[0] - 16 - 33, L.kassa - 6); if (inne(ky, 50)) klipp('rusning', kx, ky, 36, 50, () => H.rusning && H.rusning()); }
+  if (rusningOppen()) { const [kx, ky] = tillSkarm(KIOSK.x - 2, L.disk - 34); if (inne(ky, 62)) klipp('rusning', kx, ky, KIOSK.w + 4, 62, () => H.rusning && H.rusning()); }
 }
 // ---------- rusningen (rapporten s8): en skylt över kassan och en röd banderoll överst medan den pågår ----------
 function ritaRusning(t) {
   if (!rusningOppen()) return;
-  const kvar = rusningKvar(), om = rusningOm(), [kx, ky] = tillSkarm(K.BANA[0] - 16 - 31 + 15, L.kassa + 2);
+  const kvar = rusningKvar(), om = rusningOm(), [kx, ky] = tillSkarm(KIOSK.x + KIOSK.w / 2, L.disk - 28);
   let s, farg;
   if (kvar > 0) { s = `${Math.floor(kvar / 60)}:${String(Math.ceil(kvar) % 60).padStart(2, '0')}`; farg = PAL.rod2; }
   else if (om <= 0) { s = T(['Rush!', 'Rusning!']); farg = PAL.ora2; }

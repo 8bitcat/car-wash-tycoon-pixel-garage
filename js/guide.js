@@ -2,7 +2,7 @@
 // det du ska göra, resten av skärmen tonas ner och fyra blinkande hörn ramar in knappen. Ett steg som pekar på en knapp
 // går vidare först när du trycker på just den; första steget (hjälp till med bilen) går vidare när bilen har betalat.
 // Bara steget som förklarar dagens mål har «Nästa». Guiden kan hoppas över och startas igen från Menyn (Så spelar man).
-// Fem steg: hjälp till i Tvätthallen, bygg Sköljhallen, anställ en tvättare, köp en högtrycksbåge, dagens mål.
+// Fem steg: hjälp till i Tvätthallen, bygg Sköljhallen, anställ en tvättare, köp en högtryckstvätt, dagens mål.
 import { g, V, PAL, rect, px, stycke, knapp, nyaZonerMed, ritadZon, baraZon, wrap, LINE, bild } from './skarm.js';
 import { S, spara } from './lager.js';
 import { T } from './sprak.js';
@@ -13,7 +13,7 @@ const STEG = [
   { id: 'hjalp', delar: [{ var: 'spel', zon: ['hjalp_tvatt'], till: 'bil_klar' }], text: ['Cars wait at the red light and drive in when the hall is free. Tap the car in the Wash Hall to help Majken scrub!', 'Bilarna väntar vid rödljuset och kör in när hallen är ledig. Tryck på bilen i Tvätthallen och hjälp Majken att skrubba!'] },
   { id: 'bygg', delar: [{ var: 'spel', zon: ['bygg_skolj'] }, { var: 'hall', zon: ['bygg_knapp'] }], text: ['Nice! The coins are a gift from me: build a Rinse Hall below. Every hall makes the cars pay more.', 'Snyggt! Mynten får du av mig: bygg en Sköljhall nedanför. Varje hall gör att bilarna betalar mer.'] },
   { id: 'folk', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['anst'] }], text: ['Here are coins from me. Tap the Wash Hall and hire one more washer. Two scrub faster than one!', 'Här är mynt från mig. Tryck på Tvätthallen och anställ en tvättare till. Två skrubbar fortare än en!'] },
-  { id: 'maskin', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['maskin'] }], text: ['Machines are much faster than hands. This one is on me too: buy a Pressure arch!', 'Maskiner är mycket snabbare än händer. Den här bjuder jag också på: köp en Högtrycksbåge!'] },
+  { id: 'maskin', delar: [{ var: 'spel', zon: ['hall_tvatt'] }, { var: 'hall', zon: ['maskin'] }], text: ['Machines are much faster than hands. This one is on me too: buy a Pressure washer!', 'Maskiner är mycket snabbare än händer. Den här bjuder jag också på: köp en Högtryckstvätt!'] },
   { id: 'mal', delar: [{ var: 'spel', zon: ['dag_mal'], nasta: true }], text: ['Reach today\'s goal to finish the day. Stars from happy customers open the next place: Town Square!', 'Nå dagens mål för att klara dagen. Stjärnor från nöjda kunder öppnar nästa plats: Centrum!'] },
 ];
 

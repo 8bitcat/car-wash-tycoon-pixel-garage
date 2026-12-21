@@ -213,6 +213,14 @@ Object.assign(RUT, {
     '............', 'RwRwRwRwRwRw', 'dddddddddddd', '.wwwwwwwwwC.', '.wbbbbbwwwC.', '.wbBBBbwuuC.',
     '.wbbbbbwuuC.', '.wwwwwwwuuC.', '.wwwwwwwuuC.', '.CCCCCCCCCC.', '............', '............'],
 });
+Object.assign(RUT, {
+  lek: [ // en gunga i en röd ställning
+    '............', 'RRRRRRRRRRRd', '.S.S....S.S.', '.S..S..S..S.', '.S..S..S..S.', '.S...SS...S.',
+    'S....SS....S', 'S...tttt...S', 'S...TTTT...S', 'S..........S', 'S..........S', '............'],
+  korv: [ // varmkorv i bröd
+    '............', '............', '...tttttt...', '..tRRRRRRt..', '.tRrrrrrRRt.', 'tYYYYYYYYYYt',
+    'tRRRRRRRRRRT', '.TRRRRRRRRT.', '..TTTTTTTT..', '............', '............', '............'],
+});
 RUT.rykte = RUT.stjarna;
 RUT.butik = RUT.gava;
 
