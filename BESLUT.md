@@ -200,3 +200,6 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   (job-000357, VALID 17:48, inskickskoll 0 fel), TestFlight: bygge 4 IN_BETA_TESTING och Carl INSTALLED. 180 nya bilder
   (np3: 15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk, granskningsnoterna nämner Bussdepån. Släpps efter
   godkännande. Rekommenderade val: inga 6,5"-bilder (som 1.0), bilderna byts helt (`bilder --om`).
+- 2026-12-21 kväll: **1.0.1 ute i App Store** (READY_FOR_SALE, tornet väckte 21:21). Alla 8 köp APPROVED, även Bussdepån
+  (`bussdepa`), som nu syns av sig själv i appar med självuppdatering 1.0.15 eller senare. Ingen ny version att skicka in:
+  allt byggt ligger redan i självuppdateringen, och inget kräver nytt bygge.
