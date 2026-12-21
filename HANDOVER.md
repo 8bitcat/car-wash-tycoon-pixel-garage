@@ -1,4 +1,4 @@
-# Car Wash Tycoon: Pixel Garage – överlämning (2026-12-19 ~20:40)
+# Car Wash Tycoon: Pixel Garage – överlämning (2026-12-21)
 
 Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arbete pågår, inga bakgrundsjobb, ingen vakt.
 
@@ -7,7 +7,9 @@ Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arb
 - **7 köp i samma inskick**, alla READY_TO_SUBMIT med granskningsbild och 15 språk: `startpaket` 1.99, `myntficka` 0.99,
   `lyxbox` 2.99, `extragata` 3.99, `gyllene` 4.99, `allt` 24.99, `personalpaket` 1.99 (Stjärnpersonal, ny).
 - **TestFlight:** bygge 3 VALID och IN_BETA_TESTING, Carl INSTALLED.
-- **Självuppdateringen** (Pages, `version.json`) står på 1.0.3. Bygge 3 har samma kod plus Stjärnpersonal.
+- **Självuppdateringen** (Pages, `version.json`) står på **1.0.4 «Levande biltvätt»** (21 dec): kassan längst fram med kassör,
+  förare som går till väntrummet (kaffe- och snacksautomat, TV), lekplats, korvkiosk, högtryckstvätt som sprutar, borstar med skum,
+  tvättare som hämtar vatten i hink. App Review-bygget 3 har 1.0.3-koden; 1.0.4 når appen via självuppdateringen.
 - **Rapporten** (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/): Carls 31 val byggda, framsteg 31/31.
 - **Servern** `carwash.8bitcat.io` (Worker + Durable Object): topplistan, vänner, push och veckopotten (`/pott`), version 1fb07a2a.
 
@@ -38,11 +40,12 @@ Sessionen «Pixel car wash fabrik spel» stängs för att spara minne. Inget arb
 ## Var bevisen finns
 - `BESLUT.md`: en rad per del och de rekommenderade valen vid inskicket. `KÖRLOGG.md` för tidigare steg.
 - `bygg-1.0-3.log`: bygget (inskickskoll 0 fel, VALID 19:11). Skärmbilder från proven i `shots/`, prov i `tools/*prov.mjs`.
-- Git: 41ffc5a (inskick), 8184118 (Stjärnpersonal), d360be1 (1.0.3), 3be3c55 (1.0.2).
+- Git: d77d734 (1.0.4, tagg v1.0.4), ded3cb7 (levande biltvätt), 41ffc5a (inskick), 8184118 (Stjärnpersonal), d360be1 (1.0.3), 3be3c55 (1.0.2).
 
 ## Verktyg och kod (kort)
-- Kod: `js/fabrik.js` (simulering), `js/karta.js` (kartan), `js/lager.js` (spelläget), `js/rutor.js` (paneler), `js/data.js`.
-- Prov: `node tools/guideprov.mjs <sprak>`, `window.__sim(sek)` spolar fram fabriken, `?testkop=1` testar köp i webbläsaren.
-- Självuppdatering: `node tools/slapp.mjs <ver> "<text>"`; pushen kräver 8bitcat-token (se BESLUT/KÖRLOGG).
+- Kod: `js/fabrik.js` (simulering), `js/folk.js` (förarna i väntrummet), `js/miljo.js` (kassa, väntrum, lekplats, korvkiosk, gatan),
+  `js/karta.js` (kartan), `js/lager.js` (spelläget), `js/rutor.js` (paneler), `js/data.js`.
+- Prov: `node tools/guideprov.mjs <sprak>`, `node tools/livprov.mjs` (skärmbilder av livet på tomten), `window.__sim(sek)` spolar fram fabriken, `?testkop=1` testar köp i webbläsaren.
+- Självuppdatering: `node tools/slapp.mjs <ver> "<text>"`; pushen misslyckas med standardkontot – kör `bash tools/push.sh origin master` och `bash tools/push.sh origin v<ver>`.
 - Språk: `tools/i18n/nya-rapport.py` → `node tools/i18n-lagg.mjs tools/i18n/nya-rapport.json` → `node tools/i18n.mjs koll`.
 - Server: `bash tools/server-deploy.sh` (läser själv Cloudflare-token).
