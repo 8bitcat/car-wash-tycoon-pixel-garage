@@ -203,3 +203,4 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 - 2026-12-21 kväll: **1.0.1 ute i App Store** (READY_FOR_SALE, tornet väckte 21:21). Alla 8 köp APPROVED, även Bussdepån
   (`bussdepa`), som nu syns av sig själv i appar med självuppdatering 1.0.15 eller senare. Ingen ny version att skicka in:
   allt byggt ligger redan i självuppdateringen, och inget kräver nytt bygge.
+- 2026-12-22 Omritningen (OMRITNING.md, Opus 5.6) klar och släppt som självuppdatering 1.0.16: mark, gator, hallar, linjer, maskiner, natur per plats, kassa, väntrum, lekplats, korvkiosk, fordon, figurer, ikoner, verktygslåda och rutor. Före och efter: https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage-omritning/ Rekommenderade val: spelets egen stil och samma mått behålls, inga nya köp eller priser, App Store-bilderna tas om i nästa appversion.
