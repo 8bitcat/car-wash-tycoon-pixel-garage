@@ -56,7 +56,7 @@ const kopText = (k) => T(KOP[k].text, tal(spannMynt()));
 const CHIPS = { startpaket: () => [['mynt', tal(5000)], ['personal', T(['Washer', 'Tvättare'])], ['skum', T(['Arch', 'Båge'])]], personalpaket: () => STJARNOR.map((x) => ['stjarna', x.namn]) };
 function chip(x, y, ik, s) {
   const c = GR.ikon(ik), w = c.width + textW(s) + 7;
-  rect(x, y, w, 15, PAL.tra2); rect(x + 1, y + 1, w - 2, 13, PAL.pap0 || PAL.vit);
+  rect(x + 1, y + 1, w, 15, PAL.pap3); rect(x, y, w, 15, PAL.tra2); rect(x + 1, y + 1, w - 2, 13, PAL.pap0); rect(x + 1, y + 1, w - 2, 1, '#ffffff'); rect(x + 1, y + 13, w - 2, 1, PAL.pap1);
   bild(c, x + 2, y + ((15 - c.height) >> 1));
   skriv(s, x + c.width + 4, y + 4, { color: ink });
   return w;
@@ -104,9 +104,11 @@ function rullaKlar(rr) {
 }
 // en rad i en lista: ljus bricka med en färgad list till vänster
 function bricka(x, y, w, h, markerad = false, list = PAL.tra2) {
-  rect(x, y + 1, w, h - 1, PAL.gr2);
+  rect(x + 1, y + 1, w - 1, h - 1, PAL.pap3);
   rect(x, y, w, h - 2, markerad ? PAL.gul0 : PAL.vit);
-  rect(x, y, 2, h - 2, markerad ? PAL.gul2 : list);
+  rect(x, y + h - 3, w, 1, markerad ? PAL.gul1 : PAL.gr1); rect(x + w - 1, y, 1, h - 2, markerad ? PAL.gul1 : PAL.gr1);
+  rect(x, y, 3, h - 2, markerad ? PAL.gul2 : list); rect(x, y, 1, h - 2, 'rgba(255,248,236,0.4)');
+  px(x + w - 1, y, PAL.pap1); px(x + w - 1, y + h - 3, PAL.pap2);
 }
 const myntIkon = () => GR.ikon('mynt');
 // nivån som små lampor i en rad

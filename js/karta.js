@@ -320,7 +320,6 @@ const statisk = { c: null, nyckel: '' };
 function gatsaker(P, y0) {
   const lock = (x, y) => { P.ellips(x, y, 5, 3, 0x4e4844); P.ellips(x, y, 4, 2, 0x8a8278); P.rect(x - 2, y - 1, 5, 1, 0x645e58); P.rect(x - 2, y + 1, 5, 1, 0x645e58); P.px(x - 3, y - 1, 0xb0a898); };
   lock(34, y0 + 7); lock(150, y0 + 21);
-  for (let y = y0 + 2; y < y0 + 27; y += 5) { P.rect(196, y, 14, 3, 0xf0e4cc); P.rect(196, y + 2, 14, 1, 0xc8beae); }
   for (let i = 0; i < 26; i++) for (const d of [0, 7]) if (A().hash(i, d + y0, 3) < 0.7) P.px(104 + i, y0 + 17 + d - (i >> 3), 0x565048);
 }
 function gardssak(v) {
@@ -399,6 +398,16 @@ function ritaStatisk() {
   // hallarna och byggplatsen
   const c = P.canvas(), x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
+  // utanför kartan (bredare telefoner och iPad): marken, vattnet och gatorna fortsätter, med natur längre ut
+  statisk.sidor = [0, 1].map((hoger) => {
+    const kc = document.createElement('canvas'), k = kc.getContext('2d'), sb = hoger ? 32 : 16;
+    kc.width = 64; kc.height = Hm;
+    for (let xx = 0; xx < 64; xx += sb) k.drawImage(c, hoger ? W - sb : 0, 0, sb, Hm, xx, 0, sb, Hm);
+    if (hoger || typ !== 2) for (let yy = 50, n = hoger; yy < L.utfart - 44; yy += 47, n++) { const nb = KO.natur(typ, Math.floor(A().hash(n, typ + hoger, 78) * 6)); k.drawImage(nb, (hoger ? 42 : 22) - (nb.width >> 1), yy + 34 - nb.height); }
+    return kc;
+  });
+  // övergångsställena
+  for (const y0 of [6, L.utfart]) for (let yy = y0 + 2; yy < y0 + 27; yy += 5) { x.fillStyle = '#f0e4cc'; x.fillRect(196, yy, 14, 3); x.fillStyle = '#c8beae'; x.fillRect(196, yy + 2, 14, 1); }
   // skuggan under hallarna och linjerna, så att de står på marken
   x.fillStyle = 'rgba(30,26,20,0.26)';
   for (const r of L.rader) if (r.byggd) { x.fillRect(HX0 + 2, r.y + K.HALL_H, HX1 - HX0, 3); x.fillRect(HX1, r.y + 6, 3, K.HALL_H - 3); }
@@ -1199,6 +1208,7 @@ export function rita(t, dt, o = {}) {
   rect(0, KAM.top, V.W, KAM.bot - KAM.top, '#' + MARKBAS[S.plats].toString(16).padStart(6, '0'));
   const st = ritaStatisk(), [ox, oy] = tillSkarm(0, 0);
   g.drawImage(st, ox, oy);
+  if (ox > 0) { g.drawImage(statisk.sidor[0], ox - 64, oy); g.drawImage(statisk.sidor[1], ox + K.W, oy); }
   const synlig = (y0, y1) => y1 >= Math.round(KAM.y) - 20 && y0 <= Math.round(KAM.y) + (KAM.bot - KAM.top) + 20;
   const lista = [];
   // hallarna: gubbar, maskiner och ljus

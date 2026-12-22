@@ -4,6 +4,7 @@
 //     Bilarna (bilar.js) ritas så.
 //  2) Ikonerna 12 × 12, ritade som teckenrutnät där varje bokstav är en färg ur en gemensam palett.
 // Allt ritas i kod med window.ARK (kit.js), en bildpunkt överallt (Drömgården-stilen, pixelstil.md).
+import { IKON12, stor } from './ikonbilder.js';
 const ark = () => window.ARK;
 const hex = (v) => (typeof v === 'number' ? v : parseInt(String(v).replace('#', ''), 16));
 const sparat = new Map();
@@ -106,117 +107,34 @@ const FARG = {
   t: 0xe8b878, T: 0xa46a3a, u: 0x7c4a2a,
   s: 0xd8d0c0, S: 0x8a8278, k: 0x443e3c,
   p: 0xf4c098, P: 0xd8986e,
+  a: 0x9cc8f4, A: 0x5a90dc, E: 0x3d6cb8, L: 0xb8e08a, F: 0xd8b0f0, V: 0xa874d0, X: 0x6e4498,
 };
 const RUT = {
-  mynt: [ // tvättpollett med spår
-    '....oooo....', '..ooyyyyoo..', '.oyyYYYYYoo.', '.oyYYYYYYYo.', 'oyYYOOOOYYoO', 'oYYYkkkkYYoO',
-    'oYYYOOOOYYoO', 'oYYYYYYYYYoO', '.oYYYYYYYoO.', '.ooYYYYYooO.', '..OOooooOO..', '....OOOO....'],
-  stjarna: [
-    '.....yy.....', '.....yy.....', '....yYYy....', 'yyyyYYYYyyyy', '.YYYYYYYYYo.', '..YYYwYYYo..',
-    '...YYYYYo...', '..YYYoYYYo..', '..YYo..oYo..', '.YYo....oYo.', '.Yo......oo.', '............'],
   las: [
     '....SSSS....', '...S....S...', '...S....S...', '...S....S...', '..yyyyyyyy..', '..yYYYYYYo..',
     '..YYYkkYYo..', '..YYYkkYYo..', '..YYYYkYYo..', '..YYYYYYYo..', '..oooooooo..', '............'],
   bock: [
     '............', '..........gG', '.........gGh', '........gGh.', '.g.....gGh..', 'gGg...gGh...',
     '.gGg.gGh....', '..gGgGh.....', '...gGh......', '....h.......', '............', '............'],
-  gava: [
-    '............', '..Yy....yY..', '.Y..Y..Y..Y.', '..YYoYYoYY..', 'BBBBBYYBBBBB', 'BnnnnYYnnnnN',
-    '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.BnnnYYnnnN.', '.NNNNooNNNN.', '............'],
   uppgr: [ // dubbel uppåtpil
     '.....gg.....', '....gGGh....', '...gGGGGh...', '..gGGhhGGh..', '.gGGh..hGGh.', '..gh.gg.hh..',
     '....gGGh....', '...gGGGGh...', '..gGGhhGGh..', '.gGGh..hGGh.', '..hh....hh..', '............'],
-  personal: [ // keps och blått förkläde
-    '...RRRRR....', '..RRRRRRdd..', '..dddddd....', '...pppppp...', '...pkppkp...', '...pppppP...',
-    '....pPPP....', '..nBBBBBBn..', '.nBwnnnnwBn.', '.pnnnnnnnnp.', '..nnnnnnnn..', '..kk....kk..'],
-  plats: [ // ett garage med rulldörr
-    '....rrrr....', '..rrRRRRRR..', '.rRRRRRRRRd.', 'dddddddddddd', '.wccccccccC.', '.wSSSSSSSSC.',
-    '.wkkkkkkkkC.', '.wSSSSSSSSC.', '.wkkkkkkkkC.', '.wSSSSSSSSC.', '.CCCCCCCCCC.', '............'],
-  bok: [ // bilboken
-    '............', '.mNNNNNNNN..', '.mnBBBBBBn..', '.mnnnnnnnn..', '.mnnRRRnnn..', '.mnRRRRRnn..',
-    '.mnkRRRknn..', '.mnnnnnnnn..', '.mnnnnnnnn..', '.mnwwwwwwn..', '.mwwwwwwwww.', '............'],
-  skum: [
-    '.....bb.....', '....b..b....', '....b..b..w.', '.....bb..w.w', '..wwww....w.', '.wcwwwww....',
-    'wcwwwwwwww..', 'wccwwwwcwww.', '.wcccwccwwww', '..wCCCCCwwC.', '....CCC.CC..', '............'],
-  borste: [ // rullborste
-    '.....uu.....', '.....tu.....', '.....tu.....', '..RRRRRRRR..', '..rRRRRRRd..', '..BnBnBnBn..',
-    '..nBnBnBnB..', '..BnBnBnBn..', '..nBnBnBnB..', '..BnBnBnBn..', '..NNNNNNNN..', '............'],
-  skolj: [ // högtryckspistol
-    '............', '............', '.SSSSSSs....', '.SkkkkkS.b..', '.SSSSSSSbBb.', '..SS....B.b.',
-    '..SS..b..B..', '..uu...b..b.', '..uu....b...', '..uu..b..b..', '............', '............'],
-  flakt: [ // fläkt med fyra blad
-    '............', '.....BB.....', '....BBBn....', '.....Bn.....', '.BB..kk..BB.', 'BBBnkSSkBBBn',
-    'BnnnkSSknnnN', '.NN..kk..NN.', '.....Bn.....', '....BnnN....', '.....NN.....', '............'],
-  vax: [ // vaxburk som glänser
-    '............', '..........w.', '.........www', '..yyyyyy..w.', '.yYYYYYYo...', '.oooooooo...',
-    '.RrRRRRRd...', '.RwwwwwRd...', '.RRRRRRRd...', '.dddddddd...', '............', '............'],
-  skylt: [
-    '............', '.nnnnnnnnnn.', '.nBBBBBBBBN.', '.nBwwBwwBBN.', '.nBBBBBBBBN.', '.nBwwwwwBBN.',
-    '.NNNNNNNNNN.', '.....uu.....', '.....uu.....', '.....uu.....', '....uuuu....', '............'],
-  kaffe: [
-    '....s..s....', '.....s..s...', '....s..s....', '..wwwwwww...', '..wuuuuuwww.', '..wcccccw.w.',
-    '..wcccccwww.', '..wcccccw...', '...cccccC...', '.CCCCCCCCC..', '............', '............'],
-  tunnel: [ // tvättbågen med borstar
-    '............', '...rRRRRd...', '.rRRRRRRRRd.', '.RRdddddRRd.', '.RRBn..BnRd.', '.RRBn..BnRd.',
-    '.RRBn..BnRd.', '.RRBn..BnRd.', '.RR......Rd.', '.dd......dd.', '............', '............'],
-  gata: [ // en ny tvättgata under markis
-    'RwRwRwRwRwRw', 'dddddddddddd', '.k........k.', '.k.kkkkkk.k.', '.k.kkwwkk.k.', '.k.kkkkkk.k.',
-    '.k.kkwwkk.k.', '.k.kkkkkk.k.', '.k.kkwwkk.k.', '.S.SSSSSS.S.', '............', '............'],
-  dela: [
-    '.........BB.', '........BBBN', '.......nNNN.', '.....nn.....', '..BBn.......', '.BBBN.......',
-    '.BBBN.......', '..NNn.......', '.....nn.....', '.......nBBB.', '........BBBN', '.........NN.'],
-  topp: [ // pokal
-    '..yyyyyyyy..', 'YYyYYYYYYoYY', 'Y.yYYYYYYo.Y', 'Y.yYYYYYYo.Y', '.YyYYYYYYoY.', '..yYYYYYYo..',
-    '...oYYYYo...', '.....Yo.....', '.....Yo.....', '....YYoo....', '...uuuuuu...', '...TTTTTT...'],
-  fler: [ // handkontroll
-    '............', '............', '..sSSSSSSs..', '.sSSSSSSSSs.', 'sSkSSSSSRSSs', 'SkkkSSSRSRSS',
-    'SSkSSSSSRSSS', 'SSSSSkkSSSSS', 'SSS......SSS', '.S........S.', '............', '............'],
-  vanner: [
-    '..uuu.......', '.uppp..TTT..', '.pkpk.TPPP..', '.pppp.PkPk..', '..pp..PPPP..', '.nnnn..PP...',
-    'nnnnnnGGGG..', 'nnnnnGGGGGG.', 'nnnnnGGGGGG.', '.....GGGGGG.', '............', '............'],
-  install: [ // kugghjul
-    '.....SS.....', '..S.SSSS.S..', '..SSSSSSSS..', '.SSSsssSSSS.', 'SSSsk..ksSSS', '.SSs....sSS.',
-    '.SSs....sSS.', 'SSSsk..ksSSS', '.SSSsssSSSS.', '..SSSSSSSS..', '..S.SSSS.S..', '.....SS.....'],
   bil: [
     '............', '............', '...RRRRR....', '..RbbbbRR...', '..RbBbBbRR..', 'rRRRRRRRRRRd',
     'RwRRRRRRRRRd', 'RRRRRRRRRRwd', 'dkkdddddkkdd', '.ksk....ksk.', '..k......k..', '............'],
-  klocka: [
-    '....cccc....', '..ccwwwwcc..', '.cwwwkwwwwC.', '.cwwwkwwwwC.', 'cwwwwkwwwwwC', 'cwwwwkkkwwwC',
-    'cwwwwwwwwwwC', '.cwwwwwwwwC.', '.cwwwwwwwwC.', '..CCwwwwCC..', '....CCCC....', '............'],
   hjarta: [
     '............', '.rRR...RRd..', 'rwRRR.RRRRd.', 'rRRRRRRRRRd.', 'rRRRRRRRRRd.', '.RRRRRRRRd..',
     '..RRRRRRd...', '...RRRRd....', '....RRd.....', '.....d......', '............', '............'],
   blixt: [ // snabb: en gul blixt
     '......YYYY..', '.....YyyY...', '....YyyY....', '...YyyY.....', '..YyyyYYYY..', '..YYYYyyyY..',
     '......YyY...', '.....YyY....', '....YyY.....', '...YyY......', '...YY.......', '............'],
-  regn: [ // ett regnmoln med droppar
-    '............', '....ccc.....', '..ccwwwcc...', '.cwwwwwwwcc.', 'cwwwwwwwwwwC', 'cwwwwwwwwwwC',
-    '.CCCCCCCCCC.', '............', '..n...n...n.', '.n...n...n..', '...n...n....', '..n...n.....'],
   okand: [
     '............', '...wwwww....', '..ww...ww...', '.......ww...', '......ww....', '.....ww.....',
     '.....ww.....', '............', '.....ww.....', '.....ww.....', '............', '............'],
 };
 Object.assign(RUT, {
-  glans: [ // glittrande stjärnor
-    '.....y......', '.....y......', '....yYy.....', '.yyYYwYYyy..', '....yYy.....', '.....y...y..',
-    '.....y..yYy.', '........yYy.', '..y....yYwYy', '.yYy.....y..', '..y......y..', '............'],
-  dammsugare: [
-    '........SS..', '.......S..S.', '......S...S.', '.....S....S.', '....S.....S.', '.RRRS.....S.',
-    'RrRRRd....S.', 'RRwRRd...SSS', 'RRRRRd..kkkk', '.dddd...kkkk', '.k..k.......', '............'],
-  hall: [ // en hall med rullport
-    '............', 'ccccccccccc.', 'wwwwwwwwwwC.', 'wnnnnnnnnnC.', 'wwwwwwwwwwC.', 'wSkkkkkkSwC.',
-    'wSSSSSSSSwC.', 'wSkkkkkkSwC.', 'wSSSSSSSSwC.', 'wSkkkkkkSwC.', 'CCCCCCCCCCC.', '............'],
-  bygg: [ // hammare
-    '............', '.SSSSS......', 'SsssssSS....', 'SSSSSSS.....', '..SSS.......', '...tu.......',
-    '....tu......', '.....tu.....', '......tu....', '.......tu...', '........tu..', '.........u..'],
-  omrade: [ // en liten kiosk med markis
-    '............', 'RwRwRwRwRwRw', 'dddddddddddd', '.wwwwwwwwwC.', '.wbbbbbwwwC.', '.wbBBBbwuuC.',
-    '.wbbbbbwuuC.', '.wwwwwwwuuC.', '.wwwwwwwuuC.', '.CCCCCCCCCC.', '............', '............'],
 });
 Object.assign(RUT, {
-  lek: [ // en gunga i en röd ställning
-    '............', 'RRRRRRRRRRRd', '.S.S....S.S.', '.S..S..S..S.', '.S..S..S..S.', '.S...SS...S.',
-    'S....SS....S', 'S...tttt...S', 'S...TTTT...S', 'S..........S', 'S..........S', '............'],
   kalk: [ // en miniräknare
     '..SSSSSSSS..', '.SkkkkkkkkS.', '.SkggggggkS.', '.SkkkkkkkkS.', '.SwwCwwCwwS.', '.SCCSCCSCCS.',
     '.SwwCwwCwwS.', '.SCCSCCSCCS.', '.SwwCwwCRRS.', '.SCCSCCSddS.', '..SSSSSSSS..', '............'],
@@ -242,15 +160,10 @@ Object.assign(RUT, {
   uppdrag: [ // en skrivplatta med en bockad lista (rapporten ns1)
     '....SSSS....', '.TTTSssSTTT.', '.TwwwwwwwwTu', '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu',
     '.TwwGwkkkwTu', '.TGGwwwwwwTu', '.TwwwwwwwwTu', '.TwwwwkkkwTu', '.TTTTTTTTTTu', '..uuuuuuuuuu'],
-  sno: [ // en snöflinga (rapporten ns3)
-    '.....n......', '...n.n.n....', '....nnn.....', '.n...n...n..', '..n..n..n...', 'nnnnnwnnnnn.',
-    '..n..n..n...', '.n...n...n..', '....nnn.....', '...n.n.n....', '.....n......', '............'],
-  korv: [ // varmkorv i bröd
-    '............', '............', '...tttttt...', '..tRRRRRRt..', '.tRrrrrrRRt.', 'tYYYYYYYYYYt',
-    'tRRRRRRRRRRT', '.TRRRRRRRRT.', '..TTTTTTTT..', '............', '............', '............'],
 });
-RUT.rykte = RUT.stjarna;
-RUT.butik = RUT.gava;
+Object.assign(RUT, IKON12);
+RUT.rykte = IKON12.stjarna;
+RUT.butik = IKON12.gava;
 
 export function ikon(namn) {
   return minns('ikon:' + namn, () => {
@@ -262,3 +175,4 @@ export function ikon(namn) {
     return bild.canvas();
   });
 }
+export const storIkon = (namn) => minns('stor:' + namn, () => stor(namn));
