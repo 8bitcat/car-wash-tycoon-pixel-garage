@@ -5,6 +5,7 @@
 import { PAL, rect, px, bild, skugga } from './skarm.js';
 import { figur, utseende } from './figurer.js';
 import { ikon } from './grafik.js';
+import * as KO from './konst.js';
 import { S, omr } from './lager.js';
 import { K, L, F } from './fabrik.js';
 import { VR, AUTOMAT, STOLAR, GANG_X } from './folk.js';
@@ -24,19 +25,21 @@ const KORV_KO = () => KORV.y + 48;                           // där kunden stå
 // ---------- kassakiosken (det som står still): ön, markisen och väggarna ----------
 export function kioskBak() {
   return minns('kioskbak', () => {
-    const P = A().Pix(24, 44);
+    const P = A().Pix(24, 44), T = KO.TRA;
     P.skugga(12, 41, 12, 3, 0.25);
     // ön: kantsten och plattor
-    P.rect(0, 4, 24, 38, 0xd8d0c0); P.rect(0, 4, 24, 1, 0xf0ece4); P.rect(0, 41, 24, 1, 0x8a8278);
-    for (let y = 6; y < 40; y += 6) P.rect(1, y, 22, 1, 0xc8c0b0);
-    // golvet i kiosken och sidoväggarna med fönster mot banorna
-    P.rect(2, 12, 20, 14, 0xb0a898);
-    for (const x of [1, 21]) { P.rect(x, 10, 2, 18, 0xfff8ec); P.rect(x, 14, 2, 8, 0x7ccbe6); P.px(x, 14, 0xc4ecf8); }
-    // bakväggen med en prislista och markisen överst
-    P.rect(1, 6, 22, 6, 0xfff8ec); P.rect(1, 11, 22, 1, 0xd8c8ac);
-    P.rect(6, 7, 12, 4, 0x2f80b0); P.rect(7, 8, 6, 1, 0xfff0a0); P.rect(7, 10, 9, 1, 0xc4ecf8);
-    P.rect(0, 0, 24, 6, 0xe8604c); for (let x = 0; x < 24; x += 6) P.rect(x, 0, 3, 6, 0xfff8ec);
-    P.rect(0, 5, 24, 1, 0xc23e3a); P.rect(0, 0, 24, 1, 0xff9a84);
+    for (let y = 4; y < 42; y++) for (let x = 0; x < 24; x++) { const k = (y - 4) % 6, m = (x + ((y - 4) / 6 | 0) % 2 * 4) % 8; P.px(x, y, y === 41 || x === 23 ? 0x948a7e : y === 4 || x === 0 ? 0xf0e8d8 : k === 5 || m === 7 ? 0xb4aa9a : k === 0 ? 0xe8e0d0 : 0xd8d0c0); }
+    // inne i kiosken: panel, prislista och hyllan med doftgranar
+    P.rect(2, 7, 20, 20, 0xe8d0a0); for (let x = 5; x < 22; x += 4) P.rect(x, 7, 1, 18, 0xd0b480); P.rect(2, 7, 20, 2, 0xb0946c);
+    P.rect(3, 10, 5, 7, 0x2f80b0); P.rect(3, 10, 5, 1, 0x7ccbe6); P.rect(4, 12, 3, 1, 0xfff0a0); P.rect(4, 14, 2, 1, 0xc4ecf8);
+    for (const [x, f] of [[17, 0x62ac5e], [20, 0xe8604c]]) { P.px(x, 10, f); P.rect(x - 1, 11, 3, 2, f); P.px(x, 13, T[3]); }
+    P.rect(16, 15, 6, 1, T[2]);
+    // hörnstolparna och glaset mot banorna
+    for (const x of [0, 22]) { P.rect(x, 6, 2, 24, 0xfff8ec); P.rect(x + 1, 6, 1, 24, 0xd8c8ac); P.rect(x, 11, 2, 8, 0x7ccbe6); P.px(x, 11, 0xe0f6ff); P.px(x, 12, 0xc4ecf8); }
+    // framsidan: plåt med blå list och en blomlåda på varje sida av skylten
+    P.rect(0, 28, 24, 9, 0xfff8ec); P.rect(0, 28, 24, 1, 0xd8c8ac); P.rect(0, 33, 24, 2, 0x4fb3d9); P.rect(0, 33, 24, 1, 0xc4ecf8); P.rect(0, 36, 24, 1, 0xb0a088);
+    for (const x of [2, 16]) { P.rect(x, 37, 6, 3, T[1]); P.rect(x, 37, 6, 1, T[0]); P.rect(x, 39, 6, 1, T[3]); P.rect(x, 35, 6, 2, 0x62ac5e); P.px(x + 1, 35, 0xf6a0c0); P.px(x + 4, 35, 0xf6d050); P.px(x + 3, 36, 0xfff8ec); }
+    KO.markis(P, 0, 0, 24, 7);
     P.kontur();
     return P.canvas();
   });
@@ -44,10 +47,12 @@ export function kioskBak() {
 // disken framför kassören (ritas efter henne, så att den döljer benen)
 function kioskDisk() {
   return minns('kioskdisk', () => {
-    const P = A().Pix(24, 10);
-    P.rect(1, 0, 22, 9, 0xfff8ec); P.rect(1, 0, 22, 2, 0xc98e52); P.rect(1, 0, 22, 1, 0xe8b878);
-    P.rect(1, 8, 22, 1, 0xd8c8ac); P.rect(4, 3, 7, 4, 0x443e3c); P.rect(5, 4, 5, 1, 0x62c86a);   // kassaapparaten
-    P.rect(14, 3, 6, 4, 0xf6d050); P.rect(14, 3, 6, 1, 0xfff0a0);                               // en hög med kvitton
+    const P = A().Pix(24, 12), T = KO.TRA;
+    P.rect(1, 3, 22, 8, 0xfff8ec); P.rect(1, 3, 22, 2, T[1]); P.rect(1, 3, 22, 1, T[0]); P.rect(1, 5, 22, 1, T[3]); P.rect(1, 10, 22, 1, 0xd8c8ac);
+    for (let x = 5; x < 22; x += 5) P.rect(x, 6, 1, 4, 0xe8dcc4);
+    P.rect(2, 0, 8, 4, 0x4e4a52); P.rect(2, 0, 8, 1, 0x8a8494); P.rect(3, 1, 4, 2, 0x9ae08a); P.px(8, 1, 0xf6d050); P.px(8, 2, 0xe8604c);        // kassaapparaten
+    P.rect(16, 1, 5, 3, 0xf6d050); P.rect(16, 1, 5, 1, 0xfff0a0); P.rect(18, 1, 1, 3, 0xd8a030);                                                     // dricksburken
+    P.ellips(12, 8, 1, 1, 0xf6d050); P.px(11, 7, 0xfff0a0);
     P.kontur();
     return P.canvas();
   });
@@ -59,7 +64,7 @@ export function ritaKassa(t, lista, synlig) {
   if (!synlig(y0, y0 + 44)) return;
   let mot = -1, del = 0;
   F.banor.forEach((ba, i) => { const s = ba.st[ba.st.length - 1], b = s && s.bil; if (b && b.vidKassa && !b.vag.length) { mot = i; del = Math.min(1, b.t / 1.1); } });
-  const fy = L.disk + 4;
+  const fy = L.disk + 14;
   lista.push({ y: fy, rita: () => {
     const [sx, sy] = tillSkarm(112 - 8, fy - 26);
     const tittar = Math.floor(t / 3.1) % 3;
@@ -72,58 +77,72 @@ export function ritaKassa(t, lista, synlig) {
       if (del > 0.6) { rect(tx + 1, ty - 3, 3, 3, PAL.vit); px(tx + 2, ty - 2, PAL.sten2); }
     } else if (Math.floor(t * 2) % 7 === 0) px(sx + 8, sy + 14, PAL.vit);   // räknar sedlar
   } });
-  lista.push({ y: fy + 1, rita: () => { const [sx, sy] = tillSkarm(KIOSK.x, L.disk + 2); bild(kioskDisk(), sx, sy); } });
+  lista.push({ y: fy + 1, rita: () => { const [sx, sy] = tillSkarm(KIOSK.x, L.disk + 1); bild(kioskDisk(), sx, sy); } });
 }
 
 // ---------- väntrummet ----------
-const TRA = [0xe8b878, 0xc98e52, 0xa46a3a, 0x7c4a2a];
 export function vantrumBild(n) {
   return minns('vr' + n, () => {
-    const v = VR(), W = v.w, Hh = v.h, P = A().Pix(W, Hh), hash = A().hash;
+    const v = VR(), W = v.w, Hh = v.h, P = A().Pix(W, Hh), hash = A().hash, T = KO.TRA;
+    const vaxt = (x, y) => { KO.krona(P, [[x + 4, y + 4, 5, 4]], KO.GRON, 33, 1); P.rect(x + 1, y + 8, 7, 6, 0xd86048); P.rect(x + 1, y + 8, 7, 1, 0xf08a70); P.rect(x + 6, y + 9, 2, 5, 0xa03c30); P.rect(x + 1, y + 10, 5, 1, 0xf4a48c); };
     if (!n) {
-      // ingen väntsal än: en stenlagd gård med en bänk och en krukväxt
-      for (let y = 30; y < Hh - 2; y++) for (let x = 2; x < W - 2; x++) { const kant = (x - 2) % 8 === 0 || (y - 30) % 8 === 0; P.px(x, y, kant ? 0xc0b8a8 : hash(x >> 3, y >> 3, 3) < 0.5 ? 0xd8d0c0 : 0xd0c8b8); }
-      P.rect(11, 56, 36, 5, TRA[2]); P.rect(11, 56, 36, 1, TRA[0]); P.rect(11, 62, 36, 4, TRA[1]); P.rect(11, 62, 36, 1, TRA[0]);
-      for (const x of [12, 44]) P.rect(x, 66, 2, 3, TRA[3]);
-      P.rect(3, 86, 7, 6, 0xc8503e); P.ellips(6, 83, 4, 3, 0x67a63e); P.px(5, 82, 0xa8d65a);
+      // ingen väntsal än: en stenlagd gård med en bänk och krukväxter
+      for (let y = 30; y < Hh - 2; y++) for (let x = 2; x < W - 2; x++) { const kx = (x - 2) % 8, ky = (y - 30) % 8, r = hash(x >> 3, y >> 3, 3); P.px(x, y, kx === 7 || ky === 7 ? 0xb4aa9a : kx === 0 || ky === 0 ? 0xe8e0d0 : r < 0.3 ? 0xccc2b0 : r < 0.65 ? 0xd4cab8 : 0xdad2c2); }
+      P.skugga(29, 69, 20, 2, 0.3);
+      for (const x of [12, 43]) { P.rect(x, 54, 3, 15, 0x4e4a52); P.rect(x, 54, 1, 15, 0x8a8494); }
+      for (const [y, h] of [[54, 3], [58, 3], [63, 3]]) { P.rect(10, y, 38, h, T[1]); P.rect(10, y, 38, 1, T[0]); P.rect(10, y + h - 1, 38, 1, T[3]); }
+      vaxt(2, 80); vaxt(W - 13, 80);
       P.kontur();
       return P.canvas();
     }
-    // golvet: varma trägolvsplankor
+    // golvet: breda trägolvsplankor med ljus kant och kvistar
     for (let y = 10; y < Hh - 4; y++) for (let x = 3; x < W - 3; x++) {
-      const rad = (y - 10) >> 2, fog = (y - 10) % 4 === 3 || (x + rad * 11) % 19 === 0;
-      P.px(x, y, fog ? 0xb07a48 : rad % 2 ? 0xe0b070 : 0xd8a868);
+      const rad = ((y - 10) / 5) | 0, k = (y - 10) % 5, m = (x + rad * 11) % 21, r = hash(rad, ((x + rad * 11) / 21) | 0, 6);
+      let c = r < 0.33 ? 0xdca866 : r < 0.66 ? 0xe4b474 : 0xd49c5a;
+      if (k === 4 || m === 0) c = 0xa8703c; else if (k === 0) c = 0xf0c88a; else if (hash(x, y, 7) > 0.97) c = 0xc08848;
+      if (y < 13) c = A().mix(c, 0x3a2622, 0.28);
+      P.px(x, y, c);
     }
-    // mattan under stolarna
-    P.rect(7, 30, 42, 56, 0xc8503e); P.rect(9, 32, 38, 52, 0xe8705a); for (let x = 11; x < 46; x += 4) { P.px(x, 33, 0xfff0a0); P.px(x, 83, 0xfff0a0); }
-    // väggarna: bakväggen med en grön list, sidoväggar och en låg framvägg; dörrar uppe (gångvägen) och till höger (upphämtningen)
-    P.rect(0, 0, W, 3, 0xf0e4cc); P.rect(0, 0, W, 1, 0xfff8ec);
-    P.rect(0, 3, W, 7, 0xfff8ec); P.rect(0, 5, W, 2, 0x7cc05a); P.rect(0, 5, W, 1, 0xb8e08a); P.rect(0, 9, W, 1, 0xd8c8ac);
-    P.rect(26, 0, 12, 10, 0xd8a868); P.rect(26, 9, 12, 3, 0x7c4a2a); P.rect(27, 10, 10, 1, 0xa46a3a);     // dörren uppe och dörrmattan
-    for (const x of [0, W - 3]) { P.rect(x, 0, 3, Hh, 0xf0e4cc); P.rect(x, 0, 1, Hh, 0xfff8ec); P.rect(x + 2, 10, 1, Hh - 10, 0xd8c8ac); }
-    P.rect(W - 3, 22, 3, 18, 0xd8a868); P.rect(W - 3, 22, 3, 1, 0x7c4a2a); P.rect(W - 3, 39, 3, 1, 0x7c4a2a);
-    P.rect(0, Hh - 4, W, 2, 0xf0e4cc); P.rect(0, Hh - 4, W, 1, 0xfff8ec); P.rect(0, Hh - 2, W, 2, 0xd8c8ac);
-    // stolarna: blå plaststolar med ryggstöd
+    // mattan: röd med mönstrad bård och fransar
+    P.rect(6, 31, 44, 56, 0x8c2e2a); P.rect(7, 32, 42, 54, 0xc8503e); P.rect(9, 34, 38, 50, 0xf0c88a); P.rect(10, 35, 36, 48, 0xd86048);
+    for (let y = 37; y < 83; y += 6) for (let x = 13 + ((y - 37) / 6 % 2) * 4; x < 45; x += 8) { P.px(x, y - 1, 0xf4a48c); P.px(x - 1, y, 0xf4a48c); P.px(x + 1, y, 0xf4a48c); P.px(x, y, 0xfff0a0); P.px(x, y + 1, 0xb04234); }
+    for (let x = 7; x < 49; x += 2) { P.px(x, 30, 0xfff0d0); P.px(x, 87, 0xfff0d0); }
+    // väggarna: tapet med grön panel, fönster, sidoväggar och låg framvägg
+    P.rect(0, 0, W, 3, 0xf0e4cc); P.rect(0, 0, W, 1, 0xfffdf4); P.rect(0, 2, W, 1, 0xc8b490);
+    for (let y = 3; y < 10; y++) for (let x = 0; x < W; x++) P.px(x, y, y > 6 ? (y === 7 ? 0xb8e08a : y === 9 ? 0x4e8a3a : x % 5 === 4 ? 0x62a044 : 0x7cc05a) : x % 4 === 0 ? 0xf6e6cf : 0xfff8ec);
+    P.rect(26, 0, 12, 10, T[1]); P.rect(26, 0, 12, 1, T[0]); P.rect(26, 0, 1, 10, T[0]); P.rect(28, 2, 8, 5, 0xc4ecf8); P.rect(28, 2, 3, 2, 0xffffff); P.px(36, 8, 0xf6d050);
+    P.rect(26, 10, 12, 3, 0x5a6a48); P.rect(27, 10, 10, 1, 0x8aa06a); for (let x = 28; x < 37; x += 2) P.px(x, 11, 0x46543a);       // dörrmattan
+    for (const x of [0, W - 3]) for (let y = 3; y < Hh; y++) for (let i = 0; i < 3; i++) P.px(x + i, y, y % 9 === 8 ? 0xd8c8ac : i === 0 ? 0xfffdf4 : i === 2 ? 0xd0bc98 : 0xf0e4cc);
+    P.rect(W - 3, 22, 3, 18, 0xdca866); P.rect(W - 3, 22, 3, 1, T[3]); P.rect(W - 3, 39, 3, 1, T[3]);
+    P.rect(0, Hh - 4, W, 4, 0xf0e4cc); P.rect(0, Hh - 4, W, 1, 0xfffdf4); P.rect(0, Hh - 2, W, 1, 0xd8c8ac); P.rect(0, Hh - 1, W, 1, 0xb0946c); for (let x = 9; x < W; x += 10) P.rect(x, Hh - 3, 1, 2, 0xd8c8ac);
+    // stolarna: blå skalstolar med blanka ben
     for (const [x, y] of STOLAR()) {
-      P.rect(x - 5, y - 15, 10, 6, 0x3d6cb8); P.rect(x - 5, y - 15, 10, 1, 0x7aaaee); P.rect(x - 4, y - 14, 8, 1, 0x5a90dc);
-      P.rect(x - 5, y - 9, 10, 5, 0x5a90dc); P.rect(x - 5, y - 9, 10, 1, 0xb8d8ff);
-      P.rect(x - 4, y - 4, 1, 3, 0x443e3c); P.rect(x + 3, y - 4, 1, 3, 0x443e3c);
+      P.rect(x - 4, y - 2, 9, 1, 0x8c3e30);
+      P.rect(x - 5, y - 15, 10, 7, 0x3d6cb8); P.rect(x - 4, y - 16, 8, 1, 0x7aaaee); P.rect(x - 5, y - 15, 1, 6, 0x7aaaee); P.rect(x - 3, y - 14, 6, 4, 0x5a90dc); P.rect(x - 3, y - 14, 5, 1, 0x9cc8f4);
+      P.rect(x - 5, y - 9, 10, 5, 0x5a90dc); P.rect(x - 5, y - 9, 10, 1, 0xb8d8ff); P.rect(x - 4, y - 8, 4, 1, 0x7aaaee); P.rect(x - 5, y - 5, 10, 1, 0x284a88);
+      for (const lx of [x - 4, x + 3]) { P.px(lx, y - 4, 0xd8d0c0); P.rect(lx, y - 3, 1, 2, 0x645e58); }
     }
     if (n >= 2) {
-      // kaffeautomaten: brun med kopphållare och knappar
-      P.rect(5, 1, 12, 19, 0x7c4a2a); P.rect(5, 1, 12, 2, 0xa46a3a); P.rect(6, 4, 10, 5, 0x2a1c1e); P.rect(7, 5, 5, 1, 0xf6d050); P.rect(7, 7, 7, 1, 0xff9a84);
+      // kaffeautomaten: varm träfront, kaffekopp på skylten, knappar och kopphållare
+      P.rect(5, 1, 12, 19, T[3]); P.rect(5, 1, 12, 1, T[0]); P.rect(5, 1, 1, 18, T[1]); P.rect(16, 2, 1, 18, T[4]);
+      P.rect(6, 3, 10, 6, 0x2a1c1e); P.rect(8, 5, 5, 3, 0xfff8ec); P.px(13, 6, 0xfff8ec); P.rect(8, 5, 5, 1, 0x96643c); P.px(9, 3, 0xd8c8ac); P.px(11, 4, 0xd8c8ac);
       for (let i = 0; i < 3; i++) P.rect(13, 10 + i * 2, 2, 1, [0xe8604c, 0x7cc05a, 0xf6d050][i]);
-      P.rect(7, 12, 5, 6, 0x443e3c); P.rect(8, 16, 3, 2, 0x645e58); P.rect(5, 19, 12, 1, 0x56321e);
+      P.rect(7, 11, 5, 7, 0x382c34); P.rect(8, 11, 3, 1, 0x8a8494); P.rect(7, 17, 5, 1, 0x8a8494); P.rect(5, 19, 12, 1, 0x3a2012);
     }
     if (n >= 3) {
       // snacksautomaten: blå med glasfront och tre hyllor med godis
-      P.rect(41, 1, 12, 19, 0x3d6cb8); P.rect(41, 1, 12, 2, 0x7aaaee); P.rect(42, 4, 8, 12, 0xc4ecf8);
+      P.rect(41, 1, 12, 19, 0x3d6cb8); P.rect(41, 1, 12, 1, 0x9cc8f4); P.rect(41, 1, 1, 18, 0x7aaaee); P.rect(52, 2, 1, 18, 0x284a88); P.rect(43, 2, 7, 1, 0xfff0a0);
+      P.rect(42, 4, 8, 12, 0xe0f6ff);
       const f = [0xe8604c, 0xf6d050, 0x7cc05a, 0xa874d0, 0xf6a04a, 0xff9a84];
-      for (let r = 0; r < 3; r++) for (let i = 0; i < 3; i++) P.rect(43 + i * 2 + (r % 2), 5 + r * 4, 2, 2, f[(r * 3 + i) % f.length]);
-      P.rect(50, 6, 2, 6, 0x284a88); P.px(50, 7, 0xf6d050); P.rect(42, 17, 8, 2, 0x2a1c1e); P.rect(41, 19, 12, 1, 0x284a88);
+      for (let r = 0; r < 3; r++) { for (let i = 0; i < 3; i++) { P.rect(43 + i * 2 + (r % 2), 5 + r * 4, 1, 2, f[(r * 3 + i) % f.length]); } P.rect(42, 7 + r * 4, 8, 1, 0x7a9ab8); }
+      P.px(48, 4, 0xffffff); P.px(47, 5, 0xffffff);
+      P.rect(50, 5, 2, 7, 0x284a88); P.px(50, 6, 0xf6d050); P.px(50, 8, 0xfff8ec); P.px(50, 10, 0xfff8ec); P.rect(42, 17, 8, 2, 0x2a1c1e); P.rect(43, 17, 6, 1, 0x4e4a52); P.rect(41, 19, 12, 1, 0x1c3666);
     }
-    P.rect(46, 92, 7, 6, 0xc8503e); P.ellips(49, 89, 4, 3, 0x67a63e); P.px(48, 88, 0xa8d65a);
-    if (n >= 4) { P.rect(18, 2, 9, 7, 0x2a1c1e); P.rect(19, 3, 7, 5, 0x3e9ad0); P.rect(21, 9, 3, 1, 0x645e58); }   // tv:n på väggen
+    vaxt(W - 14, 88);
+    // tidningsbordet nere till vänster
+    P.rect(6, 92, 14, 6, T[1]); P.rect(6, 92, 14, 1, T[0]); P.rect(6, 97, 14, 1, T[3]); P.rect(7, 98, 2, 4, T[3]); P.rect(17, 98, 2, 4, T[3]); P.rect(8, 93, 4, 3, 0xe8604c); P.rect(8, 93, 4, 1, 0xfff8ec); P.rect(13, 94, 4, 2, 0x7ccbe6); P.px(13, 94, 0xffffff);
+    if (n >= 4) { P.rect(18, 2, 9, 7, 0x2a1c1e); P.rect(18, 2, 9, 1, 0x645e58); P.rect(19, 3, 7, 5, 0x3e9ad0); P.rect(21, 9, 3, 1, 0x645e58); }   // tv:n på väggen
+    else { P.rect(19, 3, 5, 4, T[2]); P.rect(20, 4, 3, 2, 0x7ccbe6); P.px(21, 5, 0x62ac5e); }                                                      // en tavla
     P.kontur();
     return P.canvas();
   });
@@ -177,27 +196,34 @@ export function ritaForare(t, lista, synlig) {
 // ---------- lekplatsen ----------
 export function lekBild(n) {
   return minns('lek' + n, () => {
-    const P = A().Pix(LEK.w, LEK.h), hash = A().hash;
-    // mjukt underlag i ljust grönt och ett staket med stolpar
-    for (let y = 4; y < LEK.h - 2; y++) for (let x = 2; x < LEK.w - 2; x++) P.px(x, y, hash(x >> 2, y >> 2, 9) < 0.5 ? 0xb8e08a : 0xacd880);
-    for (let x = 2; x < LEK.w - 2; x++) { P.px(x, 4, 0xc98e52); P.px(x, LEK.h - 3, 0xc98e52); if (x % 6 === 2) { P.rect(x, 2, 2, 4, 0xa46a3a); P.rect(x, LEK.h - 5, 2, 4, 0xa46a3a); } }
-    for (let y = 4; y < LEK.h - 2; y++) { P.px(2, y, 0xc98e52); P.px(LEK.w - 3, y, 0xc98e52); if (y % 6 === 4) { P.rect(1, y, 2, 2, 0xa46a3a); P.rect(LEK.w - 4, y, 2, 2, 0xa46a3a); } }
-    // sandlådan
-    P.rect(5, 52, 20, 18, 0xa46a3a); P.rect(5, 52, 20, 1, 0xe8b878); P.rect(7, 54, 16, 14, 0xe2c27e);
-    for (let i = 0; i < 7; i++) P.px(8 + ((hash(i, 1, 4) * 14) | 0), 55 + ((hash(i, 2, 4) * 12) | 0), i % 2 ? 0xf2dca0 : 0xc8a062);
-    P.rect(18, 63, 3, 3, 0xe8604c); P.rect(18, 63, 3, 1, 0xff9a84);                       // en hink i sanden
-    // gungan: en ställning med en bom överst
-    P.rect(30, 10, 2, 24, 0x645e58); P.rect(50, 10, 2, 24, 0x645e58); P.rect(29, 9, 24, 3, 0xe8604c); P.rect(29, 9, 24, 1, 0xff9a84);
+    const P = A().Pix(LEK.w, LEK.h), hash = A().hash, T = KO.TRA, W = LEK.w, Hh = LEK.h;
+    // gräset med klippta ränder, gummimattor under gungan och kanan
+    for (let y = 4; y < Hh - 2; y++) for (let x = 2; x < W - 2; x++) { const r = hash(x, y, 9); P.px(x, y, r < 0.03 ? 0xd4f0a4 : r > 0.97 ? 0x8cc060 : ((x + y) >> 3) % 2 ? 0xb4de86 : 0xa6d478); }
+    const matta = (x, y, w, h, c) => { P.rect(x, y, w, h, c[2]); P.rect(x, y, w, h - 1, c[1]); P.rect(x, y, w, 1, c[0]); for (let j = 2; j < h - 1; j += 3) for (let i = 2 + (j % 2); i < w - 1; i += 4) P.px(x + i, y + j, c[2]); };
+    matta(32, 20, 18, 22, [0xf8d8a0, 0xe8b878, 0xc8945a]);
+    if (n >= 2) matta(9, 38, 14, 10, [0x9cc8f4, 0x7aaaee, 0x5a90dc]);
+    // staketet: plankor i glada färger med runda toppar
+    const FG = [[0xff9a84, 0xe8604c], [0xfff0a0, 0xf6d050], [0x9cc8f4, 0x5a90dc], [0xb8e08a, 0x7cc05a]];
+    for (const y of [0, Hh - 8]) { P.rect(1, y + 3, W - 2, 1, T[0]); P.rect(1, y + 4, W - 2, 1, T[2]); for (let x = 1, i = 0; x < W - 3; x += 5, i++) { const f = FG[i % 4]; P.rect(x, y + 1, 3, 6, f[1]); P.rect(x, y + 1, 1, 6, f[0]); P.px(x + 1, y, f[0]); } }
+    for (let y = 7, i = 0; y < Hh - 9; y += 5, i++) for (const x of [0, W - 3]) { const f = FG[(i + 1) % 4]; P.rect(x, y, 3, 4, f[1]); P.rect(x, y, 3, 1, f[0]); P.rect(x + 1, y + 4, 1, 1, T[2]); }
+    // sandlådan med träkant, sandslott, hink och spade
+    P.rect(5, 52, 20, 19, T[2]); P.rect(5, 52, 20, 2, T[0]); P.rect(5, 52, 1, 18, T[0]); P.rect(5, 70, 20, 1, T[4]); P.rect(7, 54, 16, 15, 0xecd092); P.rect(7, 54, 16, 1, 0xc8a062);
+    for (let i = 0; i < 16; i++) P.px(8 + ((hash(i, 1, 4) * 14) | 0), 56 + ((hash(i, 2, 4) * 12) | 0), i % 2 ? 0xfbeabc : 0xd0a868);
+    P.rect(19, 57, 3, 4, 0xd8b070); P.rect(19, 57, 1, 4, 0xfbeabc); P.px(19, 56, 0xfbeabc); P.px(21, 56, 0xd8b070);
+    P.rect(18, 64, 4, 3, 0xe8604c); P.rect(18, 64, 4, 1, 0xff9a84); P.px(19, 63, 0x8a8278); P.px(20, 63, 0x8a8278);
+    // gungan: en ställning med snedben och en bom överst
+    for (const x of [30, 50]) { P.linje(x + 1, 11, x - 1, 34, 0x3d6cb8); P.linje(x + 1, 11, x + 2, 34, 0x3d6cb8); P.linje(x, 11, x - 2, 34, 0x9cc8f4); }
+    P.rect(29, 9, 24, 3, 0xe8604c); P.rect(29, 9, 24, 1, 0xff9a84); P.rect(29, 11, 24, 1, 0xb83838); for (const x of [37, 45]) P.px(x, 11, 0xfff0a0);
     if (n >= 2) {
-      // rutschkanan: stege upp till en plattform och en gul kana ner
-      P.rect(5, 12, 4, 30, 0x7c4a2a); for (let y = 14; y < 42; y += 4) P.rect(5, y, 4, 1, 0xc98e52);
-      P.rect(9, 8, 12, 9, 0x3d6cb8); P.rect(9, 8, 12, 2, 0x7aaaee);
-      P.rect(12, 17, 7, 26, 0xf6d050); P.rect(12, 17, 2, 26, 0xfff0a0); P.rect(17, 17, 2, 26, 0xd8a030);
+      // rutschkanan: stege, torn med tak och en gul kana med höga kanter
+      P.rect(5, 12, 5, 30, T[3]); P.rect(5, 12, 1, 30, T[0]); P.rect(9, 12, 1, 30, T[2]); for (let y = 14; y < 42; y += 4) { P.rect(6, y, 3, 1, T[0]); P.rect(6, y + 1, 3, 1, T[2]); }
+      P.rect(9, 9, 13, 8, 0x3d6cb8); P.rect(9, 9, 13, 1, 0x9cc8f4); for (let x = 11; x < 22; x += 3) P.rect(x, 10, 1, 6, 0x7aaaee); P.rect(9, 16, 13, 1, 0x284a88);
+      P.rect(11, 17, 9, 26, 0xd8a030); P.rect(12, 17, 7, 26, 0xf6d050); P.rect(11, 17, 1, 26, 0xfff0a0); P.rect(14, 17, 2, 25, 0xfff0a0); P.rect(11, 42, 9, 1, 0xa87020);
     }
     if (n >= 3) {
-      // studsmattan
-      P.ellips(41, 58, 10, 7, 0x3d6cb8); P.ellips(41, 58, 8, 5, 0x443e3c); P.ellips(39, 56, 3, 1, 0x645e58);
-    }
+      // studsmattan med blå kantskydd och fjädrar
+      P.ellips(41, 61, 11, 7, 0x6a9a48); P.ellips(41, 58, 11, 7, 0x284a88); P.ellips(41, 57, 11, 7, 0x5a90dc); P.ellips(40, 56, 9, 5, 0x9cc8f4); P.ellips(41, 57, 8, 5, 0x382c34); P.ellips(39, 55, 4, 2, 0x5e5658);
+    } else { P.ellips(41, 60, 7, 4, 0x7cb04c); KO.krona(P, [[41, 56, 7, 5]], KO.GRON, 44, 1); P.px(38, 54, 0xf6a0c0); P.px(43, 57, 0xf6a0c0); P.px(44, 53, 0xfff8ec); }
     P.kontur();
     return P.canvas();
   });
@@ -243,29 +269,51 @@ export function ritaLek(t, lista, synlig) {
 }
 
 // ---------- korvkiosken vid gatan ----------
-export function korvBild(n) {
-  return minns('korv' + n, () => {
-    const P = A().Pix(KORV.w, KORV.h);
-    P.skugga(22, 41, 20, 3, 0.3);
+function korvFram(n) {
+  return minns('korvfram' + n, () => {
+    const P = A().Pix(KORV.w, KORV.h), T = KO.TRA;
+    const flaska = (x, y, f) => { P.rect(x, y + 1, 2, 4, f[1]); P.px(x, y + 1, f[0]); P.px(x, y, f[2]); };
     if (n === 1) {
-      // korvvagnen: en vagn med grill och ett randigt parasoll
-      P.rect(8, 26, 28, 12, 0xd8d0c0); P.rect(8, 26, 28, 2, 0xf0ece4); P.rect(8, 37, 28, 1, 0x8a8278);
-      P.rect(11, 29, 22, 3, 0x443e3c); for (let i = 0; i < 4; i++) P.rect(13 + i * 5, 30, 3, 1, 0xc8503e);
-      P.ellips(13, 39, 3, 3, 0x443e3c); P.ellips(31, 39, 3, 3, 0x443e3c);
-      P.rect(21, 12, 2, 14, 0x8a8278);
-      P.ellips(22, 11, 16, 8, 0xe8604c); for (let a = 0; a < 8; a += 2) { const x0 = 22 + Math.round(Math.cos(a * Math.PI / 4) * 14), y0 = 11 + Math.round(Math.sin(a * Math.PI / 4) * 7); P.linje(22, 11, x0, y0, 0xfff8ec); }
-      P.ellips(20, 9, 4, 2, 0xff9a84);
+      // korvvagnen: grill med korvar, röd list och ekerhjul
+      P.rect(5, 27, 27, 11, 0xf0ece4); P.rect(5, 27, 27, 1, 0xffffff); P.rect(31, 28, 1, 10, 0xb0a898); P.rect(5, 32, 27, 2, 0xe8604c); P.rect(5, 32, 27, 1, 0xff9a84); P.rect(5, 37, 27, 1, 0x8a8278);
+      P.rect(7, 28, 15, 3, 0x382c34); for (let i = 0; i < 4; i++) { P.rect(8 + i * 3.5, 28, 3, 2, 0xc8503e); P.px(8 + i * 3.5, 28, 0xff9a84); }
+      flaska(24, 24, KO.FF.rod); flaska(27, 24, KO.FF.gul);
+      for (const x of [11, 26]) { P.ellips(x, 38, 4, 4, 0x443e3c); P.ellips(x, 38, 2, 2, 0xd8d0c0); P.px(x, 38, 0xe8604c); }
+      P.rect(32, 30, 5, 1, T[2]); P.rect(32, 29, 5, 1, T[0]);
     } else {
-      // kiosken: ett litet hus med gul-röd markis, en skylt med en korv och en disk
-      P.rect(4, 10, 36, 26, 0xfff4dc); P.rect(4, 10, 36, 1, 0xfff8ec); P.rect(39, 10, 1, 26, 0xd8c8ac);
-      P.rect(2, 4, 40, 7, 0xf6d050); for (let x = 2; x < 42; x += 6) P.rect(x, 4, 3, 7, 0xe8604c); P.rect(2, 10, 40, 1, 0xc23e3a);
-      P.rect(10, 14, 24, 10, 0x7c4a2a); P.rect(11, 15, 22, 8, 0x443e3c);
-      P.rect(13, 18, 12, 3, 0xe8b878); P.rect(14, 17, 10, 2, 0xc8503e); P.px(15, 17, 0xff9a84); P.rect(16, 19, 6, 1, 0xf6d050);   // korv i bröd på skylten
-      P.rect(4, 28, 36, 8, 0xc98e52); P.rect(4, 28, 36, 1, 0xe8b878);
-      if (n >= 3) { P.rect(0, 0, 44, 2, 0x645e58); for (let x = 2; x < 44; x += 5) P.px(x, 2, [0xfff0a0, 0xff9a84, 0xb8d8ff][(x / 5 | 0) % 3]); }
+      // disken med korvar på fat, ketchup och senap, och markisen med korven på taket
+      P.rect(3, 29, 38, 11, 0xfff4dc); P.rect(2, 28, 40, 3, T[1]); P.rect(2, 28, 40, 1, T[0]); P.rect(2, 30, 40, 1, T[3]); P.rect(3, 34, 38, 3, 0xe8604c); P.rect(3, 34, 38, 1, 0xff9a84); P.rect(3, 39, 38, 1, 0xb0946c);
+      for (let x = 6; x < 40; x += 6) P.rect(x, 35, 3, 1, 0xf6d050);
+      P.rect(5, 26, 9, 2, 0xe8b878); P.rect(5, 25, 9, 1, 0xc8503e); P.px(6, 25, 0xff9a84); P.px(9, 25, 0xf6d050); P.px(12, 25, 0xf6d050);
+      flaska(32, 23, KO.FF.rod); flaska(35, 23, KO.FF.gul); flaska(38, 23, KO.FF.gron);
+      KO.markis(P, 1, 5, 42, 8, [0xff9a84, 0xe8604c, 0xb83838], [0xfff0a0, 0xf6d050, 0xd8a030], 5);
+      P.rect(12, 3, 20, 5, 0xe8b878); P.rect(13, 3, 18, 1, 0xf8dca8); P.rect(12, 7, 20, 1, 0xa46a3a); P.rect(10, 1, 24, 4, 0xc8503e); P.rect(11, 0, 22, 1, 0xff9a84); P.rect(11, 4, 22, 1, 0x8c2e2a); for (let x = 12; x < 32; x++) P.px(x, 2 + ((x >> 1) % 2), 0xf6d050);
+      if (n >= 3) for (let x = 2, i = 0; x < 43; x += 5, i++) { P.px(x, 13, 0x645e58); P.rect(x, 14, 1, 1, [0xfff0a0, 0xff9a84, 0xb8d8ff, 0xb8f0a0][i % 4]); }
     }
     P.kontur();
     return P.canvas();
+  });
+}
+export function korvBild(n) {
+  return minns('korv' + n, () => {
+    const P = A().Pix(KORV.w, KORV.h), T = KO.TRA;
+    P.skugga(22, 41, 20, 2, 0.3);
+    if (n === 1) {
+      // parasollet bakom vagnen
+      P.rect(34, 12, 2, 28, T[2]); P.rect(34, 12, 1, 28, T[0]); P.rect(31, 39, 8, 2, 0x645e58);
+      for (let y = 0; y < 12; y++) { const b = Math.round(Math.sqrt(1 - ((11 - y) / 12) ** 2) * 14); for (let x = -b; x <= b; x++) { const del = Math.floor(((x / Math.max(1, b)) + 1) * 3.49); P.px(29 + x + (x > 14 ? 0 : 0), y + 1, del % 2 ? (y < 4 ? 0xffffff : x > b * 0.5 ? 0xd8c8ac : 0xfff8ec) : y < 4 ? 0xff9a84 : x > b * 0.5 ? 0xb83838 : 0xe8604c); } }
+      P.rect(29, 0, 1, 1, 0xf6d050);
+    } else {
+      // kioskens rum: trävägg, hylla med läsk och en grytbrits i lampljus
+      P.rect(3, 10, 38, 30, 0x96643c); for (let x = 3; x < 41; x++) for (let y = 13; y < 28; y++) P.px(x, y, x % 6 === 5 ? 0x7c4a2a : y < 15 ? 0x7c4a2a : 0xb87c48);
+      P.rect(3, 10, 2, 30, 0xfff4dc); P.rect(39, 10, 2, 30, 0xd8c8ac);
+      for (const y of [19, 25]) { P.rect(6, y, 32, 1, T[0]); P.rect(6, y + 1, 32, 1, T[4]); }
+      for (let i = 0; i < 9; i++) { const f = [KO.FF.rod, KO.FF.gron, KO.FF.gul, KO.FF.bla][i % 4]; if (i < 3 || i > 5) { P.rect(7 + i * 3.5, 15, 2, 4, f[1]); P.px(7 + i * 3.5, 15, f[0]); } }
+    }
+    P.kontur();
+    const c = P.canvas();
+    c.getContext('2d').drawImage(korvFram(n), 0, 0);
+    return c;
   });
 }
 const KORVSALJ = { ...utseende(91, 'kund'), keps: true, troja: 2 };
@@ -317,13 +365,13 @@ export function ritaGatan(t, dt, lista, synlig) {
   }
   // korvförsäljaren: står bakom disken och vänder korvarna, och det ångar från grillen
   if (n && synlig(KORV.y, KORV.y + KORV.h)) {
-    const fy = KORV.y + (n === 1 ? 26 : 29);
+    const fy = KORV.y + 36;
     lista.push({ y: fy, rita: () => {
       const [sx, sy] = tillSkarm(KORV.disk - 8 + (n === 1 ? -6 : 0), fy - 26), vand = vidKiosk ? 0 : Math.floor(t / 2) % 3;
       bild(figur(KORVSALJ, vand === 1 ? 2 : 0, 0), sx, sy, vand === 2);
-      if (Math.floor(t * 3) % 3 === 0) { const [gx, gy] = tillSkarm(KORV.x + 17 + (Math.floor(t) % 3) * 4, KORV.y + 26); px(gx, gy - (Math.floor(t * 6) % 3), 'rgba(255,248,236,0.8)'); }
+      if (Math.floor(t * 3) % 3 === 0) { const [gx, gy] = tillSkarm(KORV.x + 17 + (Math.floor(t) % 3) * 4, KORV.y + 23); px(gx, gy - (Math.floor(t * 6) % 3), 'rgba(255,248,236,0.8)'); }
     } });
-    if (n >= 2) lista.push({ y: fy + 1, rita: () => { const [sx, sy] = tillSkarm(KORV.x + 4, KORV.y + 28); rect(sx, sy, 36, 8, '#c98e52'); rect(sx, sy, 36, 1, '#e8b878'); rect(sx, sy + 7, 36, 1, '#7c4a2a'); } });
+    lista.push({ y: fy + 1, rita: () => { const [sx, sy] = tillSkarm(KORV.x, KORV.y); bild(korvFram(n), sx, sy); } });
   }
 }
 export { GANG_X };
