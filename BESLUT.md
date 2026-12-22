@@ -212,3 +212,4 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
 - 2026-12-22 avbockat mot APPLE-FEL.md före 1.0.2: SDK, ikoner utan alfa och namnet på telefonen (inskickskoll), inga prisord utanför
   beskrivningen (2.3.7), inga andra plattformar i texterna (2.3.10), bilderna visar riktigt spel (2.3.3), det byggda spelet startar utan
   nät utan sidfel (2.1a, provat i webbläsare och inte på telefon), inga nya köp (3.1.1), likhetskollen under 30 % (4.3a), ljudets r.ok-fälla rättad.
+- 2026-12-22 18:08: **1.0.2 (5) inskickad till App Review** (inskick 126e84ac, WAITING_FOR_REVIEW, AFTER_APPROVAL, 174 länder utan Kina). 180 bilder uppe. Uppladdningen tog lång tid eftersom den delade API-nyckeln fick 429 (timkvoten).

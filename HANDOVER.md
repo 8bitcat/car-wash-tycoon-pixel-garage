@@ -15,7 +15,7 @@ grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 - **1.0.1 (bygge 4) är ute i App Store** sedan 21 dec kväll (inskick `0227cba6`). Bussdepån och alla 8 köp APPROVED.
   Med i inskicket: det nya köpet `bussdepa` (Bussdepå, $2.99, id 6850329519, 15 språk, granskningsbild), 180 nya
   skärmbilder (15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk och granskningsnoter som nämner Bussdepån.
-- **1.0.2 (bygge 5)**: ny ikon, 180 nya bilder med rubriker, Nyheter på 15 språk. Status: se sista raderna i BESLUT.md.
+- **1.0.2 (bygge 5)**: ny ikon, 180 nya bilder med rubriker, Nyheter på 15 språk. **Inskickad 22 dec 18:08** (inskick `126e84ac`), väntar på granskning, släpps efter godkännande.
 - **TestFlight:** bygge 5 (1.0.2) VALID och IN_BETA_TESTING, INSTALLED.
 - **Självuppdateringen** står på **1.0.16** (tagg v1.0.16). Bussdepå-koden finns redan där, men köpet syns bara när
   App Store svarar med produkten (`KOP.bussdepa.ny` → `shop.finns`). Appen 1.0 visar alltså inget köp som inte går att göra.
@@ -28,15 +28,15 @@ grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 - 1.0.1 med Bussdepå-köpet och nya bilder (np3) inskickad.
 
 ## Väntar på
-- Inget. Apple har godkänt 1.0.1, inget i byggkön eller grafikkortets kö. Nästa App Store-version behövs bara för nya köp eller ändringar i app/.
+- Apples granskning av 1.0.2 (inskick `126e84ac`). Inga nya köp i den. Under tiden går inga självuppdateringar ut: ändringar byggs till TestFlight som 1.0.2 nästa byggnummer.
 
 ## Nästa steg när tornet väcker
-1. **1.0.1 godkänd:** inget att göra för att släppa (AFTER_APPROVAL). Kolla `node app/tools/asc-app.mjs koll` och
-   `node app/tools/asc-iap.mjs lista` (bussdepa APPROVED), skriv en rad i BESLUT.md, `python fas.py slappt "1.0.1 ute <datum>"`,
+1. **1.0.2 godkänd:** inget att göra för att släppa (AFTER_APPROVAL). Kolla `node app/tools/asc-app.mjs koll` och
+   `node app/tools/asc-iap.mjs lista` (bussdepa APPROVED), skriv en rad i BESLUT.md, `python fas.py slappt "1.0.2 ute <datum>"`,
    `klart.mjs --typ slappt`, spara release-memory. Bussdepån syns då av sig själv i alla appar med 1.0.15 eller senare.
 2. **Frågor eller avslag:** svara i Resolution Center. Läs `D:\GamesProjects\APPLE-FEL.md`, rätta, nytt bygge via byggkön:
    `jobb.mjs ny --ko bygg …`, sedan i Git Bash
-   `MSYS_NO_PATHCONV=1 node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs kor <jobb> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/car-wash-tycoon-pixel-garage/ios-linux/bygg.sh carwash 1.0.1`
+   `MSYS_NO_PATHCONV=1 node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs kor <jobb> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/car-wash-tycoon-pixel-garage/ios-linux/bygg.sh carwash 1.0.2`
    (utan `MSYS_NO_PATHCONV=1` blir sökvägen `C:/Program Files/Git/mnt/d/…` och jobbet faller med exit 127).
    Därefter `node app/tools/asc-testflight.mjs --bundle io.eightbitcat.carwashtycoonpixelgarage`, `asc-app.mjs bygge`, `koll`, `skicka`.
    Avslag bara på köpet: rätta det med `asc-iap.mjs` och skicka om.
