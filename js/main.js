@@ -5,7 +5,7 @@
 // (dra för att se mer) och längst ner kontrollbordet med fyra runda knappar och butiksautomaten.
 import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP as APPNAMN } from './config.js';
 import * as skarm from './skarm.js';
-import { ikon } from './grafik.js';
+import { ikon, storIkon } from './grafik.js';
 import * as lager from './lager.js';
 import * as D from './data.js';
 import * as fabrik from './fabrik.js';
@@ -521,10 +521,10 @@ async function laddaFlerSpel() {
 // ---------- skärmen ----------
 const AUTOMAT_H = 28, SKYLT_H = 26, BORD_H = 44;
 const BORD = [
-  { id: 'hallar', ikon: 'hall', namn: ['Halls', 'Hallar'], ruta: 'hallar', lampa: () => kanHallar() },
-  { id: 'omraden', ikon: 'omrade', namn: ['Around', 'Runtom'], ruta: 'omraden', lampa: () => kanOmrade() },
-  { id: 'platser', ikon: 'plats', namn: ['Places', 'Platser'], ruta: 'platser', lampa: () => kanFlyttaNu() },
-  { id: 'bok', ikon: 'bok', namn: ['Car Book', 'Bilboken'], ruta: 'bok', lampa: () => false },
+  { id: 'hallar', namn: ['Halls', 'Hallar'], ruta: 'hallar', lampa: () => kanHallar() },
+  { id: 'omraden', namn: ['Around', 'Runtom'], ruta: 'omraden', lampa: () => kanOmrade() },
+  { id: 'platser', namn: ['Places', 'Platser'], ruta: 'platser', lampa: () => kanFlyttaNu() },
+  { id: 'bok', namn: ['Car Book', 'Bilboken'], ruta: 'bok', lampa: () => false },
 ];
 function ritaAllt(t, dt) {
   const sy = V.top + AUTOMAT_H + SKYLT_H, bordY = V.H - V.bot - BORD_H;
@@ -619,7 +619,8 @@ function ritaAutomat(t) {
 function tra(x, y, w, h) {
   rect(x, y, w, h, PAL.tra3);
   for (let yy = y + 1; yy < y + h; yy += 8) { rect(x, yy, w, 1, PAL.tra2); rect(x, yy + 7, w, 1, PAL.tra4); }
-  for (let yy = y + 1, n = 0; yy < y + h; yy += 8, n++) for (let xx = x + 20 + ((n * 71) % 97); xx < x + w; xx += 97) { rect(xx, yy + 1, 1, 6, PAL.tra4); px(xx + 1, yy + 1, PAL.tra2); }
+  for (let yy = y + 1, n = 0; yy < y + h; yy += 8, n++) for (let xx = x + 20 + ((n * 71) % 97); xx < x + w; xx += 97) { rect(xx, yy + 1, 1, 6, PAL.tra4); px(xx + 1, yy + 1, PAL.tra2); px(xx - 2, yy + 3, PAL.tra4); px(xx + 3, yy + 3, PAL.tra4); }
+  for (let yy = y + 1, n = 0; yy < y + h; yy += 8, n++) for (let xx = x + 7 + ((n * 37) % 29); xx < x + w - 12; xx += 41) { rect(xx, yy + 3, 9, 1, '#6e4024'); rect(xx + 6, yy + 5, 7, 1, '#8a5430'); }
 }
 
 // ---------- dagens mål på pergament, och små skyltar för gåvan, specialbilen och kompisarna ----------
@@ -703,9 +704,10 @@ function ritaKontrollbord(t, y) {
     rect(fx + 1, fy + 1, fw - 2, 22, nere ? PAL.pap1 : PAL.tra1);
     rect(fx + 1, fy + 1, fw - 2, 1, nere ? PAL.pap0 : PAL.tra0);
     rect(fx + 1, fy + 22, fw - 2, 1, nere ? PAL.pap3 : PAL.tra2);
+    rect(fx + 1, fy + 24, fw - 2, 1, PAL.tra4);
+    if (!nere) { rect(fx + 1, fy + 2, 1, 20, PAL.tra0); rect(fx + 3, fy + 7, 3, 1, PAL.tra2); rect(fx + fw - 7, fy + 16, 4, 1, PAL.tra2); }
     if (nere) { rect(fx, fy, fw, 1, PAL.gul1); rect(fx, fy + 23, fw, 1, PAL.gul1); rect(fx, fy, 1, 24, PAL.gul1); rect(fx + fw - 1, fy, 1, 24, PAL.gul1); }
-    const ic = ikon(b.ikon);
-    bild(ic, Math.round(cx - ic.width / 2), fy + 6);
+    bild(storIkon(b.id), Math.round(cx - 10), fy + 3 + (nere ? 1 : 0));
     let s = namn[i];
     const fri = (i < BORD.length - 1 ? vanster[i + 1] - 3 : V.W - butikW - 7) - Math.max(2, vanster[i]);
     while (textW(s) > fri && s.length > 3) s = s.slice(0, -2) + '.';

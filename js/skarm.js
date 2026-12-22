@@ -101,12 +101,17 @@ export function panel(x, y, w, h, typ = 'papp') {
   rect(x + 2, y + h - 3, w - 4, 1, P[2]); rect(x + 2, y + h - 2, w - 4, 1, P[3]);
   if (typ === 'plo') { for (let yy = y + 7; yy < y + h - 4; yy += 7) rect(x + 2, yy, w - 4, 1, P[2]); return; }
   if (h < 30 || w < 30) return;
-  const c = P[3], i = 4;
-  rect(x + i + 3, y + i, w - 2 * i - 6, 1, c); rect(x + i + 3, y + h - 2 - i, w - 2 * i - 6, 1, c);
-  rect(x + i, y + i + 3, 1, h - 2 * i - 7, c); rect(x + w - 1 - i, y + i + 3, 1, h - 2 * i - 7, c);
-  for (const [cx, cy, sx, sy] of [[x + i, y + i, 1, 1], [x + w - 1 - i, y + i, -1, 1], [x + i, y + h - 2 - i, 1, -1], [x + w - 1 - i, y + h - 2 - i, -1, -1]]) {
-    px(cx, cy, P[4]); px(cx + sx, cy, P[4]); px(cx, cy + sy, P[4]); px(cx + sx, cy + sy, P[4]);
-    px(cx + 3 * sx, cy + 2 * sy, c); px(cx + 2 * sx, cy + 3 * sy, c);
+  // stora rutor: en träram med ljus ovankant, ådring och mässingsbeslag i hörnen, och papper med en svag skugga innanför
+  const R = 4, [t0, t1, t2, t3] = [PAL.tra0, PAL.tra1, PAL.tra2, PAL.tra3];
+  rect(x + 1, y + 1, w - 2, R - 1, t1); rect(x + 1, y + h - R, w - 2, R - 1, t2); rect(x + 1, y + 1, R - 1, h - 2, t1); rect(x + w - R, y + 1, R - 1, h - 2, t2);
+  rect(x + 2, y + 1, w - 4, 1, t0); rect(x + 1, y + 2, 1, h - 4, t0); rect(x + 2, y + h - 2, w - 4, 1, t3); rect(x + w - 2, y + 2, 1, h - 4, t3);
+  for (let xx = x + 14; xx < x + w - 16; xx += 23) { rect(xx, y + 2, 8, 1, t2); rect(xx + 5, y + h - 3, 8, 1, t3); }
+  for (let yy = y + 14; yy < y + h - 16; yy += 23) { rect(x + 2, yy, 1, 8, t2); rect(x + w - 3, yy + 5, 1, 8, t3); }
+  rect(x + R, y + R, w - 2 * R, 1, t3); rect(x + R, y + R, 1, h - 2 * R, t3);
+  rect(x + R + 1, y + R + 1, w - 2 * R - 1, 1, P[2]); rect(x + R + 1, y + R + 1, 1, h - 2 * R - 1, P[2]);
+  rect(x + R + 1, y + h - R - 1, w - 2 * R - 1, 1, P[0]); rect(x + w - R - 1, y + R + 1, 1, h - 2 * R - 1, P[0]);
+  for (const [cx, cy] of [[x + 1, y + 1], [x + w - 7, y + 1], [x + 1, y + h - 7], [x + w - 7, y + h - 7]]) {
+    rect(cx, cy, 6, 6, PAL.gul3); rect(cx, cy, 5, 5, PAL.gul1); rect(cx, cy, 5, 1, PAL.gul0); rect(cx, cy, 1, 5, PAL.gul0); rect(cx + 2, cy + 2, 2, 2, PAL.gul4); px(cx + 2, cy + 2, PAL.vit);
   }
 }
 // rubriken: en träskylt med grädde text (Drömgårdens «Vattenkanna»-skylt). Annan färg f ger en målad skylt.
@@ -118,7 +123,8 @@ export function band(cx, y, s, f) {
   rund(x + 1, y + 1, w - 2, h - 2, 1, tra ? PAL.tra3 : f);
   rect(x + 2, y + 1, w - 4, 1, tra ? PAL.tra2 : 'rgba(255,248,236,0.4)');
   rect(x + 2, y + h - 3, w - 4, 1, tra ? PAL.tra4 : 'rgba(30,26,20,0.26)');
-  for (const sx of [x + 3, x + w - 5]) { px(sx, y + 7, PAL.tra4); px(sx, y + 6, PAL.tra1); }
+  if (tra) { rect(x + 2, y + 2, w - 4, 1, PAL.tra1); for (let xx = x + 9; xx < x + w - 12; xx += 17) { rect(xx, y + 4, 6, 1, '#6e4024'); rect(xx + 4, y + 10, 7, 1, '#6e4024'); } }
+  for (const sx of [x + 3, x + w - 5]) { rect(sx, y + 6, 2, 2, PAL.gul3); px(sx, y + 6, PAL.gul0); }
   text(g, s, cx, y + 4, { align: 'c', color: PAL.vit, shadow: PAL.tra4 });
 }
 
@@ -137,7 +143,8 @@ export function platta(x, y, w, h, farg = 'gul', nere = false) {
   rund(tx + 1, ty + 1, w - 2, th + fotH - 2, 1, fot);
   rund(tx + 1, ty + 1, w - 2, th - 2, 1, yta);
   rect(tx + 2, ty + 1, w - 4, 1, kant);
-  if (w > 14) rect(tx + w - 5, ty + 2, 2, 1, kant);
+  rect(tx + 1, ty + 2, 1, th - 5, kant); rect(tx + 2, ty + th - 2, w - 4, 1, 'rgba(30,26,20,0.16)');
+  if (w > 14) { rect(tx + w - 5, ty + 2, 2, 1, kant); px(tx + w - 3, ty + 3, kant); }
   return ty;
 }
 export function knappRita(x, y, w, h, s, o = {}) {
@@ -154,7 +161,7 @@ export function stapel(x, y, w, h, del, f = PAL.gul2, bak = PAL.plo4) {
   rect(x, y, w, h, PAL.kontur);
   rect(x + 1, y + 1, w - 2, h - 2, bak);
   const fyll = Math.round((w - 2) * Math.min(1, Math.max(0, del)));
-  if (fyll > 0) { rect(x + 1, y + 1, fyll, h - 2, f); rect(x + 1, y + 1, fyll, 1, 'rgba(255,248,236,0.35)'); }
+  if (fyll > 0) { rect(x + 1, y + 1, fyll, h - 2, f); rect(x + 1, y + 1, fyll, 1, 'rgba(255,248,236,0.45)'); if (h > 4) rect(x + 1, y + h - 2, fyll, 1, 'rgba(30,26,20,0.2)'); }
 }
 // en liten varningslampa: något väntar
 export function prick(x, y) {
