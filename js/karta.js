@@ -403,6 +403,11 @@ function ritaStatisk() {
     const kc = document.createElement('canvas'), k = kc.getContext('2d'), sb = hoger ? 32 : 16;
     kc.width = 64; kc.height = Hm;
     for (let xx = 0; xx < 64; xx += sb) k.drawImage(c, hoger ? W - sb : 0, 0, sb, Hm, xx, 0, sb, Hm);
+    if (!hoger && typ === 2) {
+      const W2 = A().Pix(64, Hm), ut = { px: (px0, py, f) => W2.px(px0 + 64, py, f) }, vr = VR();
+      for (const [y0, y1] of [[40, LEK.y - 4], [LEK.y + LEK.h + 4, vr.y - 4], [vr.y + vr.h + 2, L.utfart - 6]]) vatten(ut, -64, y0, 64, y1 - y0);
+      k.drawImage(W2.canvas(), 0, 0);
+    }
     if (hoger || typ !== 2) for (let yy = 50, n = hoger; yy < L.utfart - 44; yy += 47, n++) { const nb = KO.natur(typ, Math.floor(A().hash(n, typ + hoger, 78) * 6)); k.drawImage(nb, (hoger ? 42 : 22) - (nb.width >> 1), yy + 34 - nb.height); }
     return kc;
   });

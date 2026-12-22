@@ -416,7 +416,7 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
       R(f0, f0 + 0.02, 0.2, 0.8, FOG); R(f0 + 0.03, 0.95, 0.28, 0.31, FOG); R(f0 + 0.03, 0.95, 0.69, 0.72, FOG); R(f0 + 0.05, 0.9, 0.33, 0.38, BLANK);
       if (k0 > 0.12 && typ !== 'pickup') R(k0 - 0.045, k0 - 0.02, 0.2, 0.8, FOG);
       R(0.93, 0.985, 0.11, 0.24, LJUS); R(0.93, 0.985, 0.76, 0.89, LJUS); R(0.97, 1, 0.32, 0.68, KR);
-      if (!['rally', 'taxi'].includes(typ)) R(k0 + 0.1, k1 - 0.16, 0.26, 0.31, BLANK);
+      if (typ !== 'rally' && typ !== 'taxi') R(k0 + 0.1, k1 - 0.16, 0.26, 0.31, BLANK);
       if (typ === 'kombi') { R(0.14, 0.58, 0.24, 0.27, KR); R(0.14, 0.58, 0.73, 0.76, KR); }
       if (typ === 'taxi') for (let u = 0.32; u < 0.6; u += 0.08) { R(u, u + 0.03, 0.2, 0.25, SVART); R(u, u + 0.03, 0.75, 0.8, SVART); }
       if (typ === 'pickup') { const HO = S.M(['#fff0a0', '#e2c27e', '#c8a062'], { z: 4 }); R(0.07, 0.19, 0.24, 0.52, HO); R(0.21, 0.33, 0.48, 0.78, HO); R(0.125, 0.14, 0.24, 0.52, S.M(['#a07c48'], { flat: true })); R(0.265, 0.28, 0.48, 0.78, S.M(['#a07c48'], { flat: true })); }
