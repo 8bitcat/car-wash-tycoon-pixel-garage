@@ -1,6 +1,6 @@
 {
-  "version": "1.0.15",
-  "title": "Bussdepån förbereds (syns när App Store har köpet), och tacket efter ett köp syns direkt",
-  "zip": "app-paket/carwash-1.0.15.zip",
-  "sha256": "3dc2e50646372172f7582b7229aed0bbbe0abee2f357f8811a9ad2d61f40127e"
+  "version": "1.0.16",
+  "title": "All grafik är omritad: gatorna, hallarna, fordonen, figurerna och menyerna",
+  "zip": "app-paket/carwash-1.0.16.zip",
+  "sha256": "198796895ad75d5a2523b74bd118c04c68201a8fb31772f64ae4fe57f6d6aa0c"
 }
