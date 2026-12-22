@@ -1,4 +1,4 @@
-// Skärmbilder till App Store ur riktigt spel (aldrig startbilden, APPLE-FEL B 2.3.3), stående, utan rubriker.
+// Skärmbilder till App Store ur riktigt spel (aldrig startbilden, APPLE-FEL B 2.3.3), stående, med en rubrik överst (K27).
 //   node tools/storebilder.mjs [en|sv|de…] [iphone69|iphone65|ipad]
 //   → app/store/skarmbilder/<språk>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken med köpen, 1242×2208)
@@ -17,6 +17,25 @@ const IAP = process.argv[2] === 'iap';
 const ALLA = ['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms'];
 const SPRAK = IAP ? ['en'] : process.argv[2] === 'alla' ? ALLA : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const ENHET = { iphone69: { vp: [440, 956], dpr: 3 }, iphone65: { vp: [414, 896], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 }, iap: { vp: [414, 736], dpr: 3 } };
+// rubriken överst på varje bild (K27): bild 1–6, på alla språk
+const RUBRIK = {
+  en: ['Build your dream car wash!', 'A cozy waiting room for customers', 'Wash buses and trucks!', 'Hire staff and buy machines', 'Expand all around', 'Collect every car!'],
+  sv: ['Bygg din drömbiltvätt!', 'Ett mysigt väntrum för kunderna', 'Tvätta bussar och lastbilar!', 'Anställ folk och köp maskiner', 'Bygg ut runt omkring', 'Samla alla bilar!'],
+  de: ['Bau deine Traum-Waschanlage!', 'Ein gemütliches Wartezimmer', 'Wasche Busse und LKW!', 'Personal einstellen, Maschinen kaufen', 'Bau rundherum aus', 'Sammle alle Autos!'],
+  fr: ['Crée la station de tes rêves !', 'Une salle d\'attente douillette', 'Lave des bus et des camions !', 'Embauche et achète des machines', 'Agrandis tout autour', 'Collectionne les voitures !'],
+  es: ['¡Crea tu autolavado ideal!', 'Una sala de espera acogedora', '¡Lava autobuses y camiones!', 'Contrata personal y compra máquinas', 'Amplía todo alrededor', '¡Colecciona todos los coches!'],
+  it: ['Crea il tuo autolavaggio!', 'Una sala d\'attesa accogliente', 'Lava autobus e camion!', 'Assumi personale e compra macchine', 'Espandi tutto intorno', 'Colleziona tutte le auto!'],
+  pt: ['Crie o lava-jato dos sonhos!', 'Uma sala de espera aconchegante', 'Lave ônibus e caminhões!', 'Contrate equipe e compre máquinas', 'Expanda tudo ao redor', 'Colecione todos os carros!'],
+  nl: ['Bouw je droomwasstraat!', 'Een gezellige wachtkamer', 'Was bussen en vrachtwagens!', 'Neem personeel aan, koop machines', 'Breid alles eromheen uit', 'Verzamel alle auto\'s!'],
+  da: ['Byg din drømmebilvask!', 'Et hyggeligt venteværelse', 'Vask busser og lastbiler!', 'Ansæt folk og køb maskiner', 'Byg ud hele vejen rundt', 'Saml alle biler!'],
+  nb: ['Bygg din drømmebilvask!', 'Et koselig venterom', 'Vask busser og lastebiler!', 'Ansett folk og kjøp maskiner', 'Bygg ut rundt omkring', 'Samle alle bilene!'],
+  fi: ['Rakenna unelmiesi autopesula!', 'Kodikas odotushuone', 'Pese busseja ja rekkoja!', 'Palkkaa väkeä ja osta koneita', 'Laajenna joka suuntaan', 'Kerää kaikki autot!'],
+  pl: ['Zbuduj wymarzoną myjnię!', 'Przytulna poczekalnia', 'Myj autobusy i ciężarówki!', 'Zatrudniaj i kupuj maszyny', 'Rozbuduj wszystko dookoła', 'Zbierz wszystkie auta!'],
+  tr: ['Hayalindeki oto yıkamayı kur!', 'Rahat bir bekleme salonu', 'Otobüs ve kamyon yıka!', 'Personel al, makine kur', 'Çevreyi genişlet', 'Bütün arabaları topla!'],
+  id: ['Bangun cuci mobil impianmu!', 'Ruang tunggu yang nyaman', 'Cuci bus dan truk!', 'Rekrut staf dan beli mesin', 'Perluas sekelilingnya', 'Kumpulkan semua mobil!'],
+  ms: ['Bina cucian kereta idaman!', 'Bilik menunggu yang selesa', 'Cuci bas dan lori!', 'Ambil pekerja, beli mesin', 'Kembangkan sekeliling', 'Kumpul semua kereta!'],
+};
+const TOPP = { iphone69: 130, iphone65: 122, ipad: 150 };    // rubrikens höjd i punkter; spelet ritas i resten av höjden
 const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'ipad'];      // 6,5" behövs inte när 6,9" finns
 
 // en spelare som kommit en bit: Hamnen med fem hallar, personal, maskiner, alla områden och bana 2, halva Bilboken
@@ -47,7 +66,7 @@ const srv = await startServer(PORT); PORT = srv.address().port;
 const br = await chromium.launch({ args: ['--use-angle=d3d11'] });
 for (const lang of SPRAK) for (const enh of ENHETER) {
   const E = ENHET[enh];
-  const pg = await br.newPage({ viewport: { width: E.vp[0], height: E.vp[1] }, deviceScaleFactor: E.dpr });
+  const pg = await br.newPage({ viewport: { width: E.vp[0], height: E.vp[1] - (TOPP[enh] || 0) }, deviceScaleFactor: E.dpr });
   pg.on('pageerror', (e) => fel.push(`${lang} ${enh}: ${e.message}`));
   await pg.route('**/stats.8bitcat.io/**', (r) => r.fulfill({ status: 204, body: '' }));
   await pg.route('**/appar.8bitcat.io/**', (r) => r.fulfill({ status: 503, body: '' }));
@@ -55,7 +74,7 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   await pg.clock.install({ time: new Date(NU) });
   const plats = process.env.PLATS ? +process.env.PLATS : 2;
   await pg.addInitScript((s) => { if (!sessionStorage.getItem('lagd')) { localStorage.setItem('carwash.spar', JSON.stringify(s)); sessionStorage.setItem('lagd', '1'); } }, spar(plats));
-  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch=1' : ''}${IAP ? '&testkop=1' : ''}`);
+  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${IAP ? '&notch=1' : ''}${IAP ? '&testkop=1' : ''}`);
   await pg.waitForFunction(() => !!window.__G && !!window.__zon, null, { timeout: 20000 });
   const ev = (f, a) => pg.evaluate(f, a);
   const stang = () => ev(() => { while (window.__R.namn) window.__stang(); });
@@ -70,7 +89,29 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     console.log('✓ app/store/iap/granskning.jpg'); await pg.close(); continue;
   }
   let n = 0;
-  const bild = async (vanta, nr) => { await pg.waitForTimeout(vanta); await pg.screenshot({ path: path.join(mapp, `${enh}-${nr}.png`) }); n++; };
+  const bild = async (vanta, nr) => { await pg.waitForTimeout(vanta); 
+    const skott = (await pg.screenshot()).toString('base64');
+    const ut = await pg.evaluate(async ([skott, rubrik, topp, W, H]) => {
+      const F = await import('./js/font.js'), S = window.__V.S, im = new Image(); im.src = 'data:image/png;base64,' + skott; await im.decode();
+      const k = document.createElement('canvas'); k.width = W; k.height = H; const c = k.getContext('2d'); c.imageSmoothingEnabled = false;
+      // träplankor i spelets bildpunkt, som listen under
+      const R = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x * S, y * S, w * S, h * S); }, bw = Math.ceil(W / S), bh = Math.ceil(topp / S);
+      R(0, 0, bw, bh, '#7c4a2a');
+      for (let y = bh - 8, n = 0; y > -8; y -= 8, n++) { R(0, y, bw, 1, '#a46a3a'); R(0, y + 7, bw, 1, '#56321e'); for (let x = 9 + (n * 37) % 29; x < bw; x += 41) R(x, y + 3, 9, 1, '#6e4024'); }
+      c.drawImage(im, 0, topp);
+      // rubriken i spelets typsnitt, dubbla bildpunkter, på en eller två rader
+      const Z = S * 2, maxW = Math.floor(W / Z) - 8; let rader = F.wrap(rubrik, maxW);
+      // jämna rader: det sista ordet står aldrig ensamt om det går att dela bättre
+      if (rader.length === 2) { const ord = rubrik.split(' '); let bast = 1e9; for (let i = 1; i < ord.length; i++) { const a = ord.slice(0, i).join(' '), b = ord.slice(i).join(' '), m = Math.max(F.textW(a), F.textW(b)); if (m <= maxW && m < bast && !/^[!?]/.test(b)) { bast = m; rader = [a, b]; } } }
+      if (rader.length > 2) throw new Error('rubriken får inte plats: ' + rubrik);
+      const t = document.createElement('canvas'); t.width = Math.ceil(W / Z); t.height = Math.ceil(topp / Z); const tg = t.getContext('2d');
+      const y0 = Math.round((t.height - rader.length * 12 + 3) / 2);
+      rader.forEach((r, i) => { for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [0, 2]]) F.text(tg, r, t.width / 2 + dx, y0 + i * 12 + dy, { align: 'c', color: '#2a1c1e' }); });
+      rader.forEach((r, i) => F.text(tg, r, t.width / 2, y0 + i * 12, { align: 'c', color: i ? '#ffffff' : '#f6d050' }));
+      c.drawImage(t, 0, 0, t.width * Z, t.height * Z);
+      return k.toDataURL('image/png').split(',')[1];
+    }, [skott, RUBRIK[lang][nr - 1], TOPP[enh] * E.dpr, E.vp[0] * E.dpr, E.vp[1] * E.dpr]);
+    fs.writeFileSync(path.join(mapp, `${enh}-${nr}.png`), Buffer.from(ut, 'base64')); n++; };
   const kamera = (rad) => ev((rad) => { const r = window.__FL.rader[rad]; window.__K.mal = Math.max(0, r ? r.y - 30 : 0); }, rad);
   // fabriken får gå en stund så att kön, hallarna och bilarna fylls
   await ev(() => window.__sim(70)); await stang();
