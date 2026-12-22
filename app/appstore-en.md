@@ -60,7 +60,7 @@ car wash,factory,idle,simulator,tycoon,business,manager,cars,clean,wash,machines
 
 **What's New**
 ```
-A living car wash: a cashier, a waiting room with coffee and TV, a playground and a hot dog stand. Five new wash lines for buses, trucks, trams, trains and airplanes, and a boat wash in the Harbour. New: orders from companies, the Calculator, salt days with snow in winter, regulars who come back and a weekly challenge. And the Bus Depot in the shop.
+A brand new look! Every hall, street, car, washer and button has been redrawn in richer pixel art. Each place now has its own nature, from pine trees in the Harbour to cactuses at the Rally Track. The machines, the waiting room, the playground and the hot dog stand have many new details, and the menus are easier to read. New app icon too.
 ```
 
 **Support URL**

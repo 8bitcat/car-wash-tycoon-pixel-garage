@@ -59,7 +59,7 @@ biltvätt,fabrik,tvätta bil,bilar,idle,simulator,företag,tycoon,maskiner,perso
 
 **What's New**
 ```
-En levande biltvätt: kassör, väntrum med kaffe och tv, lekplats och korvkiosk. Fem nya tvättlinjer för bussar, lastbilar, spårvagnar, tåg och flygplan, och båttvätt i Hamnen. Nytt: uppdrag från företag, Kalkyleraren, saltdagar med snö på vintern, stamkunder som kommer tillbaka och veckans utmaning. Och Bussdepån i butiken.
+Helt nytt utseende! Varje hall, gata, bil, tvättare och knapp är omritad i rikare pixelgrafik. Varje plats har nu sin egen natur, från granar i Hamnen till kaktusar vid Rallybanan. Maskinerna, väntrummet, lekplatsen och korvkiosken har fått många nya detaljer, och menyerna är lättare att läsa. Appikonen är också ny.
 ```
 
 **Support URL**

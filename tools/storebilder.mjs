@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from './serve.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 9100 + Math.floor(Math.random() * 300);
+let PORT = 0;                                     // ledig port, så att flera språk kan köras samtidigt
 const IAP = process.argv[2] === 'iap';
 const ALLA = ['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms'];
 const SPRAK = IAP ? ['en'] : process.argv[2] === 'alla' ? ALLA : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
@@ -20,8 +20,10 @@ const ENHET = { iphone69: { vp: [440, 956], dpr: 3 }, iphone65: { vp: [414, 896]
 const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'ipad'];      // 6,5" behövs inte när 6,9" finns
 
 // en spelare som kommit en bit: Hamnen med fem hallar, personal, maskiner, alla områden och bana 2, halva Bilboken
+// en vanlig dag utan regn eller snö i spelet, så att bilderna får solljus
+const NU = Date.parse('2027-01-06T11:00:00');
 function spar(p = 2) {
-  const nu = Date.now(), d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const nu = NU, d = new Date(NU), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   // linjernas och båtarnas fordon finns redan i Bilboken, så att «Nytt i Bilboken» inte täcker bilderna
   const bok = { 0: 14, 1: 11, 2: 9, 3: 8, 4: 6, 5: 5, 6: 4, 7: 2, 8: 3, 12: 1, ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [15 + i, 2])) };
   const hamnen = { h: { tvatt: { folk: ['Majken', 'Bengt', 'Sigge'], m: 2 }, skolj: { folk: ['Kalle', 'Ada'], m: 2 }, tork: { folk: ['Nils'], m: 1 },
@@ -41,7 +43,7 @@ function spar(p = 2) {
 }
 
 const fel = [];
-const srv = await startServer(PORT);
+const srv = await startServer(PORT); PORT = srv.address().port;
 const br = await chromium.launch({ args: ['--use-angle=d3d11'] });
 for (const lang of SPRAK) for (const enh of ENHETER) {
   const E = ENHET[enh];
@@ -50,6 +52,7 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   await pg.route('**/stats.8bitcat.io/**', (r) => r.fulfill({ status: 204, body: '' }));
   await pg.route('**/appar.8bitcat.io/**', (r) => r.fulfill({ status: 503, body: '' }));
   await pg.route('**/carwash.8bitcat.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"kod":"482915","vanner":[]}' }));
+  await pg.clock.install({ time: new Date(NU) });
   const plats = process.env.PLATS ? +process.env.PLATS : 2;
   await pg.addInitScript((s) => { if (!sessionStorage.getItem('lagd')) { localStorage.setItem('carwash.spar', JSON.stringify(s)); sessionStorage.setItem('lagd', '1'); } }, spar(plats));
   await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch=1' : ''}${IAP ? '&testkop=1' : ''}`);
