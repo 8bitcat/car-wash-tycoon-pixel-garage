@@ -18,6 +18,11 @@ export const RAMP = {
 };
 const GLAS = ['#e0f6ff', '#a8dcf4', '#6cb4dc', '#4a86b4'], MORKT_GLAS = ['#8a8aa8', '#5a5878', '#3e3c58', '#2a2840'];
 const DACK = ['#5e5658', '#443e3c', '#2e2a2a', '#1e1a1a'], FALG = ['#e8e4dc', '#b0a898', '#8a8278'];
+const H2 = (c) => parseInt(c.slice(1), 16), blanda = (a, b, t) => '#' + window.ARK.mix(H2(a), H2(b), t).toString(16).padStart(6, '0');
+// dörrarnas skarvar från sidan (andelar av längden); handtaget sitter i dörrens bakkant
+const DORR = { pickup: [0.42, 0.7], kombi: [0.35, 0.565, 0.74], mini: [0.37, 0.74], taxi: [0.27, 0.475, 0.7], buss: [0.5, 0.73, 0.9], skap: [0.715, 0.93], last: [0.71, 0.93], rally: [0.31, 0.7], limo: [0.17, 0.415, 0.595, 0.8],
+  sport: [0.4, 0.75], glass: [0.715, 0.93], veteran: [0.31, 0.485, 0.665], brand: [0.735, 0.92], trailer: [0.79, 0.955], tank: [0.78, 0.945], godstag: [0.75, 0.86] };
+const LADA = ['buss', 'skap', 'last', 'glass', 'brand', 'stadsbuss', 'turist', 'ledbuss', 'sparvagn', 'pendel', 'godstag', 'trosk'];     // höga lådformer: egen skuggning
 const KROM = ['#fff8ec', '#d8d0c0', '#a8a090', '#7a7268'];
 
 // formerna: hR = höjd/längd, kropp = polygoner i andelar (x 0 bak → 1 fram, y 0 tak → 1 mark), glas, hjul [x, r]
@@ -104,6 +109,9 @@ export function bil(modell, L, farg = null) {
     const KAR = S.M(ramp, { z: 1 }), GL = S.M(F.tonat ? MORKT_GLAS : GLAS, { z: 2 }), DK = S.M(DACK, { z: 4 }), FG = S.M(FALG, { z: 5 });
     const VITM = S.M(['#fff8ec', '#f0e4cc', '#d8c8ac'], { z: 2 }), LJUS = S.M(['#fff8b0'], { flat: true }), BAKL = S.M(['#ff6a5a'], { flat: true });
     const MORK = S.M([ramp[3]], { flat: true }), KR = S.M(KROM, { z: 3 });
+    const HUS = S.M(['#2e2430'], { flat: true }), HAL = S.M(['#4a4448'], { flat: true }), DLJ = S.M(['#7a7072'], { flat: true }), FOG = S.M([blanda(ramp[2], ramp[3], 0.5)], { flat: true }), BLANK = S.M([blanda(ramp[0], '#fff8ec', 0.35)], { flat: true });
+    // rita bara ovanpå karossen (skarvar, handtag och blänk hamnar aldrig utanför bilen)
+    const pa = (x, y, bb, hh, m, bara = KAR) => { for (let j = 0; j < hh; j++) for (let i = 0; i < bb; i++) { const px = Math.round(x) + i, py = Math.round(y) + j; if (S.get(px, py) === bara) S.px(px, py, m); } };
     for (const p of F.kropp) poly(p, KAR);
     // ränder och detaljer
     if (F.rand) { const [a, b] = F.rand; S.rect(Math.round(X(0.02)), Math.round(Y(a)), Math.round(L * 0.96), Math.max(1, Math.round((b - a) * H)), VITM); }
@@ -133,16 +141,54 @@ export function bil(modell, L, farg = null) {
     if (F.vatten) { const VA = S.M(['#a8e4f0', '#6cc4e4', '#3e9ad0'], { z: 1 }); for (let x = 0; x < L; x += 4) S.rect(Math.round(X(0)) + x, Math.round(Y(0.95)), 2, 1, VA); }
     if (F.skarm) { for (const [hx] of F.hjul) S.ell(X(hx), Y(0.74), L * 0.16, H * 0.16, KAR); S.rect(Math.round(X(0.2)), Math.round(Y(0.74)), Math.round(L * 0.6), 2, MORK); }
     for (const g of F.glas) poly(g, GL);
+    // dörrarnas skarvar, handtag, backspegel och tröskeln nertill
+    if (!F.ren) {
+      const rad = Math.round(Y(0.54));
+      for (const [i, d] of (DORR[B.typ] || []).entries()) {
+        const x = Math.round(X(d)), lada = LADA.includes(B.typ);
+        pa(x, Y(0.16), 1, Math.round(H * 0.6), FOG);
+        if (!liten && i < DORR[B.typ].length - 1) { const hx = x + 2, hy = rad + (lada ? 1 : 2); if (S.get(hx, hy) === KAR) { S.rect(hx, hy, 4, 1, KR); pa(hx, hy + 1, 4, 1, FOG); } }
+      }
+      if (!liten) pa(X(0.03), Y(0.755), Math.round(L * 0.94), 1, FOG);
+    }
+    detaljer(B.typ, { S, F, X, Y, L, H, KAR, GL, KR, MORK, FOG, BLANK, VITM, LJUS, BAKL, HAL, DK, pa, poly, ramp, liten });
     // lampor
     if (!F.ren) S.rect(Math.round(X(0.97)), Math.round(Y(F.typ === 'buss' || F.kropp[0][0][1] < 0.2 ? 0.6 : 0.56)), Math.max(1, Math.round(L * 0.02)), Math.max(1, Math.round(H * 0.08)), LJUS);
     if (!F.ren) S.rect(Math.round(X(0.01)), Math.round(Y(0.56)), 1, Math.max(1, Math.round(H * 0.08)), BAKL);
+    if (!F.ren && !liten) { const ly = Math.round(Y(F.typ === 'buss' || F.kropp[0][0][1] < 0.2 ? 0.6 : 0.56)); pa(X(0.95), ly, 2, 3, LJUS); pa(X(0.95), ly + 3, 3, 1, FOG); pa(X(0.022), Y(0.56), 2, 3, BAKL); }
     if (!liten && !F.ren) { S.rect(Math.round(X(0.9)), Math.round(Y(0.78)), Math.round(L * 0.1), 2, KR); S.rect(Math.round(X(0.01)), Math.round(Y(0.78)), Math.round(L * 0.06), 2, KR); }
     // hjul
     for (const [hx, hr] of F.hjul) {
       const cx = X(hx), cy = Y(1) - hr * H + 0.5, r = Math.max(2.2, hr * H);
-      S.ell(cx, cy, r, r, DK); S.ell(cx, cy, Math.max(1, r * 0.5), Math.max(1, r * 0.5), FG);
+      // hjulhuset: en mörk båge i karossen runt däcket
+      if (!F.ren && !F.pant) for (let y = Math.floor(cy - r - 2); y < cy; y++) for (let x = Math.floor(cx - r - 2); x <= cx + r + 2; x++) if (S.get(x, y) && Math.hypot(x + 0.5 - cx, y + 0.5 - cy) < r + (liten ? 0.8 : 1.5)) S.px(x, y, HUS);
+      S.ell(cx, cy, r, r, DK);
+      const fr = Math.max(1, r * 0.58);
+      S.ell(cx, cy, fr, fr, FG);
+      if (r > 4) {
+        // fälgen: mörka hål mellan ekrarna, ett blankt nav och en ljus kant på däcket uppe till vänster
+        const n = r > 9 ? 8 : 5;
+        for (let i = 0; i < n; i++) { const v = (i + 0.5) / n * Math.PI * 2 - Math.PI / 2; S.rect(Math.floor(cx + Math.cos(v) * fr * 0.62), Math.floor(cy + Math.sin(v) * fr * 0.62), r > 9 ? 2 : 1, r > 9 ? 2 : 1, HAL); }
+        S.rect(Math.floor(cx - 0.5), Math.floor(cy - 0.5), r > 9 ? 2 : 1, r > 9 ? 2 : 1, KR);
+        for (let v = 3.5; v < 4.7; v += 0.12) S.px(cx + Math.cos(v) * (r - 1.2), cy + Math.sin(v) * (r - 1.2), DLJ);
+      }
     }
     const P = S.render();
+    // karossens volym: en ljus linje i midjan, dovare under och mörkast vid tröskeln; rutorna får sneda reflexer
+    const b1 = H2(ramp[1]), ljus = H2(blanda(ramp[0], ramp[1], 0.35)), dov = H2(blanda(ramp[1], ramp[2], 0.5)), sk = H2(ramp[2]);
+    const lada = LADA.includes(B.typ), gb = H2((F.tonat ? MORKT_GLAS : GLAS)[1]), gl = H2((F.tonat ? MORKT_GLAS : GLAS)[0]), gd = H2(blanda((F.tonat ? MORKT_GLAS : GLAS)[1], (F.tonat ? MORKT_GLAS : GLAS)[2], 0.6));
+    const midja = Math.round(Y(lada ? 0.52 : 0.5));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const m = S.get(x, y), c = P.get(x, y);
+      if (m === KAR && c === b1 && !F.ren) { const v = (y - 1) / H; if (y === midja && !liten) P.px(x, y, ljus); else if (v > 0.74) P.px(x, y, sk); else if (v > 0.63) P.px(x, y, dov); }
+      else if (m === KAR && c === b1 && F.vatten) { if ((y - 1) / H > 0.7) P.px(x, y, dov); }
+      else if (m === GL && c === gb) {
+        const d = (x + y) % 13;
+        if (S.get(x, y - 2) !== GL) P.px(x, y, gd);                                     // takets skugga i rutans överkant
+        else if (!liten && (d < 3 || d === 4)) P.px(x, y, gl);
+        else if (liten && (x + y) % 9 < 2) P.px(x, y, gl);
+      }
+    }
     // masken: vilken sorts yta varje bildpunkt är (för leran, skummet och vattnet)
     const mask = new Uint8Array(w * h);
     for (let i = 0; i < w * h; i++) {
@@ -153,6 +199,57 @@ export function bil(modell, L, farg = null) {
     return { c: P.canvas(), w, h, mask };
   });
 }
+// det som gör varje fordon till sitt eget: galler, dekaler, luckor, räcken
+function detaljer(typ, o) {
+  const { S, F, X, Y, L, H, KAR, GL, KR, MORK, FOG, BLANK, VITM, LJUS, HAL, DK, pa, poly, liten } = o;
+  if (liten) return;
+  const R = (x, y, bb, hh, m) => S.rect(Math.round(X(x)), Math.round(Y(y)), Math.max(1, Math.round(bb * L)), Math.max(1, Math.round(hh * H)), m), flat = (...c) => S.M(c, { flat: true });
+  switch (typ) {
+    case 'pickup': { const HO = S.M(['#fff0a0', '#e2c27e', '#c8a062'], { z: 0 }); R(0.07, 0.3, 0.13, 0.12, HO); R(0.22, 0.34, 0.1, 0.08, HO); pa(X(0.02), Y(0.5), Math.round(L * 0.36), 1, BLANK); R(0.385, 0.2, 0.012, 0.24, KR); break; }
+    case 'kombi': R(0.14, 0.075, 0.4, 0.02, KR); for (const x of [0.18, 0.34, 0.5]) R(x, 0.09, 0.012, 0.04, KR); break;
+    case 'mini': pa(X(0.12), Y(0.62), Math.round(L * 0.62), 2, VITM); break;
+    case 'taxi': for (let x = Math.round(X(0.03)); x < X(0.97); x++) for (let j = 0; j < 4; j++) pa(x, Y(0.58) + j, 1, 1, ((x >> 1) + (j >> 1)) % 2 ? HAL : VITM); break;
+    case 'buss': R(0.1, 0.045, 0.6, 0.03, KR); break;
+    case 'skap': {
+      // bagarbilen: en kringla; fiskbilen: en fisk
+      const x = Math.round(X(0.36)), y = Math.round(Y(0.42));
+      if (F && o.ramp === RAMP.turkos) { const V = flat('#fff8ec'), O = flat('#2a2434'); S.ell(x - 1, y, 5, 3, V); S.poly([[x + 3, y], [x + 8, y - 4], [x + 8, y + 4]], V); S.px(x - 4, y - 1, O); S.rect(x, y - 1, 1, 3, flat('#a8dcf4')); }
+      else {
+        // bagarbilen: en limpa med tre snitt
+        const B1 = flat('#a46a3a'), B2 = flat('#c98e52'), B3 = flat('#fff0a0'); S.ell(x, y, 8, 5, VITM); S.ell(x, y + 0.5, 6.4, 3.6, B1); S.ell(x - 0.5, y - 0.5, 5.4, 2.6, B2);
+        for (const dx of [-4, -1, 2]) { S.px(x + dx + 1, y - 2, B3); S.px(x + dx, y - 1, B3); S.px(x + dx, y, B3); }
+      }
+      pa(X(0.04), Y(0.13), Math.round(L * 0.64), 1, BLANK); break; }
+    case 'last': pa(X(0.03), Y(0.1), Math.round(L * 0.64), 1, BLANK); for (let i = 0; i < 6; i++) pa(X(0.03 + i * 0.11), Y(0.1), 1, Math.round(H * 0.62), BLANK); R(0.69, 0.02, 0.018, 0.2, KR); break;
+    case 'limo': pa(X(0.02), Y(0.58), Math.round(L * 0.96), 1, KR); break;
+    case 'glass': {
+      // serveringsluckan med randig markis, och prislappar
+      const x0 = Math.round(X(0.18)), x1 = Math.round(X(0.6)), y = Math.round(Y(0.16)); for (let x = x0; x < x1; x++) S.rect(x, y, 1, 4 + ((x - x0) % 6 < 3 ? 1 : 0), (x - x0) % 6 < 3 ? flat('#e8604c') : VITM);
+      S.rect(x0, Math.round(Y(0.48)), x1 - x0, 2, KR); S.ell(X(0.28), Y(0.78), 2, 2, flat('#f6a0c0')); S.ell(X(0.48), Y(0.78), 2, 2, flat('#fff0a0')); break; }
+    case 'brand': for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) R(0.09 + i * 0.22, 0.35 + j * 0.055, 0.16, 0.015, o.HAL); pa(X(0.74), Y(0.66), Math.round(L * 0.2), 2, LJUS); break;
+    case 'trailer': { const RD = flat('#e8604c'), RL = flat('#ff9a84'); poly([[0.12, 0.76], [0.3, 0.05], [0.37, 0.05], [0.19, 0.76]], RD); poly([[0.21, 0.76], [0.39, 0.05], [0.41, 0.05], [0.23, 0.76]], RL); R(0.5, 0.32, 0.16, 0.05, RD); R(0.5, 0.42, 0.11, 0.04, flat('#b0a088')); R(0.765, 0.1, 0.012, 0.3, KR); break; }
+    case 'tank': { const GU = flat('#f6d050'); const x = Math.round(X(0.32)), y = Math.round(Y(0.42)); for (let i = 0; i < 5; i++) { S.rect(x - i, y - 4 + i, i * 2 + 1, 1, GU); S.rect(x - i, y + 4 - i, i * 2 + 1, 1, GU); } S.rect(x, y - 2, 1, 3, HAL); S.px(x, y + 2, HAL); R(0.05, 0.62, 0.64, 0.05, flat('#8a8278')); for (const u of [0.15, 0.35, 0.58]) R(u, 0.05, 0.05, 0.06, KR); break; }
+    case 'stadsbuss': case 'ledbuss': case 'sparvagn': case 'pendel':
+      for (const g of F.glas) if (g[2][1] > 0.7) { const mx = Math.round(X((g[0][0] + g[1][0]) / 2)); S.rect(mx, Math.round(Y(g[0][1])), 1, Math.round((g[2][1] - g[0][1]) * H), HAL); }                       // dubbeldörrarna
+      if (typ === 'stadsbuss') { R(0.905, 0.075, 0.075, 0.07, HAL); R(0.92, 0.095, 0.045, 0.03, LJUS); } else if (typ !== 'sparvagn') R(typ === 'pendel' ? 0.8 : 0.57, typ === 'pendel' ? 0.25 : 0.09, 0.08, 0.04, LJUS);
+      break;
+    case 'turist': poly([[0.2, 0.84], [0.32, 0.5], [0.4, 0.5], [0.28, 0.84]], flat('#f6d050')); poly([[0.31, 0.84], [0.43, 0.5], [0.46, 0.5], [0.34, 0.84]], flat('#f6a04a')); break;
+    case 'godstag': for (const [a, b, c1, c2] of [[0.02, 0.34, '#e8604c', '#c23e3a'], [0.36, 0.68, '#f6a04a', '#d07428']]) { const CM = S.M([blanda(c1, '#ffffff', 0.35), c1, c2, c2], { z: 3 }), FG2 = flat(c2); R(a, 0.3, b - a, 0.48, CM); for (let u = a + 0.02; u < b - 0.01; u += 0.022) R(u, 0.36, 0.005, 0.36, FG2); } break;
+    case 'traktor': for (let i = 0; i < 4; i++) R(0.72 + i * 0.045, 0.53, 0.018, 0.13, MORK); R(0.03, 0.03, 0.45, 0.05, S.M(['#fff8ec', '#f0e4cc', '#d8c8ac'], { z: 3 })); R(0.5, 0.52, 0.16, 0.03, LJUS); break;
+    case 'trosk': for (let i = 0; i < 3; i++) R(0.12 + i * 0.12, 0.42, 0.08, 0.14, FOG); R(0.08, 0.66, 0.66, 0.05, HAL); poly([[0.1, 0.3], [0.2, 0.2], [0.42, 0.2], [0.5, 0.3]], S.M(['#fff0a0', '#e2c27e', '#c8a062'], { z: 0 })); break;
+    case 'buggy': S.ell(X(0.42), Y(0.3), 3, 3, S.M(['#ff9a84', '#e8604c', '#c23e3a'], { z: 2 })); for (const x of [0.7, 0.75, 0.8]) S.ell(X(x), Y(0.47), 1.4, 1.4, LJUS); break;
+    case 'motorbat': pa(X(0.03), Y(0.56), Math.round(L * 0.95), 2, flat('#e8604c')); pa(X(0.03), Y(0.6), Math.round(L * 0.92), 1, flat('#c23e3a')); R(-0.005, 0.3, 0.05, 0.3, S.M(['#5e5658', '#443e3c', '#2e2a2a'], { z: 4 })); for (let i = 0; i < 4; i++) R(0.72 + i * 0.06, 0.24 - i * 0.012, 0.008, 0.14, KR); R(0.7, 0.23, 0.26, 0.02, KR); break;
+    case 'segel': { const BL = flat('#5a90dc'); for (const y of [0.3, 0.5, 0.64]) S.line(X(0.44) - 1, Y(y), X(0.44) - (y - 0.06) * L * 0.44, Y(y), flat('#d8c8ac')); S.ell(X(0.36), Y(0.56), 2.4, 2.4, BL); R(0.45, 0, 0.07, 0.035, flat('#e8604c')); pa(X(0.02), Y(0.86), Math.round(L * 0.94), 1, BL); break; }
+    case 'fiske': pa(X(0.02), Y(0.6), Math.round(L * 0.95), 2, VITM); S.ell(X(0.5), Y(0.42), 3, 3, S.M(['#ffc890', '#f6a04a', '#d07428'], { z: 4 })); S.ell(X(0.5), Y(0.42), 1.2, 1.2, VITM); R(0.42, 0.11, 0.31, 0.04, S.M(['#9cc8f4', '#5a90dc', '#3d6cb8'], { z: 3 })); S.line(X(0.3), Y(0.05), X(0.06), Y(0.5), KR, 1); for (let i = 0; i < 4; i++) S.ell(X(0.08 + i * 0.07), Y(0.5), 2, 2, flat(['#7cc05a', '#4f9a44', '#7cc05a', '#f6d050'][i])); break;
+    case 'flyg': pa(X(0.03), Y(0.6), Math.round(L * 0.94), 2, flat('#5a90dc')); pa(X(0.03), Y(0.64), Math.round(L * 0.92), 1, flat('#3d6cb8')); poly([[0.02, 0.03], [0.075, 0.03], [0.15, 0.28], [0.04, 0.28]], S.M(['#9cc8f4', '#5a90dc', '#3d6cb8'], { z: 2 })); S.ell(X(0.075), Y(0.16), 2, 2, LJUS); R(0.8, 0.45, 0.025, 0.22, FOG); R(0.17, 0.45, 0.025, 0.22, FOG); break;
+    case 'mc': S.ell(X(0.52), Y(0.72), 3, 3, KR); R(0.2, 0.74, 0.34, 0.035, KR); R(0.5, 0.48, 0.14, 0.05, S.M(['#ff9a84', '#e8604c', '#c23e3a'], { z: 3 })); S.ell(X(0.58), Y(0.12), 1.6, 1.4, flat('#a8dcf4')); S.ell(X(0.79), Y(0.46), 1.6, 1.6, LJUS); break;
+    case 'moped': R(0.24, 0.56, 0.24, 0.03, VITM); S.ell(X(0.71), Y(0.36), 1.8, 1.8, LJUS); R(0.1, 0.34, 0.16, 0.16, S.M(['#ff9a84', '#e8604c', '#c23e3a'], { z: 3 })); S.ell(X(0.58), Y(0.13), 1.6, 1.4, flat('#a8dcf4')); break;
+    case 'rally': pa(X(0.3), Y(0.5) + 2, 0, 0, VITM); for (const x of [0.86, 0.9]) S.ell(X(x), Y(0.5), 1.4, 1.4, LJUS); break;
+    case 'veteran': for (let i = 0; i < 4; i++) R(0.73 + i * 0.045, 0.49, 0.012, 0.12, FOG); S.ell(X(0.92), Y(0.44), 2, 2, LJUS); R(0.945, 0.46, 0.018, 0.2, KR); R(0.02, 0.4, 0.05, 0.24, DK); break;
+    case 'sport': pa(X(0.24), Y(0.5), 6, 3, HAL); R(0.0, 0.32, 0.12, 0.05, KAR); break;
+    default:
+  }
+}
 // bilens längd i tvättboxen och i kön
 export const langdStor = (modell, maxW) => Math.min(maxW, Math.round(Math.min(150, maxW * 0.62) * Math.sqrt(BILAR[modell].f)));
 export const langdLiten = (modell) => Math.round(34 * Math.sqrt(BILAR[modell].f));
@@ -162,7 +259,7 @@ export const langdLiten = (modell) => Math.round(34 * Math.sqrt(BILAR[modell].f)
 // Formen beskrivs med u längs bilen (0 bak → 1 fram) och v tvärs över (0 vänster → 1 höger), så samma ritning ger
 // båda riktningarna och ljuset kommer ändå uppifrån vänster. Taket är en egen, ljusare del som kastar skugga på
 // motorhuven och bagaget. mask: 1 kaross/tak, 2 glas, 3 hjul (leran, skummet och glansen läggs bara på 1).
-const ljusare = (r) => [r[0], r[0], r[1], r[2]];
+const ljusare = (r) => [r[0], blanda(r[0], r[1], 0.62), r[1], r[2]];
 // Storlinjens fordon: hjulens lägen längs fordonet (spårvagnens boggier syns knappt under korgen)
 const STORA_TYP = ['stadsbuss', 'turist', 'ledbuss', 'trailer', 'tank', 'sparvagn', 'pendel', 'godstag'];
 // egna former uppifrån (bredd tvärs över i bildpunkter): motorcyklar, lantbruk, båtar och flygplanet
@@ -209,7 +306,7 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
     const SIDA = S.M([ramp[2], ramp[2], ramp[3], ramp[3]], { z: 1 }), SGL = S.M([typ === 'limo' ? MORKT_GLAS[2] : GLAS[2]], { flat: true });
     const DK = S.M(DACK, { z: 0 }), FG = S.M([FALG[1]], { flat: true }), KR = S.M(KROM, { z: 4 }), MORK = S.M([ramp[3]], { flat: true });
     const VITM = S.M(['#fff8ec', '#f0e4cc', '#d8c8ac'], { z: 4 }), LJUS = S.M(['#fff8b0'], { flat: true }), BAKL = S.M(['#ff6a5a'], { flat: true });
-    const SVART = S.M(['#3e384a'], { flat: true });
+    const SVART = S.M(['#3e384a'], { flat: true }), FOG = S.M([blanda(ramp[1], ramp[2], 0.75)], { flat: true }), BLANK = S.M([blanda(ramp[0], '#fff8ec', 0.45)], { flat: true });
     const hjul = egen ? [] : lang ? HJUL_OVAN[typ] : typ === 'last' || typ === 'brand' ? [0.12, 0.3, 0.82] : typ === 'buggy' ? [0.16, 0.8] : [0.18, 0.8];
     const hl = lang ? 6 / Lg : typ === 'buggy' ? 0.17 : 0.13, kv = typ === 'buggy' ? 0.16 : 0.07;   // hjulens längd och hur långt in karossen börjar
     // hjulen ovanifrån: syns utanför karossen på båda sidor
@@ -311,7 +408,31 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
       }
       default: glas(0.62, 0.72); tak(0.3, 0.62); glas(0.2, 0.3);
     }
-    if (!egen && !lang && !['buggy', 'last', 'buss', 'brand'].includes(typ)) { R(0.6, 0.64, 0, kv + 0.03, KAR); R(0.6, 0.64, 1 - kv - 0.03, 1, KAR); }
+    // vanliga bilar: sidorutor mellan taket och karossen, motorhuv och baklucka med skarvar, lyktor, backspeglar och blänk
+    if (['pickup', 'kombi', 'mini', 'taxi', 'rally', 'limo', 'sport'].includes(typ)) {
+      const f0 = k1 + 0.05, SR = S.M([typ === 'limo' ? '#3e3c58' : '#5a9ac4'], { flat: true });
+      R(k0 + 0.02, k1 - 0.05, 0.15, 0.2, SR); R(k0 + 0.02, k1 - 0.05, 0.8, 0.85, SR);
+      const mitt = (k0 + k1) / 2 - 0.02; R(mitt, mitt + 0.028, 0.15, 0.2, KAR); R(mitt, mitt + 0.028, 0.8, 0.85, KAR);
+      R(f0, f0 + 0.02, 0.2, 0.8, FOG); R(f0 + 0.03, 0.95, 0.28, 0.31, FOG); R(f0 + 0.03, 0.95, 0.69, 0.72, FOG); R(f0 + 0.05, 0.9, 0.33, 0.38, BLANK);
+      if (k0 > 0.12 && typ !== 'pickup') R(k0 - 0.045, k0 - 0.02, 0.2, 0.8, FOG);
+      R(0.93, 0.985, 0.11, 0.24, LJUS); R(0.93, 0.985, 0.76, 0.89, LJUS); R(0.97, 1, 0.32, 0.68, KR);
+      if (!['rally', 'taxi'].includes(typ)) R(k0 + 0.1, k1 - 0.16, 0.26, 0.31, BLANK);
+      if (typ === 'kombi') { R(0.14, 0.58, 0.24, 0.27, KR); R(0.14, 0.58, 0.73, 0.76, KR); }
+      if (typ === 'taxi') for (let u = 0.32; u < 0.6; u += 0.08) { R(u, u + 0.03, 0.2, 0.25, SVART); R(u, u + 0.03, 0.75, 0.8, SVART); }
+      if (typ === 'pickup') { const HO = S.M(['#fff0a0', '#e2c27e', '#c8a062'], { z: 4 }); R(0.07, 0.19, 0.24, 0.52, HO); R(0.21, 0.33, 0.48, 0.78, HO); R(0.125, 0.14, 0.24, 0.52, S.M(['#a07c48'], { flat: true })); R(0.265, 0.28, 0.48, 0.78, S.M(['#a07c48'], { flat: true })); }
+    } else if (['buss', 'skap', 'glass', 'last', 'brand', 'stadsbuss', 'turist', 'ledbuss', 'trailer', 'tank', 'sparvagn', 'pendel', 'godstag'].includes(typ)) {
+      // stora fordon: takets längsgående ribbor, blänk längs överkanten, takluckor med ram och lyktor
+      const hytt = { last: [0.72, 0.82], trailer: [0.8, 0.88], tank: [0.78, 0.87], godstag: [0.74, 0.9] }[typ];
+      const [a, b] = hytt || [0.06, 0.7]; R(a, b, 0.17, 0.21, BLANK); if (!hytt) { R(a, k1 - 0.14, 0.24, 0.265, FOG); R(a, k1 - 0.14, 0.76, 0.785, FOG); }
+      if (['stadsbuss', 'ledbuss', 'sparvagn', 'pendel', 'buss', 'turist'].includes(typ)) for (let u = 0.09; u < 0.86; u += lang ? 0.11 : 0.2) { R(u, u + 0.012, 0.12, 0.17, FOG); R(u, u + 0.012, 0.83, 0.88, FOG); }
+      if (typ === 'stadsbuss' || typ === 'ledbuss') { const L2 = S.M(['#8a8278'], { flat: true }); for (const u of [0.63, 0.66, 0.69, 0.72]) R(u, u + 0.006, 0.38, 0.62, L2); }
+      if (typ === 'trailer') { const RD = S.M(['#e8604c'], { flat: true }); PO([[0.14, 0.12], [0.2, 0.12], [0.3, 0.88], [0.24, 0.88]], RD); PO([[0.22, 0.12], [0.24, 0.12], [0.34, 0.88], [0.32, 0.88]], S.M(['#ff9a84'], { flat: true })); }
+      R(0.965, 1, 0.12, 0.26, LJUS); R(0.965, 1, 0.74, 0.88, LJUS);
+      if (typ === 'skap') { const BM = S.M([B.farg === 'turkos' ? '#3d6cb8' : '#a46a3a'], { flat: true }); E(0.36, 0.5, 0.075, 0.13, BM); E(0.35, 0.47, 0.03, 0.05, VITM); R(0.6, 0.66, 0.38, 0.62, KR); }
+    }
+    // backspeglarna sticker ut vid vindrutan
+    if (!egen && !lang && !['buggy', 'veteran', 'buss'].includes(typ)) { const u = k1 - 0.02; R(u - 0.05, u, 0, kv + 0.02, KAR); R(u - 0.05, u, 0.98 - kv, 1, KAR); }
+    if (typ === 'veteran') { E(0.96, 0.3, 0.035, 0.07, LJUS); E(0.96, 0.7, 0.035, 0.07, LJUS); for (const u of [0.76, 0.82, 0.88]) { R(u, u + 0.015, 0.26, 0.42, FOG); R(u, u + 0.015, 0.58, 0.74, FOG); } E(0.04, 0.5, 0.04, 0.16, DK); }
     if (!egen) { R(0, 0.025, kv + 0.04, kv + 0.17, BAKL); R(0, 0.025, 0.83 - kv, 0.96 - kv, BAKL); }
     // sidan mot betraktaren: fronten (ner) eller högersidan (höger), med fönster, hjul och lyktor
     if (egen) { /* ingen sida: formen ovan räcker */ } else if (ner) {
@@ -328,6 +449,9 @@ export function bilOvan(modell, rikt = 'ner', farg = null) {
       S.rect(Lg - 1, y0, 2, 1, LJUS); S.rect(1, y0, 1, 1, BAKL);
     }
     const Pix = S.render();
+    // rutornas sneda reflexer
+    const gb = H2((typ === 'limo' ? MORKT_GLAS : GLAS)[1]), gl = H2((typ === 'limo' ? MORKT_GLAS : GLAS)[0]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (S.get(x, y) === GL && Pix.get(x, y) === gb && (x + y * (ner ? 1 : 1)) % 7 < 2) Pix.px(x, y, gl);
     const mask = new Uint8Array(w * h);
     for (let i = 0; i < w * h; i++) {
       const m = S.get(i % w, (i / w) | 0);
