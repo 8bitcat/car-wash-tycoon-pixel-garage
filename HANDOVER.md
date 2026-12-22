@@ -7,15 +7,16 @@ grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 - Ritad av Opus 5.6 (claude-opus-5-6). Släppt som självuppdatering 1.0.16 (tagg v1.0.16), ingen version granskades.
 - Före och efter, 36 vyer: https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage-omritning/
 - Ny kod: `js/konst.js` (material och natur), `js/ikonbilder.js` (ikonerna, även de stora i verktygslådan). Bilder: `node tools/omrit.mjs efter [regex]`.
-- **Kvar till nästa appversion:** ta om App Store-bilderna (`node tools/storebilder.mjs alla`), de visar den gamla grafiken.
-- Gamla prov från ett annat spel som faller även på 1.0.15: `prov.mjs`, `status0prov.mjs`, `kop-prov.mjs`, `utan-nat.mjs` (de söker `__qm`). Start utan nät och låtsasköp är alltså inte provade här.
+- App Store-bilderna och ikonen är omgjorda och går ut med 1.0.2 (`tools/storebilder-alla.sh`, `tools/ikon.html`).
+- Gamla prov från ett annat spel som faller även på 1.0.15: `prov.mjs`, `status0prov.mjs`, `kop-prov.mjs`, `utan-nat.mjs` (de söker `__qm`). Start utan nät är provad för 1.0.2 (bygget i app/www, inga fel). Låtsasköp är inte provade.
 
 ## Läget nu
 - **1.0 är ute i App Store** sedan 21 dec (READY_FOR_SALE, 174 länder, Kina avstängt). Alla 7 köp APPROVED.
 - **1.0.1 (bygge 4) är ute i App Store** sedan 21 dec kväll (inskick `0227cba6`). Bussdepån och alla 8 köp APPROVED.
   Med i inskicket: det nya köpet `bussdepa` (Bussdepå, $2.99, id 6850329519, 15 språk, granskningsbild), 180 nya
   skärmbilder (15 språk × 6 iPhone 6,9" + 6 iPad 13"), Nyheter på 15 språk och granskningsnoter som nämner Bussdepån.
-- **TestFlight:** bygge 4 VALID och IN_BETA_TESTING, Carl INSTALLED.
+- **1.0.2 (bygge 5)**: ny ikon, 180 nya bilder med rubriker, Nyheter på 15 språk. Status: se sista raderna i BESLUT.md.
+- **TestFlight:** bygge 5 (1.0.2) VALID och IN_BETA_TESTING, INSTALLED.
 - **Självuppdateringen** står på **1.0.16** (tagg v1.0.16). Bussdepå-koden finns redan där, men köpet syns bara när
   App Store svarar med produkten (`KOP.bussdepa.ny` → `shop.finns`). Appen 1.0 visar alltså inget köp som inte går att göra.
 - **Rapporten 21 dec** (https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage/): 21/21 klara i framsteg.

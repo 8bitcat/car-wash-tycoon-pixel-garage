@@ -204,3 +204,11 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   (`bussdepa`), som nu syns av sig själv i appar med självuppdatering 1.0.15 eller senare. Ingen ny version att skicka in:
   allt byggt ligger redan i självuppdateringen, och inget kräver nytt bygge.
 - 2026-12-22 Omritningen (OMRITNING.md, Opus 5.6) klar och släppt som självuppdatering 1.0.16: mark, gator, hallar, linjer, maskiner, natur per plats, kassa, väntrum, lekplats, korvkiosk, fordon, figurer, ikoner, verktygslåda och rutor. Före och efter: https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage-omritning/ Rekommenderade val: spelets egen stil och samma mått behålls, inga nya köp eller priser, App Store-bilderna tas om i nästa appversion.
+- 2026-12-22: **1.0.2 (5) förberedd** direkt efter omritningen (OMRITNING.md punkt 6: ikonen och App Store-bilderna visade gammal
+  grafik, ingen version granskades). Ny appikon och startbild (röd bil i skummet), 180 nya bilder på 15 språk med rubriker (K27),
+  Nyheter på 15 språk. Bygget gjordes hemma (job-000415, VALID 16:18, inskickskoll 0 fel), TestFlight: bygge 5 IN_BETA_TESTING och
+  INSTALLED. Rekommenderade val: rubrikerna står överst på bilden, inga 6,5"-bilder, namnet behålls (står inte i NAMNVAL.md),
+  släpps efter godkännande.
+- 2026-12-22 avbockat mot APPLE-FEL.md före 1.0.2: SDK, ikoner utan alfa och namnet på telefonen (inskickskoll), inga prisord utanför
+  beskrivningen (2.3.7), inga andra plattformar i texterna (2.3.10), bilderna visar riktigt spel (2.3.3), det byggda spelet startar utan
+  nät utan sidfel (2.1a, provat i webbläsare och inte på telefon), inga nya köp (3.1.1), likhetskollen under 30 % (4.3a), ljudets r.ok-fälla rättad.
