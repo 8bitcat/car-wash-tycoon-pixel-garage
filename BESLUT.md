@@ -220,4 +220,4 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   - Gåvobonusen växer med antalet hämtade gåvor och nollas aldrig.
   - Gamla sparfiler: fältet `bal` saknas → de gamla priserna gäller på platserna som redan är öppna och kraven för nästa plats är de gamla (`forrTill`), den pågående bortavaron räknas som förut en gång (`forrBorta`) och gåvobonusen går upp till den bästa sviten.
   - Rättat fel som fanns i 1.0.16: spelet frös vid en flytt om en förare var på väg till stol 4–6 i väntrummet (folk.js).
-  - Nytt: `js/balans8.js` (händelserna niva, valuta_slut, inget_kop). Prov: `node tools/balansprov.mjs [språk]`. Den som vill ändra ekonomin mäter om först: `C:/GamesProjects/balansagenten` → `node agent.mjs carwashtycoonpixelgarage --kopia carwashtycoonpixelgarage-balans --fron 3`.
+  - Nytt: `js/balans8.js` (händelserna niva, valuta_slut, inget_kop). Prov: `node tools/balansprov.mjs [språk]`. Den som vill ändra ekonomin mäter om först: `C:/GamesProjects/balansagenten` → `node agent.mjs carwashtycoonpixelgarage --fron 3` och `node krav.mjs carwashtycoonpixelgarage` (I BALANS 23 dec, alla sju köp med speleffekt provspelade).
