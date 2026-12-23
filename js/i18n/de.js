@@ -535,4 +535,7 @@ export default {
   "Wash {0} vehicles on the lines": "Wasche {0} Fahrzeuge auf den Linien",
   "Bus Depot": "Busdepot",
   "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Die Buslinie auf Stufe 2 an jedem Ort und ein vierter Buswäscher: Busse werden 50 % schneller gewaschen.",
+  "A good start for new car wash owners. It is always in the Shop.": "Ein guter Start für neue Waschanlagen-Besitzer. Das Paket gibt es immer im Shop.",
+  "Gifts taken: {0} · +{1}% coins": "Geschenke: {0} · +{1}% Münzen",
+  "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": "Jeden Tag, an dem du die Waschanlage öffnest, wartet ein neues Geschenk. Der Bonus wächst mit jedem Geschenk und sinkt nie.",
 };

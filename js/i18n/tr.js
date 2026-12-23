@@ -535,4 +535,7 @@ export default {
   "Wash {0} vehicles on the lines": "Hatlarda {0} araç yıka",
   "Bus Depot": "Otobüs garajı",
   "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Her yerde 2. seviyede otobüs hattı ve dördüncü bir otobüs yıkayıcı: otobüsler %50 daha hızlı yıkanır.",
+  "A good start for new car wash owners. It is always in the Shop.": "Yeni oto yıkama sahipleri için iyi bir başlangıç. Paket her zaman mağazada.",
+  "Gifts taken: {0} · +{1}% coins": "Hediyeler: {0} · +%{1} jeton",
+  "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": "Oto yıkamayı açtığın her gün yeni bir hediye bekler. Bonus her hediyeyle büyür ve asla azalmaz.",
 };

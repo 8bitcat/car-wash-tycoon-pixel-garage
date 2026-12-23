@@ -1,7 +1,7 @@
 // Car Wash Tycoon – det som sparas (localStorage) och ekonomin: mynt, stjärnor, platser, fabriken på varje plats
 // (hallar, personal, maskiner och områden), dagens mål, Bilboken, gåvor och köp.
-import { TID_F, DEPA_FART, LINJER, BATAR, STOR_SEK, STOR_FART, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F,
-  KEDJA_PER_MIN, SIDOR, dagMal, STJARNOR } from './data.js';
+import { TID_F, DEPA_FART, LINJER, BATAR, STOR_SEK, STOR_FART, PLATSER, BILAR, HALLAR, HALLID, FOLK_MAX, FOLK_KOST, FOLK_F, HALL_KOSTF, NAMN, OMR, KOP, GAVOR, TALAMOD, BORTA_MAX_H, BORTA_F, BORTA_KORT_S, BORTA_LANG,
+  KEDJA_PER_MIN, KEDJA_FORR, PLATSER_FORR, SIDOR, dagMal, STJARNOR } from './data.js';
 
 const NYCKEL = 'carwash.spar';
 const DAG = 864e5;
@@ -9,6 +9,7 @@ const DAG = 864e5;
 function ny() {
   return {
     v: 1, skapad: Date.now(), mynt: 100,
+    bal: 2, forrTill: 0, forrBorta: false,   // balansrundan: till och med vilken plats de gamla kraven gäller, och om nästa bortavaro räknas som förut
     plats: 0, platser: [0],                 // platsen man står på och de som är öppnade
     stj: [0, 0, 0, 0, 0],                    // stjärnor per plats (öppnar nästa)
     fab: {},                                 // fabriken per plats: { h: { hall: { folk: [namn], m: maskinnivå } }, o: { område: nivå } }
@@ -40,6 +41,12 @@ function lasIn() {
     const s = JSON.parse(localStorage.getItem(NYCKEL) || 'null');
     if (s && s.v === 1) {
       const b = ny();
+      // en sparfil från före balansrundan: nästa plats kostar som förut, den pågående bortavaron räknas som förut och
+      // gåvobonusen går upp till den bästa sviten spelaren har haft (sviten nollas inte längre)
+      if (s.bal === undefined) {
+        s.bal = 2; s.forrTill = Math.max(0, ...(s.platser || [0])) + 1; s.forrBorta = true;
+        if (s.svit) s.svit.n = Math.max(s.svit.n || 0, s.svit.bast || 0);
+      }
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
       for (const k of ['dag', 'special', 'vecka', 'gava', 'svit', 'kop', 'erbj', 'guide', 'ljud', 'fab', 'bok', 'sidor', 'sett', 'franchise', 'stam']) s[k] = { ...b[k], ...(s[k] || {}) };
       // Storlinjen delades upp i en linje per fordonsslag (1.0.8): nivå 1 = bussar, 2 = lastbilar, 3 = spårvagnar, 4 = flyg
@@ -67,7 +74,6 @@ if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => {
 
 // ---------- dagar (telefonens lokala datum) ----------
 export const idag = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const dagSkillnad = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / DAG);
 export function markeraDag() {
   const d = idag();
   if (!S.dagar.includes(d)) { S.dagar.push(d); if (S.dagar.length > 60) S.dagar.shift(); }
@@ -98,18 +104,12 @@ export const vaderdagNu = () => lerdagNu() || saltdagNu();
 export const forraVeckan = () => veckaNu(new Date(Date.now() - 7 * 864e5));
 export function veckaNu(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return idag(x.getTime()); }
 
-// ---------- svit: dagar i rad med dagens gåva. En missad dag förlåts (men bara en i taget). ----------
-export function svitNu() {
-  if (!S.svit.sista) return 0;
-  return dagSkillnad(S.svit.sista, idag()) <= 2 ? S.svit.n : 0;
-}
+// ---------- antalet hämtade gåvor: bonusen växer med varje gåva och går aldrig ner, även om spelaren missar dagar ----------
+export const svitNu = () => S.svit.n || 0;
 function svitIdag() {
   const d = idag();
   if (S.svit.sista === d) return;
-  const gap = S.svit.sista ? dagSkillnad(S.svit.sista, d) : 99;
-  if (gap === 1) S.svit.n += 1;
-  else if (gap === 2 && S.svit.forlat !== S.svit.sista) { S.svit.n += 1; S.svit.forlat = d; }
-  else S.svit.n = 1;
+  S.svit.n = (S.svit.n || 0) + 1;
   S.svit.sista = d; S.svit.bast = Math.max(S.svit.bast, S.svit.n);
 }
 export const gavaKlar = () => S.gava.sista !== idag();
@@ -140,7 +140,7 @@ export function saljKedjan() {
   const n = nyaMarken();
   if (!franchiseOppen() || n < 1) return 0;
   const b = ny();
-  for (const k of ['plats', 'platser', 'stj', 'fab', 'dag', 'special']) S[k] = b[k];
+  for (const k of ['plats', 'platser', 'stj', 'fab', 'dag', 'special', 'forrTill']) S[k] = b[k];
   S.mynt = FRANCHISE_START; S.borta = Date.now();
   S.franchise = { marken: glansMarken() + n, intaktVid: S.intakt, ggr: ((S.franchise && S.franchise.ggr) || 0) + 1, t: Date.now() };
   S.sett.franchiseNy = n;
@@ -167,7 +167,9 @@ export function geProdukt(k) {
 // ---------- platser och stjärnor ----------
 export const plats = () => PLATSER[S.plats];
 export const platsPris = () => plats().pris;
-export const nastaPlats = () => PLATSER[S.plats + 1] || null;
+// vad plats i kräver: stjärnor på platsen före och mynt (en äldre sparfil har kvar de gamla kraven för sin nästa plats)
+export const platsKrav = (i) => (i <= (S.forrTill || 0) ? { stj: PLATSER_FORR[i][0], kost: PLATSER_FORR[i][1] } : { stj: PLATSER[i].stj, kost: PLATSER[i].kost });
+export const nastaPlats = () => (PLATSER[S.plats + 1] ? { ...PLATSER[S.plats + 1], ...platsKrav(S.plats + 1) } : null);
 export const platsOppen = (i) => S.platser.includes(i);
 export const kanFlytta = () => { const n = nastaPlats(); return !!n && S.stj[S.plats] >= n.stj && S.mynt >= n.kost; };
 export function flytta() {
@@ -189,7 +191,8 @@ export function fab(p = S.plats) {
   if (!S.fab[p]) S.fab[p] = { h: { tvatt: { folk: [p === 0 ? 'Majken' : nyttNamn()], m: 0 } }, o: {} };
   return S.fab[p];
 }
-const platsF = () => PLATSER[S.plats].pris / PLATSER[0].pris;     // allt kostar mer på de finare platserna
+// allt kostar mer på de finare platserna (men en äldre sparfil har kvar de gamla priserna på platserna den redan hade öppnat)
+const platsF = () => PLATSER[S.plats].pris / PLATSER[0].pris * (S.plats < (S.forrTill || 0) ? 1 : PLATSER[S.plats].dyr);
 const hallNr = (id) => HALLID.indexOf(id);
 export const hallDef = (id) => HALLAR[hallNr(id)];
 export const byggd = (id) => !!fab().h[id];
@@ -242,7 +245,10 @@ export function formanKop() {
   }
   return null;
 }
-export const bortaF = () => { const h = hallar(); return BORTA_F * (1 + (h.length ? h.filter(forman).length / h.length : 0)); };
+// så många sekunder i full takt som bortavaron är värd: en förman i varje hall dubblar den
+const formanDel = () => { const h = hallar(); return 1 + (h.length ? h.filter(forman).length / h.length : 0); };
+const bortaKurva = (sek) => Math.min(sek, BORTA_KORT_S) * BORTA_F + Math.max(0, sek - BORTA_KORT_S) * BORTA_LANG;
+export const bortaSek = (sek) => bortaKurva(sek) * formanDel();
 // områdena runt fabriken
 // Bussdepån (köpet bussdepa) ger Busslinjen nivå 2 på alla platser
 export const omr = (k) => (k === 'buss' && ager('bussdepa') ? Math.max(2, fab().o[k] || 0) : fab().o[k] || 0);
@@ -258,6 +264,9 @@ export function kopOmr(k) {
   S.mynt -= c; fab().o[k] = omr(k) + 1; spara(true);
   return true;
 }
+// inget kvar att köpa för mynt på platsen, och ingen plats kvar att öppna (mätningen, balans8.js)
+export const alltKopt = () => !nastaPlats() && !nastaHall() && HALLID.every((id) => folkKost(id) == null && maskinKost(id) == null)
+  && Object.keys(OMR).every((k) => omrKost(k) == null || (OMR[k].plats != null && OMR[k].plats !== S.plats) || (k === 'bana' && ager('extragata')));
 export const banor = () => (omr('bana') || ager('extragata') ? 2 : 1);
 // skylten lockar fler kunder, och bana 2 dubblar flödet (köpet lovar «dubbelt så många bilar»)
 export const kundFaktor = () => (1 + omr('skylt') * 0.2) * banor() * (vaderdagNu() ? LERDAG_KUNDER : 1) * (rusningKvar() > 0 ? 2 : 1);
@@ -348,13 +357,14 @@ export function bastaKop() {
   return bast;
 }
 // Kalkyleraren nivå 3: hur många timmar borta det tar innan förmannen i hallen har tjänat in sin lön. Förmannen höjer
-// tvätten när spelaren är borta med BORTA_F delat på antalet hallar (bortaF), räknat på platsens snittbil.
+// tvätten när spelaren är borta med lika mycket som bortaKurva delat på antalet hallar, räknat på platsens snittbil och en
+// bortavaro på 8 timmar.
 export function formanTimmar(id) {
   const c = formanKost(id), hs = hallar();
   if (omr('kalk') < 3 || c == null || !hs.length) return null;
   const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
-  const perH = Math.min(3600 * kapacitet(f), 3600 / (PLATSER[S.plats].takt * TID_F / kundFaktor())) * snitt * BORTA_F / hs.length;
+  const perH = Math.min(kapacitet(f), 1 / (PLATSER[S.plats].takt * TID_F / kundFaktor())) * snitt * bortaKurva(BORTA_MAX_H * 3600) / BORTA_MAX_H / hs.length;
   return perH > 0 ? c / perH : null;
 }
 
@@ -405,17 +415,31 @@ export function specialIdag() {
   return S.special;
 }
 
+// ---------- erbjudandena som visar sig själva: högst ett per spelpass (balansrundan 23 dec 2026) ----------
+// Ett nytt pass börjar när appen startas eller när spelaren har varit borta i en halvtimme.
+const ERBJ_PAUS_S = 1800;
+let erbjIPasset = false;
+export const erbjLedigt = () => !erbjIPasset && Date.now() - (S.erbj.sist || 0) >= ERBJ_PAUS_S * 1000;
+export function erbjVisat() { erbjIPasset = true; S.erbj.sist = Date.now(); spara(); }
+// Startpaketet visas av sig själv en gång, från spelets dag 2 och session 2 (ab b) eller 3 (ab a). Det ligger alltid i butiken.
+export function startpaketDags() {
+  return !S.erbj.startSedd && !ager('startpaket') && S.dag.n >= 2 && S.sessioner >= (S.ab === 'b' ? 2 : 3) && erbjLedigt();
+}
+// Gyllene skum i bortarutan: högst en gång om dagen, från dag 3, och först när Startpaketet har visats
+export const skumDags = (summa) => summa > 0 && S.dag.n >= 3 && !ager('gyllene') && S.erbj.skumDag !== idag() && (S.erbj.startSedd || ager('startpaket')) && erbjLedigt();
+
 // ---------- medan spelaren var borta ----------
-// fabriken tvättar så länge kunderna räcker, högst 8 timmar och lite långsammare än med spelaren. Kedjan tjänar per minut.
+// fabriken tvättar så länge kunderna räcker, högst 8 timmar och långsammare än med spelaren (bortaSek). Kedjan tjänar per minut.
 export function bortaTvatt(nu = Date.now()) {
   const sek = Math.min(BORTA_MAX_H * 3600, Math.max(0, (nu - (S.borta || nu)) / 1000));
   S.borta = nu;
+  if (sek >= ERBJ_PAUS_S) erbjIPasset = false;
   if (sek < 60) return null;
+  const forr = S.forrBorta, varde = forr ? sek * BORTA_F * formanDel() : bortaSek(sek); S.forrBorta = false;
   const bilar = PLATSER[S.plats].bilar, f = bilar.reduce((a, m) => a + BILAR[m].f, 0) / bilar.length;
-  const kunder = sek / (PLATSER[S.plats].takt * TID_F / kundFaktor());
-  const antal = Math.floor(Math.min(sek * kapacitet(f), kunder) * bortaF());     // personalen hinner mindre utan dig
+  const antal = Math.floor(varde * Math.min(kapacitet(f), 1 / (PLATSER[S.plats].takt * TID_F / kundFaktor())));     // personalen hinner mindre utan dig
   const snitt = bilar.reduce((a, m) => a + bilPris(m), 0) / bilar.length;
-  const kedja = Math.round(kedjaPerMin() * sek / 60);
+  const kedja = Math.round(kedjaPerMin() * (forr ? KEDJA_FORR / KEDJA_PER_MIN : 1) * sek / 60);
   // Storlinjen: bussarna, lastbilarna och spårvagnarna fortsätter också (lika långsamt utan dig)
   // (och båtarna i Hamnens båttvätt)
   let stor = 0;
@@ -426,7 +450,7 @@ export function bortaTvatt(nu = Date.now()) {
     if (!ms.length) return 0;
     const per = ms.reduce((a, m) => a + bilPris(m), 0) / ms.length;
     const tid = Math.max(ms.reduce((a, m) => a + bas * BILAR[m].f * TID_F / (fart[n - 1] * (nyckel === 'buss' && ager('bussdepa') ? DEPA_FART : 1)), 0) / ms.length + 6, takt * TID_F / Math.sqrt(kundFaktor()));
-    return Math.round(sek / tid * per * bortaF());
+    return Math.round(varde / tid * per);
   };
   for (const l of LINJER) stor += linje(l.k, l.modeller, STOR_SEK, STOR_FART, l.takt);
   if (S.plats === 2) stor += linje('bat', BATAR, 5, [1, 1.6], 18);

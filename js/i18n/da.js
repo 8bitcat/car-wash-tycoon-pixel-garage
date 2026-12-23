@@ -535,4 +535,7 @@ export default {
   "Wash {0} vehicles on the lines": "Vask {0} køretøjer på linjerne",
   "Bus Depot": "Busdepot",
   "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Buslinjen på niveau 2 alle steder og en fjerde busvasker: busserne vaskes 50 % hurtigere.",
+  "A good start for new car wash owners. It is always in the Shop.": "En god start for nye ejere af en bilvask. Pakken er altid i butikken.",
+  "Gifts taken: {0} · +{1}% coins": "Gaver hentet: {0} · +{1} % mønter",
+  "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": "En ny gave venter hver dag, du åbner bilvasken. Bonussen vokser med hver gave og falder aldrig.",
 };

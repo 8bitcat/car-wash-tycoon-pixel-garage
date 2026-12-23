@@ -133,8 +133,8 @@ fabrik.fabrikHandelser({
     if (nu - spel.kundSurT > 15000 && !oppen()) { spel.kundSurT = nu; meddela(T(['A customer got tired of waiting and drove off!', 'En kund tröttnade på att vänta och åkte iväg!']), PAL.ora0); }
   },
   full() {
-    if (S.erbj.gata || lager.ager('extragata') || lager.banor() > 1 || guide.guideAktiv() || S.tvattade < 8) return;
-    S.erbj.gata = true; lager.spara();
+    if (S.erbj.gata || !lager.erbjLedigt() || lager.ager('extragata') || lager.banor() > 1 || guide.guideAktiv() || S.tvattade < 8) return;
+    S.erbj.gata = true; lager.erbjVisat();
     setTimeout(() => erbjud('extragata', { skal: T(['The queue is full and customers are leaving! Lane 2 washes twice as many cars.', 'Kön är full och kunderna åker iväg! Bana 2 tvättar dubbelt så många bilar.']) }), 200);
   },
 });
@@ -289,21 +289,17 @@ function dagenKlar() {
   }), 1500);
 }
 
-// ---------- erbjudandena (Startpaketet i 72 timmar, Extra tvättgata vid full kö, Gyllene skum vid bana 2) ----------
-const START_TIMMAR = 72;
-function startpaketKvar() { return S.erbj.start ? Math.max(0, S.erbj.start + START_TIMMAR * 36e5 - Date.now()) : 0; }
+// ---------- erbjudandena (Startpaketet, Extra tvättgata vid full kö, Gyllene skum vid bana 2) ----------
+// Högst ett per spelpass och ingen klocka: allt ligger alltid kvar i butiken till samma pris (balansrundan 23 dec 2026).
 function erbjud(k, data = {}) {
   if (lager.ager(k)) return;
   mat('erbjudande_visat'); mat('erbj_' + k);
   visa('erbjudande', Object.assign({ k }, data));
 }
 function visaErbjudande() {
-  if (oppen() || guide.guideAktiv() || lager.ager('startpaket')) return;
-  const fran = S.ab === 'b' ? 2 : 3;
-  if (!S.erbj.start && S.dag.n >= 2 && S.sessioner >= fran) { S.erbj.start = Date.now(); lager.spara(); }
-  if (!startpaketKvar() || S.erbj.startSedd) return;
-  S.erbj.startSedd = true; lager.spara();
-  erbjud('startpaket', { kvar: startpaketKvar, skal: T(['A one-time offer for new car wash owners!', 'Ett engångserbjudande för nya biltvättsägare!']) });
+  if (oppen() || guide.guideAktiv() || !lager.startpaketDags()) return;
+  S.erbj.startSedd = true; lager.erbjVisat();
+  erbjud('startpaket', { skal: T(['A good start for new car wash owners. It is always in the Shop.', 'En bra start för nya biltvättsägare. Paketet finns alltid i butiken.']) });
 }
 
 // ---------- köpen i App Store ----------
@@ -394,16 +390,17 @@ rutor.handlingar({
     ljud.spela('warn');
     if (text) return meddela(text, PAL.ora0);
     skarm.skaka(skarm.senastTryckt());
+    window.balans8?.valutaSlut();
     meddela(T(['Not enough coins yet.', 'Inte tillräckligt med mynt än.']), PAL.ora0, { d: 4, kop: 'myntficka' });
     mat('mynt_saknas');
   },
   banaLas() {
-    if (S.erbj.gyllene || lager.ager('gyllene')) return;
-    S.erbj.gyllene = true; lager.spara();
+    if (S.erbj.gyllene || !lager.erbjLedigt() || lager.ager('gyllene')) return;
+    S.erbj.gyllene = true; lager.erbjVisat();
     setTimeout(() => { if (R.namn === 'omraden') stang(); erbjud('gyllene', { skal: T(['Double coins from every car gets you to Lane 2 much faster.', 'Dubbla mynt från varje bil tar dig till Bana 2 mycket snabbare.']) }); }, 900);
   },
   flyttat(i) {
-    ljud.spela('levelup'); mat('plats_' + i); rensaCache();
+    ljud.spela('levelup'); mat('plats_' + i); window.balans8?.niva(i + 1); rensaCache();
     nollaFabrik(); spel.dagVisad = false;
     visa('beloning', {
       titel: T(['Welcome to {0}!', 'Välkommen till {0}!'], T(D.PLATSER[i].namn)), ikon: 'plats',
@@ -414,7 +411,6 @@ rutor.handlingar({
   plats(i) { nollaFabrik(); mat('byt_plats_' + i); meddela(T(D.PLATSER[i].namn), PAL.gul0); },
   toast: (s) => meddela(s, PAL.gul0),
   mat: (h) => mat(h),
-  startKvar: startpaketKvar,
   gava() {
     const fick = lager.taGava();
     if (!fick) return;
@@ -723,12 +719,6 @@ function ritaKontrollbord(t, y) {
   bild(ikon('mynt'), bx + butikW / 2 - 14, by + 17);
   bild(ikon('gava'), bx + butikW / 2 + 2, by + 17);
   zon('nav_butik', bx - 2, y + 2, butikW + 4, 40, () => visa('butik', { fran: 'knapp' }));
-  const kvar = startpaketKvar();
-  if (kvar && !lager.ager('startpaket')) {
-    const s = rutor.timmar(kvar).replace(/ \d+ min$/, ''), lw = textW(s) + 5;
-    rect(bx + butikW - lw, y - 2, lw, 9, PAL.kontur); rect(bx + butikW - lw + 1, y - 1, lw - 2, 7, PAL.rod2);
-    skriv(s, bx + butikW - lw / 2, y - 1, { align: 'c', color: PAL.vit });
-  }
 }
 function kanHallar() {
   const n = lager.nastaHall();
@@ -825,6 +815,7 @@ function formanBorta(res) {
 const hink = (v, steg) => { for (const g of steg) if (v < g) return '<' + g; return steg[steg.length - 1] + '+'; };
 const MAT = { dagStart: null, rus: null };
 function matning(dt) {
+  window.balans8?.tick(dt);
   S.spelSek = (S.spelSek || 0) + dt;                       // speltid medan appen är öppen (sparas med nästa sparning)
   // rusningen: bilarna som betalar medan den pågår, skickas när den är slut
   const rus = lager.rusningKvar() > 0;
@@ -863,7 +854,7 @@ function ruta(nu) {
   matning(dt);
   // förmännen köper en sak var femte sekund när det finns mynt för det
   formanT += pausad || steg ? 0 : dt;
-  if (formanT > 5) { formanT = 0; const k = lager.formanKop(); if (k) formanGjorde(k); }
+  if (formanT > 5) { formanT = 0; const k = lager.formanKop(); if (k) formanGjorde(k); if (lager.alltKopt()) window.balans8?.ingetAttKopa(); }
   ritaAllt(t, pausad ? 0 : dt);
   rutor.ritaRuta(t);
   guide.ritaGuide({ var: 'spel', ruta: R.namn }, t);

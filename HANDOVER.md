@@ -3,6 +3,11 @@
 Fönstret stängs för att spara minne. Inget arbete pågår: inga bakgrundsskal, ingen vakt, inget i byggkön eller
 grafikkortets kö (job-000357, bygget av 1.0.1, är klart).
 
+## Balansrundan 23 dec (klar på grenen `balans`, inte släppt)
+- Ny ekonomi, ett erbjudande per pass, ingen klocka, gåvobonus som aldrig nollas och en rättad frysning vid flytt. Detaljer och siffror: sista raden i BESLUT.md.
+- Bygger på master 9126ed1 (1.0.16). Släpps som självuppdatering 1.0.17. 1.0.2 är ute i App Store (granskning.json 22 dec 23:39), kolla `node granskning.mjs` i balansagenten precis före släppet.
+- Ändra inte priser, krav eller bortavaro utan att mäta om.
+
 ## Omritningen 22 dec (klar, ute i 1.0.16)
 - Ritad av Opus 5.6 (claude-opus-5-6). Släppt som självuppdatering 1.0.16 (tagg v1.0.16), ingen version granskades.
 - Före och efter, 36 vyer: https://kingensdator.taildec823.ts.net/rapport/car-wash-tycoon-pixel-garage-omritning/

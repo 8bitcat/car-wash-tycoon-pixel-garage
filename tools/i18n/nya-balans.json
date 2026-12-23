@@ -1,0 +1,47 @@
+{
+ "A good start for new car wash owners. It is always in the Shop.": {
+  "de": "Ein guter Start für neue Waschanlagen-Besitzer. Das Paket gibt es immer im Shop.",
+  "fr": "Un bon départ pour les nouveaux propriétaires. Le pack reste toujours dans la boutique.",
+  "es": "Un buen comienzo para nuevos dueños. El paquete está siempre en la tienda.",
+  "it": "Un buon inizio per i nuovi proprietari. Il pacchetto è sempre nel negozio.",
+  "pt": "Um bom começo para novos donos de lava-rápido. O pacote está sempre na loja.",
+  "nl": "Een goede start voor nieuwe eigenaren. Het pakket staat altijd in de winkel.",
+  "da": "En god start for nye ejere af en bilvask. Pakken er altid i butikken.",
+  "nb": "En god start for nye eiere av bilvask. Pakken er alltid i butikken.",
+  "fi": "Hyvä alku uusille pesulan omistajille. Paketti on aina kaupassa.",
+  "pl": "Dobry start dla nowych właścicieli myjni. Pakiet jest zawsze w sklepie.",
+  "tr": "Yeni oto yıkama sahipleri için iyi bir başlangıç. Paket her zaman mağazada.",
+  "id": "Awal yang baik untuk pemilik baru. Paket ini selalu ada di toko.",
+  "ms": "Permulaan yang baik untuk pemilik baharu. Pakej ini sentiasa ada di kedai."
+ },
+ "Gifts taken: {0} · +{1}% coins": {
+  "de": "Geschenke: {0} · +{1}% Münzen",
+  "fr": "Cadeaux pris : {0} · +{1} % pièces",
+  "es": "Regalos: {0} · +{1} % monedas",
+  "it": "Regali presi: {0} · +{1}% monete",
+  "pt": "Presentes: {0} · +{1}% moedas",
+  "nl": "Cadeaus: {0} · +{1}% munten",
+  "da": "Gaver hentet: {0} · +{1} % mønter",
+  "nb": "Gaver hentet: {0} · +{1} % mynter",
+  "fi": "Lahjoja: {0} · +{1} % kolikoita",
+  "pl": "Prezenty: {0} · +{1}% monet",
+  "tr": "Hediyeler: {0} · +%{1} jeton",
+  "id": "Hadiah diambil: {0} · +{1}% koin",
+  "ms": "Hadiah diambil: {0} · +{1}% syiling"
+ },
+ "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": {
+  "de": "Jeden Tag, an dem du die Waschanlage öffnest, wartet ein neues Geschenk. Der Bonus wächst mit jedem Geschenk und sinkt nie.",
+  "fr": "Un nouveau cadeau t'attend chaque jour où tu ouvres la station. Le bonus grandit à chaque cadeau et ne baisse jamais.",
+  "es": "Cada día que abres el lavadero te espera un regalo nuevo. El bono crece con cada regalo y nunca baja.",
+  "it": "Ogni giorno che apri l'autolavaggio ti aspetta un nuovo regalo. Il bonus cresce con ogni regalo e non scende mai.",
+  "pt": "Um novo presente espera a cada dia em que você abre o lava-rápido. O bônus cresce a cada presente e nunca diminui.",
+  "nl": "Elke dag dat je de wasstraat opent, ligt er een nieuw cadeau klaar. De bonus groeit met elk cadeau en gaat nooit omlaag.",
+  "da": "En ny gave venter hver dag, du åbner bilvasken. Bonussen vokser med hver gave og falder aldrig.",
+  "nb": "En ny gave venter hver dag du åpner bilvasken. Bonusen vokser med hver gave og går aldri ned.",
+  "fi": "Uusi lahja odottaa joka päivä, kun avaat pesulan. Bonus kasvaa jokaisesta lahjasta eikä koskaan laske.",
+  "pl": "Nowy prezent czeka każdego dnia, gdy otwierasz myjnię. Bonus rośnie z każdym prezentem i nigdy nie spada.",
+  "tr": "Oto yıkamayı açtığın her gün yeni bir hediye bekler. Bonus her hediyeyle büyür ve asla azalmaz.",
+  "id": "Hadiah baru menunggu setiap hari kamu membuka tempat cuci. Bonus bertambah dengan setiap hadiah dan tidak pernah turun.",
+  "ms": "Hadiah baharu menanti setiap hari anda membuka pusat cuci. Bonus bertambah dengan setiap hadiah dan tidak pernah turun."
+ }
+}

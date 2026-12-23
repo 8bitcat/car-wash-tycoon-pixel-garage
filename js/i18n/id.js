@@ -535,4 +535,7 @@ export default {
   "Wash {0} vehicles on the lines": "Cuci {0} kendaraan di jalur",
   "Bus Depot": "Depo bus",
   "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Jalur bus di level 2 di setiap tempat dan pencuci bus keempat: bus dicuci 50% lebih cepat.",
+  "A good start for new car wash owners. It is always in the Shop.": "Awal yang baik untuk pemilik baru. Paket ini selalu ada di toko.",
+  "Gifts taken: {0} · +{1}% coins": "Hadiah diambil: {0} · +{1}% koin",
+  "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": "Hadiah baru menunggu setiap hari kamu membuka tempat cuci. Bonus bertambah dengan setiap hadiah dan tidak pernah turun.",
 };

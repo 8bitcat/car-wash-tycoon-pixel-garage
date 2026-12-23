@@ -30,7 +30,7 @@ const r = await pg.evaluate(async () => {
   const l = await import('/js/lager.js');
   while (window.__R.namn) window.__stang();
   const fore = { folk: l.folk('tvatt').length, m: l.maskin('tvatt'), mynt: window.__S.mynt };
-  return { forman: l.forman('tvatt'), fore, bortaF: l.bortaF() };
+  return { forman: l.forman('tvatt'), fore, bortaF: l.bortaSek(60) / 60 };
 });
 console.log(JSON.stringify(r));
 // 4 minuter spel i realtid går inte, så kör förmannens köp-slinga för hand 50 gånger med lite simulering emellan

@@ -213,3 +213,11 @@ Carl: «Kan man tvätta andra saker än bilarna nu?» → fyra idéer → «Alla
   beskrivningen (2.3.7), inga andra plattformar i texterna (2.3.10), bilderna visar riktigt spel (2.3.3), det byggda spelet startar utan
   nät utan sidfel (2.1a, provat i webbläsare och inte på telefon), inga nya köp (3.1.1), likhetskollen under 30 % (4.3a), ljudets r.ok-fälla rättad.
 - 2026-12-22 18:08: **1.0.2 (5) inskickad till App Review** (inskick 126e84ac, WAITING_FOR_REVIEW, AFTER_APPROVAL, 174 länder utan Kina). 180 bilder uppe. Uppladdningen tog lång tid eftersom den delade API-nyckeln fick 429 (timkvoten).
+- 2026-12-23 **Balansrundan (grenen `balans`, inte släppt).** Mätt med balansagenten, tre frön, vanlig spelare (20 min om dagen):
+  - Platserna kräver nu 300 / 4 000 / 8 500 / 14 000 stjärnor och 30 000 / 750 000 / 4 000 000 / 13 000 000 mynt, och allt i fabriken är `dyr` gånger dyrare på Centrum (1,3), Hamnen (2,5), Rallybanan (3,5) och Lyxgatan (5,5). Förut var allt köpt dag 3, nu öppnas sista platsen runt dag 20.
+  - Bortavaron: 0,4 av takten i 20 minuter, sedan 0,02, högst 8 timmar. Kedjan tjänar 0,5 × priset per minut (förut 1,5). Den gav 15 gånger spelandet, nu 1,4.
+  - Erbjudanden: högst ett per spelpass (lager.js erbjLedigt), ingen klocka på Startpaketet, inga lappar «Populärast» och «Bäst värde» (Biltvättskungen kostar mer än delarna var för sig, så lappen gick inte att försvara). Priserna på köpen är orörda.
+  - Gåvobonusen växer med antalet hämtade gåvor och nollas aldrig.
+  - Gamla sparfiler: fältet `bal` saknas → de gamla priserna gäller på platserna som redan är öppna och kraven för nästa plats är de gamla (`forrTill`), den pågående bortavaron räknas som förut en gång (`forrBorta`) och gåvobonusen går upp till den bästa sviten.
+  - Rättat fel som fanns i 1.0.16: spelet frös vid en flytt om en förare var på väg till stol 4–6 i väntrummet (folk.js).
+  - Nytt: `js/balans8.js` (händelserna niva, valuta_slut, inget_kop). Prov: `node tools/balansprov.mjs [språk]`. Den som vill ändra ekonomin mäter om först: `C:/GamesProjects/balansagenten` → `node agent.mjs carwashtycoonpixelgarage --kopia carwashtycoonpixelgarage-balans --fron 3`.

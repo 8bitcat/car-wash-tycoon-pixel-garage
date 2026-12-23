@@ -535,4 +535,7 @@ export default {
   "Wash {0} vehicles on the lines": "Pese {0} ajoneuvoa linjoilla",
   "Bus Depot": "Bussivarikko",
   "The Bus line at level 2 at every place, plus a fourth bus washer: buses are washed 50% faster.": "Bussilinja tasolla 2 kaikissa paikoissa ja neljäs bussinpesijä: bussit pestään 50 % nopeammin.",
+  "A good start for new car wash owners. It is always in the Shop.": "Hyvä alku uusille pesulan omistajille. Paketti on aina kaupassa.",
+  "Gifts taken: {0} · +{1}% coins": "Lahjoja: {0} · +{1} % kolikoita",
+  "A new gift waits every day you open the car wash. The bonus grows with every gift and never goes down.": "Uusi lahja odottaa joka päivä, kun avaat pesulan. Bonus kasvaa jokaisesta lahjasta eikä koskaan laske.",
 };

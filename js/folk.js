@@ -113,6 +113,9 @@ function ga(p, dt, fart) {
 let nyckel = '';
 export function uppdateraFolk(dt) {
   const v = VR();
+  // en förare vars bil inte finns längre (ny plats, franchise): bort, innan någon får en ny väg (en stol som bara finns i
+  // förra platsens väntrum fick spelet att stanna vid flytten)
+  for (let i = F.folk.length - 1; i >= 0; i--) if (!F.bilar.includes(F.folk[i].bil)) F.folk.splice(i, 1);
   // en hall byggd eller bana 2 öppnad: väntrummet flyttar, så alla som går får en ny väg dit de ska
   if (nyckel !== L.nyckel) {
     nyckel = L.nyckel;
@@ -167,6 +170,4 @@ export function uppdateraFolk(dt) {
       }
     }
   }
-  // en förare vars bil inte finns längre (ny plats, franchise): bort
-  for (let i = F.folk.length - 1; i >= 0; i--) if (!F.bilar.includes(F.folk[i].bil)) F.folk.splice(i, 1);
 }

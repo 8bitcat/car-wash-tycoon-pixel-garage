@@ -7,14 +7,16 @@
 
 // ---------- platserna (Glimmersby) ----------
 // pris = vad en bil betalar för Tvätthallen (de andra hallarna lägger till sin del), stj = stjärnor som krävs på förra
-// platsen, kost = mynt för att öppna fabriken där, bilar = modellerna som kommer dit, takt = sekunder mellan kunderna
+// platsen, kost = mynt för att öppna fabriken där, dyr = så många gånger dyrare allt i fabriken är där (utöver priset per bil), bilar = modellerna som kommer dit, takt = sekunder mellan kunderna
 export const PLATSER = [
-  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, bilar: [0, 1, 2], takt: 9, mark: 0 },
-  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 60, kost: 6000, bilar: [3, 4, 5], takt: 8, mark: 1 },
-  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 160, kost: 30000, bilar: [6, 7, 4], takt: 7.5, mark: 2 },
-  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 340, kost: 110000, bilar: [8, 9, 1], takt: 7, mark: 3 },
-  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 640, kost: 350000, bilar: [10, 11, 3], takt: 6.5, mark: 4 },
+  { id: 'vag', namn: ['Country Road', 'Landsvägen'], pris: 20, stj: 0, kost: 0, dyr: 1, bilar: [0, 1, 2], takt: 9, mark: 0 },
+  { id: 'centrum', namn: ['Town Square', 'Centrum'], pris: 34, stj: 300, kost: 30000, dyr: 1.3, bilar: [3, 4, 5], takt: 8, mark: 1 },
+  { id: 'hamn', namn: ['Harbour', 'Hamnen'], pris: 55, stj: 4000, kost: 750000, dyr: 2.5, bilar: [6, 7, 4], takt: 7.5, mark: 2 },
+  { id: 'rally', namn: ['Rally Track', 'Rallybanan'], pris: 85, stj: 8500, kost: 4000000, dyr: 3.5, bilar: [8, 9, 1], takt: 7, mark: 3 },
+  { id: 'lyx', namn: ['Luxury Lane', 'Lyxgatan'], pris: 130, stj: 14000, kost: 13000000, dyr: 5.5, bilar: [10, 11, 3], takt: 6.5, mark: 4 },
 ];
+// kraven före balansrundan (23 dec 2026): en sparfil från en äldre version behåller dem för platsen den är på väg till
+export const PLATSER_FORR = [[0, 0], [60, 6000], [160, 30000], [340, 110000], [640, 350000]];
 
 // ---------- bilmodellerna (Bilboken) ----------
 // typ styr formen (bilar.js), f = hur stor bilen är (mer att tvätta = mer betalt och längre tid), lera = hur smutsig
@@ -179,8 +181,10 @@ export const TID_F = 3;
 export const KO_MAX = 6;             // så många bilar får vänta (infarten och gatan)
 export const TALAMOD = 45 * TID_F;   // sekunder en kund väntar i kön (följer tvättens takt)
 export const BORTA_MAX_H = 8;        // fabriken tjänar högst så här länge medan spelaren är borta
-export const BORTA_F = 0.4;          // utan spelaren går det lite långsammare
-export const KEDJA_PER_MIN = 1.5;    // en tidigare plats tjänar grundpris × detta per minut (kedjan)
+// Utan spelaren: de första minuterna går det i BORTA_F av takten, sedan i BORTA_LANG, så att bortavaron ger högst ungefär
+// dubbelt så mycket som spelandet (balansrundan 23 dec 2026, förut 0,4 hela tiden = 15 gånger spelandet)
+export const BORTA_F = 0.4, BORTA_KORT_S = 1200, BORTA_LANG = 0.02;
+export const KEDJA_PER_MIN = 0.5, KEDJA_FORR = 1.5;    // en tidigare plats tjänar grundpris × detta per minut (kedjan)
 export const HJALP = 0.12;           // ett tryck på bilen i en hall: så stor del av jobbet gör spelaren själv
 export const DRICKS_PER_STJARNA = 0.08;
 
@@ -201,7 +205,7 @@ export const KOP = {
   personalpaket: { namn: ['Star Staff', 'Stjärnpersonal'], text: ['Three star employees who work 50% faster: Stella, Rocco and Mio.', 'Tre stjärnanställda som jobbar 50 % snabbare: Stella, Rocco och Mio.'], usd: '$1.99' },
   myntficka: { namn: ['Coin Bucket', 'Myntspann'], text: ['10 minutes of your factory\'s income (now {0} coins).', '10 minuter av fabrikens intäkt (nu {0} mynt).'], usd: '$0.99', forbruk: true, mynt: 3000 },
   lyxbox: { namn: ['Deluxe Bay', 'Lyxboxen'], text: ['Neon signs, checkered floors and rally music in every hall.', 'Neonskyltar, rutiga golv och rallymusik i alla hallar.'], usd: '$2.99' },
-  extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['Lane 2 through every hall at every place: twice as many cars.', 'Bana 2 genom alla hallar på alla platser: dubbelt så många bilar.'], usd: '$3.99', popular: true },
+  extragata: { namn: ['Extra Wash Lane', 'Extra tvättgata'], text: ['Lane 2 through every hall at every place: twice as many cars.', 'Bana 2 genom alla hallar på alla platser: dubbelt så många bilar.'], usd: '$3.99' },
   gyllene: { namn: ['Golden Foam', 'Gyllene skum'], text: ['Double coins from every car, forever.', 'Dubbla mynt från alla bilar, för alltid.'], usd: '$4.99' },
   // Bussdepån (rapporten np4, 1.0.1): Busslinjen på nivå 2 på alla platser och en fjärde busstvättare, Märta.
   // ny: syns bara när App Store har köpet (appen 1.0 får koden med självuppdateringen innan köpet är godkänt)
